@@ -1,6 +1,6 @@
 ---
 title: "User management"
-description: "Invite or add users to your organization, verify an email domain, and require two-factor authentication."
+description: "Invite or add users to your organization, give them permissions for channels and data sources, verify an email domain, and require two-factor authentication."
 sidebar:
   order: 2
 ---
@@ -23,6 +23,30 @@ What else you can do with a user depends on how they joined:
 | --- | --- |
 | Joined by invitation, or already had a heavendata login | Change their permissions, and remove them from your organization with **Remove from organization**. You can't edit their profile or delete them, even after you verify their email domain. |
 | Was added in one of your verified email domains | Change their permissions, edit their profile with **Edit user profile**, and delete them with **Delete user**. Their email address can't be changed. The **Managed** column of the users list marks them. |
+
+## Permissions for channels and data sources
+
+Six permissions decide what a user may do with an account's [channels](/en/channels.html)
+and data sources. Each is a permission on its own: **Edit channels** doesn't include
+**View channels**, so a user who should change channels needs both. Like everything in
+the app, they also need **Start application**.
+
+| Permission | Lets the user |
+| --- | --- |
+| **View channels** | See **Channels** in the menu, the list of channels, and each channel's page with its run history. |
+| **Edit channels** | Create a channel with **New channel**, import, duplicate and edit one, turn it on or off with **Enabled**, run it with **Run now**, restore a deleted channel, and open its [**Versions**](/en/channels.html#versions). |
+| **Delete channels** | Delete a channel. |
+| **View data sources** | See **Data sources** in the menu, the list of data sources and their run history. |
+| **Edit data sources** | Create, import and edit a data source, including **Test connection** in its editor, turn it on or off with **Enabled**, and run it — **Run now**, **Run selected datasets** and **Upload and import**. |
+| **Delete data sources** | Delete a data source. |
+
+A user sees only the actions their permissions allow: an action they may not take is
+left out, not shown greyed out. Without **Edit channels**, for example, the channel list
+offers no **New channel**, **Duplicate** or **Run now**, and **Enabled** only shows
+whether the channel is on. Without **View channels**, **Channels** isn't in the menu at
+all.
+
+An organization administrator may do all of this without any of the six permissions.
 
 ## Adding users
 
