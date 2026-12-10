@@ -33,15 +33,15 @@ user under **Team** > **Users**.
 
 Each is a permission on its own: an **Edit** or **Delete** permission doesn't include the
 **View** one, so a user who should change channels needs both **View channels** and
-**Edit channels**. Like everything in the app, they also need **Start application**.
+**Edit channels**. Like everything in the app, the user also needs **Start application**.
 
 | Permission | Lets the user |
 | --- | --- |
 | **View channels** | See **Channels** in the sidebar, the list of channels, and each channel's page with its run history. |
-| **Edit channels** | Create a channel with **New channel**, import, duplicate and edit one, turn it on or off with **Enabled**, run it with **Run now**, restore a deleted channel, and open its [**Versions**](/en/channels.html#versions). |
+| **Edit channels** | Create a channel with **New channel** or from a file with **Import**, duplicate and edit one, turn it on or off with **Enabled**, run it with **Run now**, restore a deleted channel, and open its [**Versions**](/en/channels.html#versions). |
 | **Delete channels** | Delete a channel. |
 | **View data sources** | See **Data sources** in the sidebar, the list of data sources and their run history. |
-| **Edit data sources** | Create, import and edit a data source, including **Test connection** in its editor, turn it on or off with **Enabled**, and run it with **Run now**, **Run selected datasets** or **Upload and import**. |
+| **Edit data sources** | Create a data source with **New data source** or from a file with **Import**, edit one, including **Test connection** in its editor, turn it on or off with **Enabled**, and run it with **Run now**, **Run selected datasets** or **Upload and import**. |
 | **Delete data sources** | Delete a data source. |
 
 A user sees only the actions their permissions allow: an action they may not take is
