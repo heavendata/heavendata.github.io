@@ -7,7 +7,8 @@ sidebar:
 
 You add users to your organization in [Organization settings](/en/organization-settings.html):
 invite anyone by email, or add them at once when your organization has verified
-their [email domain](#email-domains). You can also
+their [email domain](#email-domains), and decide what each user may do with
+[channels and data sources](#permissions-for-channels-and-data-sources). You can also
 [require two-factor authentication](#require-two-factor-authentication) for every user.
 
 ## Users
@@ -27,24 +28,26 @@ What else you can do with a user depends on how they joined:
 ## Permissions for channels and data sources
 
 Six permissions decide what a user may do with an account's [channels](/en/channels.html)
-and data sources. Each is a permission on its own: **Edit channels** doesn't include
-**View channels**, so a user who should change channels needs both. Like everything in
-the app, they also need **Start application**.
+and data sources. You set them where you set any of a user's permissions: select the
+user under **Team** > **Users**.
+
+Each is a permission on its own: an **Edit** or **Delete** permission doesn't include the
+**View** one, so a user who should change channels needs both **View channels** and
+**Edit channels**. Like everything in the app, they also need **Start application**.
 
 | Permission | Lets the user |
 | --- | --- |
-| **View channels** | See **Channels** in the menu, the list of channels, and each channel's page with its run history. |
+| **View channels** | See **Channels** in the sidebar, the list of channels, and each channel's page with its run history. |
 | **Edit channels** | Create a channel with **New channel**, import, duplicate and edit one, turn it on or off with **Enabled**, run it with **Run now**, restore a deleted channel, and open its [**Versions**](/en/channels.html#versions). |
 | **Delete channels** | Delete a channel. |
-| **View data sources** | See **Data sources** in the menu, the list of data sources and their run history. |
-| **Edit data sources** | Create, import and edit a data source, including **Test connection** in its editor, turn it on or off with **Enabled**, and run it — **Run now**, **Run selected datasets** and **Upload and import**. |
+| **View data sources** | See **Data sources** in the sidebar, the list of data sources and their run history. |
+| **Edit data sources** | Create, import and edit a data source, including **Test connection** in its editor, turn it on or off with **Enabled**, and run it with **Run now**, **Run selected datasets** or **Upload and import**. |
 | **Delete data sources** | Delete a data source. |
 
 A user sees only the actions their permissions allow: an action they may not take is
-left out, not shown greyed out. Without **Edit channels**, for example, the channel list
-offers no **New channel**, **Duplicate** or **Run now**, and **Enabled** only shows
-whether the channel is on. Without **View channels**, **Channels** isn't in the menu at
-all.
+left out, not shown greyed out. The one control that stays is **Enabled** in the lists:
+without the **Edit** permission it shows whether the channel or data source is on, but
+can't be switched.
 
 An organization administrator may do all of this without any of the six permissions.
 

@@ -34,8 +34,8 @@ lists them, shows what each save changed, and restores an earlier version when a
 needs undoing — a template edit, a mapping, a schedule.
 
 To open it, open the channel from **Channels** and choose **Versions** in the list on the
-left, after **Dashboard** and **Run history**. Only users with the **Edit channels**
-permission see it, because a version holds the channel's whole configuration.
+left, after **Dashboard** and **Run history**. Only users with the
+[**Edit channels** permission](/en/organization-settings/user-management.html#permissions-for-channels-and-data-sources) see it, because a version holds the channel's whole configuration.
 
 ### What is kept
 
