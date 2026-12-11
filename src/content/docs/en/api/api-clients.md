@@ -81,8 +81,8 @@ least harm.
 
 1. On the API client's row, select **⋯**, then
    **Regenerate secret**.
-2. The confirmation says when the API client was last used, which tells you whether a
-   system still depends on it. Select **Regenerate secret**.
+2. The confirmation says when the API client was last used, which shows whether a
+   system still uses it. Select **Regenerate secret**.
 3. Copy the new secret and put it into the system right away. It is shown only once.
 
 ## Delete an API client
