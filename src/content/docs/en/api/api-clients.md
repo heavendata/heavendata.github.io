@@ -30,8 +30,7 @@ token yet.
 5. Copy the **Client ID**, the **Client secret** and the **Token URL**, then select
    **Done**.
 
-**The client secret is shown only this once.** After you select **Done** it can't be
-shown again. If you lose it, [regenerate the secret](#regenerate-the-secret).
+**The client secret is shown only this once.** If you lose it, [regenerate the secret](#regenerate-the-secret).
 
 If copying fails, the page says **Couldn't copy to the clipboard. The browser didn't
 allow it. Select the text and copy it by hand.** Select the value and copy it yourself
@@ -42,8 +41,8 @@ To use the values, see
 
 ## Scopes
 
-A **Manage** scope allows every change, running and publishing included, but not
-viewing. A system that reads and changes the same data needs both the **View** and the
+A **Manage** scope allows every change to what it names, running and publishing
+included, but not viewing. A system that reads and changes the same data needs both the **View** and the
 **Manage** scope. The
 [API reference](https://api.heavendata.app/#description/scopes) names the calls each
 scope allows.
@@ -61,6 +60,10 @@ scope allows.
 | Channels and data sources | View data sources and their runs | `xport:data-sources:read` |
 | Channels and data sources | Manage data sources | `xport:data-sources:write` |
 
+Attributes, product types, attribute roles, custom entities themselves (as opposed to
+their records) and published products can only be viewed through the API. A program you
+sign in to asks for the same scopes by their name in the API.
+
 ## Edit the name or the scopes
 
 Select the pencil icon on the API client's row (**Edit name and scopes**), change the
@@ -69,17 +72,16 @@ same. The system gets new scopes with its next access token.
 
 ## Regenerate the secret
 
-Regenerating stops the old secret **at once**. There is no period in which the old and
-the new secret both work, so a system that uses the API client can't get a new access
-token until it has the new secret. Access tokens it already has stop working within the
-hour.
+Regenerating stops the old secret **at once**: a system that uses the API client can't
+get a new access token until it has the new one. Access tokens it already has stop
+working within the hour. Regenerate at a time when a failed run of that system does the
+least harm.
 
 1. On the API client's row, select **⋯**, then
    **Regenerate secret**.
-2. Check **Last used** in the confirmation, and select **Regenerate secret**.
+2. The confirmation says when the API client was last used, which tells you whether a
+   system still depends on it. Select **Regenerate secret**.
 3. Copy the new secret and put it into the system right away. It is shown only once.
-
-Regenerate at a time when a failed run of that system does the least harm.
 
 ## Delete an API client
 

@@ -18,6 +18,11 @@ and the heavendata FTP server are separate and don't use these access tokens.
 
 ## Choose how to get an access token
 
+A **scope** says which calls an access token may make. Each call needs one scope,
+named on its entry in the API reference; see
+[the list of scopes](/en/api/api-clients.html#scopes). An access token works for one
+hour.
+
 | | An API client | Sign in as yourself |
 | --- | --- | --- |
 | For | A system that runs on its own, such as an ERP, a shop or a scheduled script | A program you run, such as Postman, a script or an AI agent |
@@ -25,10 +30,6 @@ and the heavendata FTP server are separate and don't use these access tokens.
 | You need | A client ID and a client secret | Your heavendata sign-in |
 | Account | The account the API client was created in | The account you choose when you sign in |
 | May do | What its scopes allow | What its scopes allow, within your own permissions |
-| An access token works for | One hour | One hour |
-
-A **scope** says which calls an access token may make. Each call needs one scope,
-named on its entry in the API reference.
 
 ## Addresses
 
@@ -39,6 +40,9 @@ named on its entry in the API reference.
 | OpenAPI document | `https://api.heavendata.app/openapi/v1.json` |
 | Token URL | `https://www.heavendata.app/connect/token` |
 | Authorize URL, for signing in as yourself | `https://www.heavendata.app/connect/authorize` |
+
+You can send calls from the API reference itself. They use the real data of the account
+you sign in to, so a call that changes data changes it for real.
 
 ## Connect a system with an API client
 
@@ -94,9 +98,11 @@ with `401`: request a new token the same way.
 If the token URL answers `invalid_client`, check the client ID and the client secret,
 and that the API client still exists.
 
-## Sign in as yourself with Postman
+## Sign in as yourself
 
 You need no API client and no client secret.
+
+### With Postman
 
 1. In the Postman desktop app, import `https://api.heavendata.app/openapi/v1.json`.
 2. On the imported collection, open **Authorization**, choose **OAuth 2.0** and fill
@@ -110,7 +116,7 @@ You need no API client and no client secret.
    | **Client ID** | `heavendata-tools` |
    | **Client Secret** | leave empty |
    | **Code Challenge Method** | **SHA-256** |
-   | **Scope** | the scopes your calls need, separated by spaces, for example `catalog:setup:read` |
+   | **Scope** | the scopes your calls need, separated by spaces, for example `catalog:setup:read` ([all scopes](/en/api/api-clients.html#scopes)) |
    | **Authorize using browser** | selected |
 
    Type **Auth URL** and **Access Token URL** yourself: Postman doesn't take them from
@@ -120,23 +126,20 @@ You need no API client and no client secret.
 4. The page asks **Allow Postman to use heavendata as you?** Choose the **Account** if
    you can open more than one, and select **Allow**.
 5. Your browser hands the result back to Postman. If nothing happens, look at the
-   address bar: the browser may have blocked opening Postman and shows only a very
-   small note there. Allow it, then try again.
+   address bar: the browser may have blocked opening Postman; it says so only in a
+   very small note there. Allow it, then try again.
 6. In Postman, select **Proceed**, then **Use Token**, and send a call.
 
-### Other programs
+### With another program
 
 A script or another program signs in the same way: authorization code flow with PKCE
-(`S256`), the published client ID `heavendata-tools`, no client secret. It can receive
+(`S256`) and the published client ID `heavendata-tools`. It can receive
 the result on `http://127.0.0.1`, `http://localhost` or `http://[::1]` with a port.
 It gets the scopes it asks for. The API reference's
 [Authentication](https://api.heavendata.app/#description/authentication) section also
 says how a program stays signed in for longer than an hour.
 
-## Before you build on it
-
-You can send calls from the API reference itself. They use the real data of the account
-you sign in to, so a call that changes data changes it for real.
+## Limits and further reading
 
 Each API client, and each person, can make **600 calls a minute** in an account. Calls
 over that are refused with `429` and a `Retry-After` header.
