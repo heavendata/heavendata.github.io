@@ -129,8 +129,8 @@ You need no API client and no client secret.
    address bar: the browser may have blocked opening Postman; it says so only in a
    very small note there. Allow it, then try again.
 6. In Postman, select **Proceed**, then **Use Token**.
-7. Open a request in the collection, choose **Inherit auth from parent** on its
-   **Authorization** tab if it isn't chosen already, and send it.
+7. Open a request in the collection, check that its **Authorization** tab uses the
+   collection's OAuth 2.0, and send it.
 
 ### With another program
 
