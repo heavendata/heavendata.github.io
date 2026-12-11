@@ -158,6 +158,7 @@ export default defineConfig({
         },
         { label: 'Brand portal', items: [{ autogenerate: { directory: 'en/brand-portal' } }] },
         { label: 'Organization settings', items: [{ autogenerate: { directory: 'en/organization-settings' } }] },
+        { label: 'heavendata API', items: [{ autogenerate: { directory: 'en/api' } }] },
         { label: 'Reference', items: [{ autogenerate: { directory: 'en/reference' } }] },
         { label: 'Troubleshooting', items: [{ autogenerate: { directory: 'en/troubleshooting' } }] },
       ],
