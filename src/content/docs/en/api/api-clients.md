@@ -61,8 +61,10 @@ scope allows.
 | Channels and data sources | Manage data sources | `xport:data-sources:write` |
 
 Attributes, product types, attribute roles, custom entities themselves (as opposed to
-their records) and published products can only be viewed through the API. A program you
-sign in to asks for the same scopes by their name in the API.
+their records) and published products can only be viewed through the API. **View
+products** also covers product views and product exports, and **Manage products** also
+covers changing product views. A program in which you sign in as yourself asks for the
+same scopes by their name in the API.
 
 ## Edit the name or the scopes
 
