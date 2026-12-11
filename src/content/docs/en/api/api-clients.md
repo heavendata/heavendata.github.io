@@ -1,6 +1,6 @@
 ---
 title: "API clients"
-description: "Create, edit, regenerate and delete API clients under Settings, which scopes to give them, and what happens to a running system when you replace a secret."
+description: "Create, edit, regenerate and delete API clients under Settings, which scopes to give them, and what happens to a running system when you regenerate a secret."
 sidebar:
   order: 1
 ---
@@ -74,7 +74,7 @@ the new secret both work, so a system that uses the API client can't get a new a
 token until it has the new secret. Access tokens it already has stop working within the
 hour.
 
-1. On the API client's row, open the menu (**More actions**) and select
+1. On the API client's row, select **⋯**, then
    **Regenerate secret**.
 2. Check **Last used** in the confirmation, and select **Regenerate secret**.
 3. Copy the new secret and put it into the system right away. It is shown only once.
@@ -86,5 +86,5 @@ Regenerate at a time when a failed run of that system does the least harm.
 Systems that use a deleted API client can't connect anymore, and the access tokens they
 already have stop working within the hour. Deleting can't be undone.
 
-1. On the API client's row, open the menu (**More actions**) and select **Delete**.
+1. On the API client's row, select **⋯**, then **Delete**.
 2. Select **Delete API client**.

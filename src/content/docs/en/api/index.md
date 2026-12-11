@@ -10,8 +10,9 @@ The heavendata API is a REST API that reads and changes one account's data from 
 own systems and from programs you run. Every call sends an access token, and acts on
 the account the token was issued for.
 
-It covers languages, attributes, product types, custom entities, categories, price
-lists, tags, products, product views, product exports, data sources and channels. The
+It covers languages, attributes, attribute roles, product types, custom entities,
+categories, price lists, tags, products, published products, product views, product
+exports, data sources and channels. The
 [API reference](https://api.heavendata.app/) lists every call. A channel's feed URL
 and the heavendata FTP server are separate and don't use these access tokens.
 
@@ -42,7 +43,8 @@ named on its entry in the API reference.
 ## Connect a system with an API client
 
 The example lists the account's languages. It needs the scope
-`catalog:setup:read`.
+`catalog:setup:read`. The commands are written for a Unix shell, such as Bash; on
+Windows, run them in Git Bash or WSL.
 
 1. In the app, open **Settings** > **API clients** and select **New API client**. Only
    an organization administrator has this page; see
@@ -83,18 +85,20 @@ The example lists the account's languages. It needs the scope
      -H "Authorization: Bearer $ACCESS_TOKEN"
    ```
 
-The commands are written for a Unix shell, such as Bash. An API client gets no
-refresh token: when the access token expires, request a new one the same way.
+The call answers with the first page of the list: `items`, and `nextCursor` for the
+next page.
+
+An API client gets no refresh token. When the access token expires, calls are refused
+with `401`: request a new token the same way.
 
 If the token URL answers `invalid_client`, check the client ID and the client secret,
-and that the API client still exists. `invalid_scope` means the request names a scope
-the API client wasn't given.
+and that the API client still exists.
 
 ## Sign in as yourself with Postman
 
 You need no API client and no client secret.
 
-1. In Postman, import `https://api.heavendata.app/openapi/v1.json`.
+1. In the Postman desktop app, import `https://api.heavendata.app/openapi/v1.json`.
 2. On the imported collection, open **Authorization**, choose **OAuth 2.0** and fill
    in the settings for a new token:
 
@@ -118,7 +122,7 @@ You need no API client and no client secret.
 5. Your browser hands the result back to Postman. If nothing happens, look at the
    address bar: the browser may have blocked opening Postman and shows only a very
    small note there. Allow it, then try again.
-6. In Postman, use the token and send a call.
+6. In Postman, select **Proceed**, then **Use Token**, and send a call.
 
 ### Other programs
 
