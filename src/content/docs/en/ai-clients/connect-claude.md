@@ -13,39 +13,42 @@ The server URL is:
 https://mcp.heavendata.app/mcp
 ```
 
-You need a heavendata user with access to at least one account.
+You need a heavendata user with access to at least one account. For another AI client,
+see [Add heavendata to another AI client](#add-heavendata-to-another-ai-client).
 
 ## Add heavendata to Claude
 
 These steps apply to Claude on the web and in the desktop app. The labels in bold are
 Claude's own and can change.
 
-**If you find heavendata in Claude's [connector directory](https://claude.ai/connectors)**,
+### From the directory
+
+If you find heavendata in Claude's [connector directory](https://claude.ai/connectors),
 open it there, select **Connect** and [sign in](#sign-in-and-allow-access).
 
-**Otherwise, add it by its server URL.** On a Free, Pro or Max plan:
+### By its server URL
+
+Otherwise, add it by its server URL. On a Free, Pro or Max plan (Free allows one custom
+connector):
 
 1. Open [your connectors](https://claude.ai/customize/connectors).
 2. Select **+ Add**, then **Add custom connector**.
 3. Enter the server URL and select **Continue**.
-4. Name it `heavendata`. For the sign-in, choose OAuth with Claude's own client. heavendata
-   doesn't offer automatic registration or API keys.
+4. Name it `heavendata`. For the sign-in, choose OAuth with Claude's own client.
 5. Select **Add**, follow Claude's prompts to connect and [sign in](#sign-in-and-allow-access).
 
-A Free plan allows one custom connector.
-
 On a Team or Enterprise plan, an Owner adds it once under **Organization settings** >
-**Connectors**: **Add** > **Custom** > **Web**, then the server URL. Each member then opens
+**Connectors**: **Add** > **Custom** > **Web**, then the server URL, with the name and
+sign-in as in step 4. Each member then opens
 [their connectors](https://claude.ai/customize/connectors), selects **Connect** and signs
 in as themselves. Anthropic's
 [help article on custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
 says who may add one.
 
-In a chat, select **+**, then **Connectors**, and check that heavendata is turned on.
-
 ## Add heavendata to Claude Code
 
-Run:
+If you sign in to Claude Code with your Claude account, heavendata is available there once
+you've added it in Claude, and you don't need these commands. Otherwise run:
 
 ```sh
 claude mcp add --transport http --scope user heavendata https://mcp.heavendata.app/mcp
@@ -55,15 +58,12 @@ claude mcp login heavendata
 `--scope user` makes it available in all your projects. Instead of the second command you
 can run `/mcp` inside Claude Code and sign in from there.
 
-If you sign in to Claude Code with your Claude account, a connector you added in Claude is
-available in Claude Code too, and you don't need these commands.
-
 ## Add heavendata to another AI client
 
 Give the client the server URL `https://mcp.heavendata.app/mcp`. It must connect to a
 remote MCP server over Streamable HTTP and sign in with OAuth, identifying itself with a
 client ID metadata document. heavendata offers no API key and no dynamic client
-registration.
+registration. The rest of this page applies to your client too: read it for "Claude".
 
 For ChatGPT, see [Connect ChatGPT to heavendata](/en/ai-clients/connect-chatgpt.html).
 
@@ -84,6 +84,8 @@ Select **Allow**. To change these choices later, disconnect heavendata in Claude
 it again and sign in. In Claude Code, run `claude mcp logout heavendata`, then
 `claude mcp login heavendata`.
 
+In a chat, select **+**, then **Connectors**, and check that heavendata is turned on.
+
 ## What Claude can do
 
 Claude can do only what your own permissions allow in the account.
@@ -97,8 +99,12 @@ Claude can do only what your own permissions allow in the account.
 | Change attribute values and prices, and create or change custom entity records | Needs **Allow it to change data** |
 | Import products or custom entity records from a CSV or Excel file | Needs **Allow it to change data**, and works where your AI client can pass the file on |
 
-It can't set up product types or channels. A change or import reaches your published
-products only if you ask Claude to apply or publish it.
+Claude can't set up product types or channels. A change to a product, by hand or by
+import, doesn't reach your published products unless you ask Claude to publish it. A change
+to a custom entity record is live as soon as it is made. To check a change first, ask
+Claude to show it without saving it.
+
+Each person can make 600 calls a minute in an account.
 
 For example:
 
@@ -107,21 +113,16 @@ For example:
 - "Export the products of the category Sale as an Excel file."
 - "Raise the prices of the products in the category Sale by 10%."
 
-To check a change first, ask Claude to show it without saving it. Each person can make 600
-calls a minute in an account.
-
 ## What is sent where
 
-- Claude asks heavendata for data as you. What heavendata answers goes to Anthropic, the
+- Claude asks heavendata for data as you. heavendata's answers go to Anthropic, the
   company that runs Claude, under your own agreement with Anthropic. With another AI
-  client, it goes to that client's vendor.
-- heavendata runs no AI model of its own here. The model is your AI client's.
-- Only the account you allow is read, and other accounts only if you ticked **Allow it to
-  work in other accounts you can open**.
+  client, they go to that client's vendor.
+- heavendata runs no AI model of its own for this.
 
 ## Sign Claude out
 
-Your AI client stays signed in for up to 30 days, then asks you to sign in again. To end
+Claude stays signed in for up to 30 days, then asks you to sign in again. To end
 it earlier:
 
 - **In Claude**, open [your connectors](https://claude.ai/customize/connectors), select
@@ -139,6 +140,7 @@ it earlier:
   heavendata in. Claude is signed out within the hour. If you already signed out in that
   browser, it isn't listed: select **Sign out of all other browsers** instead.
 
-Signing out of heavendata in your browser doesn't sign Claude out. Claude also loses the
-account when you lose access to it. See
+The Security page offers **Sign out** only for your other browsers. Signing out of
+heavendata in the browser itself, without the Security page, doesn't sign Claude out. Claude
+also loses the account when you lose access to it. See
 [Security for your sign-in](/en/organization-settings/sign-in-security.html).

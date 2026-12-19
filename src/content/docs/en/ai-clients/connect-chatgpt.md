@@ -13,17 +13,22 @@ The server URL is:
 https://mcp.heavendata.app/mcp
 ```
 
-You need a heavendata user with access to at least one account.
+You need a heavendata user with access to at least one account. Adding it by its server
+URL also needs ChatGPT Business, Enterprise or Edu.
 
 ## Add heavendata to ChatGPT
 
 The labels in bold are ChatGPT's own and can change.
 
-**If you find heavendata in ChatGPT's [plugin directory](https://chatgpt.com/plugins)**,
+### From the directory
+
+If you find heavendata in ChatGPT's [plugin directory](https://chatgpt.com/plugins),
 open it there, install it, select **Connect** and [sign in](#sign-in-and-allow-access).
 
-**Otherwise, add it by its server URL.** OpenAI offers this for ChatGPT Business,
-Enterprise and Edu, on the web. In a Business workspace only admins and owners can do it;
+### By its server URL
+
+Otherwise, add it by its server URL. OpenAI offers this for ChatGPT Business, Enterprise
+and Edu, on the web. In a Business workspace only admins and owners can do it;
 in Enterprise and Edu they can also let other members.
 
 1. Open [chatgpt.com/plugins](https://chatgpt.com/plugins).
@@ -37,12 +42,6 @@ in Enterprise and Edu they can also let other members.
 See OpenAI's
 [help article on custom MCP servers](https://help.openai.com/en/articles/12584461)
 for who may add and share one.
-
-In a chat, type `@` and choose heavendata, or select **+** and choose it there. ChatGPT may
-ask you to confirm before it changes data.
-
-To use Claude, Claude Code or another AI client, see
-[Connect Claude to heavendata](/en/ai-clients/connect-claude.html).
 
 ## Sign in and allow access
 
@@ -60,6 +59,9 @@ yourself, just now.
 Select **Allow**. To change these choices later, disconnect heavendata in ChatGPT,
 connect it again and sign in.
 
+In a chat, type `@` and choose heavendata, or select **+** and choose it there. ChatGPT may
+ask you to confirm before it changes data.
+
 ## What ChatGPT can do
 
 ChatGPT can do only what your own permissions allow in the account.
@@ -73,8 +75,12 @@ ChatGPT can do only what your own permissions allow in the account.
 | Change attribute values and prices, and create or change custom entity records | Needs **Allow it to change data** |
 | Import products or custom entity records from a CSV or Excel file | Needs **Allow it to change data**, and works where your AI client can pass the file on |
 
-It can't set up product types or channels. A change or import reaches your published
-products only if you ask ChatGPT to apply or publish it.
+ChatGPT can't set up product types or channels. A change to a product, by hand or by
+import, doesn't reach your published products unless you ask ChatGPT to publish it. A change
+to a custom entity record is live as soon as it is made. To check a change first, ask
+ChatGPT to show it without saving it.
+
+Each person can make 600 calls a minute in an account.
 
 For example:
 
@@ -83,20 +89,15 @@ For example:
 - "Export the products of the category Sale as an Excel file."
 - "Raise the prices of the products in the category Sale by 10%."
 
-To check a change first, ask ChatGPT to show it without saving it. Each person can make 600
-calls a minute in an account.
-
 ## What is sent where
 
-- ChatGPT asks heavendata for data as you. What heavendata answers goes to OpenAI, the
+- ChatGPT asks heavendata for data as you. heavendata's answers go to OpenAI, the
   company that runs ChatGPT, under your own agreement with OpenAI.
-- heavendata runs no AI model of its own here. The model is your AI client's.
-- Only the account you allow is read, and other accounts only if you ticked **Allow it to
-  work in other accounts you can open**.
+- heavendata runs no AI model of its own for this.
 
 ## Sign ChatGPT out
 
-Your AI client stays signed in for up to 30 days, then asks you to sign in again. To end
+ChatGPT stays signed in for up to 30 days, then asks you to sign in again. To end
 it earlier:
 
 - **In ChatGPT**, open **Settings** > **Plugins**, select heavendata and disconnect it.
@@ -106,6 +107,10 @@ it earlier:
   heavendata in. ChatGPT is signed out within the hour. If you already signed out in that
   browser, it isn't listed: select **Sign out of all other browsers** instead.
 
-Signing out of heavendata in your browser doesn't sign ChatGPT out. ChatGPT also loses the
-account when you lose access to it. See
+The Security page offers **Sign out** only for your other browsers. Signing out of
+heavendata in the browser itself, without the Security page, doesn't sign ChatGPT out. ChatGPT
+also loses the account when you lose access to it. See
 [Security for your sign-in](/en/organization-settings/sign-in-security.html).
+
+For Claude, Claude Code or another AI client, see
+[Connect Claude to heavendata](/en/ai-clients/connect-claude.html).
