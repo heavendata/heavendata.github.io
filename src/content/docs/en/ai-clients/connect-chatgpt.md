@@ -1,6 +1,6 @@
 ---
 title: "Connect ChatGPT to heavendata"
-description: "Add heavendata to ChatGPT, sign in, choose the account, see what ChatGPT can read and change, and end its access."
+description: "Add heavendata to ChatGPT, sign in, choose the account, see what ChatGPT can read and change, and sign it out."
 sidebar:
   order: 2
 ---

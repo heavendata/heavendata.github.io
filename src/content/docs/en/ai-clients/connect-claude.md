@@ -1,6 +1,6 @@
 ---
 title: "Connect Claude to heavendata"
-description: "Add heavendata to Claude, Claude Code and other AI clients, sign in, choose the account, see what Claude can read and change, and end its access."
+description: "Add heavendata to Claude, Claude Code and other AI clients, sign in, choose the account, see what Claude can read and change, and sign it out."
 sidebar:
   order: 1
 ---
