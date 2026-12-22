@@ -343,13 +343,12 @@ Until the file is imported again:
 
 A run that leaves out a product file does not run the data source's actions for **Products
 not in any file**: that file's products would count as in no file, and could be unpublished
-or deleted by mistake. A step of the run says so. The actions wait for a run that imports
+or deleted by mistake. If the run imported other files, a step of the run says so. The actions wait for a run that imports
 every product file. Running only some of the product datasets yourself holds them back too;
 leaving out the file of a custom entity dataset does not.
 
 If one file lists all your products, set the actions on that dataset's **Products not in the
-file** tab instead. They then run each time that file is imported, whatever happens to the
-other files.
+file** tab instead. They then depend on that file alone, whatever happens to the other files.
 
 #### Importing unchanged files on every run
 
@@ -442,12 +441,9 @@ the run never reached says only that.
 | *not imported — the file hasn't changed since it was imported on* a date and time — `products.csv: not imported — the file hasn't changed since it was imported on 1 November 2026 at 06:00 UTC` | The file is [unchanged](#unchanged-files), so the run left it out. The date and time are those of the run that last imported it |
 | Not imported, naming an earlier file | The run stopped at that earlier dataset, so this one never ran |
 
-Two steps belong to the run rather than to a dataset:
-
-| The step says | What it means |
-| --- | --- |
-| *Actions for products not in any file: not run*, naming one or more files that haven't changed | The run left out those product files, so it [held the data source's actions back](#products-not-in-any-file) |
-| *Nothing was imported because this run had no file for any dataset.* | The run ended **Skipped**. Check the connection under **Connection and format**, and each dataset's file name |
+A step of the run's own that begins *Actions for products not in any file: not run* names the
+files that [held the data source's actions back](#products-not-in-any-file), and why: a file
+hasn't changed, so it wasn't imported, or some of its rows couldn't be read.
 
 A run from before these counts existed reads differently: `products.csv: 1,180 records
 imported` counts every row the file had, skipped ones too, and
