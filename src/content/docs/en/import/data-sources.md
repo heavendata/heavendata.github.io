@@ -195,7 +195,7 @@ if a source should stop running on its own, disable or delete the data source in
 ## Data format
 
 **Data format**, under **Connection and format**, says how the source's files write dates,
-numbers and several values in one cell: **Date format**, the decimal and group separators
+numbers and several values in one cell: **Date format**, the decimal and thousands separators
 for numbers and for prices, **Value separator** and **Timezone**. It applies to every
 dataset of the source. These are the settings a one-off import offers on its
 [Map columns](/en/import/import-products.html#2--map-columns) step, and they mean the same
@@ -295,9 +295,6 @@ also start one yourself from the row menu (⋮) in **Integrations → Data sourc
 | **Run selected datasets** | Only the datasets you tick, each fetched from the server |
 | **Upload and import** | Only the datasets you give a file to, using the file you upload |
 
-A run you start imports every file it is given. A run the source starts on its own leaves
-out [unchanged files](#unchanged-files).
-
 A disabled data source doesn't run on its schedule or when a file arrives by FTP push, but
 you can still run it by hand — with the actions its connection offers, once it has the
 details they need, or with **Run stored files** on a past run. You can use that to try a
@@ -327,7 +324,7 @@ An unchanged file is still imported when one of these is true:
 | **Import unchanged files** is on | [Every run imports every file](#importing-unchanged-files-on-every-run) |
 
 An import that completed counts as the file's last import even when some of its records
-were refused. To try those records again with the same file, use
+were refused. To try those records again without a new file, use
 [**Run stored files**](#running-a-past-import-again).
 
 #### What stays as it is
@@ -339,18 +336,6 @@ Until the file is imported again:
 - an image the supplier replaced behind the same URL is not picked up;
 - the dataset's own actions for **Products not in the file** do not run.
 
-#### Products not in any file
-
-A run that leaves out a product file does not run the data source's actions for **Products
-not in any file**: that file's products would count as in no file, and could be unpublished
-or deleted by mistake. If the run imported other files, a step of the run says so. The
-actions wait for a run that imports every product file. Running only some of the product
-datasets yourself holds them back too; leaving out the file of a custom entity dataset does
-not.
-
-If one file lists all your products, set the actions on that dataset's **Products not in the
-file** tab instead. They then depend on that file alone, whatever happens to the other files.
-
 #### Importing unchanged files on every run
 
 Turn on **Import unchanged files** under **Automatic runs** in the data source's editor, and
@@ -359,8 +344,23 @@ save. From then on, the runs the source starts on its own import every file, too
 The setting is off by default and not recommended: every run takes longer, and your other
 imports wait for it, because only one import into an account runs at a time. Use it only
 where the file has to overwrite changes made by hand on every run, or where a supplier
-replaces images behind the same URLs. To import an unchanged file just once, use
-[**Run stored files**](#running-a-past-import-again).
+replaces images behind the same URLs.
+
+### Products not in any file
+
+The data source's actions for **Products not in any file** need the products of every
+product file. A run holds them back when it
+
+- left out a product file because it was [unchanged](#unchanged-files);
+- was started for only some of the product datasets;
+- imported a product file with rows that couldn't be read.
+
+The products it has no record of would otherwise count as in no file, and could be
+unpublished or deleted by mistake. The actions wait for a run that reads every product file in
+full. The file of a custom entity dataset does not hold them back.
+
+If one file lists all your products, set the actions on that dataset's **Products not in the
+file** tab instead. They then depend on that file alone, whatever happens to the other files.
 
 ### Running only some datasets
 
@@ -372,6 +372,9 @@ import:
 The run imports only the datasets you tick. The others are left out of it, with no error
 and no step of their own. Use it when one supplier file is late, or when a
 single file needs re-importing and the others are fine.
+
+Leaving out a product dataset holds back the data source's actions for
+[products not in any file](#products-not-in-any-file).
 
 ### Running files you have to hand
 
@@ -403,9 +406,9 @@ the files the old one read, together with the source's configuration **as it is 
 so you fix the mapping, run it again, and the same input goes through the corrected
 setup, even if the supplier has replaced the file since.
 
-It is also how to import an [unchanged file](#unchanged-files) anyway. A run keeps the
-files it left out, too: open the run that says the file was not imported, and choose **Run
-stored files**. The new run imports every file of that run, changed or not.
+It is also how to import an [unchanged file](#unchanged-files) anyway. A run keeps its
+unchanged files too: open the run that says the file was not imported, and choose **Run
+stored files**.
 
 The new run stores its own copy of those files, so it can itself be run again.
 
@@ -451,8 +454,7 @@ imported` counts every row the file had, skipped ones too, and
 `products.csv: 3 of 20 records couldn't be imported` says only how many were refused.
 
 A run that stops part-way still has a step for every dataset **in it**, so you
-can see where it stopped rather than finding the history simply ending. Datasets you
-left out of a partial run were never in it, and have no step.
+can see where it stopped rather than finding the history simply ending.
 
 A step for a file you uploaded names both the dataset and your file — for example
 `artikel.csv (uploaded as preisliste-kw38.csv)` — so you can tell which mapping ran and
@@ -503,7 +505,7 @@ is in
 
 ### The files a run kept
 
-Every import stores the files it read, under the run that read them — which is what
+Every run stores its files, the unchanged ones it did not import included — which is what
 makes running it again possible, and what to download when you need the data an import
 actually worked from. The files hang off the run's steps:
 [downloading what a step read](/en/troubleshooting/background-jobs.html#downloading-what-a-step-read-or-created).

@@ -4,13 +4,13 @@ description: "Find the run behind any import, export or sync — where each one 
 sidebar:
   order: 1
 ---
-Anything the platform does for you runs in the background: an import, a channel export, an asset sync, a bulk change. Each time one of these runs it leaves a **run** — a status, a start time, a list of steps, and any log files those steps produced. Finding the run is the first step of almost every answer in this section.
+Anything the platform does for you runs in the background: an import, a channel export, an asset sync, a bulk edit. Each time one of these runs it leaves a **run** — a status, a start time, a list of steps, and any log files those steps produced. Finding the run is the first step of almost every answer in this section.
 
 Depending on the size of your catalog, a run may take a while. That is why this work happens in the background: once it has started, it is safe to close your browser or shut down your computer.
 
 ## Finding a run
 
-There are several ways to a run, depending on what you already have in front of you.
+There are several ways to find a run, depending on what you already have in front of you.
 
 | You want | Where to go |
 | --- | --- |
@@ -41,9 +41,9 @@ Starting a run does not cancel one that is already going. If a run is already qu
 | **Running** | In progress now |
 | **Completed** | Ended without an error |
 | **Failed** | Stopped because of an error. The details will say what went wrong |
-| **Skipped** | Not needed, so the run did nothing. A newer run of the same thing replaced it, every file it would import was [unchanged](/en/import/data-sources.html#unchanged-files), or its channel was deleted. Unless a newer run replaced it, its steps say which |
+| **Skipped** | Not needed, so the run did nothing. A newer run of the same thing replaced it, every file it would import was [unchanged](/en/import/data-sources.html#unchanged-files), or its channel was deleted. In the last two cases, the run's steps say so |
 
-**Completed does not mean every record was updated.** A run can complete having skipped records it could not match, or having written warnings. To see what actually happened, open the run and read its steps.
+**Completed does not mean every record was updated.** A run can complete having skipped records it could not match, having left out an [unchanged file](/en/import/data-sources.html#unchanged-files), or having written warnings. To see what actually happened, open the run and read its steps.
 
 ### A run that failed without getting started, or without finishing
 
@@ -85,7 +85,7 @@ A step lists its own log files under **Log files** inside the step. **Log files*
 
 A column no entry fills is left out. An export's log has no **Row**, for example: the records an export writes come from your catalog, not from a file.
 
-- **Errors**, **Warnings** and **Info**, above the grid, each show how many entries the file has of that severity. Clear one to hide those entries.
+- **Errors**, **Warnings** and **Info**, above the list, each show how many entries the file has of that severity. Clear one to hide those entries.
 - **Search** keeps only the entries whose message, row, record, field or file contains what you type.
 - Select a column's header to sort by it. The window opens in the order the entries were written.
 - **Download** saves the file as a **Text file (.txt)**, one line per entry, ready to paste into a ticket — or as a **JSON file (.json)** for a script: one entry per line, each a JSON object in the compact log event format (CLEF).

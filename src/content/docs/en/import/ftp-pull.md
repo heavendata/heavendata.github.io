@@ -134,15 +134,16 @@ root in an FTP client to see it.
 | Path | What is in it |
 | --- | --- |
 | `<data source>/import` | Where you upload files |
-| `<data source>/archive/<reference>` | The files each run read, one folder per run |
+| `<data source>/archive/<reference>` | The files each run took, one folder per run |
 
 **An import starts when every file the data source expects has arrived** — one for
-each of its datasets. A partial set waits in `import` for the rest. The import leaves out
-a file that has not changed since it was last imported —
+each of its datasets. A partial set waits in `import` for the rest. A file
+that has not changed since it was last imported is not imported again —
 [unchanged files](/en/import/data-sources.html#unchanged-files).
 
 When an import starts, the files it takes are moved out of `import` into a new folder
-under `archive`. A file that has left `import` has been read.
+under `archive`, the unchanged ones included. A file that has left `import` has been taken
+by a run.
 
 `archive` holds the runs you started in the app too, such as **Upload and import** or
 **Run stored files**. Each folder is named by the run's **Reference**, which the run's
