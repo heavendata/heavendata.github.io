@@ -37,7 +37,7 @@ Three more things hold for every ready-made product type:
 - **Every one has the variant configuration *No product variants***, for products sold in one version. The *Variant configurations* column below lists the others; all but ten product types have at least one, and half of them split by Color first, then by size or another attribute. See [Product variants](/en/concepts/product-variants.html).
 - **No selling price.** No ready-made product type creates a money attribute for one. Keep it in a money attribute of your own, or as prices in price lists — see [Money attributes and prices](/en/concepts/money-attributes.html#money-attributes-and-prices).
 
-Most of a product type's own attributes, listed below, offer values to pick from and accept any other value you type. A value list is created in the language the product type is created in. Every attribute is included as **Optional**. Only Name and Description can be created **Translatable** ([when](/en/concepts/product-types.html#which-language-a-ready-made-product-type-is-created-in)).
+Most of a product type's own attributes, listed below, offer values to pick from and accept any other value you type. A value list is created in the language the product type is created in. Every attribute it creates is included as **Optional**. Only Name and Description can be created **Translatable** ([when](/en/concepts/product-types.html#which-language-a-ready-made-product-type-is-created-in)).
 
 ## The 18 groups
 

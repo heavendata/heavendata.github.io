@@ -26,7 +26,7 @@ Both are set in a **variant configuration**, which belongs to a [product type](.
 
 ## Which attributes can split a product
 
-Only Text, Integer number and Number with decimals attributes that are not translatable can split a product into product variants. When you choose the attribute for a level, the list offers only those. Saving a product type checks the same rule: if a variant configuration splits by any other attribute, **Save** is refused and the message names the attribute: *Couldn't save the product type. "Color" can't split products into product variants. Only Text, Integer number and Number with decimals attributes that aren't translatable can. Choose another attribute.*
+Option list attributes can split a product into product variants, and so can Text, Integer number and Number with decimals attributes that are not translatable. When you choose the attribute for a level, the list offers only those. Saving a product type checks the same rule: if a variant configuration splits by any other attribute, **Save** is refused and the message names the attribute, for example: *Couldn't save the product type. "Color" can't split products into product variants, because it is translatable. Choose another attribute.*
 
 An attribute a variant configuration splits by is always part of the product type: on the product type's page it cannot be set to **Not included** ([Requirement levels](./product-types.html#requirement-levels)).
 

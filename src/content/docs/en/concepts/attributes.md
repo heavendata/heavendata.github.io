@@ -53,7 +53,7 @@ Labels are separate from **Translatable**: every attribute can have labels, whil
 | An attribute picker, as you type | The label, the name and the code | The attribute |
 | The search box on **Attributes & sections** | A section's name, and each attribute's label, name and code | The section that holds the attribute |
 
-The **Attributes list** shows every attribute with its **Label**, **Code**, **Section**, **Type** and **Roles**. To open it, choose **Attributes list** beside the page under **Settings → Attributes & sections**. Select a row, or its ✎ **Edit attribute**, to change the attribute; select the name under **Section** to open its section.
+The **Attributes list** shows every attribute with its **Label**, **Code**, **Section**, **Type**, **Roles** and **Visibility**, and whether it is **Translatable**. To open it, choose **Attributes list** beside the page under **Settings → Attributes & sections**. Select a row, or its ✎ **Edit attribute**, to change the attribute; select the name under **Section** to open its section.
 
 ## Edit attributes
 
@@ -71,7 +71,7 @@ On a section's own page:
 1. In the sidebar, open **Settings → Attributes & sections**.
 2. Select the section that holds the attributes, or choose **New section** and give it a **Section name**.
 3. Add attributes with **New attribute**, change them, or change their order, as [A section's attributes](#a-sections-attributes) describes.
-4. Choose **Save**. Leaving the page without saving loses your changes.
+4. Choose **Save**, or **Create** for a new section. Nothing you changed is saved before that.
 5. An attribute created here is in no product type yet. Open **Settings → Product types** and include it in each product type that needs it ([Requirement levels](./product-types.html#requirement-levels)).
 
 ### A section's attributes
@@ -91,7 +91,7 @@ One line above the rows says what each property word on the page means:
 
 | Word | What it means |
 | --- | --- |
-| **Common** | The attribute is in every product type and always included. See [Common attributes](./common-attributes.html). |
+| **Common** | Shown on a product type's page and on a section's own page. The attribute is in every product type and always included. See [Common attributes](./common-attributes.html). |
 | **Translatable** | The attribute has one value per language. |
 | **Internal** | The attribute is hidden from the brand portal. Channels still export it. |
 | **Required** | **Required** is turned on for the attribute itself: in every product type that includes it, a product variant needs a value for it to be published. |
@@ -107,19 +107,19 @@ A moved attribute stays the same attribute: it keeps its values, its code and it
 - **On a product type's page or on Common attributes:** drag the row into the other section, or choose ⋯ **More actions → Move to section**. The move is saved with the page.
 - **On the Attributes list:** choose ⋯ **More actions → Move to section** on the attribute's row. The move is saved as soon as you choose **Move**.
 
-**Move to section** asks for the **Section** and the **Position** in it: at the start, after an attribute you choose, or at the end. A [common attribute](./common-attributes.html) can be moved on **Common attributes** only.
+**Move to section** asks for the **Section** and the **Position** in it: at the start, after an attribute you choose, or at the end. A [common attribute](./common-attributes.html) can be moved to another section on **Common attributes** only, and so can any attribute into a section that holds a common attribute.
 
 The section has no search of its own. Every name and code is shown in full, however long, so your browser's find in page (Ctrl+F, or ⌘F on a Mac) finds an attribute in a long section by either.
 
 ## A translatable attribute cannot be indexed or identify a product
 
-An attribute marked **Translatable** cannot also be marked **Indexed**, and cannot hold the role `system.identifier` or `system.basecode` — see [Attribute roles](./attribute-roles.html#the-identifier-and-base-code-roles-need-an-attribute-that-isnt-translatable). **Indexed**, **Translatable** and **Roles** are all on the attribute's **General** tab.
+An attribute marked **Translatable** that holds one value per language, such as a text, cannot also be marked **Indexed**, and cannot hold the role `system.identifier` or `system.basecode` — see [Attribute roles](./attribute-roles.html#the-identifier-and-base-code-roles-need-an-attribute-that-isnt-translatable). **Indexed**, **Translatable** and **Roles** are all on the attribute's **General** tab.
 
-A section that holds such an attribute is not saved. Choosing **Save** shows:
+Such an attribute is not saved. On a section's own page, choosing **Save** shows:
 
 > An attribute with the system.identifier or system.basecode role, or marked Indexed, can't be Translatable. Move the role to an attribute that isn't Translatable, or turn off Indexed.
 
-The message does not name the attribute: look for the rows that show **Translatable** in the section.
+That message does not name the attribute: look for the rows that show **Translatable** in the section. On a product type's page and on **Common attributes**, the message gives the same reason, names the attribute and links to it.
 
 The **Assign attribute roles** dialog shows the same words: it saves the whole section that holds the attribute you pick, so it refuses any role while that section holds such an attribute.
 
@@ -162,7 +162,7 @@ This applies wherever a filter or a sort selects products or custom entity recor
 - a [product view](/en/products/product-list.html#product-views), which is also sorted by its other sort columns only;
 - a brand portal [collection](/en/brand-portal/overview.html#product-data-downloads).
 
-**An action that changes every product a filter selects is refused instead.** A bulk edit of products selected through such a filter — changing values, publishing, unpublishing or deleting — stops before it changes anything. The job still finishes, with no product changed and a message such as *Couldn't run the bulk edit. Open the job's log file to see why.* Its log file, `bulk-edit-log.txt`, names the deleted attribute by its code, as `Data.‹code›`. The list behind it, and the number of products the bulk edit window counts, already leave the condition out; the refusal keeps the edit from reaching products the filter was never meant to select.
+**An action that changes every product a filter selects is refused instead.** A bulk edit of products selected through such a filter — changing values, publishing, unpublishing or deleting — stops before it changes anything. The job still finishes, with no product changed and a message such as *Couldn't run the bulk edit. Open the job's log file to see why.* For a bulk edit that publishes, unpublishes or deletes, its log file, `bulk-edit-log.txt`, names the deleted attribute by its code, as `Data.‹code›`. For one that only changes values, the log file gives the reason as `(InvalidFieldName)` and names no attribute: check the filter for a condition on an attribute that no longer exists. The list behind it, and the number of products the bulk edit window counts, already leave the condition out; the refusal keeps the edit from reaching products the filter was never meant to select.
 
 Before you delete an attribute, check which channels, product views and collections filter or sort on it, and change those filters first.
 
@@ -177,7 +177,7 @@ To keep one of its attributes, [move it to another section](#move-an-attribute-t
 **Under Settings → Attributes & sections**, a section is deleted at once:
 
 1. In the sidebar, open **Settings → Attributes & sections**.
-2. On the section's row, open the ⋮ menu and choose **Delete** — or, with the section open, choose **Delete** at the right end of the bar that holds **Save**. The app asks `Delete "‹name›" and its ‹n› attributes?` (`… and its attribute?` for one, `Delete "‹name›"?` for an empty section).
+2. On the section's row, choose ⋯ **More actions** → **Delete** — or, with the section open, choose **Delete** at the right end of the bar that holds **Save**. The app asks `Delete "‹name›" and its ‹n› attributes?` (`… and its attribute?` for one, `Delete "‹name›"?` for an empty section).
 3. Confirm with **Delete section**. The section is deleted at once; there is no **Save** to choose.
 
 | What stands in the way | What the app does |
@@ -193,7 +193,7 @@ The attribute type and translatable settings affect how data is stored in databa
 1. Export products (product list > export) and select the product identifier column and the column you need to change
 2. Verify your export and ensure it contains the proper data
 3. [Delete the attribute](#delete-an-attribute). Until step 4, filter conditions on it are ignored — see [Filters and sorts that named the attribute](#filters-and-sorts-that-named-the-attribute).
-4. Create a new attribute with the same name and code. The old values are removed in the background, from every product not saved since the delete. Filter conditions on that code apply to it again; check that each still fits the new type.
+4. Once the delete is saved, create a new attribute with the same name and code. The old values are removed in the background, from every product not saved since the delete. Filter conditions on that code apply to it again; check that each still fits the new type.
 5. Include the new attribute in the product types that need it. If you create it on a product type's page, it is already included in that one
 6. Re-import products from step 2 (product list > import). This is what brings the values back.
 
@@ -204,4 +204,4 @@ The attribute type and translatable settings affect how data is stored in databa
 * [Custom entities](./custom-entities.html) - the attributes of a custom entity, listed the same way
 * [Money attributes](./money-attributes.html) - amounts with a currency
 * [Measurements and units](./measurements.html) - numbers with a unit, and measurement sets for dimensions
-* [Optimize catalog structure](../initial-setup/optimize-catalog-structure.html)
+* [Optimize catalog structure](../start/optimize-catalog-structure.html)

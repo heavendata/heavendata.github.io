@@ -41,7 +41,7 @@ The page that opens is the page every product type has ([Change a product type](
 
 An attribute a variant configuration splits by, such as *Color* in *Color, then size*, is always included; the line under its row says so.
 
-Reuse works by the attribute's [role](./attribute-roles.html#a-ready-made-product-type-assigns-the-required-roles), not its name: an attribute an earlier ready-made product type created is reused even after you renamed it, and an attribute you built by hand is not recognized, even with the same name, so the ready-made product type creates its own beside it.
+Reuse works by the attribute's [role](./attribute-roles.html#a-ready-made-product-type-assigns-the-required-roles), not its name: an attribute an earlier ready-made product type created is reused even after you renamed it, while an attribute you built by hand is reused only if it holds the role. One that has the same name but not the role is not recognized, and the ready-made product type creates its own beside it.
 
 <!-- Screenshot: the page of Wine, not yet created, in an account that already has General products: the Food & beverages section and its attributes marked New, the lines above the sections, and Bottle size with its line. -->
 
@@ -60,7 +60,7 @@ What **Create** creates:
 | Roles | SKU, Article number, Name and Images get the [required roles](./attribute-roles.html#a-ready-made-product-type-assigns-the-required-roles), unless an attribute of yours already holds the role. |
 | The product type | Created with the name, key, included attributes and variant configurations the page shows. The **Key** starts as the English name in kebab case, `tops-and-shirts`, whatever language the name is in. An import that names a product type uses this key. |
 
-**Create** is refused, and nothing is created, when an attribute a variant configuration splits by cannot split products; the message names the attribute ([which attributes can](./product-variants.html#which-attributes-can-split-a-product)). It is also refused when an attribute of yours that the product type reuses is deleted while the page is open: *Couldn't create the product type. The attribute "Care instructions" no longer exists. Leave it out, then select Create again.*
+**Create** is refused, and nothing is created, when an attribute a variant configuration splits by cannot split products; the message names the attribute ([which attributes can](./product-variants.html#which-attributes-can-split-a-product)).
 
 ### Create the same one twice
 
@@ -122,13 +122,14 @@ Some rows offer fewer levels, and the line under the row or under the section's 
 | --- | --- |
 | Marked **Common** | None. A [common attribute](./common-attributes.html) is in every product type, at the level set on **Common attributes**. |
 | One that a [variant configuration](#variant-configurations) of this product type splits by | **Required**, **Recommended** and **Optional**. To leave it out, change the variant configuration first. |
+| One it splits by that also has **Required** turned on in its own window | None. It is always **Required**. |
 | With **Required** turned on in the attribute's own window | **Required** and **Not included**. **Required** on the attribute applies to every product type that includes it. |
 
 #### Create an attribute or a section
 
 - **An attribute:** in the section it belongs to, choose **New attribute** and its type, fill in the window and choose **Done**. The attribute is added at the end of the section, marked **New** and included as **Optional**.
 - **A copy of an attribute:** on its row, choose ⋯ **More actions → Duplicate**.
-- **A section:** choose **New section** above the sections, enter its **Name** and choose **Done**. It is added after the last section.
+- **A section:** choose **New section** above the sections, enter its **Name** and choose **Done**. It is added after the last section on the page.
 
 #### Change, move or delete
 
@@ -137,11 +138,11 @@ Some rows offer fewer levels, and the line under the row or under the section's 
 | Change an attribute | Select its name or ✎ **Edit attribute**, make the change and choose **Done**. |
 | Rename a section | Choose ✎ **Rename section** on the section. |
 | Move an attribute | Drag its row by the handle, within the section or into another one. Or choose ⋯ **More actions**, then **Move up**, **Move down** or **Move to section**, which asks for the **Section** and the **Position** in it. The attribute keeps its values, and moves in every product type that includes it. |
-| Move a section | Drag it by its handle. Or choose ⋯ **More actions**, then **Move up**, **Move down** or **Move after**. The order of the sections is this product type's own. |
+| Move a section | Drag it by its handle. Or choose ⋯ **More actions**, then **Move up**, **Move down** or **Move after**. The order is this product type's own, and is saved for the sections with an included attribute. |
 | Delete an attribute | Choose ⋯ **More actions → Delete** on its row. |
 | Delete a section and all its attributes | Choose ⋯ **More actions → Delete section** on the section. |
 
-A section that holds a common attribute can't be changed here, and neither can its attributes: it has no **New attribute** and its rows have no ✎ or ⋯. You can still set the level of its other attributes and move the section. Change the rest on [Common attributes](./common-attributes.html).
+A section that holds a common attribute can't be changed here, and neither can its attributes: it has no **New attribute** and its rows have no ✎ or ⋯. You can still set the level of its other attributes and move the section. Attributes from other sections can't be moved into it either. Make those changes on [Common attributes](./common-attributes.html).
 
 #### What Save saves
 
@@ -158,7 +159,7 @@ While anything is marked **Will be deleted**, **Save** first asks, for example, 
 If **Save** is refused, your changes stay on the page, and a message at the top says why and links to the attribute or section it concerns. When somebody else changed the product type or one of the sections you changed after you opened the page, the message offers two ways on:
 
 - **Reload page** shows the other person's changes and drops yours.
-- **Save anyway** saves your page over theirs. An attribute they added to a section you overwrite is deleted from it and from every product type. The app asks before it does this.
+- **Save anyway** saves your page over theirs. An attribute they added to a section you overwrite is deleted from it and from every product type. The app asks before it does this. The button goes away once you change the page again; choose **Save** then. On a product type not yet created it is called **Create anyway**.
 
 ### Variant configurations
 
