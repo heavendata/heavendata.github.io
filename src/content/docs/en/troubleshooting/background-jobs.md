@@ -41,7 +41,7 @@ Starting a run does not cancel one that is already going. If a run is already qu
 | **Running** | In progress now |
 | **Completed** | Ended without an error |
 | **Failed** | Stopped because of an error. The details will say what went wrong |
-| **Skipped** | Not needed, so the run did nothing. A newer run of the same thing replaced it, every file it would import was [unchanged](/en/import/data-sources.html#unchanged-files), or its channel was deleted. In the last two cases, the run's steps say so |
+| **Skipped** | The run did nothing. A newer run of the same thing replaced it, every file it would import was [unchanged](/en/import/data-sources.html#unchanged-files), its channel was deleted, or an import had no file for any dataset. In the last three cases, the run's steps say so |
 
 **Completed does not mean every record was updated.** A run can complete having skipped records it could not match, having left out an [unchanged file](/en/import/data-sources.html#unchanged-files), or having written warnings. To see what actually happened, open the run and read its steps.
 
@@ -101,7 +101,9 @@ What an import's entries mean for your data:
 
 **A step that counts values the field processing pipeline couldn't build** — *12 values that the field processing pipeline couldn't build — see the log file* — finished, and its log file lists each of those values on its field, with the row or the record and why; what each reason means is on [Field processing pipeline nodes](/en/reference/pipeline-nodes.html#when-a-node-cant-build-a-value).
 
-**A row that cannot be read at all stops the dataset.** Its log file has an error on that row, the dataset's step names the row, and the datasets after it in the run are not imported. Correct the row in the file and import again.
+**A CSV row with too many or too few columns is left out, and the rest of the file goes on.** Its log file has an error on that row, and the dataset's step counts it with the records that couldn't be imported. When a run imports a file with such a row, that dataset's own actions for products or records not in the file do not run. If it is a product file, neither do the data source's actions for [products not in any file](/en/import/data-sources.html#products-not-in-any-file).
+
+**A row that cannot be read for another reason stops the dataset** — one with a stray quotation mark, for example. Its log file has an error on that row, the dataset's step names the row, and the datasets after it in the run are not imported. In both cases, correct the row in the file and import again.
 
 **Which file is which.** An import's step has one log file per dataset, named after the dataset's file with `.log.json` added — `products.csv.log.json`. The import's own steps, which belong to no dataset, share `run.log.json`. An export has one per feed, named after the file that feed writes, also ending in `.log.json`. A delivery by **File transfer** writes `ftp-publisher.log.json`, listed with the run's own files.
 

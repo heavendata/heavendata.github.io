@@ -316,7 +316,7 @@ An unchanged file is still imported when one of these is true:
 
 | Reason | What happens |
 | --- | --- |
-| You start the run yourself, with **Run now**, **Run selected datasets**, **Upload and import** or **Run stored files** | The run imports every file it is given |
+| You start the run yourself, with **Run now**, **Run selected datasets**, **Upload and import** or **Run stored files**, or an API client starts it through the heavendata API | The run imports every file it is given |
 | The data source's settings have changed since that import — any setting, including a dataset's mapping, actions or publish settings | The next run imports every file once. Saving without a change does not count, and neither does changing only a password |
 | The result can depend on the day of the import — for example, the mapping has a **Text template** or **JavaScript** node that works with dates, or the custom **Date format** has no year | Every run imports the file |
 | The file was last imported more than 30 days ago | The next run imports it |
@@ -505,7 +505,8 @@ is in
 
 ### The files a run kept
 
-Every run stores its files, the unchanged ones it did not import included — which is what
-makes running it again possible, and what to download when you need the data an import
-actually worked from. The files hang off the run's steps:
+Every run stores the files it fetched or was given, the unchanged ones it did not import
+included — which is what makes running it again possible, and what to download when you need
+the data an import actually worked from. A run that stops part-way has not fetched the files
+of the datasets it never reached. The files hang off the run's steps:
 [downloading what a step read](/en/troubleshooting/background-jobs.html#downloading-what-a-step-read-or-created).
