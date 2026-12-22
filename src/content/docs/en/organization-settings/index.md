@@ -39,6 +39,6 @@ What you see depends on your permissions: **Accounts** is there only if you may
 manage accounts, and an item under **Team** or **Settings** that you lack the
 permission for is shown but can't be selected.
 
-How you sign in yourself — your password, Google and Microsoft, two-factor
-authentication — isn't in Organization settings: each user manages it on their own
+How you sign in yourself — your password, Google and Microsoft, passkeys,
+two-factor authentication — isn't in Organization settings: each user manages it on their own
 [Security page](/en/organization-settings/sign-in-security.html).

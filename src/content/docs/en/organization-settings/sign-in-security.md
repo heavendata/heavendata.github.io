@@ -1,25 +1,27 @@
 ---
 title: "Security for your sign-in"
-description: "Turn on two-factor authentication, keep recovery codes, add or remove Google and Microsoft, set or reset your password, and what signs you out elsewhere."
+description: "Turn on two-factor authentication, sign in with a passkey, add or remove Google and Microsoft, set or reset your password, and what signs you out elsewhere."
 sidebar:
   order: 3
 ---
 
 Your **Security** page at `https://www.heavendata.app/security` is where you manage how
-you sign in to heavendata: your password, your Google and Microsoft sign-ins, and
-two-factor authentication with an authenticator app. Each user manages their own.
+you sign in to heavendata: your password, your Google and Microsoft sign-ins, your
+passkeys, and two-factor authentication with an authenticator app. Each user manages their
+own.
 
 ## Open your Security page
 
-Go to `https://www.heavendata.app/security`. If you aren't signed in, heavendata asks you
-to sign in first and then opens the page. The page is titled **Security** and shows
-**How you sign in to heavendata**, with three sections: **Password**, **Google and
-Microsoft** and **Two-factor authentication**. **Back to heavendata** at the top takes you
-to your profile.
+In the app, open the user menu — the person icon at the top right of the header — and
+select **Security**, beside **Edit profile**. You can also go to
+`https://www.heavendata.app/security`: if you aren't signed in, heavendata asks you to sign
+in first and then opens the page.
 
-If you sign in only with Google or Microsoft, your profile links to it too: in the app,
-open the user menu, select **Edit profile**, then **Change password**, which says **You
-don't have a password yet. Set one on the Security page.** — select **Security**.
+The page is titled **Security**. It has a section for each way to sign in — **Password**,
+**Google and Microsoft** and **Passkeys** — one for **Two-factor authentication**, and
+**Signed-in browsers**, which lists where you're signed in. **Back to heavendata** at the
+top takes you back to the page you came from, or to your profile if you entered the
+address.
 
 ## Two-factor authentication
 
@@ -77,6 +79,80 @@ Your old recovery codes stop working.
 Your recovery codes stop working. While an organization you belong to requires two-factor
 authentication, **Turn off** can't be selected, and the page names that organization.
 
+## Passkeys
+
+A passkey signs you in with the fingerprint, face or PIN that unlocks your device, instead
+of a password. Your browser creates it and saves it on your device or in your password
+manager. You can have several, for example one on your laptop and one on your phone.
+
+### Add a passkey
+
+1. On your Security page, under **Passkeys**, select **Add passkey**.
+2. Follow your browser's steps, and confirm with your fingerprint, face or device PIN.
+
+The page then says **Passkey added** and lists the passkey as **Passkey**, or **Passkey 2**
+and so on when you already have one. [Rename it](#rename-a-passkey) so that you can tell
+which device it's for. For each passkey the list shows when it was added and, once you've
+signed in with it, when it was last used.
+
+**Couldn't add the passkey. The browser canceled it or doesn't support passkeys. Try again,
+or use another browser.** appears when you close the browser's dialog, or the browser can't
+create one.
+
+heavendata also offers you a passkey after you sign in with your password, when you have
+none yet and your device can create one. **Sign in faster next time** gives you three
+choices:
+
+| Select | What happens |
+| --- | --- |
+| **Add passkey** | You add one there and then, and go on to the app. |
+| **Not now** | You're asked again when you sign in with your password after 30 days or more. |
+| **Don't ask again** | You're never asked again. You can still add a passkey on your Security page. |
+
+### Sign in with a passkey
+
+On the sign-in page, do one of these, then confirm with your fingerprint, face or device
+PIN:
+
+- Select **Sign in with a passkey** and choose the passkey.
+- Select the email field and choose a passkey from the browser's suggestions, if your
+  browser shows them there.
+
+A passkey is the only step: you aren't asked for a password or a two-factor code. It's also
+enough when your organization requires two-factor authentication.
+
+If you signed in with a passkey the last time in this browser, the sign-in page can ask for
+it as soon as it opens. To sign in another way, close the browser's dialog.
+
+| The page says | What to do |
+| --- | --- |
+| **Couldn't sign in with this passkey. It may have been removed. Sign in another way, or try another passkey.** | Sign in another way, then check on your Security page whether the passkey is still listed. If it isn't, add a new one. |
+| **Couldn't sign in with this passkey. The sign-in page was open for more than 5 minutes, or opened again in another browser tab. Sign in again.** | Select **Sign in with a passkey** again. |
+
+**No Sign in with a passkey button?** Your browser doesn't support passkeys. Sign in
+another way, or use another browser.
+
+### Rename a passkey
+
+1. On your Security page, select **Rename** beside the passkey.
+2. Enter a **Name** of up to 100 characters, such as the device it's on, and select
+   **Save**.
+
+### Remove a passkey
+
+Remove a passkey when you no longer use the device it's on, or have lost it.
+
+1. On your Security page, select **Remove** beside the passkey.
+2. Select **Remove passkey**.
+
+You can no longer sign in with it, and you're
+[signed out on your other devices](#what-signs-you-out-on-your-other-devices). heavendata
+doesn't delete the passkey from your device or password manager; delete it there yourself.
+
+You can't remove your only way to sign in: the page says **Couldn't remove this passkey.
+It's your only way to sign in. Set a password first.** [Set a password](#set-a-password)
+first.
+
 ## Google and Microsoft
 
 You can sign in with a Google account or a Microsoft work, school or personal account
@@ -94,7 +170,8 @@ email address is the one your heavendata user has and Google or Microsoft confir
 Microsoft). You can add it again at any time.
 
 You can't remove your only way to sign in: the page says **Couldn't remove Google. It's
-your only way to sign in. Set a password first.** [Set a password](#set-a-password) first.
+your only way to sign in. Set a password or add a passkey first.**
+[Set a password](#set-a-password) or [add a passkey](#add-a-passkey) first.
 
 ## Passwords
 
@@ -137,9 +214,10 @@ after a password reset.
 | Turn on two-factor authentication | Signed out within the hour | Stays signed in |
 | Turn off two-factor authentication | Signed out within the hour | Stays signed in |
 | Remove Google or Microsoft | Signed out within the hour | Stays signed in |
+| Remove a passkey | Signed out within the hour | Stays signed in |
 | Change your password | Signed out within the hour | Stays signed in |
 | Reset your password with **Forgot your password?** | Signed out within the hour | Signed out too |
-| Add Google or Microsoft, set a first password, create new recovery codes | Stay signed in | Stays signed in |
+| Add Google, Microsoft or a passkey, rename a passkey, set a first password, create new recovery codes | Stay signed in | Stays signed in |
 
 ## Emails about your sign-in
 
@@ -151,6 +229,8 @@ heavendata emails you after each of these changes, so that you notice one you di
 | **Two-factor authentication turned off** | You or support turned it off. |
 | **Google added to your sign-in** · **Microsoft added to your sign-in** | Google or Microsoft was added, on the Security page or by signing in with it. |
 | **Google removed from your sign-in** · **Microsoft removed from your sign-in** | You removed it. |
+| **Passkey "‹name›" added** | You added a passkey. |
+| **Passkey "‹name›" removed** | You removed a passkey. |
 | **Password changed** | Your password was changed or reset. |
 | **Recovery code used** | A recovery code was used to sign in. It says how many codes you have left. |
 

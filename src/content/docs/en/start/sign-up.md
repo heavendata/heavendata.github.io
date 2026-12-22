@@ -89,8 +89,10 @@ signed in, it takes you to the sign-in page, **Login to your account**.
 
 - **With your password:** enter your **Email address** and **Password** and select **Login**.
 - **With Google or Microsoft:** select **Sign in with Google** or **Sign in with Microsoft**.
+- **With a passkey:** select **Sign in with a passkey**, once you've added one — see
+  [Passkeys](/en/organization-settings/sign-in-security.html#passkeys).
 
-If you have two-factor authentication on, heavendata then asks for the code from your
+If you have two-factor authentication on and didn't use a passkey, heavendata then asks for the code from your
 authenticator app, or a recovery code — see
 [Two-factor authentication](/en/organization-settings/sign-in-security.html#two-factor-authentication).
 
