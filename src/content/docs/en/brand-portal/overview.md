@@ -66,7 +66,7 @@ save, the settings page shows these sections:
 
 | Section | What you set |
 |---|---|
-| **General settings** | **Subdomain**, the start of the portal's address; **Public brand name**; **Description**, the text the portal's home page shows under **About** (the edit form heads it **Brand information**); **Contact**. **URL** shows the portal's address. **Edit** changes them. Under **Design**: the **Logo**, the **Header image** across the top of the portal's pages, and the **Primary design color**. |
+| **General settings** | **Subdomain**, the start of the portal's address; **Public brand name**; **Description**, the text the portal's home page shows under **About**; **Contact**. **URL** shows the portal's address. **Edit** changes them. Under **Design**: the **Logo**, the **Header image** across the top of the portal's pages, and the **Primary design color**. |
 | **News** | The posts the portal's home page shows. **New post** writes one. |
 | **Products** | **Share product data**; the **Default sort order** of the portal's product list; under **Image variants**, which [image variants](/en/assets/asset-variants.html) a visitor can download; and under **Product data downloads**, the collections and attribute sets described [next](#product-data-downloads). |
 | **Cloud drive** | **Share cloud drive files**. |

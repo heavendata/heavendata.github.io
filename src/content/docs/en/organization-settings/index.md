@@ -20,7 +20,7 @@ To manage another organization, open the user menu and look under
 **Organization settings** beside the organization; it is there for each one you may
 manage. An organization with no accounts of its own isn't listed there: open
 Organization settings for any organization, select its name at the left of the menu
-bar, and choose the organization in **Manage Organizations**.
+bar, and choose the organization in **Select organization**.
 
 ## Find your way around
 
@@ -28,7 +28,7 @@ Organization settings is navigated from the menu bar across the top of every pag
 
 | Menu bar entry | What it opens |
 | --- | --- |
-| The organization's name | **Manage Organizations**, where you switch to another organization. |
+| The organization's name | **Select organization**, where you switch to another organization. |
 | **Dashboard** | The organization's details and its accounts, with **Edit organization**, where you can [require two-factor authentication](/en/organization-settings/user-management.html#require-two-factor-authentication). Under **Administration** you can [delete the organization](/en/organization-settings/delete-account-or-organization.html#delete-an-organization). |
 | **Accounts** | The organization's accounts, where you can [delete an account](/en/organization-settings/delete-account-or-organization.html#delete-an-account). |
 | **Team** | **Users**, **User groups** and **Invitations**, where you [add users](/en/organization-settings/user-management.html#adding-users). |
