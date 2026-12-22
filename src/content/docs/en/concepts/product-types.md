@@ -37,7 +37,10 @@ The page that opens is the page every product type has ([Change a product type](
 | **Not included** on an attribute without **New** | An attribute of yours that the ready-made product type does not bring. Choose another [requirement level](#requirement-levels) to include it. |
 | *Your account already has every attribute this product type needs. Create adds only the product type.* | Nothing new is created; **Create** adds the product type alone. |
 
-**To keep a New attribute out of your account, delete it from the page** with the trash icon on its row. Setting it to **Not included** leaves it out of this product type only: **Create** still creates it.
+**To keep a New attribute out of your account, delete it from the page** with the trash icon on its row. Setting it to **Not included** leaves it out of this product type only: **Create** still creates it. Two things to know when you delete:
+
+- **An attribute a variant configuration splits by**, such as *Color* in *Color, then size*, can't be deleted or set to **Not included**. Change that [variant configuration](#variant-configurations) first.
+- **A New section stays when you delete all of its attributes**, and **Create** creates it empty. To keep it out too, choose ⋯ **More actions → Delete section** on it.
 
 Reuse works by the attribute's [role](./attribute-roles.html#a-ready-made-product-type-assigns-the-required-roles), not its name: an attribute an earlier ready-made product type created is reused even after you renamed it, while an attribute you built by hand is reused only if it holds the role. One that has the same name but not the role is not recognized, and the ready-made product type creates its own beside it.
 
@@ -54,7 +57,7 @@ What **Create** creates:
 | | What happens |
 | --- | --- |
 | Attributes | Each attribute marked **New** that is still on the page is created. Every attribute the ready-made product type brings is included as **Optional**, unless **Required** is turned on for an attribute of yours that it reuses. |
-| Sections | A new section is created for each new attribute's section, named after the ready-made section. A section of yours with exactly that name is used instead. |
+| Sections | Each section marked **New** that is still on the page is created, named after the ready-made section. Where a section of yours has exactly that name, the new attributes go into yours instead. |
 | Roles | SKU, Article number, Name and Images get the [required roles](./attribute-roles.html#a-ready-made-product-type-assigns-the-required-roles), unless an attribute of yours already holds the role. |
 | The product type | Created with the name, key, included attributes and variant configurations the page shows. The **Key** starts as the English name in kebab case, `tops-and-shirts`, whatever language the name is in. An import that names a product type uses this key. |
 
@@ -135,7 +138,7 @@ Some rows offer fewer levels, and the line under the row or under the section's 
 | Rename a section | Choose ✎ **Rename section** on the section. |
 | Move an attribute | Drag its row by the handle, within the section or into another one. Or choose ⋯ **More actions**, then **Move up**, **Move down** or **Move to section**, which asks for the **Section** and the **Position** in it. The attribute keeps its values, and is in the new section in every product type that includes it. |
 | Move a section | Drag it by its handle. Or choose ⋯ **More actions**, then **Move up**, **Move down** or **Move after**. The order is saved for the sections with an included attribute. |
-| Delete an attribute | Choose ⋯ **More actions → Delete** on its row. |
+| Delete an attribute | Choose ⋯ **More actions → Delete** on its row. While a variant configuration splits by it, the delete is refused: change the variant configuration first. |
 | Delete a section and all its attributes | Choose ⋯ **More actions → Delete section** on the section. |
 
 A section that holds a common attribute can't be changed here, and neither can its attributes: it has no **New attribute** and its rows have no ✎ or ⋯. You can still set the level of its other attributes and move the section. Attributes from other sections can't be moved into it either. Make those changes on [Common attributes](./common-attributes.html).
