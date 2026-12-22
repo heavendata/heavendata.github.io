@@ -105,13 +105,12 @@ they enter a six-digit code from an authenticator app.
 
 What happens to your users:
 
-- A user who doesn't have it on yet is signed out within the hour. At their next
-  sign-in they're asked to turn it on, and they can't skip that step.
+- A user who doesn't have it on yet is signed out within the hour, unless they signed
+  in with a [passkey](/en/organization-settings/sign-in-security.html#passkeys). At
+  their next sign-in they're asked to turn it on, and they can't skip that step.
 - A new user is asked to turn it on at their first sign-in.
-- A user who signs in with a
-  [passkey](/en/organization-settings/sign-in-security.html#passkeys) meets the
-  requirement without a code. When they sign in another way, they need two-factor
-  authentication.
+- A user who signs in with a passkey meets the requirement without a code. When they
+  sign in another way, they need two-factor authentication.
 - While your organization requires it, a user can't turn it off.
 - A user who belongs to several organizations is asked as soon as any one of them
   requires it.

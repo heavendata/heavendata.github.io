@@ -13,7 +13,7 @@ own.
 ## Open your Security page
 
 In the app, open the user menu — the person icon at the top right of the header — and
-select **Security**, beside **Edit profile**. You can also go to
+select **Security**, below **Edit profile**. You can also go to
 `https://www.heavendata.app/security`: if you aren't signed in, heavendata asks you to sign
 in first and then opens the page.
 
@@ -105,7 +105,7 @@ choices:
 
 | Select | What happens |
 | --- | --- |
-| **Add passkey** | You add one there and then, and go on to the app. |
+| **Add passkey** | You add one there and then, and go on with signing in. |
 | **Not now** | You're asked again when you sign in with your password after 30 days or more. |
 | **Don't ask again** | You're never asked again. You can still add a passkey on your Security page. |
 
@@ -129,8 +129,8 @@ it as soon as it opens. To sign in another way, close the browser's dialog.
 | **Couldn't sign in with this passkey. It may have been removed. Sign in another way, or try another passkey.** | Sign in another way, then check on your Security page whether the passkey is still listed. If it isn't, add a new one. |
 | **Couldn't sign in with this passkey. The sign-in page was open for more than 5 minutes, or opened again in another browser tab. Sign in again.** | Select **Sign in with a passkey** again. |
 
-**No Sign in with a passkey button?** Your browser doesn't support passkeys. Sign in
-another way, or use another browser.
+**No Sign in with a passkey button?** Your browser doesn't support passkeys, or is too old.
+Sign in another way, update your browser or use another one.
 
 ### Rename a passkey
 
