@@ -50,7 +50,7 @@ Four namespaces we add. These are specific to product data and are not in Scriba
 | Function | What it does | Documented |
 | --- | --- | --- |
 | `asset.url` | The public URL of an asset, optionally for an image variant | [Assets](/en/channels/templates/assets.html#asseturl) |
-| `asset.updated` | When an asset's file last changed | [Assets](/en/channels/templates/assets.html#assetupdated) |
+| `asset.updated` | The date of an asset's file, which moves with every replaced file | [Assets](/en/channels/templates/assets.html#assetupdated) |
 | `asset.metadata_updated` | The date of an asset's name and file name, which moves with every rename | [Assets](/en/channels/templates/assets.html#assetmetadata_updated) |
 | `i18n.t` | A translatable attribute's value in one language, with a fallback | [Translatable attributes](/en/channels/templates/translations.html#read-one-language--i18nt) |
 | `i18n.has` | Whether a translatable attribute has an entry for exactly that language | [Translatable attributes](/en/channels/templates/translations.html#check-whether-a-language-has-a-value--i18nhas) |
