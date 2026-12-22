@@ -95,7 +95,7 @@ When an asset on a product or custom entity record is renamed, the date moves to
 | Has a date | Added since 4 November 2026 from the cloud drive, by an assignment ruleset or through the heavendata API, or uploaded on a custom entity record | The date the asset itself was last changed before it was added, which can be earlier than `asset.updated` | The date stays |
 | Empty | Uploaded on a product, downloaded from a URL by an import, or added in any way before 4 November 2026 | The same date as `asset.updated`, including that function's fallback date | The date moves with `asset.updated` |
 
-**The date alone does not prove a rename.** As with `asset.updated`, writing the asset again can change it. To catch every rename, store the date you last read for each asset, by its `id`, and read the name again whenever the date is different, not only when it is later. Output the time as well, as above: with the day alone, a rename on the same day goes unnoticed.
+**The date alone does not prove a rename.** As with `asset.updated`, writing the asset again can change it. To catch every rename, store the date you last read for each asset on each product or record, by its `id`, and read the name again whenever the date is different, not only when it is later. Output the time as well, as above: with the day alone, a rename on the same day goes unnoticed.
 
 A JSON channel writes the same two dates on each asset as `updated` and `metadataUpdated`, `null` when none is recorded.
 
