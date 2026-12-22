@@ -7,7 +7,7 @@ sidebar:
 
 A role tells heavendata what an attribute holds. Your catalog structure is yours to define, so the app has to learn which of your attributes holds the product name, which one holds the SKU it should match imports on, and which one holds the images. You tell it by giving the attribute a role: the attribute that holds the name gets the role `product.name`.
 
-Roles are set on the attribute, under **Settings → Attributes & sections → the attribute → Roles**. A [ready-made product type](#a-ready-made-product-type-assigns-the-required-roles) assigns the required roles for you.
+Roles are set in the attribute's window, in the field **Roles** on the **General** tab. Open it from [any place that lists the attribute](./attributes.html#edit-attributes), such as a product type's page. A [ready-made product type](#a-ready-made-product-type-assigns-the-required-roles) assigns the required roles for you.
 
 ## Required roles
 
@@ -27,7 +27,8 @@ The attribute that holds `system.identifier` or `system.basecode` must not be **
 
 | Where the role is refused | Title of the refusal |
 | --- | --- |
-| The section editor, when you choose **Save** — under **Settings → Attributes & sections**, or a section opened from a product type (**Create**, for a section created there) | `Couldn't save the section` |
+| A section's own page under **Settings → Attributes & sections**, when you choose **Save** | `Couldn't save the section` |
+| A product type's page, when you choose **Save** | `Couldn't save the product type.` |
 | The **Assign attribute roles** dialog | `Couldn't assign the role` |
 
 The **Assign attribute roles** button shows while a role the app needs is not assigned: in the product imports while no attribute holds `system.identifier`, in the product editor while no attribute holds `system.identifier` or `product.name`, and in the product list's search while no attribute holds any of `product.sku`, `system.basecode`, `product.gtin` and `product.name`.

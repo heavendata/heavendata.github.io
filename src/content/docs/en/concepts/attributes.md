@@ -24,7 +24,7 @@ An **Integer number** or **Number with decimals** attribute can have a **Unit**,
 An attribute with a unit can't be **Translatable**, and a measurement set is never translatable or indexed. Changing a unit converts no value. See [Measurements and units](./measurements.html).
 
 ### Attribute sections
-An attribute is always part of one attribute section — just a group for better readability.
+An attribute is always part of one attribute section, a named group that becomes a heading in the product editor. You can [move it to another section](#move-an-attribute-to-another-section) at any time.
 
 Example:
 
@@ -53,28 +53,39 @@ Labels are separate from **Translatable**: every attribute can have labels, whil
 | An attribute picker, as you type | The label, the name and the code | The attribute |
 | The search box on **Attributes & sections** | A section's name, and each attribute's label, name and code | The section that holds the attribute |
 
-The **Attributes list** heads its first column **Label**, and its export writes what the list shows under that header.
+The **Attributes list** shows every attribute with its **Label**, **Code**, **Section**, **Type** and **Roles**. To open it, choose **Attributes list** beside the page under **Settings → Attributes & sections**. Select a row, or its ✎ **Edit attribute**, to change the attribute; select the name under **Section** to open its section.
 
 ## Edit attributes
 
+The usual place to create and change attributes is the page of a product type that needs them: you create the attribute and include it in one step. You can also work on a section or a single attribute without opening a product type. Wherever you change an attribute, the change reaches every product type that includes it.
+
+| Where | What you can do there | When it is saved |
+| --- | --- | --- |
+| A product type's page, under **Settings → Product types** | Create, change, move and delete attributes and sections, and choose which attributes the product type includes. See [Attribute sections](./product-types.html#attribute-sections). | With the page's **Save** |
+| **Settings → Common attributes** | The same, for the attributes every product type includes. See [Common attributes](./common-attributes.html). | With the page's **Save** |
+| The **Attributes list** | Change one attribute, or move it to another section. | At once: **Save** in the attribute's window, **Move** for a move |
+| A section's own page, under **Settings → Attributes & sections** | Create, change, order and delete the attributes of one section. | With the section's **Save** |
+
+On a section's own page:
+
 1. In the sidebar, open **Settings → Attributes & sections**.
-2. Select the section that holds the attributes, or create a new section and give it a **Section name**.
+2. Select the section that holds the attributes, or choose **New section** and give it a **Section name**.
 3. Add attributes with **New attribute**, change them, or change their order, as [A section's attributes](#a-sections-attributes) describes.
-4. Choose **Save**. Nothing you changed in the section's attributes is saved before that, and leaving the page without saving loses it. A change to an attribute reaches every product type that includes it. A section you open from a product type is saved by its own window's **Save** instead — see [Product types](./product-types.html#attribute-sections).
-5. Open **Settings → Product types** and tick each new attribute in the product types that need it ([Attribute sections](./product-types.html#attribute-sections)).
+4. Choose **Save**. Leaving the page without saving loses your changes.
+5. An attribute created here is in no product type yet. Open **Settings → Product types** and include it in each product type that needs it ([Requirement levels](./product-types.html#requirement-levels)).
 
 ### A section's attributes
 
-A section lists its attributes in their order, one row per attribute. Each row shows, from left to right:
+A section lists its attributes in their order, one row per attribute. Each row shows, from left to right, the parts below. On a product type's page and on **Common attributes**, the attribute's [requirement level](./product-types.html#requirement-levels) follows the handle.
 
 | Part of the row | What it shows |
 | --- | --- |
 | The handle | Drag the row by it to move the attribute. |
 | The type | The attribute type's icon and its name, such as **Text**, **Yes/no**, **Integer number**, **Number with decimals** or **Measurement set**. |
-| The name and the code | The attribute's label in your working language, or its name, followed by its code. |
+| The name and the code | The attribute's label in your working language, or its name, followed by its code. Select the name to open the attribute's window. |
 | The properties | One word for each of these properties the attribute has, in this order: **Common**, **Translatable**, **Internal**, **Required**. A property the attribute does not have shows nothing. |
 | ✎ **Edit attribute** | Opens the attribute's window. |
-| ⋯ **More actions** | **Duplicate**, **Delete**, **Move up** and **Move down**. |
+| ⋯ **More actions** | **Duplicate**, **Delete**, **Move up** and **Move down**; on a product type's page and on **Common attributes** also **Move to section**. |
 
 One line above the rows says what each property word on the page means:
 
@@ -83,11 +94,20 @@ One line above the rows says what each property word on the page means:
 | **Common** | The attribute is in every product type and always included. See [Common attributes](./common-attributes.html). |
 | **Translatable** | The attribute has one value per language. |
 | **Internal** | The attribute is hidden from the brand portal. Channels still export it. |
-| **Required** | A product variant needs a value for it to be published. |
+| **Required** | **Required** is turned on for the attribute itself: in every product type that includes it, a product variant needs a value for it to be published. |
 
 The line names only the words that rows on the page show, and there is no line while no row shows one.
 
 To move an attribute, drag its row by the handle; a line shows where the row will land, and Escape puts it back where it was. Without a mouse, choose **Move up** or **Move down** under ⋯: each moves the row one place. **Move up** is not available on the first row, **Move down** not on the last.
+
+### Move an attribute to another section
+
+A moved attribute stays the same attribute: it keeps its values, its code and its place in every product type that includes it.
+
+- **On a product type's page or on Common attributes:** drag the row into the other section, or choose ⋯ **More actions → Move to section**. The move is saved with the page.
+- **On the Attributes list:** choose ⋯ **More actions → Move to section** on the attribute's row. The move is saved as soon as you choose **Move**.
+
+**Move to section** asks for the **Section** and the **Position** in it: at the start, after an attribute you choose, or at the end. A [common attribute](./common-attributes.html) can be moved on **Common attributes** only.
 
 The section has no search of its own. Every name and code is shown in full, however long, so your browser's find in page (Ctrl+F, or ⌘F on a Mac) finds an attribute in a long section by either.
 
@@ -113,14 +133,17 @@ The **Assign attribute roles** dialog shows the same words: it saves the whole s
 
 Deleting an attribute deletes its values on every product and removes it from every product type that includes it. It cannot be undone.
 
+To take the attribute out of one product type and keep it everywhere else, set it to **Not included** on that product type's page instead.
+
+**On a product type's page or on Common attributes:** choose ⋯ **More actions → Delete** on the attribute's row. The attribute is marked **Will be deleted**, and **Undo delete** brings it back. **Save** lists what it is about to delete and asks once; the attribute is deleted when you confirm with **Save and delete**.
+
+**On the section's own page:**
+
 1. In the sidebar, open **Settings → Attributes & sections**, and select the section that holds the attribute.
-2. On the attribute's row, choose ⋯ **More actions** → **Delete**. The app asks `Delete "‹name›"?`; confirm with **Delete attribute**.
+2. On the attribute's row, choose ⋯ **More actions** → **Delete**. The app asks `Delete "‹name›"?` and says how many product types it is removed from; confirm with **Delete attribute**.
 3. Choose **Save**. The attribute is deleted only when the section is saved.
 
-| What stands in the way | What the app does |
-| --- | --- |
-| A product type still includes the attribute | The save stops at `Couldn't save the section` — *At least one product type still includes "‹name›".* Choose **Remove and save** to remove the attribute from every product type that includes it and save the section. |
-| A variant configuration splits products into product variants by the attribute | The save stops with *It's used by at least one product type.*, and **Remove and save** is not offered. Change those variant configurations so that none splits by the attribute, then save the section again. |
+An attribute that a variant configuration splits products by can't be deleted. Change those variant configurations so that none splits by the attribute, then delete it.
 
 ### Filters and sorts that named the attribute
 
@@ -147,6 +170,12 @@ Before you delete an attribute, check which channels, product views and collecti
 
 Deleting a section deletes every attribute in it, with their values on every product, and removes those attributes from every product type that includes them. It cannot be undone.
 
+To keep one of its attributes, [move it to another section](#move-an-attribute-to-another-section) first.
+
+**On a product type's page or on Common attributes:** choose ⋯ **More actions → Delete section** on the section. The section is marked **Will be deleted**, and is deleted with the page's **Save**, after the same question as [an attribute](#delete-an-attribute).
+
+**Under Settings → Attributes & sections**, a section is deleted at once:
+
 1. In the sidebar, open **Settings → Attributes & sections**.
 2. On the section's row, open the ⋮ menu and choose **Delete** — or, with the section open, choose **Delete** at the right end of the bar that holds **Save**. The app asks `Delete "‹name›" and its ‹n› attributes?` (`… and its attribute?` for one, `Delete "‹name›"?` for an empty section).
 3. Confirm with **Delete section**. The section is deleted at once; there is no **Save** to choose.
@@ -165,13 +194,13 @@ The attribute type and translatable settings affect how data is stored in databa
 2. Verify your export and ensure it contains the proper data
 3. [Delete the attribute](#delete-an-attribute). Until step 4, filter conditions on it are ignored — see [Filters and sorts that named the attribute](#filters-and-sorts-that-named-the-attribute).
 4. Create a new attribute with the same name and code. The old values are removed in the background, from every product not saved since the delete. Filter conditions on that code apply to it again; check that each still fits the new type.
-5. Enable the new attribute in product types
+5. Include the new attribute in the product types that need it. If you create it on a product type's page, it is already included in that one
 6. Re-import products from step 2 (product list > import). This is what brings the values back.
 
 ## Related Articles
 
-* [Product types](./product-types.html) - enable attributes for product types
-* [Common attributes](./common-attributes.html) - enable attributes for all products
+* [Product types](./product-types.html) - create attributes and include them in a product type
+* [Common attributes](./common-attributes.html) - attributes every product type includes
 * [Custom entities](./custom-entities.html) - the attributes of a custom entity, listed the same way
 * [Money attributes](./money-attributes.html) - amounts with a currency
 * [Measurements and units](./measurements.html) - numbers with a unit, and measurement sets for dimensions

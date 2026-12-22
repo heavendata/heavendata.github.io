@@ -1,11 +1,11 @@
 ---
 title: "Product types"
-description: "What a product type is, how to create one from a ready-made product type or from a blank one, and how to change which attributes and variant configurations it has."
+description: "What a product type is, how to create one from a ready-made product type or from a blank one, and how to create, change, move and delete its attributes and sections on its page."
 sidebar:
   order: 3
 ---
 
-A product type describes what data is stored for one kind of product and how it is organized: which attributes a product of that kind has, and which variant configurations it can be split into product variants by. Every product has exactly one product type. You create one either from a [ready-made product type](#create-a-product-type-from-a-ready-made-one), which brings its attributes with it, or from a [blank one](#create-a-product-type-from-a-blank-one), choosing from attributes you have already created.
+A product type describes what data is stored for one kind of product and how it is organized: which attributes a product of that kind has, and which variant configurations it can be split into product variants by. Every product has exactly one product type. You create one either from a [ready-made product type](#create-a-product-type-from-a-ready-made-one), which brings its attributes with it, or from a [blank one](#create-a-product-type-from-a-blank-one), where you create attributes and sections on the page as you go and include those you already have.
 
 ## Why product types
 
@@ -28,33 +28,35 @@ If nothing matches, the page says *No product types match "‹your search›"* a
 
 ### Choose its attributes
 
-The page that opens is the page every product type has ([Change a product type](#change-a-product-type)), for a product type not yet created: its breadcrumb ends in **New product type**, and it has **Create** and **Cancel** at the bottom and no **Delete**. **Name** and **Key** are filled in, **Attribute sections** shows every section the product type brings with every attribute it brings included, and **Variant configurations** shows its variant configurations. Change any of it before you create the product type: rename it, change its key, leave out an attribute, add a section or change a variant configuration.
+The page that opens is the page every product type has ([Change a product type](#change-a-product-type)), for a product type not yet created: it has **Create** and **Cancel** at the bottom and no **Delete product type**. **Name** and **Key** are filled in, **Attribute sections** shows every attribute the product type brings, included, among all the sections of your account, and **Variant configurations** shows its variant configurations. Change any of it before you create the product type: rename it, leave out an attribute, add one of your own, or change a variant configuration.
 
 | What you see | What it means |
 | --- | --- |
-| **New** badge on a section or attribute | Your account does not have it yet. **Create** creates it. The line above the sections says so: *A New badge marks attributes and sections your account doesn't have yet. They're created only when you select Create, and never if you leave without creating the product type. An attribute you leave out isn't created.* |
-| An included attribute without a badge | Your account already has this attribute. It is reused as it is, not created again, and shown under the section of yours that holds it, whatever that section is called. Untick it to leave it out, unless it is a [common attribute](./common-attributes.html), which every product type includes. |
-| An attribute that is not ticked, without a badge | An attribute of yours in one of those sections that the ready-made product type does not include. Tick it to include it. |
-| *Your account already has every attribute this product type needs. Create adds only the product type.* in place of the line | Nothing new is created; **Create** adds the product type alone. |
+| **New** on a section or attribute | Your account does not have it yet. **Create** creates it. |
+| An included attribute without **New** | Your account already has this attribute. It is reused as it is, not created again, and shown under the section of yours that holds it, whatever that section is called. Set it to **Not included** to leave it out, unless it is a [common attribute](./common-attributes.html), which every product type includes. |
+| **Not included** on an attribute without **New** | An attribute of yours that the ready-made product type does not bring. Choose another [requirement level](#requirement-levels) to include it. |
+| *Your account already has every attribute this product type needs. Create adds only the product type.* | Nothing new is created; **Create** adds the product type alone. |
 
-An attribute a variant configuration splits by, such as *Color* in *Color, then size*, is always included and its tick cannot be removed; [Attribute sections](#attribute-sections) lists every kind of tick.
+**To keep a New attribute out of your account, delete it from the page** with the trash icon on its row. Setting it to **Not included** leaves it out of this product type only: **Create** still creates it.
+
+An attribute a variant configuration splits by, such as *Color* in *Color, then size*, is always included; the line under its row says so.
 
 Reuse works by the attribute's [role](./attribute-roles.html#a-ready-made-product-type-assigns-the-required-roles), not its name: an attribute an earlier ready-made product type created is reused even after you renamed it, and an attribute you built by hand is not recognized, even with the same name, so the ready-made product type creates its own beside it.
 
-<!-- Screenshot: the page of Wine, not yet created, in an account that already has General products: the Food & beverages section and its attributes with their New badges, the line above the sections, and Bottle size with its line. -->
+<!-- Screenshot: the page of Wine, not yet created, in an account that already has General products: the Food & beverages section and its attributes marked New, the lines above the sections, and Bottle size with its line. -->
 
 ### Create it
 
 Choose **Create**. The new attributes and sections are created, then the product type, and the message *Product type "Tops & shirts" created* confirms it. The **Product types** list opens with the new product type in it.
 
-**Cancel** returns to the **New product type** page without creating anything. Once you have changed something, it first asks *Discard "Tops & shirts"?*, with **Discard product type** and **Keep editing**. Leaving the page any other way after a change, by the breadcrumb, the sidebar or the browser's back button, asks *Create "Tops & shirts"?* instead: **Create** creates the product type and goes on, **Discard** leaves without creating it, and **Cancel** stays on the page.
+**Cancel** returns to the **New product type** page without creating anything. Once you have changed something, it first asks *Discard "Tops & shirts"?*, with **Discard product type** and **Keep editing**. Leaving the page any other way after a change, by the sidebar or the browser's back button, asks *Create "Tops & shirts"?* instead: **Create** creates the product type and goes on, **Discard** leaves without creating it, and **Cancel** stays on the page.
 
 What **Create** creates:
 
 | | What happens |
 | --- | --- |
-| Attributes | Each new attribute still included is created, not required and not translatable, with its values to pick from where it has a list. A value list also accepts any other value. |
-| Sections | A new section is created for each new attribute's section, named after the ready-made section. A section of yours with exactly that name is used instead. A new section is not created when you have left out all of its attributes. |
+| Attributes | Each attribute marked **New** that is still on the page is created. Every attribute the ready-made product type brings is included as **Optional**, unless **Required** is turned on for an attribute of yours that it reuses. |
+| Sections | A new section is created for each new attribute's section, named after the ready-made section. A section of yours with exactly that name is used instead. |
 | Roles | SKU, Article number, Name and Images get the [required roles](./attribute-roles.html#a-ready-made-product-type-assigns-the-required-roles), unless an attribute of yours already holds the role. |
 | The product type | Created with the name, key, included attributes and variant configurations the page shows. The **Key** starts as the English name in kebab case, `tops-and-shirts`, whatever language the name is in. An import that names a product type uses this key. |
 
@@ -62,49 +64,101 @@ What **Create** creates:
 
 ### Create the same one twice
 
-Creating a ready-made product type your account already has creates a second product type, with the same name unless you change it. Every attribute the first one created is reused, so only an attribute you left out the first time is marked **New**, and it is created now unless you leave it out again. When nothing is new, the page says so and **Create** adds the product type alone. The key is made unique when the page opens: the second gets `tops-and-shirts-2`, the next `-3`. Change the **Name** before you choose **Create** so you can tell the two apart.
+Creating a ready-made product type your account already has creates a second product type, with the same name unless you change it. Every attribute the first one created is reused, so only an attribute you deleted from the page the first time is marked **New**, and it is created now unless you delete it again. When nothing is new, the page says so and **Create** adds the product type alone. The key is made unique when the page opens: the second gets `tops-and-shirts-2`, the next `-3`. Change the **Name** before you choose **Create** so you can tell the two apart.
 
 ### Which language a ready-made product type is created in
 
 The ready-made product types exist in English and German. The app shows and creates them in German when your account's languages include German and not English, and in English in every other case, including an account with both. The rule applies to the product type's name, its sections, its attributes and their values. Attribute codes and the product type's key are English in every account, so an import mapping works the same way in a German account. The app's own text on these pages stays English.
 
-Because the attributes are created not translatable, Name and Description hold one value per product. If your products need names in several languages, create a translatable Name attribute yourself and give it the `product.name` role before you create ready-made product types; they then reuse yours.
+Name and Description are created **Translatable** when your account has a default language, or exactly one language; otherwise they hold one value per product, as every other attribute a ready-made product type creates does. **Translatable** can't be changed once the attribute is created, so check it on the page before you choose **Create**.
 
 ## Create a product type from a blank one
 
-**Blank product type**, the first card on the **New product type** page, opens the product type's page empty, titled *Unnamed product type* until you type a name. Create its attributes first under **Settings → Attributes & sections**; a blank product type includes attributes, it does not create them. See [Attributes & sections](./attributes.html).
+**Blank product type**, the first card on the **New product type** page, opens the product type's page titled *Unnamed product type*, with every section of your account and none of its attributes included except the [common attributes](./common-attributes.html). You create the attributes it needs on the same page.
 
 1. In the sidebar, open **Settings → Product types** and choose **New product type**, then **Blank product type**.
-2. Give it a **Name**, and a **Key** if an import will name it; a blank product type starts without one.
-3. Under **Attribute sections**, choose **Add or remove sections**, tick the sections whose attributes it should have, and choose **Done**.
-4. Tick every attribute that should be available for this kind of product. A section you add starts with none of its attributes ticked.
-5. Choose **Create**.
+2. Give it a **Name**. The **Key** fills in from it as you type, such as `fishing_rods` for *Fishing rods*, until you change the key yourself.
+3. For each attribute your account already has and this product type needs, choose a [requirement level](#requirement-levels) on its row, such as **Optional**.
+4. For each attribute your account does not have yet, choose **New attribute** in the section it belongs to, or choose **New section** first ([Create an attribute or a section](#create-an-attribute-or-a-section)).
+5. Choose **Create**. The product type is created together with its new attributes and sections.
 
 ## Change a product type
 
-Open **Settings → Product types** and select the product type. It opens on the same page a new product type is created on, with **Save**, **Cancel** and **Delete** at the bottom. Everything below works the same before and after the product type is created, except where it says otherwise.
+Open **Settings → Product types** and select the product type. It opens on the same page a new product type is created on, with **Save**, **Cancel** and **Delete product type** at the bottom. Everything below works the same on a product type not yet created, where **Create** takes the place of **Save**.
 
 ### General
 
 | Form field | What it is |
 | --- | --- |
 | Name | The product type's name as the app shows it. |
-| Key | What an import uses to name the product type ([how a ready-made product type gets its key](#create-it)). |
+| Key | What an import uses to name the product type. Renaming the product type does not change it. |
 
 ### Attribute sections
 
-This is where you define which attributes a product of this type has. Choose **Add or remove sections** and tick the sections that should be visible, then tick each attribute that should be available. **Select all** in a section's header ticks or unticks the whole section; **New section** adds a section.
+**Attribute sections** lists every section of your account with all its attributes, whether this product type includes them or not. Here you choose which attributes the product type includes, and create, change, move and delete the attributes and sections themselves.
 
-Each section lists its attributes as rows, as [A section's attributes](./attributes.html#a-sections-attributes) describes them, with the attribute's tick first. Each row shows the attribute's label in your working language ([Name and labels](./attributes.html#name-and-labels)). One line above the sections says what the property words on the rows mean. Each section's title ends with how many of its attributes the product type includes, such as *4 of 5 included*, and the count changes as you tick and untick. A section with nothing included shows no count: a warning under its attributes says *No attribute of this section is included. Select the attributes this product type includes.* instead.
+:::caution[Attributes and sections are shared]
+An attribute or section belongs to your account, not to one product type. A change to it reaches every product type that includes it, and deleting an attribute deletes its values on every product. To take an attribute out of this product type only, set it to **Not included**.
+:::
 
-| The tick | What it means |
+Each section's title says how many of its attributes the product type includes, such as *4 of 5 included* or *None of 5 included*. To see less, turn on **Show only sections with included attributes** above the sections. Each attribute is a row, as [A section's attributes](./attributes.html#a-sections-attributes) describes it, with its requirement level first.
+
+#### Requirement levels
+
+The requirement level on an attribute's row says whether this product type includes the attribute, and how strongly it asks for a value.
+
+| Requirement level | What it means |
 | --- | --- |
-| Ticked | The attribute is available, and shown when editing or importing products of this type. |
-| Unticked | The attribute is not available for this product type, and not shown when editing a product of this type. |
-| Ticked and locked, the row marked **Common** | A common attribute, which every product type includes. You cannot untick it here. The line under its row, *Every product type includes this attribute. Change that on Common attributes.*, links to [Common attributes](./common-attributes.html), where you change it. |
-| Ticked, and cannot be unticked, with the line *The variant configuration "‹name›" splits a product into product variants by this attribute, so this attribute is always included.* | A [variant configuration](#variant-configurations) splits products by this attribute. To leave it out, change that variant configuration first. A section holding such an attribute cannot be removed either, and says *Change the variant configurations that split by this section's attributes first.* |
+| **Required** | Included. A product variant can't be published while the attribute has no value. |
+| **Recommended** | Included. The product editor asks for a value, but a missing one never blocks publishing. |
+| **Optional** | Included. No value is asked for. |
+| **Not included** | The product type does not have the attribute. The product editor does not show it on products of this type. |
 
-To change a section's attributes from here, choose the section's pencil, **Edit section**. The section opens in a window that lists its attributes as [Attributes & sections](./attributes.html#a-sections-attributes) does. Its **Save** saves the section at once, not when you save the product type, and a change reaches every product type that includes the attribute. Where the window creates a new section, the button is **Create**. While the section or one of its attributes is marked **New** or **Changed**, the pencil is not available and the line *Save the product type first.* is shown under the section's title, or *Create the product type first.* on a product type not yet created. A section that is itself new has no pencil before the product type is created.
+To set a whole section at once, choose ⋯ **More actions → Set requirement level for all** on the section. An attribute that can't take the level you choose keeps its own.
+
+Some rows offer fewer levels, and the line under the row or under the section's title says why:
+
+| The attribute | Levels you can choose here |
+| --- | --- |
+| Marked **Common** | None. A [common attribute](./common-attributes.html) is in every product type, at the level set on **Common attributes**. |
+| One that a [variant configuration](#variant-configurations) of this product type splits by | **Required**, **Recommended** and **Optional**. To leave it out, change the variant configuration first. |
+| With **Required** turned on in the attribute's own window | **Required** and **Not included**. **Required** on the attribute applies to every product type that includes it. |
+
+#### Create an attribute or a section
+
+- **An attribute:** in the section it belongs to, choose **New attribute** and its type, fill in the window and choose **Done**. The attribute is added at the end of the section, marked **New** and included as **Optional**.
+- **A copy of an attribute:** on its row, choose ⋯ **More actions → Duplicate**.
+- **A section:** choose **New section** above the sections, enter its **Name** and choose **Done**. It is added after the last section.
+
+#### Change, move or delete
+
+| To | Do this |
+| --- | --- |
+| Change an attribute | Select its name or ✎ **Edit attribute**, make the change and choose **Done**. |
+| Rename a section | Choose ✎ **Rename section** on the section. |
+| Move an attribute | Drag its row by the handle, within the section or into another one. Or choose ⋯ **More actions**, then **Move up**, **Move down** or **Move to section**, which asks for the **Section** and the **Position** in it. The attribute keeps its values, and moves in every product type that includes it. |
+| Move a section | Drag it by its handle. Or choose ⋯ **More actions**, then **Move up**, **Move down** or **Move after**. The order of the sections is this product type's own. |
+| Delete an attribute | Choose ⋯ **More actions → Delete** on its row. |
+| Delete a section and all its attributes | Choose ⋯ **More actions → Delete section** on the section. |
+
+A section that holds a common attribute can't be changed here, and neither can its attributes: it has no **New attribute** and its rows have no ✎ or ⋯. You can still set the level of its other attributes and move the section. Change the rest on [Common attributes](./common-attributes.html).
+
+#### What Save saves
+
+Nothing you do on the page is saved until you choose **Save**, which saves everything on it or, if something is refused, nothing. **Cancel** drops every change. Until then, each attribute and section shows what **Save** will do to it:
+
+| Mark | What **Save** does |
+| --- | --- |
+| **New** | Creates it, also when it is **Not included**. To drop it instead, delete it from the page. |
+| **Changed** | Changes it, in every product type that includes it. |
+| **Will be deleted** | Deletes it. It stays on the page, struck through, and **Undo delete** brings it back. |
+
+While anything is marked **Will be deleted**, **Save** first asks, for example, *Save and delete 1 attribute and 1 section?* and lists each one with the number of product types it is removed from. **Save and delete** saves the page and deletes them, with their values on every product. This can't be undone.
+
+If **Save** is refused, your changes stay on the page, and a message at the top says why and links to the attribute or section it concerns. When somebody else changed the product type or one of the sections you changed after you opened the page, the message offers two ways on:
+
+- **Reload page** shows the other person's changes and drops yours.
+- **Save anyway** saves your page over theirs. An attribute they added to a section you overwrite is deleted from it and from every product type. The app asks before it does this.
 
 ### Variant configurations
 
@@ -115,6 +169,6 @@ A product type's variant configurations are listed under **Variant configuration
 - [Ready-made product types](/en/start/ready-made-product-types.html) — the 149 product types you can create from
 - [Attribute roles](./attribute-roles.html) — which roles a ready-made product type assigns
 - [Common attributes](./common-attributes.html) — attributes every product has
-- [Attributes & sections](./attributes.html) — managing the attributes a blank product type chooses from
+- [Attributes & sections](./attributes.html) — what an attribute and a section are, and where else you can change them
 - [Product variants](./product-variants.html) — variant configurations
 - [Optimize catalog structure](/en/start/optimize-catalog-structure.html) — attributes and product types in a growing catalog

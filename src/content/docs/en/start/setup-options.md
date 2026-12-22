@@ -15,7 +15,7 @@ After sign-up, heavendata asks how to set up your account and offers three optio
 
 ## Empty setup
 
-With Empty setup you build the catalog structure yourself: first the attributes and sections under **Settings → Attributes & sections**, then the product types under **Settings → Product types**. Every product has a product type, so you need at least one before you can add a product. See [First steps](./first-steps.html) for the order to do it in.
+With Empty setup you build the catalog structure yourself, under **Settings → Product types**: choose **New product type**, and create the attributes and sections a product type needs [on its own page](/en/concepts/product-types.html#create-a-product-type-from-a-blank-one). Every product has a product type, so you need at least one before you can add a product. See [First steps](./first-steps.html) for the way from there to your first product.
 
 ## Standard setup
 

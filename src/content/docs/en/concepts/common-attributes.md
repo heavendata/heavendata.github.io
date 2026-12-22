@@ -1,22 +1,33 @@
 ---
 title: "Common attributes"
-reviewed: true
+description: "Common attributes are in every product type of your account. How to make an attribute common, set its requirement level, and create one."
 sidebar:
   order: 4
 ---
-Attributes that will be enabled for all products of any product type.
 
-Typically creating attributes needs two steps: 1) create the attribute (in attributes & sections) then 2) enable the attribute in all product types where it should be visible. Imagine you want a new attribute that you need in all product types and have 100 product types - this would take some time. That's the reason why we have these "common attributes." Now you create the new attribute and enable it here. That's all.
+A common attribute is in every product type of your account, including the ones you create later. Use common attributes for what every product has, such as a name or an SKU: you set the attribute up once instead of including it in each product type.
 
-## Manage Common Attributes
+## Make an attribute common
 
-1. Ensure all attributes are already created. If not, [create them first](./attributes.html)
-2. In the sidebar, go to **Settings → Common attributes**
-3. Choose **Add or remove sections**, tick the sections that hold the attributes, and choose **Done**
-4. Enable the checkbox for all attributes that should be enabled for all products
-5. Click "Save"
+1. In the sidebar, open **Settings → Common attributes**. The page lists every section of your account with its attributes.
+2. Choose a [requirement level](./product-types.html#requirement-levels) on the attribute's row: **Required**, **Recommended** or **Optional**. It applies in every product type.
+3. Choose **Save**.
 
-## Related
+If your account does not have the attribute yet, choose **New attribute** in the section it belongs to, or **New section** first. A new attribute is included as **Optional**, so it is common as soon as you save.
 
-* [Product attributes and sections](./attributes.html) - manage available product attributes
-* [Optimize catalog structure](../start/optimize-catalog-structure.html)
+To stop an attribute being common, set it to **Not included** and choose **Save**.
+
+## What a common attribute changes on a product type's page
+
+- The attribute is marked **Common**. Its requirement level is shown there and can only be changed on **Common attributes**.
+- A section that holds a common attribute, and the attributes in it, can only be changed on **Common attributes**.
+
+## What Save saves
+
+The page works like a [product type's page](./product-types.html#attribute-sections): you can also change, move and delete attributes and sections here. Nothing is saved until you choose **Save**, which saves everything on the page or nothing, and asks first when it deletes something.
+
+## Related articles
+
+- [Product types](./product-types.html) — attributes for one kind of product
+- [Attributes & sections](./attributes.html) — what an attribute and a section are
+- [Optimize catalog structure](/en/start/optimize-catalog-structure.html)

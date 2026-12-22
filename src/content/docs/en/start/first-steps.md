@@ -14,20 +14,20 @@ heavendata stores product data in a structure you define. Two things make it up:
 - **Attributes** are the fields that hold product data: *Name*, *Color*, *Description*, *Size*. Every attribute belongs to one **section**, a named group that becomes a heading in the product editor, such as *General* or *Weight and dimensions*.
 - **Product types** say which attributes a kind of product has, and how its product variants are organized. Every product has exactly one product type. *Name* belongs to every kind of product; *Screen size* belongs to televisions and not to shoes, so it goes on the product type for televisions only.
 
-You can build attributes and product types one by one under **Settings → Attributes & sections** and **Settings → Product types**. The faster way is a ready-made product type, which brings its attributes and sections with it. The list, in groups from fashion to vehicle accessories, is on [Ready-made product types](./ready-made-product-types.html).
+You can build a product type from a blank one under **Settings → Product types**, and create its attributes and sections on the same page. The faster way is a ready-made product type, which brings its attributes and sections with it. The list, in groups from fashion to vehicle accessories, is on [Ready-made product types](./ready-made-product-types.html).
 
 ## Create a product type from the ready-made list
 
 1. In the sidebar, open **Settings → Product types** and choose **New product type**.
 2. The **New product type** page lists the ready-made product types as cards, in groups. Type what you sell into **Search product types**, for example `shoes`, or scroll to the group.
 3. Select the card. The product type's page opens with its name, its attributes and its variant configurations. Nothing is created yet.
-4. Untick any attribute you don't need, or rename the product type ([what each tick, badge and line means](/en/concepts/product-types.html#choose-its-attributes)).
+4. Delete any attribute marked **New** that you don't need with the trash icon on its row, or rename the product type ([what you see on the page](/en/concepts/product-types.html#choose-its-attributes)).
 5. Choose **Create**. The product type is created with its attributes and sections, and the **Product types** list opens.
 
 Now look at what was created:
 
 - **Settings → Attributes & sections** shows the new sections and attributes, with the [roles](/en/concepts/attribute-roles.html) the app needs already assigned.
-- **Settings → Product types** shows the new product type. Open it to see which attributes it includes and which variant configurations it has.
+- **Settings → Product types** shows the new product type. Open it to see which attributes it includes and which variant configurations it has, and to add an attribute with **New attribute**.
 
 Repeat the steps for each kind of product you sell. A second ready-made product type reuses the attributes the first one created and adds only its own. To shape the structure further, read [Optimize catalog structure](./optimize-catalog-structure.html).
 

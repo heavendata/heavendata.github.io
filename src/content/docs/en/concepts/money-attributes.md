@@ -22,12 +22,14 @@ A money attribute can be **translatable**. It then holds one amount per language
 
 ## Create a money attribute
 
-1. Go to **Settings → Attributes & sections** and select a section.
-2. Click **New attribute** and choose **Money**.
+1. In the sidebar, open **Settings → Product types** and select a product type that needs the attribute.
+2. In the section it belongs to, choose **New attribute**, then **Money**.
 3. On the **General** tab, enter its **Name** — the **Code** is filled in from it — and decide whether it is **Translatable**.
 4. On the **Settings** tab, choose the **Currency** — see [Set the currency](#set-the-currency).
-5. Click **Done**, then **Save** the section.
-6. Enable the attribute in **Settings → Product types** where you need it.
+5. Choose **Done**. The attribute is added to the section, included in this product type as **Optional**.
+6. Choose **Save** on the product type. The attribute is created with it.
+
+To use the attribute in another product type, open that product type and choose a [requirement level](/en/concepts/product-types.html#requirement-levels) on the attribute's row. If every product type needs it, create it on [Common attributes](/en/concepts/common-attributes.html) instead.
 
 The type can't be changed after the attribute is created. To turn an existing attribute into a money attribute, see [Attributes & sections → Change attribute type](/en/concepts/attributes.html#change-attribute-type-or-translatable-settings-later).
 
@@ -87,5 +89,5 @@ To say what a money attribute holds, you can give it a [role](/en/concepts/attri
 ## Related articles
 
 - [Attributes & sections](/en/concepts/attributes.html) — create and manage attributes
-- [Product types](/en/concepts/product-types.html) — enable attributes for product types
+- [Product types](/en/concepts/product-types.html) — include attributes in a product type
 - [Import products](/en/import/import-products.html) — map columns and set the file's number format
