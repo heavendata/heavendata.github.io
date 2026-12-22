@@ -27,8 +27,16 @@ Each asset carries:
 | `name` | The asset's name, which is not its file name |
 | `description` | The asset's description |
 | `updated` | The date of the asset's file, which moves when the file is replaced. Empty when no date is recorded — [`asset.updated`](#assetupdated) gives a date for every asset |
-| `metadata_updated` | The date of the asset's name and file name. It does not always mean a rename, and can be empty — [`asset.metadata_updated`](#assetmetadata_updated) says which date it is, and gives one for every asset |
+| `metadata_updated` | The date of the asset's name and file name, which moves when either is changed. Empty when no date is recorded — [`asset.metadata_updated`](#assetmetadata_updated) gives a date for every asset |
 | `stored` | `true` when the asset's file is stored, otherwise `false` |
+
+Passing `a.updated` or `a.metadata_updated` to `date.to_string` stops the run when a date is recorded. To output a date only when one is recorded, test the member and format the function's result:
+
+```plaintext frame="none"
+{{ for a in record.my_images }}
+  {{ if a.metadata_updated }}{{ a | asset.metadata_updated | date.to_string '%FT%TZ' }}{{ end }}
+{{ end }}
+```
 
 ## `asset.url`
 
@@ -56,7 +64,7 @@ With no image variant, `asset.url` gives the **`default`** image variant, not th
 
 ## `asset.updated`
 
-The date of the asset's file. **Replacing the file moves the date** to that upload, on every product and custom entity record that uses the asset — published products included, without publishing them again. Renaming an asset that is already on the product or record does not move it; that is [`asset.metadata_updated`](#assetmetadata_updated). Until the file is replaced, it is a date set when the asset was added to the product or record, which can be later than the file's last change. Writing the asset again through the heavendata API or an import can set it anew. Assets with no recorded date — everything from before that field was introduced — return **27 September 2022**.
+The date of the asset's file: when it was last replaced. Until then, it is a date set when the asset was added to the product or custom entity record, which can be later than the file's last change. **Replacing the file moves the date** to that upload, on every product and custom entity record that uses the asset — published products included, without publishing them again. Writing the asset again through the heavendata API or an import can also change it. Renaming an asset that is already on the product or record moves [`asset.metadata_updated`](#assetmetadata_updated) instead. Assets with no recorded date, from before heavendata recorded it, return **27 September 2022**.
 
 Takes an optional *variant*: with one, you get the later of the asset's own date and that image variant's last settings change — for an asset with no recorded date, that settings change alone — which is what you want for cache-busting an image variant URL.
 
@@ -80,22 +88,14 @@ The date of the asset's name and file name, which moves with every rename — so
 {{ end }}
 ```
 
-When an asset on a product or custom entity record is renamed, the date moves to that rename. Until then, it depends on whether the asset was added with a date, which `a.metadata_updated` shows:
+When an asset on a product or custom entity record is renamed, the date moves to that rename, and replacing the file leaves it there. Until the first rename, it depends on whether the asset was added with a date, which `a.metadata_updated` shows:
 
 | `a.metadata_updated` | Usually an asset that was | `asset.metadata_updated` returns | When the file is replaced |
 | --- | --- | --- | --- |
-| Has a date | Added from the cloud drive, by an inbox rule or through the heavendata API, or uploaded on a custom entity record | The date the asset itself was last changed before it was added, which can be earlier than `asset.updated` | The date stays |
-| Empty | Uploaded on a product, downloaded from a URL by an import, or added before 4 November 2026 | The same date as `asset.updated`, including that function's fallback date | The date moves with `asset.updated` |
+| Has a date | Added since 4 November 2026 from the cloud drive, by an assignment ruleset or through the heavendata API, or uploaded on a custom entity record | The date the asset itself was last changed before it was added, which can be earlier than `asset.updated` | The date stays |
+| Empty | Uploaded on a product, downloaded from a URL by an import, or added in any way before 4 November 2026 | The same date as `asset.updated`, including that function's fallback date | The date moves with `asset.updated` |
 
-**The date alone does not prove a rename.** Writing the asset again through the heavendata API or an import can change it too. To catch every rename, store the date you last read for each asset, by its `id`, and read the name again whenever the date is different, not only when it is later. Output the time as well, as above: with the day alone, a rename on the same day goes unnoticed. The name you read again may be unchanged.
-
-The members `a.updated` and `a.metadata_updated` have no fallback, and `date.to_string` doesn't take them — it stops the run. To output a date only when one is recorded, test the member and format the function's result:
-
-```plaintext frame="none"
-{{ for a in record.my_images }}
-  {{ if a.metadata_updated }}{{ a | asset.metadata_updated | date.to_string '%FT%TZ' }}{{ end }}
-{{ end }}
-```
+**The date alone does not prove a rename.** As with `asset.updated`, writing the asset again can change it. To catch every rename, store the date you last read for each asset, by its `id`, and read the name again whenever the date is different, not only when it is later. Output the time as well, as above: with the day alone, a rename on the same day goes unnoticed.
 
 A JSON channel writes the same two dates on each asset as `updated` and `metadataUpdated`, `null` when none is recorded.
 
