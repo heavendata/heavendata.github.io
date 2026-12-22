@@ -39,11 +39,11 @@ Starting a run does not cancel one that is already going. If a run is already qu
 | --- | --- |
 | **Queued** | Created, but not started yet — it is waiting for a free worker, or, for an import, for another import into the account to finish |
 | **Running** | In progress now |
-| **Finished** | Ended without an error |
+| **Completed** | Ended without an error |
 | **Failed** | Stopped because of an error. The details will say what went wrong |
-| **Skipped** | Superseded by a newer run of the same thing, so this one did not need to run |
+| **Skipped** | Not needed, so the run did nothing. A newer run of the same thing replaced it, every file it would import was [unchanged](/en/import/data-sources.html#unchanged-files), it had no file to import, or its channel was deleted. Unless a newer run replaced it, its steps say which |
 
-**Finished does not mean every record was updated.** A run can finish having skipped records it could not match, or having written warnings. To see what actually happened, open the run and read its steps.
+**Completed does not mean every record was updated.** A run can complete having skipped records it could not match, or having written warnings. To see what actually happened, open the run and read its steps.
 
 ### A run that failed without getting started, or without finishing
 

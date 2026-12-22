@@ -115,6 +115,9 @@ matches — follow the same split:
 | A dataset's own | the dataset's **Products not in the file** tab | the settings that dataset imports with |
 | The data source's, on products that **no** file of its datasets matches | the data source's **Products not in any file** section | always the data source's, because those products belong to no dataset |
 
+A run that leaves out a product file holds the data source's actions back —
+[products not in any file](#products-not-in-any-file).
+
 Each product dataset's log file names the settings it ran with —
 [which publish settings a dataset used](#which-publish-settings-a-dataset-used).
 
@@ -292,11 +295,72 @@ also start one yourself from the row menu (⋮) in **Integrations → Data sourc
 | **Run selected datasets** | Only the datasets you tick, each fetched from the server |
 | **Upload and import** | Only the datasets you give a file to, using the file you upload |
 
+A run you start imports every file it is given. A run the source starts on its own leaves
+out [unchanged files](#unchanged-files).
+
 A disabled data source doesn't run on its schedule or when a file arrives by FTP push, but
 you can still run it by hand — with the actions its connection offers, once it has the
 details they need, or with **Run stored files** on a past run. You can use that to try a
 new data source before you enable it — but it is not a trial run: it imports for real,
 with the source's publish settings.
+
+### Unchanged files
+
+A run the data source starts on its own — on its schedule, or for files uploaded by FTP
+push — does not import an **unchanged file**: a file identical, byte for byte, to the one its
+dataset last imported. The run imports the other files. When every file is unchanged, the
+run imports nothing and ends **Skipped**.
+
+Only the content is compared, not the time the file was written. A file that is written
+again every hour with the same content is unchanged; a file with a new date inside it has
+changed.
+
+An unchanged file is still imported when one of these is true:
+
+| Reason | What happens |
+| --- | --- |
+| You start the run yourself, with **Run now**, **Run selected datasets**, **Upload and import** or **Run stored files** | The run imports every file it is given |
+| The data source's settings have changed since that import — any setting, including a dataset's mapping, actions or publish settings | The next run imports every file once. Saving without a change does not count, and neither does changing only a password |
+| The result can depend on the day of the import — for example, the mapping has a **Text template** or **JavaScript** node that works with dates, or the custom **Date format** has no year | Every run imports the file |
+| The file was last imported more than 30 days ago | The next run imports it |
+| The last run that imported the file failed, or its dataset has never imported a file | The next run imports it |
+| **Import unchanged files** is on | [Every run imports every file](#importing-unchanged-files-on-every-run) |
+
+An import that completed counts as the file's last import even when some of its records
+were refused. To try those records again with the same file, use
+[**Run stored files**](#running-a-past-import-again).
+
+#### What stays as it is
+
+Until the file is imported again:
+
+- a value you changed by hand keeps your change, even if the file has another value;
+- a product you deleted by hand stays deleted, even if the file lists it;
+- an image the supplier replaced behind the same URL is not picked up;
+- the dataset's own actions for **Products not in the file** do not run.
+
+#### Products not in any file
+
+A run that leaves out a product file does not run the data source's actions for **Products
+not in any file**: that file's products would count as in no file, and could be unpublished
+or deleted by mistake. A step of the run says so. The actions wait for a run that imports
+every product file. Running only some of the product datasets yourself holds them back too;
+leaving out the file of a custom entity dataset does not.
+
+If one file lists all your products, set the actions on that dataset's **Products not in the
+file** tab instead. They then run each time that file is imported, whatever happens to the
+other files.
+
+#### Importing unchanged files on every run
+
+Turn on **Import unchanged files** under **Automatic runs** in the data source's editor, and
+save. From then on, the runs the source starts on its own import every file, too.
+
+The setting is off by default and not recommended: every run takes longer, and your other
+imports wait for it, because only one import into an account runs at a time. Use it only
+where the file has to overwrite changes made by hand on every run, or where a supplier
+replaces images behind the same URLs. To import an unchanged file just once, use
+[**Run stored files**](#running-a-past-import-again).
 
 ### Running only some datasets
 
@@ -339,6 +403,10 @@ the files the old one read, together with the source's configuration **as it is 
 so you fix the mapping, run it again, and the same input goes through the corrected
 setup, even if the supplier has replaced the file since.
 
+It is also how to import an [unchanged file](#unchanged-files) anyway. A run keeps the
+files it left out, too: open the run that says the file was not imported, and choose **Run
+stored files**. The new run imports every file of that run, changed or not.
+
 The new run stores its own copy of those files, so it can itself be run again.
 
 A run with no stored files shows this message where **Run stored files** would be:
@@ -371,7 +439,15 @@ the run never reached says only that.
 | *imported*, with the counts, then how many records couldn't be imported — `products.csv: imported — 57 records created; 3 couldn't be imported — see the log file` | Part of the file went in, as counted; the records that couldn't be imported were not written. The step's log file lists them |
 | *couldn't be imported — its 20 records couldn't be imported — see the log file* | Every record in the file was refused, so nothing from it went in. The step's log file lists them |
 | Couldn't be imported — a value for an attribute is already in use by another product | The run stopped at this dataset: the attribute, named by its code, holds unique values, and another product already has the one quoted. Records already imported are kept. Change the value in the file or in the other product, and import again |
+| *not imported — the file hasn't changed since it was imported on* a date and time — `products.csv: not imported — the file hasn't changed since it was imported on 1 November 2026 at 06:00 UTC` | The file is [unchanged](#unchanged-files), so the run left it out. The date and time are those of the run that last imported it |
 | Not imported, naming an earlier file | The run stopped at that earlier dataset, so this one never ran |
+
+Two steps belong to the run rather than to a dataset:
+
+| The step says | What it means |
+| --- | --- |
+| *Actions for products not in any file: not run*, naming one or more files that haven't changed | The run left out those product files, so it [held the data source's actions back](#products-not-in-any-file) |
+| *Nothing was imported because this run had no file for any dataset.* | The run ended **Skipped**. Check the connection under **Connection and format**, and each dataset's file name |
 
 A run from before these counts existed reads differently: `products.csv: 1,180 records
 imported` counts every row the file had, skipped ones too, and

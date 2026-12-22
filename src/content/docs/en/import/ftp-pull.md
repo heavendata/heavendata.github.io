@@ -137,7 +137,9 @@ root in an FTP client to see it.
 | `<data source>/archive/<reference>` | The files each run read, one folder per run |
 
 **An import starts when every file the data source expects has arrived** — one for
-each of its datasets. A partial set waits in `import` for the rest.
+each of its datasets. A partial set waits in `import` for the rest. The import leaves out
+a file that has not changed since it was last imported —
+[unchanged files](/en/import/data-sources.html#unchanged-files).
 
 When an import starts, the files it takes are moved out of `import` into a new folder
 under `archive`. A file that has left `import` has been read.
