@@ -355,9 +355,9 @@ product file. A run holds them back when it
 - was started for only some of the product datasets;
 - imported a product file with rows that couldn't be read.
 
-The products it has no record of would otherwise count as in no file, and could be
-unpublished or deleted by mistake. The actions wait for a run that reads every product file in
-full. The file of a custom entity dataset does not hold them back.
+The products in those files and rows would otherwise count as in no file, and could be
+unpublished or deleted by mistake. The actions wait for a run that imports every product file
+with all its rows read. The file of a custom entity dataset does not hold them back.
 
 If one file lists all your products, set the actions on that dataset's **Products not in the
 file** tab instead. They then depend on that file alone, whatever happens to the other files.
