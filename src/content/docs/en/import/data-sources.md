@@ -360,7 +360,8 @@ unpublished or deleted by mistake. The actions wait for a run that imports every
 with all its rows read. The file of a custom entity dataset does not hold them back.
 
 If one file lists all your products, set the actions on that dataset's **Products not in the
-file** tab instead. They then depend on that file alone, whatever happens to the other files.
+file** tab instead. They then run when that file is imported with all its rows
+read, even if the run left out another file because it was unchanged.
 
 ### Running only some datasets
 

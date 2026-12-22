@@ -105,6 +105,8 @@ What an import's entries mean for your data:
 
 **A row that cannot be read for another reason stops the dataset** — one with a stray quotation mark, for example. Its log file has an error on that row, the dataset's step names the row, and the datasets after it in the run are not imported. In both cases, correct the row in the file and import again.
 
+Both apply while **Strict input data checks** is on for the CSV file, as it is by default. With it off, a row with too many or too few columns is imported, its values matched to the columns in order, and a stray quotation mark does not stop the dataset.
+
 **Which file is which.** An import's step has one log file per dataset, named after the dataset's file with `.log.json` added — `products.csv.log.json`. The import's own steps, which belong to no dataset, share `run.log.json`. An export has one per feed, named after the file that feed writes, also ending in `.log.json`. A delivery by **File transfer** writes `ftp-publisher.log.json`, listed with the run's own files.
 
 **A file ending in `.log` instead is plain text.** It opens as its lines, with no columns; the severity filters and **Search** still work on it, and **Download** saves it as it is.
