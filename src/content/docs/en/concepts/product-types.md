@@ -85,7 +85,7 @@ Name and Description are created **Translatable** when your account has a defaul
 
 ## Change a product type
 
-Open **Settings → Product types** and select the product type. It opens on the same page a new product type is created on, with **Save**, **Cancel** and **Delete product type** at the bottom. Everything below works the same on a product type not yet created, where **Create** takes the place of **Save**.
+Open **Settings → Product types** and select the product type. It opens on the same page a new product type is created on, with **Save**, **Cancel** and **Delete product type** at the bottom. On a product type not yet created everything works the same, except that **Create** takes the place of **Save** and there is nothing to delete yet.
 
 ### General
 
@@ -98,7 +98,7 @@ Open **Settings → Product types** and select the product type. It opens on the
 
 **Attribute sections** lists every section of your account with all its attributes, whether this product type includes them or not. Here you choose which attributes the product type includes, and create, change, move and delete the attributes and sections themselves.
 
-**Attributes and sections belong to your account, not to one product type.** A change to one reaches every product type that includes it, and deleting an attribute deletes its values on every product. Only two things are this product type's own: the requirement levels and the order of the sections. To take an attribute out of this product type only, set it to **Not included**.
+**Attributes and sections belong to your account, not to one product type.** A change to one reaches every product type that includes it, and deleting an attribute deletes its values on every product. Of what you set here, only the requirement levels and the order of the sections belong to this product type alone. To take an attribute out of this product type only, set it to **Not included**.
 
 Each section's title says how many of its attributes the product type includes, such as *4 of 5 included* or *None of 5 included*. To see less, turn on **Show only sections with included attributes** above the sections. Each attribute is a row, as [A section's attributes](./attributes.html#a-sections-attributes) describes it, with its requirement level.
 
@@ -149,7 +149,7 @@ A product type's variant configurations are listed under **Variant configuration
 
 ### What Save saves
 
-Nothing you do on the page is saved until you choose **Save**, which saves everything on it or, if something is refused, nothing. **Cancel** drops every change. Until then, each attribute and section shows what **Save** will do to it:
+Apart from **Delete product type**, nothing you do on the page is saved until you choose **Save**, which saves everything on it or, if something is refused, nothing. **Cancel** drops every change. Until then, each attribute and section shows what **Save** will do to it:
 
 | Mark | What **Save** does |
 | --- | --- |
@@ -166,7 +166,9 @@ If **Save** is refused, your changes stay on the page, and a message at the top 
 
 ### Delete a product type
 
-Choose **Delete product type** at the bottom of its page. Its attributes and sections stay in your account. A product type that products still use can't be deleted: change those products' product type first.
+Choose **Delete product type** at the bottom of its page and confirm with **Delete record**. The product type is deleted at once, without **Save**, and this can't be undone. Its attributes and sections stay in your account.
+
+A product type that products still use can't be deleted. Change those products to another product type first. Archived products count too: unarchive them to change their product type.
 
 ## Related articles
 

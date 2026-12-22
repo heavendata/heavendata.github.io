@@ -29,6 +29,7 @@ The attribute that holds `system.identifier` or `system.basecode` must not be **
 | --- | --- |
 | A section's own page under **Settings → Attributes & sections**, when you choose **Save**, or **Create** for a new section | `Couldn't save the section`, or `Couldn't create the section` |
 | A product type's page, when you choose **Save**, or **Create** for a new product type | `Couldn't save the product type.`, or `Couldn't create the product type.` |
+| **Settings → Common attributes**, when you choose **Save** | `Couldn't save the changes.` |
 | The **Assign attribute roles** dialog | `Couldn't assign the role` |
 
 The **Assign attribute roles** button shows while a role the app needs is not assigned: in the product imports while no attribute holds `system.identifier`, in the product editor while no attribute holds `system.identifier` or `product.name`, and in the product list's search while no attribute holds any of `product.sku`, `system.basecode`, `product.gtin` and `product.name`.
