@@ -4,7 +4,7 @@ reviewed: false
 sidebar:
   order: 3
 ---
-Different types of products need different attributes to describe them. That's why the heavendata platform is fully customizable. In this article, you'll learn about the basic building blocks to configure your product catalog to match your customers' product requirements perfectly.
+Your catalog structure is made of product types, their attributes, and common attributes that every product type includes. This guide sets up one of each.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/rzyqCF62f7o" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 

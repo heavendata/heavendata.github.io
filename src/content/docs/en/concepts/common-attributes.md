@@ -24,7 +24,7 @@ To stop an attribute being common, set it to **Not included** and choose **Save*
 
 ## What Save saves
 
-The page works like a [product type's page](./product-types.html#attribute-sections): you can also change, move and delete attributes and sections here. Nothing is saved until you choose **Save**, which saves everything on the page or nothing, and asks first when it deletes something.
+The page works like a [product type's page](./product-types.html#attribute-sections): you can also change, move and delete attributes and sections here, and nothing is saved until you choose **Save** ([What Save saves](./product-types.html#what-save-saves)).
 
 ## Related articles
 

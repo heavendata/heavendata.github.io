@@ -7,7 +7,7 @@ sidebar:
 
 A role tells heavendata what an attribute holds. Your catalog structure is yours to define, so the app has to learn which of your attributes holds the product name, which one holds the SKU it should match imports on, and which one holds the images. You tell it by giving the attribute a role: the attribute that holds the name gets the role `product.name`.
 
-Roles are set in the attribute's window, in the field **Roles** on the **General** tab. Open it from [any place that lists the attribute](./attributes.html#edit-attributes), such as a product type's page. A [ready-made product type](#a-ready-made-product-type-assigns-the-required-roles) assigns the required roles for you.
+Roles are set in the attribute's window, in the field **Roles** on the **General** tab. Open it from [any place that lists the attribute](./attributes.html#create-and-change-attributes), such as a product type's page. A [ready-made product type](#a-ready-made-product-type-assigns-the-required-roles) assigns the required roles for you.
 
 ## Required roles
 
@@ -16,7 +16,7 @@ The app relies on these five roles. Assign each to one attribute.
 | Role | What it marks |
 | --- | --- |
 | `system.identifier` | The attribute that identifies a product variant, in most cases the SKU. An import uses it to decide whether a row updates an existing product or creates a new one. |
-| `system.basecode` | The code a product's variants share. Imported rows with the same base code are merged into one product with variants. |
+| `system.basecode` | The code a product's variants share. Imported rows with the same base code are merged into one product with product variants. |
 | `product.name` | The product's name. The app shows it wherever it names a product. |
 | `product.sku` | The stock keeping unit, the code that is unique for each product variant. |
 | `product.image` | The asset attribute that holds the product's images. |

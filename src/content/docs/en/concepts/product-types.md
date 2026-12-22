@@ -39,8 +39,6 @@ The page that opens is the page every product type has ([Change a product type](
 
 **To keep a New attribute out of your account, delete it from the page** with the trash icon on its row. Setting it to **Not included** leaves it out of this product type only: **Create** still creates it.
 
-An attribute a variant configuration splits by, such as *Color* in *Color, then size*, is always included; the line under its row says so.
-
 Reuse works by the attribute's [role](./attribute-roles.html#a-ready-made-product-type-assigns-the-required-roles), not its name: an attribute an earlier ready-made product type created is reused even after you renamed it, while an attribute you built by hand is reused only if it holds the role. One that has the same name but not the role is not recognized, and the ready-made product type creates its own beside it.
 
 <!-- Screenshot: the page of Wine, not yet created, in an account that already has General products: the Food & beverages section and its attributes marked New, the lines above the sections, and Bottle size with its line. -->
@@ -64,7 +62,7 @@ What **Create** creates:
 
 ### Create the same one twice
 
-Creating a ready-made product type your account already has creates a second product type, with the same name unless you change it. Every attribute the first one created is reused, so only an attribute you deleted from the page the first time is marked **New**, and it is created now unless you delete it again. When nothing is new, the page says so and **Create** adds the product type alone. The key is made unique when the page opens: the second gets `tops-and-shirts-2`, the next `-3`. Change the **Name** before you choose **Create** so you can tell the two apart.
+Creating a ready-made product type your account already has creates a second product type, with the same name unless you change it. Every attribute the first one created is reused, so only an attribute you deleted from the page the first time is marked **New**, and it is created now unless you delete it again. The key is made unique when the page opens: the second gets `tops-and-shirts-2`, the next `-3`. Change the **Name** before you choose **Create** so you can tell the two apart.
 
 ### Which language a ready-made product type is created in
 
@@ -97,11 +95,9 @@ Open **Settings → Product types** and select the product type. It opens on the
 
 **Attribute sections** lists every section of your account with all its attributes, whether this product type includes them or not. Here you choose which attributes the product type includes, and create, change, move and delete the attributes and sections themselves.
 
-:::caution[Attributes and sections are shared]
-An attribute or section belongs to your account, not to one product type. A change to it reaches every product type that includes it, and deleting an attribute deletes its values on every product. To take an attribute out of this product type only, set it to **Not included**.
-:::
+**Attributes and sections belong to your account, not to one product type.** A change to one reaches every product type that includes it, and deleting an attribute deletes its values on every product. Only two things are this product type's own: the requirement levels and the order of the sections. To take an attribute out of this product type only, set it to **Not included**.
 
-Each section's title says how many of its attributes the product type includes, such as *4 of 5 included* or *None of 5 included*. To see less, turn on **Show only sections with included attributes** above the sections. Each attribute is a row, as [A section's attributes](./attributes.html#a-sections-attributes) describes it, with its requirement level first.
+Each section's title says how many of its attributes the product type includes, such as *4 of 5 included* or *None of 5 included*. To see less, turn on **Show only sections with included attributes** above the sections. Each attribute is a row, as [A section's attributes](./attributes.html#a-sections-attributes) describes it, with its requirement level.
 
 #### Requirement levels
 
@@ -137,20 +133,24 @@ Some rows offer fewer levels, and the line under the row or under the section's 
 | --- | --- |
 | Change an attribute | Select its name or ✎ **Edit attribute**, make the change and choose **Done**. |
 | Rename a section | Choose ✎ **Rename section** on the section. |
-| Move an attribute | Drag its row by the handle, within the section or into another one. Or choose ⋯ **More actions**, then **Move up**, **Move down** or **Move to section**, which asks for the **Section** and the **Position** in it. The attribute keeps its values, and moves in every product type that includes it. |
-| Move a section | Drag it by its handle. Or choose ⋯ **More actions**, then **Move up**, **Move down** or **Move after**. The order is this product type's own, and is saved for the sections with an included attribute. |
+| Move an attribute | Drag its row by the handle, within the section or into another one. Or choose ⋯ **More actions**, then **Move up**, **Move down** or **Move to section**, which asks for the **Section** and the **Position** in it. The attribute keeps its values, and is in the new section in every product type that includes it. |
+| Move a section | Drag it by its handle. Or choose ⋯ **More actions**, then **Move up**, **Move down** or **Move after**. The order is saved for the sections with an included attribute. |
 | Delete an attribute | Choose ⋯ **More actions → Delete** on its row. |
 | Delete a section and all its attributes | Choose ⋯ **More actions → Delete section** on the section. |
 
 A section that holds a common attribute can't be changed here, and neither can its attributes: it has no **New attribute** and its rows have no ✎ or ⋯. You can still set the level of its other attributes and move the section. Attributes from other sections can't be moved into it either. Make those changes on [Common attributes](./common-attributes.html).
 
-#### What Save saves
+### Variant configurations
+
+A product type's variant configurations are listed under **Variant configurations**, each with the attributes that split it, level by level. **New variant configuration** adds one, and **Allow products without product variants** lets products of this type also be created without them. See [Product variants](./product-variants.html).
+
+### What Save saves
 
 Nothing you do on the page is saved until you choose **Save**, which saves everything on it or, if something is refused, nothing. **Cancel** drops every change. Until then, each attribute and section shows what **Save** will do to it:
 
 | Mark | What **Save** does |
 | --- | --- |
-| **New** | Creates it, also when it is **Not included**. To drop it instead, delete it from the page. |
+| **New** | Creates it, also when it is **Not included**. |
 | **Changed** | Changes it, in every product type that includes it. |
 | **Will be deleted** | Deletes it. It stays on the page, struck through, and **Undo delete** brings it back. |
 
@@ -161,9 +161,9 @@ If **Save** is refused, your changes stay on the page, and a message at the top 
 - **Reload page** shows the other person's changes and drops yours.
 - **Save anyway** saves your page over theirs. An attribute they added to a section you overwrite is deleted from it and from every product type. The app asks before it does this. The button goes away once you change the page again; choose **Save** then. On a product type not yet created it is called **Create anyway**.
 
-### Variant configurations
+### Delete a product type
 
-A product type's variant configurations are listed under **Variant configurations**, each with the attributes that split it, level by level. **New variant configuration** adds one, and **Allow products without product variants** lets products of this type also be created without them. A ready-made product type comes with its variant configurations, for example *Color, then size*, and with **Allow products without product variants** ticked; the [list](/en/start/ready-made-product-types.html) counts that as the variant configuration *No product variants*. See [Product variants](./product-variants.html).
+Choose **Delete product type** at the bottom of its page. Its attributes and sections stay in your account. A product type that products still use can't be deleted: change those products' product type first.
 
 ## Related articles
 
