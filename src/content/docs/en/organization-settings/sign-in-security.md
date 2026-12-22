@@ -26,9 +26,9 @@ address.
 ## Two-factor authentication
 
 Two-factor authentication asks for a six-digit code from an authenticator app when you sign
-in with your password, Google or Microsoft. A [passkey](#passkeys) needs no code. An authenticator app, such
-as Google Authenticator or Microsoft Authenticator, shows a new code every 30 seconds on
-your phone.
+in with your password, Google or Microsoft. A [passkey](#passkeys) needs no code. An
+authenticator app, such as Google Authenticator or Microsoft Authenticator, shows a new
+code every 30 seconds on your phone.
 
 ### Turn it on
 
@@ -82,8 +82,8 @@ authentication, **Turn off** can't be selected, and the page names that organiza
 ## Passkeys
 
 A passkey signs you in with the fingerprint, face or PIN that unlocks your device, instead
-of a password. Your browser creates it and saves it on your device or in your password
-manager. You can have several, for example one on your laptop and one on your phone.
+of a password. It's saved on your device or in your password manager. You can have several,
+for example one on your laptop and one on your phone.
 
 ### Add a passkey
 
@@ -217,7 +217,8 @@ after a password reset.
 | --- | --- | --- |
 | Turn two-factor authentication on or off, remove Google, Microsoft or a passkey, change your password | Signed out within the hour | Not signed out |
 | Reset your password with **Forgot your password?** | Signed out within the hour | Signed out too |
-| Add Google, Microsoft or a passkey, rename a passkey, set a first password, create new recovery codes | Not signed out | Not signed out |
+| Add Google, Microsoft or a passkey, rename a passkey, create new recovery codes | Not signed out | Not signed out |
+| Set a first password | You may be asked to sign in again | Not signed out |
 
 ## Emails about your sign-in
 
@@ -236,5 +237,5 @@ heavendata emails you after each of these changes, so that you notice one you di
 
 **If you didn't make the change,** reset your password with **Forgot your password?** on the
 sign-in page and contact support. Resetting the password leaves your passkeys as they are:
-[remove any passkey](#remove-a-passkey) you don't recognize. Each email has a **Reset password** button when you have
-a password.
+[remove any passkey](#remove-a-passkey) you don't recognize. Each email has a **Reset
+password** button when you have a password.
