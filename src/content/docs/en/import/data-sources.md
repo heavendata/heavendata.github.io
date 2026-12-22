@@ -343,9 +343,10 @@ Until the file is imported again:
 
 A run that leaves out a product file does not run the data source's actions for **Products
 not in any file**: that file's products would count as in no file, and could be unpublished
-or deleted by mistake. If the run imported other files, a step of the run says so. The actions wait for a run that imports
-every product file. Running only some of the product datasets yourself holds them back too;
-leaving out the file of a custom entity dataset does not.
+or deleted by mistake. If the run imported other files, a step of the run says so. The
+actions wait for a run that imports every product file. Running only some of the product
+datasets yourself holds them back too; leaving out the file of a custom entity dataset does
+not.
 
 If one file lists all your products, set the actions on that dataset's **Products not in the
 file** tab instead. They then depend on that file alone, whatever happens to the other files.
