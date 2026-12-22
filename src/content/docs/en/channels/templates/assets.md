@@ -27,7 +27,7 @@ Each asset carries:
 | `name` | The asset's name, which is not its file name |
 | `description` | The asset's description |
 | `updated` | When the asset's file last changed. Empty when no date is recorded — [`asset.updated`](#assetupdated) gives a date for every asset |
-| `metadata_updated` | When the asset's name or file name last changed. Empty until such a change is recorded — [`asset.metadata_updated`](#assetmetadata_updated) gives a date for every asset |
+| `metadata_updated` | The date of the asset's name and file name. It does not always mean a rename, and can be empty — [`asset.metadata_updated`](#assetmetadata_updated) says which date it is, and gives one for every asset |
 | `stored` | `true` when the asset's file is stored, otherwise `false` |
 
 ## `asset.url`
@@ -72,17 +72,24 @@ Takes an optional *variant*: with one, you get the later of the asset's own date
 
 ## `asset.metadata_updated`
 
-When the asset's name or file name last changed — so a receiving system can tell it has to read the asset's name again, not only its file. Takes no image variant.
+The date of the asset's name and file name, which moves with every rename — so a receiving system can tell it has to read the asset's name again, not only its file. Takes no image variant.
 
 ```plaintext frame="none"
 {{ for a in record.my_images }}
-  <image name="{{ a.name | export.xmlize }}" file-changed="{{ a | asset.updated | date.to_string '%F' }}" name-changed="{{ a | asset.metadata_updated | date.to_string '%F' }}">{{ a | asset.url 'original' }}</image>
+  <image name="{{ a.name | export.xmlize }}" file-changed="{{ a | asset.updated | date.to_string '%F' }}" name-changed="{{ a | asset.metadata_updated | date.to_string '%FT%TZ' }}">{{ a | asset.url 'original' }}</image>
 {{ end }}
 ```
 
-**Until the asset is renamed, it returns the same date as `asset.updated`**, including that function's fallback date. Until that first rename it also moves with every replaced file: a receiving system that compares it with the date it last read may read an unchanged name again. Compared for any difference from that date, not only a later one, it does not miss a rename.
+After a rename, it returns the date of the last one. Until then, the date depends on how the asset was added to the product or custom entity record:
 
-The members `a.updated` and `a.metadata_updated` have no fallback — see the table [above](#the-asset-attribute). A JSON channel writes the same two dates on each asset as `updated` and `metadataUpdated`, `null` when none is recorded.
+| Not renamed since it was added | Returns | When the file is replaced |
+| --- | --- | --- |
+| Added from the cloud drive, by an inbox rule or through the heavendata API | The date the asset itself was last changed before it was added, which can be earlier than `asset.updated` | The date stays |
+| Uploaded on a product, downloaded from a URL by an import, or added before 4 November 2026 | The same date as `asset.updated`, including that function's fallback date | The date moves with `asset.updated` |
+
+**The date alone does not prove a rename.** To catch every rename, store the date you last read for each asset and read the name again whenever the date is different, not only when it is later. Output the time as well, as above: with the day alone, a rename on the same day goes unnoticed. The name you read again may be unchanged.
+
+The members `a.updated` and `a.metadata_updated` have no fallback: `a.metadata_updated` is empty for the assets in the table's second row. A JSON channel writes the same two dates on each asset as `updated` and `metadataUpdated`, `null` when none is recorded.
 
 ## What to read next
 
