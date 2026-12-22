@@ -25,8 +25,8 @@ address.
 
 ## Two-factor authentication
 
-Two-factor authentication asks for a six-digit code from an authenticator app each time
-you sign in, after your password or after Google or Microsoft. An authenticator app, such
+Two-factor authentication asks for a six-digit code from an authenticator app when you sign
+in with your password, Google or Microsoft. A [passkey](#passkeys) needs no code. An authenticator app, such
 as Google Authenticator or Microsoft Authenticator, shows a new code every 30 seconds on
 your phone.
 
@@ -99,8 +99,10 @@ signed in with it, when it was last used.
 or use another browser.** appears when you close the browser's dialog, or the browser can't
 create one.
 
-heavendata also offers you a passkey after you sign in with your password, when you have
-none yet and your device can create one. **Sign in faster next time** gives you three
+### The offer after you sign in
+
+When you have no passkey yet and your device can create one, heavendata offers you one
+after you sign in with your password. **Sign in faster next time** gives you three
 choices:
 
 | Select | What happens |
@@ -119,7 +121,9 @@ PIN:
   browser shows them there.
 
 A passkey is the only step: you aren't asked for a password or a two-factor code. It's also
-enough when your organization requires two-factor authentication.
+enough when your organization
+[requires two-factor authentication](/en/organization-settings/user-management.html#require-two-factor-authentication).
+For the other ways to sign in, see [Sign in](/en/start/sign-up.html#sign-in).
 
 If you signed in with a passkey the last time in this browser, the sign-in page can ask for
 it as soon as it opens. To sign in another way, close the browser's dialog.
@@ -146,12 +150,12 @@ Remove a passkey when you no longer use the device it's on, or have lost it.
 2. Select **Remove passkey**.
 
 You can no longer sign in with it, and you're
-[signed out on your other devices](#what-signs-you-out-on-your-other-devices). heavendata
+[signed out in your other browsers](#what-signs-you-out-in-your-other-browsers). heavendata
 doesn't delete the passkey from your device or password manager; delete it there yourself.
 
-You can't remove your only way to sign in: the page says **Couldn't remove this passkey.
-It's your only way to sign in. Set a password first.** [Set a password](#set-a-password)
-first.
+If it's your only way to sign in, [set a password](#set-a-password) first. Until then the
+page says **Couldn't remove this passkey. It's your only way to sign in. Set a password
+first.**
 
 ## Google and Microsoft
 
@@ -169,9 +173,9 @@ email address is the one your heavendata user has and Google or Microsoft confir
 **To remove one,** select **Remove** beside it, then **Remove Google sign-in** (or
 Microsoft). You can add it again at any time.
 
-You can't remove your only way to sign in: the page says **Couldn't remove Google. It's
-your only way to sign in. Set a password or add a passkey first.**
-[Set a password](#set-a-password) or [add a passkey](#add-a-passkey) first.
+If it's your only way to sign in, [set a password](#set-a-password) or
+[add a passkey](#add-a-passkey) first. Until then the page says **Couldn't remove Google.
+It's your only way to sign in. Set a password or add a passkey first.**
 
 ## Passwords
 
@@ -189,7 +193,7 @@ remove it.
 ### Change your password
 
 On your Security page, select **Change password**. Enter your **Current password**, then a
-**New password** of at least 6 characters with at least one upper-case letter, and the same
+**New password** of at least 6 characters with at least one uppercase letter, and the same
 again under **Repeat new password**. Select **Change password**.
 
 ### Forgot your password?
@@ -203,21 +207,17 @@ again under **Repeat new password**. Select **Change password**.
 
 If no email arrives within a few minutes, check the address and your spam folder.
 
-## What signs you out on your other devices
+## What signs you out in your other browsers
 
 Some changes sign you out everywhere else, so that someone who signed in with your old
 details can't stay signed in. The browser you made the change in stays signed in, except
 after a password reset.
 
-| Change | Other browsers and devices | This browser |
+| Change | Your other browsers | This browser |
 | --- | --- | --- |
-| Turn on two-factor authentication | Signed out within the hour | Stays signed in |
-| Turn off two-factor authentication | Signed out within the hour | Stays signed in |
-| Remove Google or Microsoft | Signed out within the hour | Stays signed in |
-| Remove a passkey | Signed out within the hour | Stays signed in |
-| Change your password | Signed out within the hour | Stays signed in |
+| Turn two-factor authentication on or off, remove Google, Microsoft or a passkey, change your password | Signed out within the hour | Not signed out |
 | Reset your password with **Forgot your password?** | Signed out within the hour | Signed out too |
-| Add Google, Microsoft or a passkey, rename a passkey, set a first password, create new recovery codes | Stay signed in | Stays signed in |
+| Add Google, Microsoft or a passkey, rename a passkey, set a first password, create new recovery codes | Not signed out | Not signed out |
 
 ## Emails about your sign-in
 
@@ -235,5 +235,6 @@ heavendata emails you after each of these changes, so that you notice one you di
 | **Recovery code used** | A recovery code was used to sign in. It says how many codes you have left. |
 
 **If you didn't make the change,** reset your password with **Forgot your password?** on the
-sign-in page and contact support. Each email has a **Reset password** button when you have
+sign-in page and contact support. Resetting the password leaves your passkeys as they are:
+[remove any passkey](#remove-a-passkey) you don't recognize. Each email has a **Reset password** button when you have
 a password.
