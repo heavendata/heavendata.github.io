@@ -32,7 +32,22 @@ The preview renders **at most five products**, not the whole catalog — each wi
 
 **When nothing matches**, the panel shows *No products match the search* (or *… the filter*, with no search) and **Clear search** or **Reset filter**, instead of a file of header and footer alone. While the channel's own Filter applies and has a condition, it adds *The preview includes only products the channel's filter lets through* — that filter may be why.
 
-**A text condition on a translatable field matches in any of the account's languages** — *equals*, *contains*, *starts with* and *ends with*, each with a value, and their negations — in the preview's search and filter, in the channel's own Filter, and so in what a run exports. Any other condition on a translatable field, such as **is empty**, and any condition on a translatable number, is refused on a product feed — the preview and a run fail — and matches the account's default language only on a custom entity feed. The list of a custom entity's records in the app matches the default language only, for every condition.
+### Conditions on a translatable field
+
+**A condition on a translatable text field is matched in every language of the account.** That holds for the preview's search and filter and for the channel's own Filter, so also for what a run exports:
+
+| Condition | Matches when |
+| --- | --- |
+| *equals*, *contains*, *starts with*, *ends with* | the value in at least one language matches |
+| *not equal*, *does not contain*, *does not start with*, *does not end with* | the value matches in none of the languages; a field with no value in any language is included |
+| **is empty** | the field has no value in any language |
+| **is not empty** | the field has a value in at least one language |
+
+So **is empty** does not find a product that is missing only one of its translations.
+
+**A translatable field that does not hold text, such as a number, has no such rule.** On a product feed a condition on it is refused: the preview and a run fail. On a custom entity feed it is matched in the account's default language only.
+
+The list of a custom entity's records in the app reads every condition on a translatable field in the default language only, so it can show other records than a feed with the same filter.
 
 ## See everything that is available
 
@@ -81,7 +96,7 @@ Check **Options → Template language**. If it says **Liquid**, the examples in 
 ## Before you enable a channel
 
 - The preview shows what you expect, for more than one product.
-- A product with **empty** optional attributes still renders — this is what breaks in production. To find one, [choose it in the preview](#choosing-what-the-preview-renders) with a filter on that attribute and the condition **is empty** — on a product feed, only for an attribute that is not translatable, since a translatable one [refuses that condition](#choosing-what-the-preview-renders).
+- A product with **empty** optional attributes still renders — this is what breaks in production. To find one, [choose it in the preview](#choosing-what-the-preview-renders) with a filter on that attribute and the condition **is empty**. For a translatable text attribute, that finds the products with [no value in any language](#conditions-on-a-translatable-field).
 - A product **without variants** renders; looping over `variants` handles both. Search the preview for the SKU of one.
 - Every value going into XML is escaped with `export.xmlize`.
 - `debug.dump` has been removed.
