@@ -48,11 +48,12 @@ A help text tells whoever fills in an attribute what belongs in it, such as *Wei
 
 - in the product editor, on the product and on each product variant;
 - on a custom entity record's page;
-- in the dialog that creates a product variant.
+- in the dialog that creates a product variant;
+- in a data source, where the action **Update attribute values** sets an attribute.
 
 An attribute without a help text has no **?** button. The **Bulk edit** window shows no help texts.
 
-The app shows the help text in the person's [working language](./languages.html#working-language). A language with no help text of its own shows the **Help text** from the **General** tab; like labels, help texts do not use fallback languages. The text is shown as you wrote it, with its line breaks and without formatting.
+The app shows the help text in the person's [working language](./languages.html#working-language). A language with no help text of its own shows the one from the **General** tab, so write that one first; like labels, help texts do not use fallback languages. The text is shown as you wrote it, with its line breaks and without formatting.
 
 ### Finding an attribute
 
