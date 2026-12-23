@@ -95,8 +95,18 @@ next page.
 An API client gets no refresh token. When the access token expires, calls are refused
 with `401`: request a new token the same way.
 
-If the token URL answers `invalid_client`, check the client ID and the client secret,
-and that the API client still exists.
+When the token URL refuses the request, the answer's `error_description` says why and
+what to do:
+
+| `error` | `error_description` |
+| --- | --- |
+| `invalid_client` | *The client ID or the client secret is wrong, or the API client was deleted. Check both values, or ask an administrator of your organization for a new client secret or API client.* |
+| `invalid_scope` | *This API client doesn't have the scope 'catalog:setup:read'. Ask an administrator of your organization to add it to the API client.* |
+
+You get `invalid_scope` only when the request names scopes itself, in a `scope`
+parameter. Without one, as in the example, the access token gets all of the API client's
+scopes. To add a scope, see
+[Edit the name or the scopes](/en/api/api-clients.html#edit-the-name-or-the-scopes).
 
 ## Sign in as yourself
 
