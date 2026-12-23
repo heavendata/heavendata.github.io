@@ -53,7 +53,9 @@ ends. Set a time when the schedule has to follow your own time zone.
 
 **Set a time when the channel has to run after an import.** If a [data source](/en/import/data-sources.html#setting-the-schedule)
 updates your prices daily at 08:00, a channel that runs daily at 08:30 in the same time zone exports the new prices,
-as long as the import has finished by then.
+as long as the import has finished by then and has published them. A product feed contains only published data, so in the
+data source's [publish settings](/en/import/data-sources.html#publish-settings), turn on
+**Apply changes to published products**.
 
 The **Schedule** column of the channels list sums the schedule up:
 
