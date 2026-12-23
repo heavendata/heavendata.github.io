@@ -215,7 +215,7 @@ browsers on the same computer are two entries, and so is a private window or a b
 cookies you cleared. A browser you sign out in leaves the list at once. One you only closed
 can stay listed for about a month after you last used it, even when you'd have to sign in
 again there. An AI client you allowed in a browser, such as Claude or ChatGPT, uses that
-browser's sign-in, so it keeps the browser listed for as long as it stays signed in.
+browser's sign-in, so using it can keep a closed browser on the list.
 
 | The list shows | What it means |
 | --- | --- |
@@ -232,9 +232,13 @@ current sign-in stays as it is.
 ### Sign out of one browser
 
 Select **Sign out** beside the browser. There's no confirmation. The next heavendata page
-opened there asks for a sign-in. Pages still open there, and AI clients you allowed there, such
-as Claude or ChatGPT, are signed out within the hour. **This browser** has no **Sign out**
-button here: sign out of it from the user menu in the app.
+opened there asks for a sign-in. Pages still open there are signed out within the hour, and so
+are AI clients you allowed there, such as Claude or ChatGPT. **This browser** has no **Sign
+out** button here: sign out of it from the user menu in the app.
+
+An AI client stays signed in when you sign out in the browser itself instead, and signing in
+there again doesn't change that. To end its sign-in,
+[sign out of all other browsers](#sign-out-of-all-other-browsers).
 
 If you ticked **Trust this browser for 30 days** there, signing in again within those 30 days
 still skips the two-factor code. To end that too,
@@ -245,7 +249,7 @@ still skips the two-factor code. To end that too,
 Do this when you've lost a laptop or phone, or see a browser you don't recognize.
 
 1. Below the list, select **Sign out of all other browsers**. The button is there only while
-   another browser is listed.
+   another browser is listed: if there's none, sign in to heavendata in a second browser first.
 2. On the next page, select **Sign out of ‹number› other browsers**.
 
 This browser stays signed in. Everywhere else you're signed out within the hour. If you

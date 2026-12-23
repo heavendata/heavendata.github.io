@@ -215,8 +215,8 @@ What happens to your users:
 
 - From then on, they aren't asked whether to stay signed in, and each new sign-in ends when
   they close the browser. A browser set to reopen the previous session when it starts, such as
-  with **Continue where you left off** in Chrome, can bring the sign-in back. If your policy
-  must rule that out, turn that browser setting off on your users' computers.
+  with **Continue where you left off** in Chrome, can bring the sign-in back. To prevent
+  that, turn the browser setting off on your users' computers.
 - A browser that already stays signed in keeps that sign-in until it ends, for example after
   30 days without use. Users can end it earlier under
   [Signed-in browsers](/en/organization-settings/sign-in-security.html#signed-in-browsers) on
