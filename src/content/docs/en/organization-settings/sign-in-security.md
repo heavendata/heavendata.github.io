@@ -214,21 +214,27 @@ If no email arrives within a few minutes, check the address and your spam folder
 browsers on the same computer are two entries, and so is a private window or a browser whose
 cookies you cleared. A browser you sign out in leaves the list at once. One you only closed
 can stay listed for about a month after you last used it, even when you'd have to sign in
-again there.
+again there. An AI client you allowed in a browser, such as Claude or ChatGPT, uses that
+browser's sign-in, so it keeps the browser listed for as long as it stays signed in.
 
 | The list shows | What it means |
 | --- | --- |
 | **This browser** | The browser you're using now. It's always first. |
-| **Last used ‹date›** | The last day heavendata was used in that browser. |
+| **Last used ‹date›** | The last day heavendata was used in that browser, or by an AI client you allowed there. |
 | **Stays signed in** | You chose to [stay signed in](/en/start/sign-up.html#stay-signed-in) there, so closing the browser doesn't sign you out. |
 | **Unknown browser** | heavendata couldn't tell which browser or operating system it is. |
+
+If you ticked **Don't ask again in this browser** when heavendata asked whether to
+[stay signed in](/en/start/sign-up.html#stay-signed-in), **This browser** has the button **Ask
+again whether to stay signed in**. Select it to be asked the next time you sign in here. Your
+current sign-in stays as it is.
 
 ### Sign out of one browser
 
 Select **Sign out** beside the browser. There's no confirmation. The next heavendata page
-opened there asks for a sign-in. Pages still open there are signed out
-within the hour. **This browser** has no **Sign out** button here: sign out of it from the
-user menu in the app.
+opened there asks for a sign-in. Pages still open there, and AI clients you allowed there, such
+as Claude or ChatGPT, are signed out within the hour. **This browser** has no **Sign out**
+button here: sign out of it from the user menu in the app.
 
 If you ticked **Trust this browser for 30 days** there, signing in again within those 30 days
 still skips the two-factor code. To end that too,

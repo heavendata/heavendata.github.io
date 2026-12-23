@@ -113,10 +113,16 @@ After you sign in, heavendata asks **Stay signed in?**.
 
 - **Yes, stay signed in** keeps you signed in in this browser after you close it, until you
   haven't used heavendata there for 30 days.
-- **No** ends your sign-in when you close the browser.
+- **No** ends your sign-in when you close the browser. If your browser is set to reopen the
+  previous session when it starts, it can bring the sign-in back: on a shared computer, sign
+  out from the user menu instead.
 
-heavendata doesn't ask when you ticked **Don't ask again in this browser** before, or when an
-organization you belong to
+Tick **Don't ask again in this browser** to keep your answer, yes or no, for every later time
+you sign in in this browser. To be asked again, select **Ask again whether to stay signed in**
+under [Signed-in browsers](/en/organization-settings/sign-in-security.html#signed-in-browsers)
+on your Security page.
+
+heavendata also doesn't ask when an organization you belong to
 [doesn't allow staying signed in](/en/organization-settings/user-management.html#allow-users-to-stay-signed-in).
 To see where you're signed in, open
 [Signed-in browsers](/en/organization-settings/sign-in-security.html#signed-in-browsers).
