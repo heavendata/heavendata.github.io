@@ -202,8 +202,11 @@ A column of image or document URLs can fill an attribute of the type **Assets**.
 
 ```csv
 sku;images
-SHIRT-1;https://img.example.com/shirt-front.jpg|https://img.example.com/shirt-back.jpg
+SHIRT-1;"https://img.example.com/shirt-front.jpg|https://img.example.com/shirt-back.jpg"
+SHIRT-2;"https://img.example.com/polo-front.jpg|https://img.example.com/polo-back.jpg"
 ```
+
+In a CSV file, put a cell with several URLs in quotation marks, as here. Without them, a file with many URLs can be read with `|` as its **Field separator** — the preview on the **Upload** step then shows the URLs in columns of their own.
 
 The files the cell lists replace the files the attribute held, and an empty cell removes them all.
 
@@ -214,7 +217,7 @@ This works the same in an import from a [data source](/en/import/data-sources.ht
 | A URL that starts with `https://`, `http://`, `ftp://` or `sftp://` | Downloads the file. If the server needs a sign-in, see [Files on a server that needs a sign-in](#files-on-a-server-that-needs-a-sign-in). |
 | A URL without its protocol, such as `img.example.com/shirt.jpg` | Downloads the file with the protocol of the remote server set up for that host, or over HTTP if there is none. |
 | The URL heavendata gives a file of the same account, as an export writes it | Uses that file without downloading it. So you can export products, then remove, reorder or add image URLs in the file, and import it again. |
-| A URL with a query, such as `https://img.example.com/image?id=5` | Leaves out the `?` and everything after it, and downloads what is at the rest of the URL. Use URLs that work without a query. |
+| A URL with a protocol and a query, such as `https://img.example.com/image?id=5` | Leaves out the `?` and everything after it: for `image?id=5` and `image?id=6` alike, it downloads `https://img.example.com/image`. Use URLs that work without a query. |
 | A path or file name without a host, such as `/images/shirt.jpg` | Can't download it, even with a remote server set up. Write the host in front of the path. |
 
 **A file that hasn't changed isn't downloaded again.** The import remembers which URL a file came from. When a later import meets the same URL, it asks the server whether the file has changed since, and keeps the file it has if the server says no. An HTTP server that doesn't answer that question sends the file again on every import. A data source that runs on its own doesn't look at the URLs of an [unchanged import file](/en/import/data-sources.html#unchanged-files) at all.
