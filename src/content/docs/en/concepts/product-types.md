@@ -85,15 +85,15 @@ Name and Description are created **Translatable** when your account has a defaul
 
 ## A product type's key
 
-An import uses the **Key** to say which product type it means. How a new product type gets its key depends on how you create it:
+The **Key** identifies a product type outside the app: a data source's import can name the product type of a new product by it ([which fields an import can set](/en/channels/setup-custom-product-feed.html#which-fields-an-import-can-set)), a channel can export it as [Product type key](/en/reference/record-keys.html#product-keys), and the heavendata API finds a product type by it. How a new product type gets its key depends on how you create it:
 
 - **From a blank one,** the key follows the name as you type, until you change the key yourself. It is lowercase and keeps the letters a to z and digits; each run of other characters between them, such as spaces, `&` or `ö`, becomes one `_`: *Fishing rods* gets `fishing_rods`.
 - **From a ready-made one,** the key comes with it, such as `tops-and-shirts`, and stays the same when you change the name.
 - **With Duplicate** in a row's ⋮ menu on the **Product types** list, the key starts empty. Enter one, or change the name: the key then follows the name as for a blank one.
 
-If another product type already has that key, the filled-in key gets a number: `fishing_rods-2`, then `fishing_rods-3`. A key you enter yourself gets none, and the app does not tell you when it is taken. Make sure no other product type has it, in upper or lower case: an import that names a shared key uses only one of the two.
+If another product type already has that key, the filled-in key gets a number: `fishing_rods-2`, then `fishing_rods-3`. A key you enter yourself gets none, and the app does not tell you when it is taken. Make sure no other product type has it, in upper or lower case: an import that names a shared key uses only one of the two, and the API refuses to look it up.
 
-Renaming a saved product type does not change its key. You can change the key itself, but an import that still names the old key then no longer finds the product type, and skips each new product it would have created with it.
+Renaming a saved product type does not change its key. If you change the key itself, change it wherever it is used too: a data source's import that still names the old key skips the new products it would have created with it, an API call with the old key finds nothing, and channels export the new key.
 
 ## Change a product type
 
@@ -104,7 +104,7 @@ Open **Settings → Product types** and select the product type. It opens on the
 | Form field | What it is |
 | --- | --- |
 | Name | The product type's name as the app shows it. |
-| Key | What an import uses to say which product type it means ([how a key is formed](#a-product-types-key)). |
+| Key | What identifies the product type in imports, exports and the API ([A product type's key](#a-product-types-key)). |
 
 ### Attribute sections
 
