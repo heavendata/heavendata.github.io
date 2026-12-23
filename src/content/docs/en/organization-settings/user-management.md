@@ -79,9 +79,11 @@ It doesn't translate your product data: that is shown in each user's
 [working language](/en/concepts/languages.html#working-language). The brand portal has
 [its own language menu](/en/brand-portal/overview.html#language).
 
-The sign-up and sign-in pages, your
-[Security page](/en/organization-settings/sign-in-security.html) and the emails we send
-are in English or German only, whichever language you choose.
+It doesn't change the sign-up and sign-in pages or your
+[Security page](/en/organization-settings/sign-in-security.html) either: they are in
+English or German, following the language menu at the bottom of the page or, if you chose
+nothing there, your browser's language. The emails we send are in English, and only some
+of them also in German.
 
 ### Change your language
 
@@ -134,7 +136,7 @@ On the sign-in page it lists only English and German, and a choice made there co
 when you sign up later in the same browser.
 
 When you sign up with your email address, choose the language before you select
-**Sign Up**. The menu on **Create your account**, after the confirmation email, doesn't
+**Sign up**. The menu on **Create your account**, after the confirmation email, doesn't
 change it.
 
 ## Email domains
