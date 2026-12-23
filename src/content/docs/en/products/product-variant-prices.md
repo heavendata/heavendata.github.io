@@ -12,7 +12,7 @@ heavendata doesn't pick the price a shop charges. A [channel](/en/channels.html)
 ## Find the prices
 
 1. Open the product from the [product list](/en/products/product-list.html).
-2. If the product has product variants, select the **Levels** bar at the top of the product editor and choose the product variant.
+2. If the product has product variants, select the **Levels** bar at the top of the product editor and choose the product variant. For a size below a color, select the arrow beside the color first.
 3. Scroll to **Prices**, the last section of the page.
 
 | The product | Where its prices are |
@@ -43,7 +43,7 @@ In a narrow window, scroll the table sideways to see the dates.
 
 - **Search price lists** shows only the prices whose price list has the text in its name.
 - **Valid on** shows only the prices valid on the day you choose, in the past or the future. While it reads **Any day**, prices show whatever their dates.
-- **A column header** sorts by that column: once for ascending, again for descending, and a third time for the starting order, which is by price list name and then by **Valid from**. Prices you added since you opened the product come last in the starting order.
+- **A column header** sorts by that column: once for ascending, again for descending, and a third time for the starting order, which is by price list name and then by **Valid from**. A price you just added stands last until you open the product variant again.
 
 The count beside the section's title then says how many prices show, such as *3 of 12 prices shown*. The × button at the end of the search row, **Show all prices**, clears the search and the day.
 
