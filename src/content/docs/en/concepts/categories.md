@@ -5,7 +5,7 @@ sidebar:
   order: 6
 ---
 
-Categories are how you file products: category trees you build once, each a top-level category with subcategories under it, in the order you drag them into. A product can be in any number of categories, in any of your category trees. Attributes describe what a product is; categories say where it belongs.
+Categories are how you file products: category trees you build once, with subcategories in the order you drag them into. A product can be in any number of categories, in any of your category trees. Attributes describe what a product is; categories say where it belongs.
 
 ## The parts of a category tree
 
@@ -15,47 +15,55 @@ Categories are how you file products: category trees you build once, each a top-
 | **Category tree** | A top-level category and every category under it. Your account can have as many category trees as you need. |
 | **Subcategory** | A category under another one, its **parent category**. A category has at most one parent category and any number of subcategories. |
 | **Primary** | A setting on a category tree. The Categories section of a product shows the primary category trees unless you choose to see all of them. |
-| **Sort index** | A category's place among all the categories of your account, counted from 1, top to bottom. You never type it; see [Building the tree](#building-the-tree) for how it follows the order you set. |
-| **Category key** | The identifier a category is known by when data is exchanged with other systems, meant to be read by machines. Unique in your account, capital and small letters count as different, and never the category's internal ID. A category can have no key. See [Setting a category key](#setting-a-category-key). |
+| **Sort index** | A category's place among all the categories of your account, counted from 1, top to bottom. You never type it; see [Order and sort index](#order-and-sort-index). |
+| **Category key** | The identifier a category is known by when data is exchanged with other systems, meant to be read by machines. It's never the category's internal ID. See [Setting a category key](#setting-a-category-key). |
 
 ## Building the tree
 
-Your trees are under **Settings → Categories**, which lists your category trees by name. Click a category tree to open its page. **New category tree** opens the page of a new one: enter a name and select **Create**, then add its categories.
+Your trees are under **Settings → Categories**, which lists your category trees by name, not by sort index. Click a category tree to open its page. **New category tree** opens the page of a new one: enter a name and select **Create**, then add its categories. A new category tree is primary unless you turn **Primary** off.
 
 A category tree's page has two parts, and they save differently:
 
 - **The tree's own name, category key and Primary toggle** are at the top. **Save** stores all three together. **Cancel** takes you back to the list without saving them, and asks first if you changed something.
 - **The categories in the tree** are below, in the **Categories** section. Each change there is saved right away, and **Cancel** doesn't undo it.
 
+On a category an import maintains, a rename or a move lasts only until the next run; see [Categories an import maintains](#categories-an-import-maintains).
+
 In the **Categories** section:
 
-- **New category**, beside the section's title, adds a category at the tree's first level. An empty tree, which says *No categories yet*, also has the button under that message.
+- **New category**, beside the section's title, adds a category directly under the tree's top-level category.
 - **New subcategory** on a category's row adds a category under it.
 - **Drag** a category to move it. Drop it onto another category to make it a subcategory there, or between two categories to put it at that place in the list.
 - **Rename** a category with the pencil on its row. It opens the category's settings, where you change the name and select **Save**.
-- **Auto assignment**, in a category's settings, saves the other categories you pick there and shows them on the category's row, but adds the category to no product, in the app or in an export.
-- **Delete** a category with the trash can on its row. A category that still has subcategories can't be deleted: delete its subcategories first. Its products aren't moved to another category; in an export, the deleted category no longer appears in their list.
+- **Delete** a category with the trash can on its row. A category that still has subcategories can't be deleted: delete its subcategories first. Its products aren't moved to another category; in an export, the deleted category no longer appears among their categories.
 
-You can delete a category tree once it holds no categories. **Delete** is then on the tree's page, at the right end of the bar with **Save**; while the tree still holds categories, a line there tells you to delete them first. **Delete** in the tree's row menu on the list also works only for a tree without categories.
+**Auto assignment** in a category's settings assigns nothing to products. The categories you pick there are saved and shown on the category's row, but no product gets a category from them, in the app or in an export.
 
-A new category tree is primary unless you turn **Primary** off.
-
-The sort index follows the order you set: a parent category comes before its subcategories, and sibling categories come in the order you dragged them into. Category trees can't be dragged; they come in the order they were created, except that category trees an import maintains come first, in the source system's order. The list under **Settings → Categories** sorts category trees by name, so it doesn't show this order. The count runs across all your category trees without starting again at each one. Moving a category changes it, and adding a category renumbers every category after it.
+You can delete a category tree only once it holds no categories: with **Delete** on its page, at the right end of the bar with **Save**, or with **Delete** in its row menu on the list.
 
 ### Setting a category key
 
-Open a category with the pencil on its row in the tree, or open a category tree's page, fill in **Category key** and select **Save**. The field is also there when you create a category with **New category** or **New subcategory**, and when you create a category tree with **New category tree**.
+The category key is what an export shows and what an import finds the category by. Fill in **Category key** and select **Save**, either in a category's settings, which the pencil on its row opens, or on a category tree's page. You can also fill it in when you create a category or a category tree.
 
 - **The key is optional.** Empty the field to remove a key.
-- **It's saved without spaces, tabs or line breaks at the start or end.** Spaces inside a key are kept.
-- **Apart from that, it can't contain tabs, line breaks, other invisible characters or a percent sign (%).** The app says so under the field, and nothing is saved.
-- **Every key is unique in your account.** If another category already uses the key, the app names that category under the field, and nothing is saved.
+- **Every key is unique in your account.** Capital and small letters count as different. If another category already uses the key, the app names that category under the field, and nothing is saved.
+- **Spaces, tabs and line breaks at the start or end are removed** when you save.
+- **Inside a key, spaces are allowed.** Tabs, line breaks, other invisible characters and the percent sign (%) are not: the app says so under the field, and nothing is saved.
 
-A key you set is the one an export shows and an import finds the category by. Before you change or remove the key of a category an import maintains, read [Categories an import maintains](#categories-an-import-maintains).
+Changing or removing the key of a category an import maintains disconnects it from the import. Read [Categories an import maintains](#categories-an-import-maintains) first.
+
+### Order and sort index
+
+The sort index counts the categories of all your category trees in one sequence, without starting again at each tree:
+
+- **Within a tree**, a parent category comes before its subcategories, and sibling categories come in the order you dragged them into.
+- **Category trees** come in the order they were created, except that category trees an import maintains come first, in the source system's order. You can't drag a category tree.
+
+Moving a category changes its sort index, and adding a category renumbers every category after it.
 
 ## How a product gets its categories
 
-Open the product and go to its **Categories** section. It shows one panel for each primary category tree. **Show all** shows your other category trees as well. Add a category by searching for its name under **Add category**, or pick it in the tree. Remove it with the **×** on its tile. Each change is saved at once; a published product then shows as modified until you publish it again.
+Open the product and go to its **Categories** section. It shows one panel for each primary category tree. **Show all** shows your other category trees as well. Add a category by searching for its name under **Add category**, or pick it in the tree. Remove it with the **×** on its tile. Each change is saved at once; a published product then shows as modified until you publish it again. If an import files your products into categories, its next run replaces the categories you set on a product; see [Categories an import maintains](#categories-an-import-maintains).
 
 Three things to know when you do:
 
@@ -65,7 +73,7 @@ Three things to know when you do:
 
 To find products by category, use **Categories** in the [product list](/en/products/product-list.html) toolbar. It lists every category tree, primary or not, and shows the products in the category you pick or in any of its subcategories.
 
-Categories reach an export through a template channel, which reads them as `_categories` — the name, the category key, the sort index and the path of each. The field list of a CSV, Excel or JSON feed doesn't offer them.
+Categories reach an export through a template channel, which reads them as `_categories` — the name, the category key, the sort index and the path of each. See [the data in a template → Categories](/en/channels/templates/data.html#categories). The field list of a CSV, Excel or JSON feed doesn't offer them.
 
 ## Categories an import maintains
 
@@ -75,7 +83,12 @@ If an import maintains your categories, each of its runs sets them back to what 
 
 **Changing or removing the key of a category an import maintains disconnects it from the import.** The next run finds no category under the old key, so it creates a new category with that key and moves the subcategories the import sends under it. If the import also files products into categories, it files them into the new category and takes them out of the old one. The category whose key you changed keeps its name and parent category, and from then on the import treats it like any category it doesn't send (see the table below).
 
-To undo it before the next run, set the old key back. After the run, the new category holds the old key, so the app refuses it as already used: remove the key from the new category first, then give the old key back to the category you changed. Do both before the next run, or it creates yet another category under the old key. The next run after that moves the subcategories and products back. Then delete the new category, which an import never does.
+To undo it before the next run, set the old key back. After a run, the new category holds the old key, so do this:
+
+1. Remove the key from the new category. Until you do, the app refuses the old key as already used.
+2. Give the old key back to the category you changed. Do this before the next run, or the import creates yet another category under the old key.
+3. Let the import run. It moves the subcategories and products back.
+4. Delete the new category, which an import never does.
 
 **What each run changes.** For the categories the import sends, and for the ones it doesn't:
 
@@ -84,13 +97,13 @@ To undo it before the next run, set the old key back. After the run, the new cat
 | The category's name | Set back to the name in the source system. |
 | Its parent category — you dragged it under another category | Moved back under the parent category in the source system. |
 | Its place among its sibling categories | Moved back to the order in the source system. |
-| **Primary**, on a category tree | Kept. |
+| **Primary**, on a category tree | Kept. A category tree the import creates is primary, and so is a category it moves to the top level. |
 | **Auto assignment** | Kept. |
 | A category the import doesn't send — including every category without a key | Its name, parent category and settings are kept. Its place can change: where it has sibling categories the import sends, it moves after them, keeping its order among the others the import doesn't send. |
 | You delete the category | The next run creates it again, as a new category. Products are in it only if the import files them there. |
 
-**What it never does.** An import never deletes a category: one that no longer exists in the source system stays until you delete it. And it doesn't match categories by name: it takes over a category you created by hand only once you give it the key the source system uses for it. If a run already created a category under that key, the app refuses the key as already used until you remove it from that category. Otherwise it creates a new category, even when one with the same name exists. A category tree the import creates is primary, and so is a category it moves to the top level.
+**What it never does.** An import never deletes a category: one that no longer exists in the source system stays until you delete it. And it doesn't match categories by name: it takes over a category you created by hand only once you give it the key the source system uses for it. Until then it creates a new category under that key, even when yours has the same name. If a run has already done so, remove the key from the new category before you give it to yours: the app refuses a key that is already used.
 
 **A product's categories.** If an import also files products into categories, each run sets a product's own categories to the list from the source system. A category you added to the product in the app is removed, and one you removed is added again; an empty list removes them all. Categories you assign to a variant are never changed by an import.
 
-**To make a change that lasts, make it in the source system.** The next run brings it into the app.
+**To give a category a new name or place that lasts, change it in the source system.** The next run brings it into the app.
