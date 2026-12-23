@@ -148,5 +148,5 @@ page. Keep its browser tab open and don't reload it.
 copy them. They aren't saved yet: sign in again when heavendata next asks.
 
 When a page has no unsaved changes, heavendata takes you to the **Sign in** page instead and,
-once you've signed in, back to the page you were on. Text typed in an open dialog, such as
+once you've signed in, back to the page you were on. Text typed in some dialogs, such as
 **New tag**, doesn't count as an unsaved change and is lost.

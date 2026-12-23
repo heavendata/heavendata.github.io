@@ -307,8 +307,8 @@ again: see
 If you have two-factor authentication on, setting, changing or resetting your password, or
 removing Google or Microsoft, also makes every browser ask for the code again at the next
 sign-in, even where you ticked **Trust this browser for 30 days**. Removing a passkey doesn't:
-to make every browser ask again,
-[sign out of all other browsers](#sign-out-of-all-other-browsers).
+to make every browser ask again too,
+[sign out of all other browsers](#sign-out-of-all-other-browsers) before you remove it.
 
 ## Emails about your sign-in
 
