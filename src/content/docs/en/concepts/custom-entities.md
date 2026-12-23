@@ -122,7 +122,7 @@ An **Assets** attribute is imported from file URLs: the import downloads each fi
 
 If a URL can't be downloaded, the record is imported, that attribute keeps the files it had, and the import log says why. [Columns that hold file URLs](/en/import/import-products.html#columns-that-hold-file-urls) covers which URLs work and what each warning means.
 
-If the attribute is **Required**, a record can't be left without a file: the row is **not imported** when its cell is empty, or when a file for a new record can't be downloaded. The import log names the attribute. A record that already has files in the attribute is still updated when a download fails, and keeps them.
+If the attribute is **Required**, a record can't be left without a file: the row is **not imported** when its cell is empty, or when a download fails and the record has no files in the attribute yet, as a new record never has. The import log names the attribute. A record that already has files there is still updated when a download fails, and keeps them.
 
 #### Records a data source deletes
 

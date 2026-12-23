@@ -206,13 +206,13 @@ SHIRT-1;"https://img.example.com/shirt-front.jpg|https://img.example.com/shirt-b
 SHIRT-2;"https://img.example.com/polo-front.jpg|https://img.example.com/polo-back.jpg"
 ```
 
-In a CSV file, put a cell with several URLs in quotation marks, as here. Without them, the import may take `|` for the **Field separator** when the file has many URLs, and the preview on the **Upload** step shows the URLs spread over several columns. Then add the quotation marks and upload the file again.
+In a CSV file, put a cell with several URLs in quotation marks, as here. Without them, the import may take `|` for the **Field separator** when the file has many URLs, and the preview on the **Upload** step shows the URLs spread over several columns. Then add the quotation marks and upload the file under another name: a file of the same name is read with the same file format settings again.
 
 The files the cell lists replace the files the attribute held, and an empty cell removes them all.
 
 This works the same in an import from a [data source](/en/import/data-sources.html) and in an import of [custom entity records](/en/concepts/custom-entities.html#import-records).
 
-**The import drops the query of a URL**, the part from `?` on, so a URL that needs its query can bring in the wrong file without a warning.
+**The import drops the query of a URL that starts with a protocol**, the part from `?` on. A URL that needs its query can therefore bring in the wrong file without a warning.
 
 | The cell holds | What the import does |
 | --- | --- |
@@ -227,9 +227,9 @@ This works the same in an import from a [data source](/en/import/data-sources.ht
 
 ### When a file can't be downloaded
 
-**If one URL of a cell fails, the attribute keeps the files it had**, and none of the cell's other files are added. For a translatable attribute, that goes for all its languages: if a URL in the column of one language fails, the files in the row's other language columns aren't added either. The rest of the row is imported, and the row counts as created or updated — except a new custom entity record whose **Required** attribute is left without a file, which is [not imported](/en/concepts/custom-entities.html#asset-attribute-columns-in-an-import-file).
+**If one URL of a cell fails, the attribute keeps the files it had**, and none of the cell's other files are added. For a translatable attribute, that goes for all its languages: if a URL in the column of one language fails, the files in the row's other language columns aren't added either. The rest of the row is imported, and the row counts as created or updated — except a custom entity record whose **Required** attribute would be left without a file, which is [not imported](/en/concepts/custom-entities.html#asset-attribute-columns-in-an-import-file).
 
-The run still ends as **Completed**, so look in its log file: select **View details**, then **View** beside the log file. For a data source, that log file is on the dataset's step — see [Reading what a run did](/en/import/data-sources.html#reading-what-a-run-did). Each URL that failed has a warning with its row and attribute, which begins *The record was imported without this field's value.* and goes on:
+The run still ends as **Completed**, so look in its log file: select **View details**, then **View** beside the log file. For a data source, that log file is on the dataset's step — see [Reading what a run did](/en/import/data-sources.html#reading-what-a-run-did). Each URL that failed in an imported row has a warning with its row and attribute, which begins *The record was imported without this field's value.* and goes on:
 
 | The warning says | What to do |
 | --- | --- |
