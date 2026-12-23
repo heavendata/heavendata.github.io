@@ -91,9 +91,9 @@ An import uses the **Key** to say which product type it means. How a new product
 - **From a ready-made one,** the key comes with it, such as `tops-and-shirts`, and stays the same when you change the name.
 - **With Duplicate** in a row's ⋮ menu on the **Product types** list, the key starts empty. Enter one, or change the name: the key then follows the name as for a blank one.
 
-If another product type already has that key, the filled-in key gets a number: `fishing_rods-2`, then `fishing_rods-3`. A key you enter yourself gets none, and the app does not tell you when it is taken. Make sure no other product type has it: an import that names a shared key uses only one of the two.
+If another product type already has that key, the filled-in key gets a number: `fishing_rods-2`, then `fishing_rods-3`. A key you enter yourself gets none, and the app does not tell you when it is taken. Make sure no other product type has it, in upper or lower case: an import that names a shared key uses only one of the two.
 
-Renaming a saved product type does not change its key. You can change the key itself, but an import that still names the old key then no longer finds the product type.
+Renaming a saved product type does not change its key. You can change the key itself, but an import that still names the old key then no longer finds the product type, and skips each new product it would have created with it.
 
 ## Change a product type
 
