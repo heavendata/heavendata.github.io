@@ -123,7 +123,7 @@ Products | **All products**; **Filtered products (n)** — the products the list
 Data | **Published data** — only published products, with the values that are published; or **Latest saved data** — every product with its saved changes, including those that aren't published yet.
 Format | **Excel workbook** or **CSV file**.
 
-**Filtered products (n)** applies the list's filter in the [working language](/en/concepts/languages.html#working-language) selected in the list, so a condition on a translatable attribute finds the same products in the export as in the list. For example, with German selected, a filter for products whose description **is empty** exports the products with no German description, also when they have an English one. The language selects the products only; it does not limit which languages the file contains.
+**Filtered products (n)** applies the list's filter in the [working language](/en/concepts/languages.html#working-language) selected in the list, so a condition on a translatable attribute is read in the export as it is in the list. For example, with German selected, a filter for products whose description **is empty** exports the products with no German description, also when they have an English one. The language selects the products only; it does not limit which languages the file contains.
 
 To export the asset files your products use, select **Include asset files** on the **Assets** tab. The export is then a ZIP file with every asset the exported products use; otherwise each asset is exported as a download URL.
 

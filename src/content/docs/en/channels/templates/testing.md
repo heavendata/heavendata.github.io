@@ -34,7 +34,7 @@ The preview renders **at most five products**, not the whole catalog — each wi
 
 ### Conditions on a translatable field
 
-**A condition on a translatable text field is matched in every language of the account.** That holds for the preview's search and filter and for the channel's own Filter, so also for what a run exports:
+**A condition on a translatable text field is matched in every language of the account.** That holds for the preview's search and filter, and for the channel's own Filter, which a run uses too:
 
 | Condition | Matches when |
 | --- | --- |
@@ -45,9 +45,7 @@ The preview renders **at most five products**, not the whole catalog — each wi
 
 So **is empty** does not find a product that is missing only one of its translations.
 
-**A translatable field that does not hold text, such as a number, has no such rule.** On a product feed a condition on it is refused: the preview and a run fail. On a custom entity feed it is matched in the account's default language only.
-
-The list of a custom entity's records in the app reads every condition on a translatable field in the default language only, so it can show other records than a feed with the same filter.
+**On a field with one number, date or yes/no value per language,** a product feed refuses every condition: the preview and a run fail. A custom entity feed matches the condition in the account's default language only.
 
 ## See everything that is available
 
