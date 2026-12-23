@@ -36,9 +36,23 @@ Labels do not use [fallback languages](./languages.html#fallback-languages). An 
 | --- | --- | --- |
 | **Name** | The attribute's **General** tab | The attribute's one name, the same in every language. Shown wherever the attribute has no label in your working language. |
 | **Label translations** | The attribute's **Label translations** tab, one field per language | What the attribute is called in each language. Optional. |
+| **Help text** | The attribute's **General** tab | A short text that tells whoever fills in the attribute what belongs in it. Optional. See [Help text](#help-text). |
+| **Help text translations** | The attribute's **Help text translations** tab, one field per language | The help text in each language. Optional. |
 | **Code** | The attribute's **General** tab, when you create it | Identifies the attribute in imports, exports and templates. The same in every language, and locked once the attribute is saved. To match attributes in a file you exported, use the code: a label changes with the working language. |
 
 Labels are separate from **Translatable**: every attribute can have labels, while **Translatable** decides whether the attribute's *values* differ per language.
+
+### Help text
+
+A help text tells whoever fills in an attribute what belongs in it, such as *Weight without packaging*. Attributes of products and of [custom entities](./custom-entities.html) can both have one. A person opens it from the **?** button after the attribute's label:
+
+- in the product editor, on the product and on each product variant;
+- on a custom entity record's page;
+- in the dialog that creates a product variant.
+
+An attribute without a help text has no **?** button. The **Bulk edit** window shows no help texts.
+
+The app shows the help text in the person's [working language](./languages.html#working-language). A language with no help text of its own shows the **Help text** from the **General** tab; like labels, help texts do not use fallback languages. The text is shown as you wrote it, with its line breaks and without formatting.
 
 ### Finding an attribute
 
