@@ -38,8 +38,10 @@ Most accounts import product data from an existing system and enhance it in heav
 1. Open **Products** in the sidebar.
 2. Choose **New product**. A panel asks you to select the product type.
 3. Select the product type you created, or *General products* after Standard setup. If it has more than one variant configuration, select one next; for a single product without variants, choose **No product variants**.
-4. The product editor opens. Fill in some attributes, at least the product name.
-5. Choose **Done**.
+4. The product editor opens. Fill in some attributes, at least the product name. There is no **Save** button: each change is saved when you leave the field, and the header confirms the first one with **All changes saved**. If it says **1 change not saved** instead, select those words to go to the field, which says why.
+5. Decide whether your channels get the product yet:
+   - **Keep it a draft:** choose **Done**. The product list opens, and you can publish the product later.
+   - **Publish it:** open ⋯ **More actions** next to **Done** and choose **Publish**. For a product with product variants, choose **Publish or unpublish product variants** there instead and turn on **Published** for each product variant that is ready.
 
 You have created your first product. To import many at once, see [Importing data](/en/import.html).
 
@@ -68,3 +70,5 @@ This lets you prepare a product without pushing incomplete data to your channels
 | Published | Visible to channels, with the latest saved changes. |
 | Modified | Visible to channels, without the latest saved changes. An older version is published and there is a newer internal version. |
 | Partially published | Only some of the product's product variants are visible to channels. |
+
+A change to a published product is saved to its internal version only. To give it to your channels, open the product and choose **Publish changes**. It updates every product variant that is already published and leaves drafts as they are.
