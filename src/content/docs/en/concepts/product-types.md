@@ -59,13 +59,13 @@ What **Create** creates:
 | Attributes | Each attribute marked **New** that is still on the page is created. Every attribute the ready-made product type brings is included as **Optional**, except these: the SKU is **Required** if it gets the role `system.identifier`; an attribute of yours that it reuses is **Required** if **Required** is turned on for it; a [common attribute](./common-attributes.html) keeps the level set on **Common attributes**. |
 | Sections | Each section marked **New** that is still on the page is created, named after the ready-made section. Where a section of yours has exactly that name, the new attributes go into yours instead. |
 | Roles | SKU, Article number, Name and Images get the [required roles](./attribute-roles.html#a-ready-made-product-type-assigns-the-required-roles), unless an attribute of yours already holds the role. |
-| The product type | Created with the name, key, included attributes and variant configurations the page shows. The **Key** starts as the English name, such as `tops-and-shirts`, whatever language the name is in ([A product type's key](#a-product-types-key)). |
+| The product type | Created with the name, key, included attributes and variant configurations the page shows. Its key is formed from the English name, whatever language the name is in ([A product type's key](#a-product-types-key)). |
 
 **Create** is refused, and nothing is created, when an attribute a variant configuration splits by cannot split products; the message names the attribute ([which attributes can](./product-variants.html#which-attributes-can-split-a-product)).
 
 ### Create the same one twice
 
-Creating a ready-made product type your account already has creates a second product type, with the same name unless you change it. Every attribute the first one created is reused, so only an attribute you deleted from the page the first time is marked **New**, and it is created now unless you delete it again. The key is made unique when the page opens: the second gets `tops-and-shirts-2`, the next `-3`. Change the **Name** before you choose **Create** so you can tell the two apart.
+Creating a ready-made product type your account already has creates a second product type, with the same name unless you change it. Every attribute the first one created is reused, so only an attribute you deleted from the page the first time is marked **New**, and it is created now unless you delete it again. The second gets the key `tops-and-shirts-2`, the next `tops-and-shirts-3`. Change the **Name** before you choose **Create** so you can tell the two apart.
 
 ### Which language a ready-made product type is created in
 
@@ -78,7 +78,7 @@ Name and Description are created **Translatable** when your account has a defaul
 **Blank product type**, the first card on the **New product type** page, opens the product type's page titled *Unnamed product type*, with every section of your account and none of its attributes included except the [common attributes](./common-attributes.html). You create the attributes it needs on the same page.
 
 1. In the sidebar, open **Settings → Product types** and choose **New product type**, then **Blank product type**.
-2. Give it a **Name**. The **Key** fills in from it as you type, such as `fishing_rods` for *Fishing rods*, until you change the key yourself ([how the key is formed](#a-product-types-key)).
+2. Give it a **Name**. The **Key** fills in from it as you type ([how the key is formed](#a-product-types-key)).
 3. For each attribute your account already has and this product type needs, choose a [requirement level](#requirement-levels) on its row, such as **Optional**.
 4. For each attribute your account does not have yet, choose **New attribute** in the section it belongs to, or choose **New section** first ([Create an attribute or a section](#create-an-attribute-or-a-section)).
 5. Choose **Create**. The product type is created together with its new attributes and sections.
@@ -91,7 +91,7 @@ The **Key** identifies a product type outside the app: a data source's import ca
 - **From a ready-made one,** the key comes with it, such as `tops-and-shirts`, and stays the same when you change the name.
 - **With Duplicate** in a row's ⋮ menu on the **Product types** list, the key starts empty. Enter one, or change the name: the key then follows the name as for a blank one.
 
-If another product type already has that key, the filled-in key gets a number: `fishing_rods-2`, then `fishing_rods-3`. A key you enter yourself gets none, and the app does not tell you when it is taken. Make sure no other product type has it, in upper or lower case: an import that names a shared key uses only one of the two, and the API refuses to look it up.
+If another product type already has that key, the filled-in key gets a number: `fishing_rods-2`, then `fishing_rods-3`. The app adds no number to a key you enter yourself and does not tell you when it is taken. Make sure no other product type has it: an import that names a shared key uses only one of the two, and it does not tell upper from lower case, so `Shoes` and `shoes` are the same key to it. The API refuses to look up a key that two product types share.
 
 Renaming a saved product type does not change its key. If you change the key itself, change it wherever it is used too: a data source's import that still names the old key skips the new products it would have created with it, an API call with the old key finds nothing, and channels export the new key.
 
