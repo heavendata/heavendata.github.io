@@ -61,7 +61,7 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | **Extract part of text** | Text | Takes part of the text by position and length | **First character** (1) · **Length** (1). Characters count from 1; a negative **First character** counts from the end, so -1 is the last character. A **Length** of 0 takes the rest of the text, and a negative one takes the characters before **First character**. |
 | **JavaScript** | Code | Runs your own function on the value | **Script**: a new node starts with `function convert(input, record) { return input; }`. See [JavaScript node](/en/reference/javascript-node.html) |
 | **Join lists** | Lists | Joins several lists into one list | None. It skips inputs that give **No output** or **Empty value**. When every input gives **No output**, it gives **No output**; when an input gives **Empty value** and none gives an item, it gives an empty list, which an import stores as cleared. |
-| **Join texts** | Text | Writes the inputs one after another, with a separator, or fills a pattern with them | **Separator** (`,`) · **Maximum length** (empty): an input is added only while the text stays shorter · **Default value** (empty). Under **Pattern**: **Pattern** (empty), in which `{0}` is the value of the first input, `{1}` of the second, as in `Hello {0}!`; a list takes one number per item, and an empty list none · **Apply when the inputs are empty** (off): what the node does when the pattern has a number with no value behind it, such as `{1}` when the only input gives one text. Off, it gives the **Default value** instead of the pattern, or **No output** when that is empty; on, it fills in the rest and leaves that placeholder blank. An input that gives **No output**, **Empty value** or empty text keeps its number, and its placeholder stays blank either way. |
+| **Join texts** | Text | Writes the inputs one after another, with a separator, or fills a pattern with them | **Separator** (`,`) · **Maximum length** (empty): an input is added only while the text stays shorter · **Default value** (empty). Under **Pattern**: **Pattern** (empty), such as `Hello {0}!` · **Apply when the inputs are empty** (off). See [Patterns in Join texts](#patterns-in-join-texts) |
 | **Limit to range** | Numbers | Keeps the number between a minimum and a maximum | **Minimum value** · **Maximum value** (both empty). The minimum must be below the maximum. |
 | **Measurements to text** | Text, Numbers | Writes measurements and their unit as text, such as `20 x 10 x 5 cm` | See [Measurement nodes](/en/reference/measurement-nodes.html#measurements-to-text) |
 | **Number to text** | Text, Numbers | Writes a number as text | **Number of decimals** (2) · **Decimal separator** (`.`) · **Thousands separator** (empty) · **Insert before number** · **Insert after number** (empty). The panel shows an example output. |
@@ -77,6 +77,21 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | **Text to yes/no** | Text, Boolean | Tests the text against a condition and outputs one value if it holds and another if it doesn't | **Operator**: `= (equals)` · `!= (not equal)` · contains · does not contain · starts with · does not start with · ends with · does not end with · is empty · is not empty · matches regex (`= (equals)`) · **Value** (empty) · **Case sensitive** (off). Under **Output**: **True - condition matches** and **False - no match** |
 | **Trim whitespace** | Text | Removes whitespace at the start or end, or replaces duplicate whitespace with one space | **Remove whitespace at the start** (on) · **Remove whitespace at the end** (on) · **Replace duplicate whitespace with one space** (off) |
 | **Yes/no to text** | Text, Boolean | Writes a yes/no value as text | **Output if yes** (`1`) · **Output if no** (`0`) · **Output if empty** (`0`). An empty input gives the text of **Output if no**; **Output if empty** doesn't change that. |
+
+### Patterns in Join texts
+
+A **Pattern** has placeholders, and the node fills them with its input values, numbered from 0 in input order: `{0}` is the first value, `{1}` the second. With a pattern, the node doesn't use **Separator** and **Maximum length**.
+
+- An input that gives one text takes one number.
+- An input that gives **No output**, **Empty value** or empty text also takes one number, and its placeholder is left blank.
+- A list takes one number per item, so the values after it move up. An empty list takes none.
+
+**Apply when the inputs are empty** decides what happens when a placeholder has no value with its number, such as `{1}` when the only input gives one text. Despite its name, it doesn't change what an empty input gives. With the pattern `{0} / {1}` and one input that gives `Cotton`:
+
+| **Apply when the inputs are empty** | The node gives |
+| --- | --- |
+| Off (the default) | The **Default value**, or **No output** when that is empty |
+| On | `Cotton / ` — the pattern, with `{1}` left blank |
 
 ### Value sources
 
