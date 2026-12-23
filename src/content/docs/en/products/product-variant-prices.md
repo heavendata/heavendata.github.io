@@ -11,18 +11,22 @@ heavendata doesn't pick the price a shop charges. A [channel](/en/channels.html)
 
 ## Find the prices
 
-Open the product from the [product list](/en/products/product-list.html) and scroll to **Prices**, the last section of the page.
+1. Open the product from the [product list](/en/products/product-list.html).
+2. If the product has product variants, select the **Levels** bar at the top of the product editor and choose the product variant.
+3. Scroll to **Prices**, the last section of the page.
 
 | The product | Where its prices are |
 | --- | --- |
 | Has no product variants | On the product itself |
-| Has product variants | On each product variant. Open the product variant to see them; the levels above it, such as a color that is split by size, have no **Prices** section |
+| Has product variants | On each product variant. The levels above it, the whole product and, for example, a color that is split by size, have no **Prices** section |
 
 When you add the first product variant to a product that has prices, the prices move to that product variant. Product variants you add after it start without prices.
 
 A product may also keep a selling price in a money attribute. That is an ordinary attribute in one of the sections above, not in **Prices**; see [Money attributes and prices](/en/concepts/money-attributes.html#money-attributes-and-prices).
 
 ## What each row shows
+
+In a narrow window, scroll the table sideways to see the dates.
 
 | Column | What it holds |
 | --- | --- |
@@ -39,18 +43,18 @@ A product may also keep a selling price in a money attribute. That is an ordinar
 
 - **Search price lists** shows only the prices whose price list has the text in its name.
 - **Valid on** shows only the prices valid on the day you choose, in the past or the future. While it reads **Any day**, prices show whatever their dates.
-- **A column header** sorts by that column: once for ascending, again for descending, and a third time for the starting order, which is by price list name and then by **Valid from**.
+- **A column header** sorts by that column: once for ascending, again for descending, and a third time for the starting order, which is by price list name and then by **Valid from**. Prices you added since you opened the product come last in the starting order.
 
-The count beside the section's title then says how many prices show, such as *3 of 12 prices shown*. **Show all prices**, the button at the end of the search row, clears the search and the day.
+The count beside the section's title then says how many prices show, such as *3 of 12 prices shown*. The × button at the end of the search row, **Show all prices**, clears the search and the day.
 
 ## Add a price
 
-1. Select **Add price** under the table. A new row opens at its **Price list**.
+1. Select **Add price** at the end of the section. A new row opens at its **Price list**.
 2. Choose the price list, or type a new name to [create one](#create-a-price-list-by-naming-it).
 3. Enter the **Price**.
 4. Optionally, set **Sale price**, **Valid from** and **Valid until**.
 
-The row is saved once it has a price list and a price. Until then the page counts it as a change not saved, and a cell you leave empty says *Choose a price list.* or *Enter a price.*
+The row is saved once it has a price list and a price. If you leave the row with only one of the two, it isn't saved, and the empty cell says *Choose a price list.* or *Enter a price.*
 
 **To replace a price on a set date,** give the current price a **Valid until**, and add a second price in the same price list that starts the day after.
 
@@ -61,7 +65,7 @@ The row is saved once it has a price list and a price. Until then the page count
 
 There is no **Save** button: each change is saved when you leave its cell. On a published product, your channels get the change when you publish it, as with every other change in the product editor.
 
-You need the permission to edit products. The prices of an archived product can be read but not changed.
+You need the permission **Edit products**. The prices of an archived product can be read but not changed.
 
 :::caution[An import replaces the prices it brings]
 An import that brings prices for a product variant replaces **all** of its prices, including those you added or changed here. An import that brings no prices for it leaves them as they are.
@@ -92,7 +96,7 @@ What you entered stays in its cell, and a line under it or under the row says wh
 | *Couldn't save this change. The connection was lost. Reload prices to see what was saved, then make your change again if it's missing.* | Select **Reload prices** and check first: the change may have been saved |
 | *Couldn't save this change. This price list no longer exists. Choose another price list.* | The price list was deleted. Choose another one |
 | *Enter a date on or after ‹date›.* · *Enter a date on or before ‹date›.* | The price would end before it starts. Change one of the two dates; both can be the same day |
-| *Choose a currency.* | The new price list has no currency yet. Select the cell and choose one |
+| *Choose a currency.* | The new price list has no currency yet. Select the cell, choose the new price list's name again, and then choose its **Currency** |
 
 **Reload prices** shows the prices as they are stored now. It discards every price change of this product variant that isn't saved, and keeps your other changes on the page.
 
