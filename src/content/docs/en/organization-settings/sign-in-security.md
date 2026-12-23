@@ -49,9 +49,8 @@ when you sign in — see
 ### Sign in with the code
 
 After your password, or after Google or Microsoft, enter the six-digit code your
-authenticator app shows. Tick **Trust this browser for 30 days** to skip the code in this
-browser for 30 days. That's not the same as staying signed in: see
-[Trust a browser or stay signed in](#trust-a-browser-or-stay-signed-in).
+authenticator app shows. Tick **Trust this browser for 30 days** to skip the code the next
+times you sign in there.
 
 If your phone is out of reach, select **Use a recovery code instead** and enter one of your
 recovery codes. Each code works once.
@@ -63,19 +62,20 @@ authentication.
 
 **Trust this browser for 30 days** skips only the two-factor code: you still sign in with your
 password, Google or Microsoft. [Staying signed in](/en/start/sign-up.html#stay-signed-in)
-skips the whole sign-in, code included. You can choose either, or both.
+skips the whole sign-in, code included. You can choose either, or both, unless your
+organization
+[doesn't allow staying signed in](/en/organization-settings/user-management.html#allow-users-to-stay-signed-in).
 
 | | Trust this browser for 30 days | Stay signed in |
 | --- | --- | --- |
 | You choose it | When you enter the code from your authenticator app | After you sign in, under **Stay signed in?** |
 | It lasts | 30 days from when you enter the code, however often you use the browser | Until you haven't used heavendata in that browser for 30 days |
-| When you sign out in that browser | It stays: your next sign-in there skips the code | It ends: you sign in again |
+| When you sign out in the browser | It stays: your next sign-in there skips the code | It ends: you sign in again |
 | To end it from another browser | [Sign out of all other browsers](#sign-out-of-all-other-browsers) | [Sign out of that browser](#sign-out-of-one-browser), or of all other browsers |
 
-Setting, changing or resetting your password, removing Google or Microsoft, or turning
-two-factor authentication off also ends the trust, in every browser. Removing a passkey
-doesn't: to end the trust then too,
-[sign out of all other browsers](#sign-out-of-all-other-browsers).
+Some changes to how you sign in make every browser ask for the code again before the 30 days
+are over: see
+[What signs you out in your other browsers](#what-signs-you-out-in-your-other-browsers).
 
 ### Create new recovery codes
 
@@ -299,6 +299,15 @@ details can't stay signed in. To sign out elsewhere without changing how you sig
 | Reset your password with **Forgot your password?** | Signed out within the hour | Signed out too |
 | Add Google, Microsoft or a passkey, rename a passkey, create new recovery codes | Not signed out | Not signed out |
 | Set a first password | You may be asked to sign in again | Not signed out |
+
+If a page open in another browser has unsaved changes, it keeps them and asks you to sign in
+again: see
+[Sign in again without losing your changes](/en/start/sign-up.html#sign-in-again-without-losing-your-changes).
+
+Setting, changing or resetting your password, removing Google or Microsoft, or turning
+two-factor authentication off also makes every browser ask for the two-factor code again, even
+where you ticked **Trust this browser for 30 days**. Removing a passkey doesn't: to make every
+browser ask again, [sign out of all other browsers](#sign-out-of-all-other-browsers).
 
 ## Emails about your sign-in
 

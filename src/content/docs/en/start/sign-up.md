@@ -122,6 +122,9 @@ you sign in in this browser. To be asked again, select **Ask again whether to st
 under [Signed-in browsers](/en/organization-settings/sign-in-security.html#signed-in-browsers)
 on your Security page.
 
+Staying signed in also skips the two-factor code. To skip only the code, see
+[Trust a browser or stay signed in](/en/organization-settings/sign-in-security.html#trust-a-browser-or-stay-signed-in).
+
 heavendata also doesn't ask when an organization you belong to
 [doesn't allow staying signed in](/en/organization-settings/user-management.html#allow-users-to-stay-signed-in).
 To see where you're signed in, open
@@ -134,16 +137,16 @@ this browser from another one, heavendata asks **Sign in again?**. Your changes 
 page. Keep its browser tab open and don't reload it.
 
 1. Select **Sign in**. The sign-in opens in a new browser tab.
-2. Sign in there as the same user; signing in as someone else can lose your changes. The new
-   tab then says **Sign-in complete**.
+2. Sign in there as the same user; signing in as someone else can lose your changes. Once
+   you've signed in, the new tab says **Sign-in complete**.
 3. Close the new tab and go back to the one with your changes. **Sign in again?** closes by
    itself.
 4. If heavendata was already saving, for example because you had selected **Save** or
    **Create**, it now finishes on its own. Otherwise go on editing and save as usual.
 
 **Cancel** closes the question and leaves your changes on the page, for example so that you can
-copy them. They aren't saved yet, and heavendata can ask again at any time.
+copy them. They aren't saved yet: sign in again when heavendata next asks.
 
 When a page has no unsaved changes, heavendata takes you to the **Sign in** page instead and,
-once you've signed in, back to the page you were on. What you typed in a window that was open on
-the page, such as **New tag**, is lost then.
+once you've signed in, back to the page you were on. Text typed in an open dialog, such as
+**New tag**, doesn't count as an unsaved change and is lost.
