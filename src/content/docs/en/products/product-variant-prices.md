@@ -39,13 +39,13 @@ In a narrow window, scroll the table sideways to see the dates.
 
 **Valid today** says only that today is within the price's dates. A price with neither date is valid every day, and several prices can be valid today.
 
-**An export carries each date you set here as the start of that day, in UTC.** In a JSON feed, a **Valid until** of April 8 reads `2026-04-08T00:00:00+00:00`, although the price is valid until the end of that day. A template or a shop that compares the time as well must count the whole last day. The keys are in [Record keys](/en/reference/record-keys.html#prices).
+**An export carries each date you set here as the start of that day, in UTC.** In a product feed as JSON, a **Valid until** of April 8 reads `2026-04-08T00:00:00+00:00`, although the price is valid until the end of that day. A template or a shop that compares the time as well must count the whole last day. The keys are in [Record keys](/en/reference/record-keys.html#prices).
 
 ## Search and sort
 
 - **Search price lists** shows only the prices whose price list has the text in its name.
 - **Valid on** shows only the prices valid on the day you choose, in the past or the future. While it reads **Any day**, prices show whatever their dates.
-- **A column header** sorts by that column: once for ascending, again for descending, and a third time for the starting order, which is by price list name and then by **Valid from**. A price you just added stands last until you open the product variant again.
+- **A column header** sorts by that column: once for ascending, again for descending, and a third time for the starting order, which is by price list name and then by **Valid from**. In the starting order, a price you just added stands last until you open the product variant again.
 
 The count beside the section's title then says how many prices show, such as *3 of 12 prices shown*. The × button at the end of the search row, **Show all prices**, clears the search and the day.
 

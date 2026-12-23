@@ -71,7 +71,7 @@ Each entry of `prices` is one price of the row's product variant, in one [price 
 | `amount` | The price |
 | `special_amount` | The sale price, or empty when there is none |
 | `effective_amount` | The sale price where there is one, otherwise the price |
-| `valid_from`, `valid_until` | The start and end of the validity period, in UTC, or empty |
+| `valid_from`, `valid_until` | The first and last day of the validity period, as a date and time in UTC, or empty. A day set in the product editor is the start of that day, so count the whole last day |
 | `price_list.id` | The price list's own ID. It never changes while the list exists, whatever is renamed |
 | `price_list.name`, `price_list.currency`, `price_list.type` | The price list's name, currency and type, as they are now |
 | `price_list.external_ids` | Every external ID of the price list, by its system, such as `erp` and `shop`. Empty when the list has none |
