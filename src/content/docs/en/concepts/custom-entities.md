@@ -39,7 +39,7 @@ While an attribute is the label attribute or the identifier attribute, its **Req
 
 ### Attributes
 
-Here you define which data a record of the custom entity holds. **New attribute** adds an attribute, with the same choices as in an attribute section. To change an attribute, select its name or ✎ **Edit attribute** on its row.
+Here you define which data a record of the custom entity holds. **New attribute** adds an attribute, with the same choices as in an attribute section, **Assets** for images and other files included. To change an attribute, select its name or ✎ **Edit attribute** on its row.
 
 The attributes are listed in their order, and each row has the same parts as in an attribute section — see [A section's attributes](./attributes.html#a-sections-attributes). Two things differ here:
 
@@ -82,6 +82,7 @@ Every attribute of the entity, one column each, whether or not the list shows it
 --- | ---
 |Plain | One column, named after the attribute's code.
 |Translatable | One column per language, named `code.culture` — for example `description.de-DE`.
+|Assets | One column holding each file's public URL. Several URLs are joined into one cell.
 |Object reference | One column holding the **identifier** of the referenced record — its internal id when the referenced entity has no identifier attribute. Several references are joined into one cell.
 
 Column headers are the attribute **codes**, not the attribute names, so a file exports and imports again without renaming anything.
@@ -114,6 +115,12 @@ A reference attribute is imported by the **identifier** of the record it points 
 A row may reference records of the same entity that appear **earlier in the same file**, so an export of an entity that references itself — categories with a parent, for example — imports again as it is, as long as each referenced row comes before the rows that point to it.
 
 If an identifier matches no record of the referenced entity, the row is **not imported** and the import log names the attribute and the value. Fix the value, or create the missing record first, and import the row again.
+
+#### Asset attribute columns in an import file
+
+An **Assets** attribute is imported from file URLs: the import downloads each file and puts it on the record. If a URL can't be downloaded, the record is imported without that attribute's new value, and the import log says why. [Columns that hold file URLs](/en/import/import-products.html#columns-that-hold-file-urls) covers which URLs work and what each warning means.
+
+You can also add files by hand, on the record's page.
 
 #### Records a data source deletes
 

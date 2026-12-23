@@ -16,6 +16,10 @@ Each file a data source imports is a **dataset**: one file and the mapping that
 turns its columns into product data, so a source with a product file and a price file has
 two datasets.
 
+A column of file URLs can fill an **Assets** attribute, of products and of custom entity
+records alike: the import downloads the files — see
+[Columns that hold file URLs](/en/import/import-products.html#columns-that-hold-file-urls).
+
 For a one-off file, use the product list's **Import** menu instead —
 [Import or delete products from a file](/en/import/import-products.html).
 
