@@ -84,7 +84,7 @@ A section lists its attributes in their order, one row per attribute. Each row s
 | ✎ **Edit attribute** | Opens the attribute's window. |
 | ⋯ **More actions** | **Duplicate**, **Delete**, **Move up** and **Move down**; on a product type's page and on **Common attributes** also **Move to section**. |
 
-On a product type's page, a section that holds a [common attribute](./common-attributes.html) can't be changed: its rows have no handle, no ✎ and no ⋯, and selecting a name opens nothing. Change its attributes on **Common attributes**.
+On a product type's page, a section that holds a [common attribute](./common-attributes.html) can't be changed: its rows have no handle, no ✎ and no ⋯, and selecting a name opens nothing. You can still set the [requirement level](./product-types.html#requirement-levels) of its other attributes and move the section. Make any other change on **Common attributes**.
 
 The property words mean:
 
