@@ -211,7 +211,8 @@ If no email arrives within a few minutes, check the address and your spam folder
 
 **Signed-in browsers** on your Security page lists each browser you're signed in on, such as
 **Chrome on Windows**. A browser is listed once, however often you signed in there. Two
-browsers on the same computer are two entries.
+browsers on the same computer are two entries, and so is a private window or a browser whose
+cookies you cleared.
 
 | The list shows | What it means |
 | --- | --- |
@@ -244,16 +245,18 @@ Do this when you've lost a laptop or phone, or see a browser you don't recognize
    browsers**.
 
 This browser stays signed in. Everywhere else you're signed out within the hour. If you
-have two-factor authentication on, your next sign-in in any browser, this one too, asks for a
-code, even where you ticked **Trust this browser for 30 days**.
+have two-factor authentication on, your next sign-in with your password, Google or Microsoft
+asks for a code in every browser, this one too, even where you ticked **Trust this browser for
+30 days**.
 
 If someone else may know your password, [change it](#change-your-password) as well.
 
 ### When your organization doesn't allow staying signed in
 
 The list then says so and names the organization: **"‹organization›" doesn't allow staying
-signed in, so every sign-in from now on ends when you close the browser.** An organization
-administrator decides this — see
+signed in, so every sign-in from now on ends when you close the browser.** If several of your
+organizations don't allow it, it names them together. An organization administrator decides
+this — see
 [Allow users to stay signed in](/en/organization-settings/user-management.html#allow-users-to-stay-signed-in).
 
 ## What signs you out in your other browsers
