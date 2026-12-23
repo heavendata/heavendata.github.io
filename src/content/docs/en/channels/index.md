@@ -27,6 +27,33 @@ enabled nor run by hand.
 | **File transfer** | a host name, and for SFTP a username |
 | **Email** | a **Subject**, and at least one address under **Recipients**, one address per line. Addresses typed on one line, separated by commas, semicolons or spaces, keep the channel disabled. |
 
+## When a feed was last fetched
+
+**A channel's Dashboard shows when another system last fetched each feed**, so you can check
+that the receiving system still reads it, and how often. The line is under the feed's URL, and
+only on a channel that publishes by **HTTP pull**: with the other methods, heavendata delivers
+the file itself.
+
+| The line says | What it means |
+|---|---|
+| *Last fetched 9 hours ago* | The last fetch of the feed's file. Point at the line for the date and time. |
+| *No fetch recorded since 11/19/26* | No fetch is on record. Fetches are recorded since November 19, 2026, and each is kept for 90 days, so an earlier fetch isn't known. |
+
+| Request to the feed's URL | Counts as a fetch? |
+|---|---|
+| A complete download of the file, or of a part of it | Yes |
+| A request answered with `304 Not Modified`, because the system already has the current file | Yes |
+| A download that was broken off | No |
+| A `HEAD` request, which asks only for the file's headers | No |
+| A refused request, for example with a wrong password | No |
+
+**Every reader counts, you included.** Opening the feed's URL yourself moves the time, and so does
+a second system that reads the same feed. The dashboard doesn't show who fetched it.
+
+The time belongs to the file name. If you rename a feed's file, the line starts again without a
+fetch. A feed with a date placeholder in its file name, such as `products_{yyyyMMdd}.csv`, shows the last fetch
+of the file that its latest run wrote.
+
 ## Deleting and restoring a channel
 
 **Deleting a channel stops it but keeps it**, with its settings, passwords and versions, so

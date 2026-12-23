@@ -78,6 +78,68 @@ A filter is built the same way as the product list's: conditions on fields, comb
 
 **A condition on an attribute that has since been deleted is ignored.** The feed then contains the products the rest of the filter matches, which can be more or fewer than before, and it keeps running. See [Filters and sorts that named the attribute](/en/concepts/attributes.html#filters-and-sorts-that-named-the-attribute).
 
+### Only the images that changed
+
+**To export only the products whose images changed recently, filter on the asset attribute's Last updated.** Some receiving systems download every image a feed lists, each time they import it, whether or not the file changed. With this condition the feed lists only the products with changed images, so the system downloads far fewer files. A system that sends `If-None-Match` or `If-Modified-Since` when it requests an image already skips unchanged files, and doesn't need this.
+
+The condition is offered in the filter of a product feed and of a template product feed.
+
+1. In the filter, choose **Add condition** and pick your asset attribute, for example **Images**.
+2. In the **Property** box beside it, choose **Last updated**. Until you do, the row says *This field can't be filtered. Choose another field.*
+3. Beside **Within the last**, enter a whole number and choose **hours** or **days**.
+
+The period counts back from the moment the channel runs, so the feed stays current without editing. A day is 24 hours, not a calendar day.
+
+**The condition works only in AND groups.** If its group, or any group around it, is set to OR, the row says so and the channel can't be saved.
+
+:::caution[Deleting the attribute empties the filter]
+If you delete the asset attribute, this condition is ignored like [any condition on a deleted attribute](/en/concepts/attributes.html#filters-and-sorts-that-named-the-attribute). A feed with no other condition then lists every product. Edit or remove the feed when you delete the attribute.
+:::
+
+#### What counts as a change
+
+| What happened | Does it count? |
+| --- | --- |
+| An image was added, removed or moved to another position | Yes, from the moment the product is published. How old the image file is makes no difference. |
+| A product was published for the first time | Yes, for every asset attribute that holds images. |
+| The file of an image was replaced | Yes, at once on a published product, without publishing it again. |
+| The name or file name of an image was changed | Yes, at once on a published product, without publishing it again. |
+| The settings of an [image variant](/en/assets/asset-variants.html) were changed | No. Let the receiving system import all images once instead. |
+| Something else about the product changed, such as a price or a text | No. |
+
+If the images of one product variant changed, the feed lists every row of that product.
+
+#### Set up two feeds
+
+Use one feed for the product data of all products, and one for the changed images:
+
+| Feed | Filter | Columns |
+| --- | --- | --- |
+| All products | None, or your usual filter | Everything except the images |
+| Changed images | Your usual filter, and the asset attribute's **Last updated** within the period | The column that identifies the product, and the images |
+
+**Give the second feed its own file name.** Two product feeds in one channel are both called `products.csv` at first, and so share one URL. Open the second feed, choose **Edit file settings**, and enter a **File name** such as `changed-images.csv`. If the two feeds need different schedules, put them in separate channels.
+
+To move a receiving system over from one feed with everything:
+
+1. Check two settings in the receiving system. A missing image column in the first feed must not remove images, and neither must a product that is missing from the second feed. Each system has its own settings for this.
+2. Create the changed-images feed, run the channel, and have the receiving system import it on a schedule.
+3. Let the receiving system import the old feed with all images once more. heavendata records image changes since November 17, 2026, so this import has to be later than that.
+4. Remove the image column from the old feed.
+
+#### Choose the period
+
+**The period has to cover the time between two runs of the channel plus the time between two fetches by the receiving system.** Add one more run, so that a failed one loses nothing. The channel's dashboard shows [when the feed was last fetched](/en/channels.html#when-a-feed-was-last-fetched).
+
+| The channel runs | The feed is fetched | Shortest period | With one failed run covered |
+| --- | --- | --- | --- |
+| Every hour | Every hour | 2 hours | 3 hours |
+| Every day | Every day | 2 days | 3 days |
+
+A change is listed again in every run within the period, so a longer period is safe, but the receiving system downloads the same images more often.
+
+**After an outage longer than the period,** set a longer period that covers it, save the channel and choose **Run now**. Set the period back once the receiving system has imported the feed.
+
 ### Conditions on a translatable attribute
 
 On a translatable text attribute, a feed's filter selects a product or a custom entity record like this:
@@ -89,7 +151,7 @@ On a translatable text attribute, a feed's filter selects a product or a custom 
 | *is empty* | The attribute has no value in any language. |
 | *is not empty* | The attribute has a value in at least one language. |
 
-**A translatable number, number range, money, date, yes/no or asset attribute is different.** A product feed refuses every condition on it, and the run fails. A custom entity feed reads the condition in the account's default language only, and the run fails when the account has no default language.
+**A translatable number, number range, money, date, yes/no or asset attribute is different.** A product feed refuses every condition on it, and the run fails — except [**Last updated** of an asset attribute](#only-the-images-that-changed), which counts a change in any language. A custom entity feed reads the condition in the account's default language only, and the run fails when the account has no default language.
 
 ## Mapping
 
