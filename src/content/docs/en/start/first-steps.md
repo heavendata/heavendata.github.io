@@ -41,16 +41,18 @@ Most accounts import product data from an existing system and enhance it in heav
 4. The product editor opens. Fill in some attributes, at least the product name. To publish a product without product variants, also fill in every field marked `*`, such as the SKU. There is no **Save** button: each change is saved when you leave the field, and the header confirms the first one with **All changes saved**. If it says **1 change not saved** instead, select those words to go to the field, which says why.
 5. Decide whether your channels get the product yet:
    - **Keep it a draft:** choose **Done**. The product list opens, and you can publish the product later.
-   - **Publish it:** open ⋯ **More actions** next to **Done** and choose **Publish**. If a required value is missing, the message at the top of the page names it, and nothing is published.
+   - **Publish it:** for a product with product variants, follow [the steps below](#publish-a-product-with-product-variants). For any other, open ⋯ **More actions** next to **Done** and choose **Publish**. If a required value is missing, the message at the top of the page names it, and nothing is published.
 
-**A product with product variants** is published differently: each product variant is a draft or published on its own. For a product created with the variant configuration *Color, then size*:
+You have created your first product. To import many at once, see [Importing data](/en/import.html).
+
+### Publish a product with product variants
+
+In a product with product variants, each product variant is published on its own. For a product created with the variant configuration *Color, then size*:
 
 1. In the product editor, select the **Levels** bar and choose **New color**. Choose the color, then **Create**. The page opens on that color.
 2. Open **Levels** again and choose **New size**. Choose the size, then **Create**. The page opens on the new product variant.
-3. Fill in the product variant's SKU and every other field marked `*`, on the color and the whole product too.
+3. Fill in the product variant's SKU and every other field marked `*`, including those on the color and on the whole product.
 4. Open ⋯ **More actions** and choose **Publish or unpublish product variants**. Turn on the toggle of each product variant that is ready, then choose the button that counts them, for example **Publish 1 product variant**.
-
-You have created your first product. To import many at once, see [Importing data](/en/import.html).
 
 ### Show product data in the product list
 
