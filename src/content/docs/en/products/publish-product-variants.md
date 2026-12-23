@@ -1,0 +1,53 @@
+---
+title: "Publish or unpublish product variants"
+description: "Choose which product variants of a product your channels get: one at a time, a whole level, or all of them in one press, and publish the saved changes of the ones already published."
+sidebar:
+  order: 2
+---
+
+The **Publish or unpublish product variants** window sets, for each product variant of one product, whether your [channels](/en/channels.html) get it. You can set one product variant, every product variant of a level such as a color, or all of them in one press. Nothing changes for your channels until you choose the button at the bottom of the window.
+
+You need the permission to publish products. To publish or unpublish many products at once, use **Actions** on the [product list](/en/products/product-list.html#acting-on-a-selection) instead.
+
+## Open the window
+
+| From | How | What the window offers |
+| --- | --- | --- |
+| The product editor | Open ⋯ **More actions** and choose **Publish or unpublish product variants**, or select the status beside the product's name. The product needs at least one product variant. | Publish, unpublish, and publish saved changes |
+| The product list | Select the product's status in the **Status** column. | Publish and unpublish |
+
+The window lists the product's levels, such as its colors, with the product variants under them.
+
+## Publish or unpublish
+
+1. In the **Status** column, set what you want your channels to get:
+   - **One product variant:** turn its toggle on to publish it, or off to unpublish it.
+   - **Every product variant of a level:** in the level's row, choose **Not published** or **Published** beside **All**.
+   - **Every product variant in the list:** in the header of the **Status** column, choose **Not published** or **Published** beside **All**.
+2. Check the rows you changed. Each says **Will be published** or **Will be unpublished**, and a line under the list says what your channels start or stop getting.
+3. Choose the button that counts your changes, for example **Publish 2 and unpublish 1 product variant**. The button appears once you have changed something.
+
+**Not published** or **Published** is highlighted while every product variant it covers is set that way. When they differ, neither is.
+
+An unpublished product variant keeps its data in heavendata. Only your channels stop getting it.
+
+## Publish saved changes
+
+A product variant with the status **Modified** is published, but your channels don't have its latest saved changes yet. In the product editor's window, the **Changes** column names the fields that changed.
+
+1. Tick **Publish changes** on each product variant whose changes should go out. To tick or untick all of them in one press, use the box beside **All** in the header of the **Changes** column.
+2. Choose the button that counts them, for example **Publish changes to 3 product variants**.
+
+A product variant you turn off has no **Publish changes** box, because it is about to be unpublished.
+
+To start with every box ticked, open the arrow beside **Publish changes** at the top of the product editor and choose **Review changes**.
+
+## Show only some product variants
+
+In the product editor's window, **Status** above the list filters it: **All**, **Published** or **Modified**, each with its number of product variants. **Published** includes the modified ones.
+
+**The controls in the column headers change only the product variants the filter shows.** What you set before you filter stays set, and the button counts it even while its row is hidden.
+
+## If the publish is refused
+
+The window stays open, keeps what you set, and says why. When one of the product variants you publish is refused, for example because a required value is missing, none of them is published. Product variants you unpublish in the same step are still unpublished. What a product variant needs is on [What refuses a publish](/en/products.html#what-refuses-a-publish).

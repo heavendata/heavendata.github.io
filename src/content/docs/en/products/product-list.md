@@ -45,7 +45,7 @@ The **Actions** button opens a menu of what you can do with the selected rows. I
 Action | What it does
 --- | ---
 Publish | Publishes the selected products or product variants.
-Unpublish | Unpublishes the selected products or product variants.
+Unpublish | Unpublishes the selected products or product variants. To choose among the product variants of one product, select its status in the **Status** column; see [Publish or unpublish product variants](/en/products/publish-product-variants.html).
 Delete | Deletes the selected products or product variants.
 Change product type | Gives the selected products another [product type](/en/concepts/product-types.html), with one of its variant configurations.
 Bulk edit | Opens **Bulk edit products** — or **Bulk edit product variants** while **List product variants** is on — to change attribute values on every selected row at once.
