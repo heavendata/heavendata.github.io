@@ -20,21 +20,21 @@ We'll read all product data from our product database. If you can see the produc
 
 ## General
 
-The **General** page names the channel, turns it on, and sets when it runs on its own.
+The **General** step names the channel, turns it on, and sets when it runs on its own.
 
 | Field | What it sets |
 | --- | --- |
 | **Name** | The channel's name in the channels list and in its run history. |
 | **Enabled** | Whether the channel runs on its schedule. You can still run a disabled channel by hand, once its [**Publishing** step is complete](/en/channels.html#saving-a-channel-before-publishing-is-complete). |
 | **Frequency** | How often the channel runs: **Never (manual only)**, **Daily** or **Hourly**. |
-| **Days** | The days it runs on, one checkbox for each day from **Mon** to **Sun**. At least one has to be checked. |
+| **Days** | The days it runs on, one checkbox for each day from **Mon** to **Sun**. |
 | **Run at a set time** | Whether you choose the time yourself. |
-| **Hour**, **Minute** | The time it runs at: **Hour** from 0 to 23, **Minute** from 0 to 59, both required. An hourly channel has only **Minute**, and runs at that minute of every hour. |
+| **Hour**, **Minute** | The time it runs at: **Hour** from 0 to 23, **Minute** from 0 to 59, both required. An hourly channel runs at that minute of every hour. |
 | **Time zone** | The time zone that the days and the time are in. For a new channel it starts as your browser's. |
 
 ### When the channel runs
 
-The page shows only the schedule fields that apply:
+The step shows only the schedule fields that apply:
 
 | Frequency | Fields shown | With **Run at a set time** checked, also |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ The page shows only the schedule fields that apply:
 | **Hourly** | **Days**, **Run at a set time** | **Minute**, **Time zone** |
 
 **To run only on some days, clear the others.** An hourly channel with **Mon** to **Fri**
-checked runs every hour on those days and not at the weekend. With no day checked, the page
+checked runs every hour on those days and not at the weekend. With no day checked, the step
 says *Choose at least one day.* and the channel cannot be saved.
 
 **With Run at a set time unchecked, heavendata picks the time.** A daily channel then runs at the
@@ -51,13 +51,13 @@ same time each day, an hourly one at the same minute of each hour. Both the time
 are in UTC, so a daily run moves by an hour on your clock when daylight saving time starts or
 ends. Set a time when the schedule has to follow your own time zone.
 
-**Set a time when the channel has to run after an import.** If a data source updates your prices
-daily at 08:00, a channel that runs daily at 08:30 in the same time zone exports the new prices,
+**Set a time when the channel has to run after an import.** If a [data source](/en/import/data-sources.html#setting-the-schedule)
+updates your prices daily at 08:00, a channel that runs daily at 08:30 in the same time zone exports the new prices,
 as long as the import has finished by then.
 
 The **Schedule** column of the channels list sums the schedule up:
 
-| Schedule | What the column shows |
+| The channel runs | What the column shows |
 | --- | --- |
 | Daily at 06:00, every day | `Daily (06:00)` |
 | Daily at 06:00, on some days | `Every Mon, Wed, Fri (06:00)` |
