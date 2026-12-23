@@ -78,7 +78,7 @@ Name and Description are created **Translatable** when your account has a defaul
 **Blank product type**, the first card on the **New product type** page, opens the product type's page titled *Unnamed product type*, with every section of your account and none of its attributes included except the [common attributes](./common-attributes.html). You create the attributes it needs on the same page.
 
 1. In the sidebar, open **Settings → Product types** and choose **New product type**, then **Blank product type**.
-2. Give it a **Name**. The **Key** fills in from it as you type, until you change the key yourself: `fishing_rods` for *Fishing rods*, in lowercase, with `_` in place of spaces and every other character that is not a letter from a to z or a digit. If another product type already has that key, a number is added: `fishing_rods-2`, then `-3`.
+2. Give it a **Name**. The **Key** fills in from it as you type, until you change the key yourself: `fishing_rods` for *Fishing rods*. It is lowercase and keeps only the letters a to z and digits; whatever stands between them, such as spaces, `&` or `ö`, becomes one `_`. If another product type already has that key, the filled-in key gets a number: `fishing_rods-2`, then `-3`.
 3. For each attribute your account already has and this product type needs, choose a [requirement level](#requirement-levels) on its row, such as **Optional**.
 4. For each attribute your account does not have yet, choose **New attribute** in the section it belongs to, or choose **New section** first ([Create an attribute or a section](#create-an-attribute-or-a-section)).
 5. Choose **Create**. The product type is created together with its new attributes and sections.
@@ -92,7 +92,7 @@ Open **Settings → Product types** and select the product type. It opens on the
 | Form field | What it is |
 | --- | --- |
 | Name | The product type's name as the app shows it. |
-| Key | What an import uses to name the product type. Renaming the product type does not change it. |
+| Key | What an import uses to name the product type. Renaming a saved product type does not change it. |
 
 ### Attribute sections
 
