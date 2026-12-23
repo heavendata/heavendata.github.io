@@ -91,7 +91,7 @@ The **Key** identifies a product type outside the app: a data source's import ca
 - **From a ready-made one,** the key comes with it, such as `tops-and-shirts`, and stays the same when you change the name.
 - **With Duplicate** in a row's ⋮ menu on the **Product types** list, the key starts empty. Enter one, or change the name: the key then follows the name as for a blank one.
 
-If another product type already has that key, the filled-in key gets a number: `fishing_rods-2`, then `fishing_rods-3`. The app adds no number to a key you enter yourself and does not tell you when it is taken. Make sure no other product type has it: an import that names a shared key uses only one of the two, and it does not tell upper from lower case, so `Shoes` and `shoes` are the same key to it. The API refuses to look up a key that two product types share.
+If another product type already has that key, the filled-in key gets a number: `fishing_rods-2`, then `fishing_rods-3`. The app adds no number to a key you enter yourself and does not tell you when it is taken. Make sure no other product type has it: an import that names a shared key uses only one of the two, and it does not tell upper from lower case, so `Shoes` and `shoes` are the same key to it. The API does tell them apart, and it refuses to look up a key that two product types share.
 
 Renaming a saved product type does not change its key. If you change the key itself, change it wherever it is used too: a data source's import that still names the old key skips the new products it would have created with it, an API call with the old key finds nothing, and channels export the new key.
 
