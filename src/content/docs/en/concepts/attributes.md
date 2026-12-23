@@ -63,7 +63,7 @@ A help text tells whoever fills in an attribute what belongs in it, such as *Wei
 - in the dialog that creates a product variant;
 - in a data source's **Update attribute values** action, on the attribute it sets.
 
-The bulk edit windows have no **?** button. There, the list you choose an attribute from shows the help text from the **General** tab, in its **Help text** column.
+The bulk edit windows have no **?** button. There, the dropdown you choose an attribute from shows the help text from the **General** tab, in its **Help text** column.
 
 Write it in **Help text** on the attribute's **General** tab, and in other languages on its **Help text translations** tab. Where the attribute has no help text in a person's [working language](./languages.html#working-language), they see the one from the **General** tab, so write that one first. Like labels, help texts do not use [fallback languages](./languages.html#fallback-languages).
 
