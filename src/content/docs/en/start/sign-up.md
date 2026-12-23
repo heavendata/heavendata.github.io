@@ -129,19 +129,21 @@ To see where you're signed in, open
 
 ### Sign in again without losing your changes
 
-If your sign-in ends while you have unsaved changes on a page, for example because you signed
-out of this browser from another one, heavendata asks **Sign in again?**. Your changes stay on
-the page. Keep its browser tab open and don't reload it.
+If your sign-in ends while a page has unsaved changes, for example because you signed out of
+this browser from another one, heavendata asks **Sign in again?**. Your changes stay on the
+page. Keep its browser tab open and don't reload it.
 
 1. Select **Sign in**. The sign-in opens in a new browser tab.
-2. Sign in there as the same user. The new tab then says **Sign-in complete**.
+2. Sign in there as the same user; signing in as someone else can lose your changes. The new
+   tab then says **Sign-in complete**.
 3. Close the new tab and go back to the one with your changes. **Sign in again?** closes by
    itself.
-4. If you had already selected **Save**, heavendata now saves your changes. Otherwise, go on
-   editing and select **Save** when you're done.
+4. If heavendata was already saving, for example because you had selected **Save** or
+   **Create**, it now finishes on its own. Otherwise go on editing and save as usual.
 
 **Cancel** closes the question and leaves your changes on the page, for example so that you can
-copy them. They aren't saved: select **Save** to be asked again.
+copy them. They aren't saved yet, and heavendata can ask again at any time.
 
-With no unsaved changes, heavendata takes you to the **Sign in** page and, once you've signed
-in, back to the page you were on.
+When a page has no unsaved changes, heavendata takes you to the **Sign in** page instead and,
+once you've signed in, back to the page you were on. What you typed in a window that was open on
+the page, such as **New tag**, is lost then.
