@@ -137,9 +137,9 @@ Some rows offer fewer levels, and the line under the row or under the section's 
 | Change an attribute | Select its name or ✎ **Edit attribute**, make the change and choose **Done**. |
 | Rename a section | Choose ✎ **Rename section** on the section. |
 | Move an attribute | Drag its row by the handle, within the section or into another one. Or choose ⋯ **More actions**, then **Move up**, **Move down** or **Move to section**, which asks for the **Section** and the **Position** in it. The attribute keeps its values, and is in the new section in every product type that includes it. |
-| Move a section | Drag it by its handle. Or choose ⋯ **More actions**, then **Move up** or **Move down** to move it one place, or **Move after** to move it any distance: choose the section it should follow, or **Move to top** to put it first. After a move from the menu, the page scrolls to the section if it is out of view. The order is saved for the sections with an included attribute. |
+| Move a section | Drag it by its handle. Or choose ⋯ **More actions**, then **Move up** or **Move down** to move it one place, or **Move after** to move it any distance: in its list, choose the section it should follow, or **Move to top** to put it first. A section with no included attribute does not keep its new place after **Save**. |
 | Delete an attribute | Choose ⋯ **More actions → Delete** on its row. While a variant configuration splits by it, the delete is refused: change the variant configuration first. |
-| Delete a section and all its attributes | Choose ⋯ **More actions → Delete section** on the section. |
+| Delete a section and all its attributes | Choose ⋯ **More actions → Delete section** on the section. While a variant configuration splits by one of its attributes, the delete is refused. |
 
 A section that holds a common attribute can't be changed here, and neither can its attributes: it has no **New attribute** and its rows have no ✎ or ⋯. You can still set the level of its other attributes and move the section. Attributes from other sections can't be moved into it either. Make those changes on [Common attributes](./common-attributes.html).
 

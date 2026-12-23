@@ -20,7 +20,7 @@ To stop an attribute being common, set it to **Not included** and choose **Save*
 ## What a common attribute changes on a product type's page
 
 - The attribute is marked **Common**. Its requirement level is shown there and can only be changed on **Common attributes**.
-- A section that holds a common attribute, and the attributes in it, can't be changed on a product type's page. Change them on **Common attributes**.
+- A section that holds a common attribute can still be [moved](./product-types.html#change-move-or-delete) on a product type's page, and its other attributes can still get a requirement level. Everything else about the section and its attributes is changed on **Common attributes**.
 
 ## What Save saves
 
