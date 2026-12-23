@@ -206,7 +206,7 @@ SHIRT-1;"https://img.example.com/shirt-front.jpg|https://img.example.com/shirt-b
 SHIRT-2;"https://img.example.com/polo-front.jpg|https://img.example.com/polo-back.jpg"
 ```
 
-In a CSV file, put a cell with several URLs in quotation marks, as here. Without them, a file with many URLs can be read with `|` as its **Field separator** — the preview on the **Upload** step then shows the URLs in columns of their own.
+In a CSV file, put a cell with several URLs in quotation marks, as here. Without them, a file with many URLs can be read with `|` as its **Field separator** — the preview on the **Upload** step then shows the URLs spread over several columns.
 
 The files the cell lists replace the files the attribute held, and an empty cell removes them all.
 
@@ -245,10 +245,10 @@ A **remote server** holds the sign-in details for a server your files are on, an
 
 | The file's URL starts with | Where the username and password can be |
 | --- | --- |
-| `https://` or `http://` | In a remote server only. A username and password in the URL are ignored. |
+| `https://` or `http://` | In a remote server only. Leave them out of the URL: the import doesn't sign in with them. |
 | `ftp://` or `sftp://` | In a remote server, or in the URL: `sftp://user:password@files.example.com/shirt.jpg`. An SFTP URL always needs a username from one of the two. |
 
-The import uses a remote server for the URLs of its protocol whose host is its **Host** and whose path starts with its **Path**. If several match, the one with the longest path is used.
+The import uses a remote server for the URLs of its protocol whose host is its **Host** and whose path starts with its **Path**. If several match, the one with the longest path is used. A URL that names another username than the remote server doesn't use it.
 
 To try it before you import, open **⋯** on the **Remote servers** page, select **Test URL**, and enter a URL as your file writes it.
 
