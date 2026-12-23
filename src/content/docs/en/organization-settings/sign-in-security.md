@@ -50,13 +50,27 @@ when you sign in — see
 
 After your password, or after Google or Microsoft, enter the six-digit code your
 authenticator app shows. Tick **Trust this browser for 30 days** to skip the code in this
-browser for 30 days.
+browser for 30 days. That's not the same as staying signed in: see
+[Trust a browser or stay signed in](#trust-a-browser-or-stay-signed-in).
 
 If your phone is out of reach, select **Use a recovery code instead** and enter one of your
 recovery codes. Each code works once.
 
 **Lost your phone and your recovery codes?** Contact support to turn off two-factor
 authentication.
+
+### Trust a browser or stay signed in
+
+**Trust this browser for 30 days** skips only the two-factor code: you still sign in with your
+password, Google or Microsoft. [Staying signed in](/en/start/sign-up.html#stay-signed-in)
+skips the whole sign-in, code included. You can choose either, or both.
+
+| | Trust this browser for 30 days | Stay signed in |
+| --- | --- | --- |
+| You choose it | When you enter the code from your authenticator app | After you sign in, under **Stay signed in?** |
+| It lasts | 30 days from when you enter the code, however often you use the browser | Until you haven't used heavendata in that browser for 30 days |
+| When you sign out in that browser | It stays: your next sign-in there skips the code | It ends: you sign in again |
+| To end it from another browser | [Sign out of all other browsers](#sign-out-of-all-other-browsers) | [Sign out of that browser](#sign-out-of-one-browser), or of all other browsers |
 
 ### Create new recovery codes
 

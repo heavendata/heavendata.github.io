@@ -126,3 +126,22 @@ heavendata also doesn't ask when an organization you belong to
 [doesn't allow staying signed in](/en/organization-settings/user-management.html#allow-users-to-stay-signed-in).
 To see where you're signed in, open
 [Signed-in browsers](/en/organization-settings/sign-in-security.html#signed-in-browsers).
+
+### Sign in again without losing your changes
+
+If your sign-in ends while you have unsaved changes on a page, for example because you signed
+out of this browser from another one, heavendata asks **Sign in again?**. Your changes stay on
+the page. Keep its browser tab open and don't reload it.
+
+1. Select **Sign in**. The sign-in opens in a new browser tab.
+2. Sign in there as the same user. The new tab then says **Sign-in complete**.
+3. Close the new tab and go back to the one with your changes. **Sign in again?** closes by
+   itself.
+4. If you had already selected **Save**, heavendata now saves your changes. Otherwise, go on
+   editing and select **Save** when you're done.
+
+**Cancel** closes the question and leaves your changes on the page, for example so that you can
+copy them. They aren't saved: select **Save** to be asked again.
+
+With no unsaved changes, heavendata takes you to the **Sign in** page and, once you've signed
+in, back to the page you were on.
