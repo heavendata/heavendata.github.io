@@ -20,28 +20,35 @@ Categories are how you file products: category trees you build once, each a top-
 
 ## Building the tree
 
-Your trees are under **Settings → Categories**, which lists your category trees by name. **New category tree** creates one; click a category tree to open it.
+Your trees are under **Settings → Categories**, which lists your category trees by name. Click a category tree to open its page. **New category tree** opens the page of a new one: enter a name and select **Create**, then add its categories.
 
-In a tree:
+A category tree's page has two parts, and they save differently:
 
-- **New category**, above the tree beside **Collapse all**, adds a category at the tree's first level. In an empty tree, which says *No categories yet*, it is under that message.
+- **The tree's own name, category key and Primary toggle** are at the top. **Save** stores all three together. **Cancel** takes you back to the list without saving them, and asks first if you changed something.
+- **The categories in the tree** are below, in the **Categories** section. Each change there is saved right away, and **Cancel** doesn't undo it.
+
+In the **Categories** section:
+
+- **New category**, beside the section's title, adds a category at the tree's first level. An empty tree, which says *No categories yet*, also has the button under that message.
 - **New subcategory** on a category's row adds a category under it.
 - **Drag** a category to move it. Drop it onto another category to make it a subcategory there, or between two categories to put it at that place in the list.
-- **Rename** a category by clicking its name: Enter or the check mark saves the new name, and so does clicking another category's name; Escape or the ✕, **Cancel**, keeps the old one. Or use the pencil on its row, which opens the category's settings.
+- **Rename** a category with the pencil on its row. It opens the category's settings, where you change the name and select **Save**.
 - **Auto assignment**, in a category's settings, saves the other categories you pick there and shows them on the category's row, but adds the category to no product, in the app or in an export.
 - **Delete** a category with the trash can on its row. A category that still has subcategories can't be deleted: delete its subcategories first. Its products aren't moved to another category; in an export, the deleted category no longer appears in their list.
 
-A category tree's own page has its name, its category key, the **Primary** toggle and the delete button; you can also delete a category tree with **Delete** in its row menu on the list. A new category tree is primary.
+You can delete a category tree once it holds no categories. **Delete** is then on the tree's page, at the right end of the bar with **Save**; while the tree still holds categories, a line there tells you to delete them first. **Delete** in the tree's row menu on the list also works only for a tree without categories.
+
+A new category tree is primary unless you turn **Primary** off.
 
 The sort index follows the order you set: a parent category comes before its subcategories, and sibling categories come in the order you dragged them into. Category trees can't be dragged; they come in the order they were created, except that category trees an import maintains come first, in the source system's order. The list under **Settings → Categories** sorts category trees by name, so it doesn't show this order. The count runs across all your category trees without starting again at each one. Moving a category changes it, and adding a category renumbers every category after it.
 
 ### Setting a category key
 
-Open a category with the pencil on its row in the tree, or open a category tree's page, and fill in **Category key**. The field is also there when you create a category with **New category** or **New subcategory**, and when you create a category tree with **New category tree**. On a category tree's page, the pencil edits the name and the key together, and the check mark saves both.
+Open a category with the pencil on its row in the tree, or open a category tree's page, fill in **Category key** and select **Save**. The field is also there when you create a category with **New category** or **New subcategory**, and when you create a category tree with **New category tree**.
 
 - **The key is optional.** Empty the field to remove a key.
 - **It's saved without spaces, tabs or line breaks at the start or end.** Spaces inside a key are kept.
-- **Apart from that, it can't contain tabs, line breaks or other invisible characters.** The app says so under the field, and nothing is saved.
+- **Apart from that, it can't contain tabs, line breaks, other invisible characters or a percent sign (%).** The app says so under the field, and nothing is saved.
 - **Every key is unique in your account.** If another category already uses the key, the app names that category under the field, and nothing is saved.
 
 A key you set is the one an export shows and an import finds the category by. Before you change or remove the key of a category an import maintains, read [Categories an import maintains](#categories-an-import-maintains).
