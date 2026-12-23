@@ -43,12 +43,16 @@ pnpm preview   # serve dist/ exactly as it will be published
 A push to `main` builds and deploys automatically. Pull requests build but do not
 deploy, so a broken change fails the PR rather than the live site.
 
-CI runs three checks beyond the build itself, because a green Astro build is not
+CI runs these checks beyond the build itself, because a green Astro build is not
 proof the site is usable — both failures found during the migration off Jekyll
 built green:
 
 - the page count, search index, `CNAME` and sitemap are present;
 - the navigation links use the expected URL format;
+- the light/dark toggle has the script it calls. This fails from Starlight 0.43
+  on, so keep Starlight on 0.42 until a `lucode-starlight` release works with a
+  later one (`.github/scripts/smoke-check.mjs` says why);
+- the redirects that the heavendata app links to are still there;
 - **every internal link resolves** (`.github/scripts/check-links.mjs`).
 
 ## The logo

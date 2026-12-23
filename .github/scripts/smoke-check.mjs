@@ -47,6 +47,24 @@ if (!existsSync(navProbe)) {
   fail('sidebar/nav links missing or not in the .html URL format');
 }
 
+// --- the light/dark toggle -----------------------------------------------------
+// The theme's toggle calls StarlightThemeProvider, a global that Starlight's own
+// inline script defines up to 0.42 and no longer does from 0.43. Without it the
+// build is green and the toggle does nothing. So Starlight stays on 0.42 until a
+// lucode-starlight release works without that global.
+const callsProvider = /StarlightThemeProvider\.updatePickers\(/;
+const definesProvider = /StarlightThemeProvider\s*=(?!=)/;
+const withoutProvider = pages.filter((f) => {
+  const html = readFileSync(f, 'utf8');
+  return callsProvider.test(html) && !definesProvider.test(html);
+});
+if (withoutProvider.length) {
+  fail(
+    `the light/dark toggle is broken on ${withoutProvider.length} pages: lucode-starlight calls ` +
+      'StarlightThemeProvider, which this Starlight version does not define',
+  );
+}
+
 // --- redirects the product itself depends on ----------------------------------
 // These three are linked from inside the app. They are permanent: an app build
 // already loaded in someone's browser keeps requesting the old path long after

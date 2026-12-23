@@ -30,7 +30,7 @@ jobs:
 
       # Must run BEFORE setup-node: `cache: pnpm` below needs the pnpm binary
       # on PATH to resolve the store directory.
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       # Deliberately v5, not the latest v7: v5 is the first release on Node 24 (the
       # deprecation this bump is for), and every major since has changed *automatic*
