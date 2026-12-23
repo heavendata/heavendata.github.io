@@ -74,9 +74,9 @@ A run is made of **steps**, one per unit of work it did. Each step carries its o
 
 If a run failed, the step that failed is the one to read first: its message names the reason, and its log files carry the detail.
 
-**The email shows the same steps.** If you asked, with **Notify me**, to be emailed when a run finishes, the email lists the same step messages, in the same words. That email is about one run you are watching.
+**The Notify me email shows the same steps.** If you asked, with **Notify me**, to be emailed when a run finishes, the email lists the same step messages, in the same words.
 
-**A failed run of an enabled channel or data source can send an email on its own**, a [failure notification](/en/troubleshooting/failure-notifications.html). It goes to the users chosen under **Settings → Failure notifications**, once when the channel or data source starts failing, not for every failed run.
+**A failed run of an enabled channel or data source can also send a [failure notification](/en/troubleshooting/failure-notifications.html)** to the users your account chose.
 
 ### Reading a log file
 

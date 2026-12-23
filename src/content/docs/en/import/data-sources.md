@@ -337,9 +337,9 @@ The **Schedule** column of the data sources list sums the schedule up:
 ### When its runs keep failing
 
 **heavendata disables a data source whose runs have all failed for 7 days**, also one that has never worked. It takes at
-least two failed runs, 7 days apart. The data source then no longer runs on its schedule or when a file arrives by FTP
-push, but you can still run it by hand. To let it run on its own again, fix the cause and turn **Enabled** back on: that
-save gives the data source a fresh 7 days, as does any other save.
+least two failed runs, 7 days apart. To let it run on its own again, fix the cause and turn **Enabled** back on, which
+gives the data source a fresh 7 days. More is in
+[When a channel or data source is disabled](/en/troubleshooting/failure-notifications.html#when-a-channel-or-data-source-is-disabled).
 
 [Failure notifications](/en/troubleshooting/failure-notifications.html) tell the users you choose by email when the
 data source starts failing and when it is disabled.
