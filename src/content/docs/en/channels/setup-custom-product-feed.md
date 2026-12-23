@@ -25,7 +25,7 @@ The **General** step names the channel, turns it on, and sets when it runs on it
 | Field | What it sets |
 | --- | --- |
 | **Name** | The channel's name in the channels list and in its run history. |
-| **Enabled** | Whether the channel runs on its schedule. You can still run a disabled channel by hand, once its [**Publishing** step is complete](/en/channels.html#saving-a-channel-before-publishing-is-complete). |
+| **Enabled** | Whether the channel runs on its schedule. You can still run a disabled channel by hand, once its [**Publishing** step is complete](/en/channels.html#saving-a-channel-before-publishing-is-complete). heavendata turns it off when the channel's [runs have failed for 7 days](#when-its-runs-keep-failing). |
 | **Frequency** | How often the channel runs: **Never (manual only)**, **Daily** or **Hourly**. |
 | **Days** | The days it runs on, one checkbox for each day from **Mon** to **Sun**. |
 | **Run at a set time** | Whether you choose the time yourself. |
@@ -67,6 +67,15 @@ The **Schedule** column of the channels list sums the schedule up:
 | Hourly at minute 15, Monday to Friday | `Hourly on Mon–Fri (minute 15)` |
 | No set time | The same without the parentheses: `Daily`, `Every Mon, Wed, Fri`, `Hourly on Mon–Fri` |
 | Never (manual only) | Nothing |
+
+### When its runs keep failing
+
+**heavendata disables a channel whose runs have all failed for 7 days.** It takes at least two failed runs, 7 days apart.
+The channel then no longer runs on its schedule, but you can still run it by hand. To start the schedule again, fix the
+cause and turn **Enabled** back on: that save gives the channel a fresh 7 days, as does any other save that changes it.
+
+[Failure notifications](/en/troubleshooting/failure-notifications.html) tell the users you choose by email when the
+channel starts failing and when it is disabled.
 
 ## Filter
 

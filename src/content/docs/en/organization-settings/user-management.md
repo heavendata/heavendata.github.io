@@ -40,10 +40,10 @@ Each is a permission on its own: an **Edit** or **Delete** permission doesn't in
 | Permission | Lets the user |
 | --- | --- |
 | **View channels** | See **Channels** in the sidebar, the list of channels, and each channel's page with its run history. |
-| **Edit channels** | Create a channel with **New channel** or from a file with **Import**, duplicate and edit one, turn it on or off with **Enabled**, run it with **Run now**, [restore a deleted channel](/en/channels.html#restore-a-deleted-channel), and open its [**Versions**](/en/channels.html#versions). |
+| **Edit channels** | Create a channel with **New channel** or from a file with **Import**, duplicate and edit one, turn it on or off with **Enabled**, run it with **Run now**, [restore a deleted channel](/en/channels.html#restore-a-deleted-channel), open its [**Versions**](/en/channels.html#versions), and choose who gets [failure notifications](/en/troubleshooting/failure-notifications.html). |
 | **Delete channels** | Delete a channel, which [keeps it so that it can be restored](/en/channels.html#deleting-and-restoring-a-channel). |
 | **View data sources** | See **Data sources** in the sidebar, the list of data sources and their run history. |
-| **Edit data sources** | Create a data source with **New data source** or from a file with **Import**, edit one, including **Test connection** in its editor, turn it on or off with **Enabled**, and run it with **Run now**, **Run selected datasets** or **Upload and import**. |
+| **Edit data sources** | Create a data source with **New data source** or from a file with **Import**, edit one, including **Test connection** in its editor, turn it on or off with **Enabled**, and run it with **Run now**, **Run selected datasets** or **Upload and import**, and choose who gets [failure notifications](/en/troubleshooting/failure-notifications.html). |
 | **Delete data sources** | Delete a data source. |
 
 A user sees only the actions their permissions allow: an action they may not take is
