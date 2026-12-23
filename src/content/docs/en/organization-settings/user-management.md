@@ -1,6 +1,6 @@
 ---
 title: "User management"
-description: "Invite or add users to your organization, give them permissions for channels and data sources, verify an email domain, and require two-factor authentication."
+description: "Invite or add users to your organization, give them permissions for channels and data sources, choose the language heavendata is shown in, verify an email domain, and require two-factor authentication."
 sidebar:
   order: 2
 ---
@@ -67,6 +67,52 @@ An organization administrator may do all of this without any of the six permissi
 
 **Cancel**, or the Back button at the top of the page, asks before it discards what
 you typed.
+
+## User interface language
+
+Each user sees heavendata in their own **User interface language**. It sets the language
+of the app and Organization settings, and how dates, numbers and money are written there.
+It doesn't translate your product data,
+and the brand portal has [its own language menu](/en/brand-portal/overview.html#language).
+
+These are the languages offered, listed as the field shows them:
+
+| User interface language | Language | Dates, numbers and money as in |
+| --- | --- | --- |
+| **Deutsch, Deutschland (German, Germany)** | German | Germany |
+| **Deutsch, Österreich (German, Austria)** | German | Austria |
+| **Deutsch, Schweiz (German, Switzerland)** | German | Switzerland |
+| **English, United Kingdom** | English | United Kingdom |
+| **English, United States** | English | United States |
+| **Français, Belgique (French, Belgium)** | French | Belgium |
+| **Nederlands, België (Dutch, Belgium)** | Dutch | Belgium |
+| **Nederlands, Nederland (Dutch, Netherlands)** | Dutch | Netherlands |
+| **Български (Bulgarian)** | Bulgarian | Bulgaria |
+
+### Change your language
+
+1. In the app, open the user menu — the person icon at the top right of the header — and
+   select **Edit profile**.
+2. Under **Language settings**, choose your **User interface language**.
+3. Select **Save**. Your profile opens in the new language.
+
+Other tabs you have open change to the new language when you reload them.
+
+To change it for a user you added in one of your verified email domains, select them under
+**Team** > **Users**, then **Edit user profile**. They see the new language the next time
+they open or reload heavendata.
+
+### The language a new user starts with
+
+| How the user joins | The language they start with |
+| --- | --- |
+| [Signs up](/en/start/sign-up.html), or accepts an invitation as a new user | The one shown in the language menu at the bottom of that page. The menu starts with the closest match to their browser's language, or **English, United States** when there is none, and they can choose another. |
+| Is added in one of your verified email domains | The one you choose under **User interface language** when you [add them](#adding-users). It starts as **English, United States**. |
+
+### Links you share
+
+A link to a page in the app has no language in it: whoever opens it sees the page in their
+own **User interface language**, not in yours.
 
 ## Email domains
 
