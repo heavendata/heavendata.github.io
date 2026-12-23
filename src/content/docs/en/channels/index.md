@@ -31,13 +31,12 @@ enabled nor run by hand.
 
 **A channel's Dashboard shows when another system last fetched each feed**, so you can check
 that the receiving system still reads it, and how often. The line is under the feed's URL, and
-only on a channel that publishes by **HTTP pull**: with the other methods, heavendata delivers
-the file itself.
+only on a channel that publishes by **HTTP pull**.
 
 | The line says | What it means |
 |---|---|
 | *Last fetched 9 hours ago* | The last fetch of the feed's file. Point at the line for the date and time. |
-| *No fetch recorded since 11/19/26* | No fetch is on record. Fetches are recorded since November 19, 2026, and each is kept for 90 days, so an earlier fetch isn't known. |
+| *No fetch recorded since ‹date›* | No fetch is on record. The date is November 19, 2026, when recording began. From mid-February 2027 it moves along, because a fetch is kept for 90 days. A fetch before the date isn't known. |
 
 | Request to the feed's URL | Counts as a fetch? |
 |---|---|

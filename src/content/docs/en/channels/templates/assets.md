@@ -66,7 +66,7 @@ With no image variant, `asset.url` gives the **`default`** image variant, not th
 
 The date of the asset's file: when it was last replaced. Until then, it is a date set when the asset was added to the product or custom entity record, which can be later than the file's last change. **Replacing the file moves the date** to that upload, on every product and custom entity record that uses the asset — published products included, without publishing them again. Writing the asset again through the heavendata API or an import can also change it. Renaming an asset that is already on the product or record moves [`asset.metadata_updated`](#assetmetadata_updated) instead. Assets with no recorded date, from before heavendata recorded it, return **27 September 2022**.
 
-**The date doesn't tell you when an image was added to the product**, only about its file, as the product holds it. To export only the products whose images changed, added images included, filter the feed on [the images that changed](/en/channels/setup-custom-product-feed.html#only-the-images-that-changed).
+**Don't use the date to find images that were added to a product.** It is the file's date as the product holds it, so an image picked from the cloud drive today can carry a date from months ago. To export only the products whose images changed, added images included, filter the feed on [the images that changed](/en/channels/setup-custom-product-feed.html#only-the-images-that-changed).
 
 Takes an optional *variant*: with one, you get the later of the asset's own date and that image variant's last settings change — for an asset with no recorded date, that settings change alone — which is what you want for cache-busting an image variant URL.
 
