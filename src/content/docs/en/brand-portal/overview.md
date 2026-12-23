@@ -118,9 +118,10 @@ The portal opens in the first of these that applies:
 
 ### Product data in the portal's language
 
-A translatable attribute that holds one value per language, such as a text, is shown in
-the portal's language. The portal looks for the value under the language's code, such as
-`fr-BE`, then under the code without the region, `fr`.
+The portal shows the value a translatable attribute has in the portal's language. It looks
+for the value under the language's code, such as `fr-BE`, then under the code without the
+region, `fr`. An Option list's field shows the codes of its options instead, in every
+language.
 
 Here the region matters: a product name you have only in French (France), `fr-FR`, isn't
 shown in **Français, Belgique (French, Belgium)**. The product's page then leaves the
