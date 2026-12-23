@@ -31,7 +31,7 @@ The window lists the product's product variants. When the product is split more 
 
 Unpublishing doesn't delete the product variant: channels and the [brand portal](/en/brand-portal/overview.html) stop getting it, and its data stays in heavendata.
 
-**When a published product or a record of a [custom entity](/en/concepts/custom-entities.html) uses the product variant in a required field,** the app asks before it unpublishes anything, and names what uses it. If you confirm, it also unpublishes those products and empties that field on those records. Emptying the field can't be undone. If you choose **Cancel**, nothing in the window is applied, including what you publish in the same step.
+**When a published product variant of another product, or a record of a [custom entity](/en/concepts/custom-entities.html), uses the product variant in a required field,** the app asks before it unpublishes anything, and names what uses it. If you confirm, the product variants that use it are unpublished too, and the field is emptied on them and on those records. Emptying the field can't be undone: choose another value there before you publish them again. If you choose **Cancel**, nothing in the window is applied, including what you publish in the same step.
 
 ## Publish saved changes
 
