@@ -56,7 +56,7 @@ What **Create** creates:
 
 | | What happens |
 | --- | --- |
-| Attributes | Each attribute marked **New** that is still on the page is created. Every attribute the ready-made product type brings is included as **Optional**, with two exceptions: the SKU is **Required** when it gets the `system.identifier` role, and so is an attribute of yours that it reuses and that has **Required** turned on. |
+| Attributes | Each attribute marked **New** that is still on the page is created. Every attribute the ready-made product type brings is included as **Optional**, except these: the SKU is **Required** if it gets the role `system.identifier`; an attribute of yours that it reuses is **Required** if **Required** is turned on for it; a [common attribute](./common-attributes.html) keeps the level set on **Common attributes**. |
 | Sections | Each section marked **New** that is still on the page is created, named after the ready-made section. Where a section of yours has exactly that name, the new attributes go into yours instead. |
 | Roles | SKU, Article number, Name and Images get the [required roles](./attribute-roles.html#a-ready-made-product-type-assigns-the-required-roles), unless an attribute of yours already holds the role. |
 | The product type | Created with the name, key, included attributes and variant configurations the page shows. The **Key** starts as the English name in kebab case, `tops-and-shirts`, whatever language the name is in. An import that names a product type uses this key. |

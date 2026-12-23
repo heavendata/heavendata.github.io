@@ -1,11 +1,11 @@
 ---
 title: "First steps"
-description: "From an empty account to your first product: create a product type from the ready-made list, review what it created, add a product and show its data in the product list."
+description: "From an empty account to your first product: create a product type from the ready-made list, review what it created, add a product, publish it and show its data in the product list."
 sidebar:
   order: 2
 ---
 
-A new account looks empty until it has a product type. This guide takes you from there to your first product: you create one product type from the ready-made list, look at what it created, add a product by hand and show its data in the product list. If you chose [Standard setup](./setup-options.html#standard-setup), your account already has the product type *General products* and you can start at [Add your first product](#add-your-first-product).
+A new account looks empty until it has a product type. This guide takes you from there to your first product: you create one product type from the ready-made list, look at what it created, add a product by hand, publish it and show its data in the product list. If you chose [Standard setup](./setup-options.html#standard-setup), your account already has the product type *General products* and you can start at [Add your first product](#add-your-first-product).
 
 ## How product data is structured
 
@@ -37,13 +37,13 @@ Most accounts import product data from an existing system and enhance it in heav
 
 1. Open **Products** in the sidebar.
 2. Choose **New product**. A panel asks you to select the product type.
-3. Select the product type you created, or *General products* after Standard setup. If it has more than one variant configuration, select one next; for a single product without variants, choose **No product variants**.
-4. The product editor opens. Fill in some attributes, at least the product name. To publish a product without product variants, also fill in every field marked `*`, such as the SKU. There is no **Save** button: each change is saved when you leave the field, and the header confirms the first one with **All changes saved**. If it says **1 change not saved** instead, select those words to go to the field, which says why.
-5. Decide whether your channels get the product yet:
+3. Select the product type you created, or *General products* after Standard setup. If it has more than one variant configuration, select one next; for a single product without product variants, choose **No product variants**.
+4. The product editor opens. Fill in some attributes, at least the product name. There is no **Save** button: each change is saved when you leave the field, and the header confirms the first one with **All changes saved**. If it says **1 change not saved** instead, select those words to go to the field, which says why.
+5. Decide whether your [channels](/en/channels.html) get the product yet:
    - **Keep it a draft:** choose **Done**. The product list opens, and you can publish the product later.
-   - **Publish it:** for a product with product variants, follow [the steps below](#publish-a-product-with-product-variants). For any other, open ⋯ **More actions** next to **Done** and choose **Publish**. If a required value is missing, the message at the top of the page names it, and nothing is published.
+   - **Publish it:** fill in every field marked `*`, such as the SKU. Then open ⋯ **More actions** next to **Done** and choose **Publish**. If a required value is missing, the message at the top of the page names it, and nothing is published. A product with product variants is [published differently](#publish-a-product-with-product-variants).
 
-You have created your first product. To import many at once, see [Importing data](/en/import.html).
+To import many products at once, see [Importing data](/en/import.html).
 
 ### Publish a product with product variants
 
@@ -51,18 +51,8 @@ In a product with product variants, each product variant is published on its own
 
 1. In the product editor, select the **Levels** bar and choose **New color**. Choose the color, then **Create**. The page opens on that color.
 2. Open **Levels** again and choose **New size**. Choose the size, then **Create**. The page opens on the new product variant.
-3. Fill in the product variant's SKU and every other field marked `*`, including those on the color and on the whole product.
+3. Fill in the product variant's SKU and every other field marked `*`, including those on the color and on the whole product, which you open from the **Levels** bar too.
 4. Open ⋯ **More actions** and choose **Publish or unpublish product variants**. Turn on the toggle of each product variant that is ready, then choose the button that counts them, for example **Publish 1 product variant**.
-
-### Show product data in the product list
-
-The product list starts with few columns. To choose the ones you want to see:
-
-1. Open **Products**.
-2. Choose **Columns**.
-3. Select the columns you want to see and close the dialog.
-
-The list remembers your columns in your browser, so this is a one-time step. More on the list is on [Product list](/en/products/product-list.html).
 
 ### Published and internal version
 
@@ -77,7 +67,17 @@ This lets you prepare a product without pushing incomplete data to your channels
 | --- | --- |
 | Draft | Not visible to channels. No published version exists yet. |
 | Published | Visible to channels, with the latest saved changes. |
-| Modified | Visible to channels, without the latest saved changes. An older version is published and there is a newer internal version. |
+| Modified | Visible to channels, without the latest saved changes. |
 | Partially published | Only some of the product's product variants are visible to channels. |
 
-A change to a published product is saved to its internal version only. To give it to your channels, open the product and choose **Publish changes**. It updates every product variant that is already published and leaves drafts as they are.
+To give your channels the changes of a modified product, open it and choose **Publish changes**. It updates every product variant that is already published and leaves drafts as they are.
+
+### Show product data in the product list
+
+The product list starts with few columns. To choose the ones you want to see:
+
+1. Open **Products**.
+2. Choose **Columns**.
+3. Select the columns you want to see and close the dialog.
+
+The list remembers your columns in your browser, so this is a one-time step. More on the list is on [Product list](/en/products/product-list.html).
