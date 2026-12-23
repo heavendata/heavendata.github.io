@@ -79,6 +79,10 @@ It doesn't translate your product data: that is shown in each user's
 [working language](/en/concepts/languages.html#working-language). The brand portal has
 [its own language menu](/en/brand-portal/overview.html#language).
 
+The sign-up and sign-in pages, your
+[Security page](/en/organization-settings/sign-in-security.html) and the emails we send
+are in English or German only, whichever language you choose.
+
 ### Change your language
 
 1. In the app, open the user menu — the person icon at the top right of the header — and
@@ -118,9 +122,20 @@ The user sees the new language the next time they open or reload heavendata.
 
 | How the user joins | The language they start with |
 | --- | --- |
-| [Signs up](/en/start/sign-up.html), or accepts an invitation as a new user | The one they chose in the language menu at the bottom of the sign-in, sign-up or invitation page. If they chose none, the closest match to their browser's language, or **English, United States** when there is none. |
+| [Signs up](/en/start/sign-up.html), or accepts an invitation as a new user | The one they chose in the [language menu](#the-language-menu-when-you-sign-up). If they chose none, the closest match to their browser's language, or **English, United States** when there is none. |
 | Is added in one of your verified email domains | The one you choose when you [add them](#adding-users). The field is preset to **English, United States**. |
 | Already had a heavendata login | The one they already have. |
+
+#### The language menu when you sign up
+
+The language menu is at the bottom of the page. On the sign-up page and the page where a
+new user accepts an invitation, it lists all the [languages offered](#languages-offered).
+On the sign-in page it lists only English and German, and a choice made there counts too
+when you sign up later in the same browser.
+
+When you sign up with your email address, choose the language before you select
+**Sign Up**. The menu on **Create your account**, after the confirmation email, doesn't
+change it.
 
 ## Email domains
 
