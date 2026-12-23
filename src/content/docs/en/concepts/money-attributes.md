@@ -45,12 +45,12 @@ You can change **Currency** at any time. The amounts stay exactly as they are: a
 
 ## Where the amount shows
 
-Every screen writes an amount the same way: the number, then a space and the attribute's currency code, such as `129.95 EUR`. The number has at least as many decimal places as the currency uses — two for euros, none for yen — and every further decimal place stored, never rounded: `129.90 EUR`, `1,200 JPY`, `1,234.567 EUR`. Without a currency it is the number alone, with the decimal places it has, such as `5` or `1,234.567`. Digits are grouped and separated the way the app's own language writes numbers, for example `1.234,567 EUR` when the app is in German.
+Lists and the brand portal write an amount with the attribute's currency code, in the order of the app's language: `EUR 129.95` in English, `129,95 EUR` in German. The number has at least as many decimal places as the currency uses — two for euros, none for yen — and every further decimal place stored, never rounded: `EUR 129.90`, `JPY 1,200`, `EUR 1,234.567`. Without a currency it is the number alone, with the decimal places it has, such as `5` or `1,234.567`. Digits are grouped and separated the way the app's own language writes numbers, for example `1.234,567 EUR` when the app is in German.
 
 | Where | What you see |
 | --- | --- |
 | **Product editor** | The amount in the input, with the currency code after the input. Without a currency there is no code. |
-| **Product list** column | The amount and the currency code. With **List product variants** off, a product's row lists the amounts of its product variants, separated by commas: `129.95 EUR, 99.00 EUR`. |
+| **Product list** column | The amount and the currency code. With **List product variants** off, a product's row lists the amounts of its product variants, separated by commas: `EUR 129.95, EUR 99.00`. |
 | **Custom entity** list column | The amount and the currency code. A translatable attribute has no column in that list. |
 | **Brand portal** product list, and a product's own page | The amount and the currency code. |
 
@@ -81,7 +81,7 @@ You can keep a product variant's selling prices in either of two ways. Both are 
 | --- | --- | --- |
 | Currency | One per attribute, optional | One per price list, required |
 | Validity dates, sale price | No | Yes |
-| Setting up | An attribute, like any other | Price lists, and prices added in the product editor or mapped in an import |
+| Setting up | An attribute, like any other | Price lists, and prices [added in the product editor](/en/products/product-variant-prices.html) or mapped in an import |
 | In an export | A number, without currency | `prices`, each price with its price list's currency — the key is listed in [Record keys](/en/reference/record-keys.html) |
 
 To say what a money attribute holds, you can give it a [role](/en/concepts/attribute-roles.html#other-roles): `offer.price` for the selling price, `40three.msrp` for the suggested retail price. The roles are optional.

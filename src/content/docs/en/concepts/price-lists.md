@@ -76,6 +76,8 @@ The page needs the permission **Manage price lists**. Organization administrator
 
 ### Create or edit a price list
 
+You can also create a price list while you add a price to a product variant, by typing a new name: see [Create a price list by naming it](/en/products/product-variant-prices.html#create-a-price-list-by-naming-it). It then has a name and a currency, and no type. That way needs only the permission to edit products.
+
 1. Under **Settings → Price lists**, select **New price list** — or select a list's row to edit it.
 2. Under **General**, fill in:
    - **Name**. Its hint, *An import that brings this price list overwrites the name.*, holds for a list with an external ID; on a list without one, see [what makes the next import create another list](#what-makes-the-next-import-create-another-list).

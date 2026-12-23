@@ -1,0 +1,111 @@
+---
+title: "Edit a product variant's prices"
+description: "See, add, change and delete the prices of a product variant in the product editor: what Valid today and Valid on mean, how to create a price list by naming it, and what to do when a change is refused."
+sidebar:
+  order: 3
+---
+
+The **Prices** section of the product editor shows every price of a product variant, one row per price, and you edit them right in the table. Each price belongs to one [price list](/en/concepts/price-lists.html) and can have a sale price and dates it is valid from and until.
+
+heavendata doesn't pick the price a shop charges. A [channel](/en/channels.html) gets every price, and what it does with them is decided there.
+
+## Find the prices
+
+Open the product from the [product list](/en/products/product-list.html) and scroll to **Prices**, the last section of the page.
+
+| The product | Where its prices are |
+| --- | --- |
+| Has no product variants | On the product itself |
+| Has product variants | On each product variant. Open the product variant to see them; the levels above it, such as a color that is split by size, have no **Prices** section |
+
+When you add the first product variant to a product that has prices, the prices move to that product variant. Product variants you add after it start without prices.
+
+A product may also keep a selling price in a money attribute. That is an ordinary attribute in one of the sections above, not in **Prices**; see [Money attributes and prices](/en/concepts/money-attributes.html#money-attributes-and-prices).
+
+## What each row shows
+
+| Column | What it holds |
+| --- | --- |
+| **Price list** | The price list's name, currency and, if it has one, type, such as `Retail DE · EUR · retail`. Required |
+| *(no header)* | When the price is valid, compared with today: **Valid today**, **Starts** with a date, or **Ended** with a date |
+| **Price** | The amount, in the price list's currency. Required |
+| **Sale price** | Optional. The amount the price is sold for instead. It has no dates of its own: **Valid from** and **Valid until** apply to both amounts |
+| **Valid from** | The first day the price is valid. Empty, it reads **No start** |
+| **Valid until** | The last day the price is valid, that day included. Empty, it reads **No end** |
+
+**Valid today** says only that today is within the price's dates, not that a shop charges this price. A price with neither date is valid every day. Several prices can be valid today, one in each price list or even two in the same one.
+
+## Search and sort
+
+- **Search price lists** shows only the prices whose price list has the text in its name.
+- **Valid on** shows only the prices valid on the day you choose, in the past or the future. While it reads **Any day**, prices show whatever their dates.
+- **A column header** sorts by that column: once for ascending, again for descending, and a third time for the starting order, which is by price list name and then by **Valid from**.
+
+The count beside the section's title then says how many prices show, such as *3 of 12 prices shown*. **Show all prices**, the button at the end of the search row, clears the search and the day.
+
+## Add a price
+
+1. Select **Add price** under the table. A new row opens at its **Price list**.
+2. Choose the price list, or type a new name to [create one](#create-a-price-list-by-naming-it).
+3. Enter the **Price**.
+4. Optionally, set **Sale price**, **Valid from** and **Valid until**.
+
+The row is saved once it has a price list and a price. Until then the page counts it as a change not saved, and a cell you leave empty says *Choose a price list.* or *Enter a price.*
+
+**To replace a price on a set date,** give the current price a **Valid until**, and add a second price in the same price list that starts the day after.
+
+## Change or delete a price
+
+- **To change a value,** select its cell, enter the new value, and press Enter or select another cell. Press Escape instead to keep the old value.
+- **To delete a price,** select **Delete price**, the trash button at the end of its row. The price is deleted at once, without a question.
+
+There is no **Save** button: each change is saved when you leave its cell. On a published product, your channels get the change when you publish it, as with every other change in the product editor.
+
+You need the permission to edit products. The prices of an archived product can be read but not changed.
+
+:::caution[An import replaces the prices it brings]
+An import that brings prices for a product variant replaces **all** of its prices, including those you added or changed here. An import that brings no prices for it leaves them as they are.
+:::
+
+## Create a price list by naming it
+
+A price can name a price list that doesn't exist yet, for example one for a single customer. The price list is created together with the price.
+
+1. In the **Price list** cell, type the new name.
+2. Choose **Create price list "‹name›"**, the last item of the list.
+3. Choose its **Currency**.
+4. Enter the **Price**. The price list is created when the row is saved.
+
+Until then the cell says **New price list**. The price list is created for your whole account, so every product can use it. You don't need the permission **Manage price lists** for this.
+
+The new price list has a name and a currency, but no type and no external IDs. Add those under [**Settings → Price lists**](/en/concepts/price-lists.html#create-or-edit-a-price-list), and read first [how an import finds a price list](/en/concepts/price-lists.html#how-an-import-finds-a-price-list) if an import is to use it.
+
+**Create price list** is offered only for a name no price list has yet, whatever its currency. To create a second price list with the same name in another currency, use **Settings → Price lists**.
+
+## When a change is not saved
+
+What you entered stays in its cell, and a line under it or under the row says why.
+
+| Message | What to do |
+| --- | --- |
+| *Couldn't save this change. These prices were changed after you opened them. Reload prices to see what changed, then make your change again.* | An import, another person or another browser tab changed this product variant's prices meanwhile. Select **Reload prices** |
+| *Couldn't save this change. The connection was lost. Reload prices to see what was saved, then make your change again if it's missing.* | Select **Reload prices** and check first: the change may have been saved |
+| *Couldn't save this change. This price list no longer exists. Choose another price list.* | The price list was deleted. Choose another one |
+| *Enter a date on or after ‹date›.* · *Enter a date on or before ‹date›.* | The price would end before it starts. Change one of the two dates; both can be the same day |
+| *Choose a currency.* | The new price list has no currency yet. Select the cell and choose one |
+
+**Reload prices** shows the prices as they are stored now. It discards every price change of this product variant that isn't saved, and keeps your other changes on the page.
+
+## Two prices of one price list on the same day
+
+When two prices in the same price list are valid on the same day, each of the two rows says so, for example:
+
+*Another price in "Retail DE" is also valid from 11/20/2026 to 11/23/2026. Exports send both prices to your channels.*
+
+This is a warning, and both prices are saved. If you meant one price to follow the other, change the dates so that the first ends the day before the second starts.
+
+## Related articles
+
+- [Price lists](/en/concepts/price-lists.html): what a price list has, and how imports find and create them
+- [Money attributes](/en/concepts/money-attributes.html): the other way to keep a selling price
+- [Record keys](/en/reference/record-keys.html#prices): what an exported price carries
