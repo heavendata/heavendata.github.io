@@ -1,14 +1,15 @@
 ---
 title: "Security for your sign-in"
-description: "Turn on two-factor authentication, sign in with a passkey, add or remove Google and Microsoft, set or reset your password, and what signs you out elsewhere."
+description: "Turn on two-factor authentication, sign in with a passkey, add or remove Google and Microsoft, set or reset your password, and see which browsers you're signed in on and sign out of them."
 sidebar:
   order: 3
 ---
 
 Your **Security** page at `https://www.heavendata.app/security` is where you manage how
 you sign in to heavendata: your password, your Google and Microsoft sign-ins, your
-passkeys, and two-factor authentication with an authenticator app. Each user manages their
-own.
+passkeys, and two-factor authentication with an authenticator app. It also lists the
+[browsers you're signed in on](#signed-in-browsers), and signs you out of them. Each user
+manages their own.
 
 ## Open your Security page
 
@@ -19,9 +20,8 @@ in first and then opens the page.
 
 The page is titled **Security**. It has a section for each way to sign in — **Password**,
 **Google and Microsoft** and **Passkeys** — one for **Two-factor authentication**, and
-**Signed-in browsers**, which lists where you're signed in. **Back to heavendata** at the
-top takes you back to the page you came from, or to your profile if you entered the
-address.
+one for **Signed-in browsers**. **Back to heavendata** at the top takes you back to the page
+you came from, or to your profile if you entered the address.
 
 ## Two-factor authentication
 
@@ -207,11 +207,61 @@ again under **Repeat new password**. Select **Change password**.
 
 If no email arrives within a few minutes, check the address and your spam folder.
 
+## Signed-in browsers
+
+**Signed-in browsers** on your Security page lists each browser you're signed in on, such as
+**Chrome on Windows**. A browser is listed once, however often you signed in there. Two
+browsers on the same computer are two entries.
+
+| The list shows | What it means |
+| --- | --- |
+| **This browser** | The browser you're using now. It's always first. |
+| **Last used ‹date›** | The last day heavendata was used in that browser. |
+| **Stays signed in** | You stay signed in there after the browser is closed. |
+| **Unknown browser** | heavendata couldn't tell which browser or operating system it is. |
+| **You're not signed in anywhere else.** | No other browser is listed. |
+
+A browser you sign out in leaves the list at once. One you only closed can stay listed for
+about a month after you last used it, even when you'd have to sign in again there.
+
+### Sign out of one browser
+
+Select **Sign out** beside the browser. It's signed out at once, without a confirmation: the
+next heavendata page opened there asks for a sign-in. Pages still open there are signed out
+within the hour. **This browser** has no **Sign out** button here: sign out of it from the
+user menu in the app.
+
+If you ticked **Trust this browser for 30 days** there, signing in again within those 30 days
+still skips the two-factor code. To end that too, sign out of all other browsers.
+
+### Sign out of all other browsers
+
+Do this when you've lost a laptop or phone, or see a browser you don't recognize.
+
+1. Below the list, select **Sign out of all other browsers**. The button is there only while
+   another browser is listed.
+2. The next page says how many browsers you sign out of. Select **Sign out of ‹number› other
+   browsers**.
+
+This browser stays signed in. Everywhere else you're signed out within the hour. If you
+have two-factor authentication on, your next sign-in in any browser, this one too, asks for a
+code, even where you ticked **Trust this browser for 30 days**.
+
+If someone else may know your password, [change it](#change-your-password) as well.
+
+### When your organization doesn't allow staying signed in
+
+The list then says so and names the organization: **"‹organization›" doesn't allow staying
+signed in, so every sign-in from now on ends when you close the browser.** An organization
+administrator decides this — see
+[Allow users to stay signed in](/en/organization-settings/user-management.html#allow-users-to-stay-signed-in).
+
 ## What signs you out in your other browsers
 
 Some changes sign you out everywhere else, so that someone who signed in with your old
 details can't stay signed in. The browser you made the change in stays signed in, except
-after a password reset.
+after a password reset. To sign out elsewhere without changing how you sign in, use
+[Signed-in browsers](#signed-in-browsers).
 
 | Change | Your other browsers | This browser |
 | --- | --- | --- |

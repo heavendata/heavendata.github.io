@@ -1,6 +1,6 @@
 ---
 title: "User management"
-description: "Invite or add users to your organization, give them permissions for channels and data sources, choose your user interface language, verify an email domain, and require two-factor authentication."
+description: "Invite or add users to your organization, give them permissions for channels and data sources, choose your user interface language, verify an email domain, require two-factor authentication, and decide whether users may stay signed in."
 sidebar:
   order: 2
 ---
@@ -9,7 +9,8 @@ You add users to your organization in [Organization settings](/en/organization-s
 invite anyone by email, or add them at once when your organization has verified
 their [email domain](#email-domains), and decide what each user may do with
 [channels and data sources](#permissions-for-channels-and-data-sources). You can also
-[require two-factor authentication](#require-two-factor-authentication) for every user.
+[require two-factor authentication](#require-two-factor-authentication) for every user, and
+[decide whether users may stay signed in](#allow-users-to-stay-signed-in).
 Each user chooses the [language heavendata is shown in](#user-interface-language) for themselves.
 
 ## Users
@@ -197,3 +198,31 @@ isn't on.
 
 To stop requiring it, clear **Require two-factor authentication** on the same page
 and select **Save**.
+
+## Allow users to stay signed in
+
+When users sign in, they can choose to stay signed in after they close the browser. Every organization
+allows this until an organization administrator turns it off. Turn it off when your policy
+requires every sign-in to end with the browser.
+
+1. [Open Organization settings](/en/organization-settings.html#open-organization-settings).
+2. In the menu bar, select **Dashboard**, then **Edit organization**.
+3. Clear **Allow users to stay signed in**.
+4. Select **Save**.
+
+The checkbox is there only for an organization administrator.
+
+What happens to your users:
+
+- From then on, they aren't asked whether to stay signed in, and each new sign-in ends when
+  they close the browser.
+- A browser that already stays signed in keeps that sign-in until it ends. Users can end it
+  earlier under
+  [Signed-in browsers](/en/organization-settings/sign-in-security.html#signed-in-browsers) on
+  their Security page, which also names your organization as the one that doesn't allow
+  staying signed in.
+- A user who belongs to several organizations can stay signed in only while all of them allow
+  it.
+
+To allow it again, tick **Allow users to stay signed in** on the same page and select
+**Save**.

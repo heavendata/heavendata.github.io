@@ -25,7 +25,7 @@ refused too.
 
 ## Sign up with your email address
 
-1. Open `https://www.heavendata.app/sign-up`, or select **Sign up here** below the sign-in
+1. Open `https://www.heavendata.app/sign-up`, or select **Sign up** below the sign-in
    form.
 2. Enter your **Email address**.
 3. Tick **I agree to heavendata terms & conditions and privacy policy**.
@@ -85,12 +85,17 @@ to your sign-in**. No second user or organization is created.
 ## Sign in
 
 Open your account's address, such as `https://‹account›.heavendata.app`. When you aren't
-signed in, it takes you to the sign-in page, **Login to your account**.
+signed in, it takes you to the **Sign in** page.
 
-- **With your password:** enter your **Email address** and **Password** and select **Login**.
+- **With your password:** enter your **Email address** and **Password** and select **Sign in**.
 - **With Google or Microsoft:** select **Sign in with Google** or **Sign in with Microsoft**.
 - **With a passkey:** select **Sign in with a passkey**, once you've added one — see
   [Sign in with a passkey](/en/organization-settings/sign-in-security.html#sign-in-with-a-passkey).
+
+**Last used** marks the way you signed in last time in this browser: beside **Email address**
+for your password, or on the button for Google, Microsoft or a passkey. Use the same one again
+if you don't remember which you chose. The mark stays after you sign out, and doesn't show who
+signed in. A browser you haven't signed in with yet shows no mark.
 
 If you have two-factor authentication on and didn't use a passkey, heavendata then asks for the code from your
 authenticator app, or a recovery code — see
@@ -98,7 +103,7 @@ authenticator app, or a recovery code — see
 
 | The page says | What to do |
 | --- | --- |
-| **Couldn't sign in. Check your email address and password, or choose another way to sign in.** | Check both, or use [Forgot your password?](/en/organization-settings/sign-in-security.html#forgot-your-password). |
+| **Couldn't sign in. Check your email address and password, or sign in the way you usually do, such as with Google, Microsoft or a passkey.** | Check both, look for the **Last used** mark, or use [Forgot your password?](/en/organization-settings/sign-in-security.html#forgot-your-password). |
 | **Locked out**, or **Couldn't verify the code. Too many wrong codes were entered. Try again in 5 minutes.** | Ten wrong passwords or codes in a row lock you out for 5 minutes. Wait, then try again. |
 | **Couldn't sign in with Google. Your email address isn't confirmed. Reset your password to confirm it.** (or Microsoft) | Use [Forgot your password?](/en/organization-settings/sign-in-security.html#forgot-your-password): resetting the password confirms your address. |
 | **Couldn't verify the code. Check that your device's time is correct, and enter the newest code.** | Enter the code your authenticator app shows now. |

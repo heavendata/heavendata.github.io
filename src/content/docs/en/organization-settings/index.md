@@ -29,7 +29,7 @@ Organization settings is navigated from the menu bar across the top of every pag
 | Menu bar entry | What it opens |
 | --- | --- |
 | The organization's name | **Select organization**, where you switch to another organization. |
-| **Dashboard** | The organization's details and its accounts, with **Edit organization**, where you can [require two-factor authentication](/en/organization-settings/user-management.html#require-two-factor-authentication). Under **Administration** you can [delete the organization](/en/organization-settings/delete-account-or-organization.html#delete-an-organization). |
+| **Dashboard** | The organization's details and its accounts, with **Edit organization**, where you can [require two-factor authentication](/en/organization-settings/user-management.html#require-two-factor-authentication) and [decide whether users may stay signed in](/en/organization-settings/user-management.html#allow-users-to-stay-signed-in). Under **Administration** you can [delete the organization](/en/organization-settings/delete-account-or-organization.html#delete-an-organization). |
 | **Accounts** | The organization's accounts, where you can [delete an account](/en/organization-settings/delete-account-or-organization.html#delete-an-account). |
 | **Team** | **Users**, **User groups** and **Invitations**, where you [add users](/en/organization-settings/user-management.html#adding-users). |
 | **Transactions** | The organization's invoices. |
@@ -40,8 +40,8 @@ manage accounts, and an item under **Team** or **Settings** that you lack the
 permission for is shown but can't be selected.
 
 How you sign in yourself — your password, Google and Microsoft, passkeys,
-two-factor authentication — isn't in Organization settings: each user manages it on
-their own
+two-factor authentication — and the browsers you're signed in on aren't in Organization
+settings: each user manages them on their own
 [Security page](/en/organization-settings/sign-in-security.html).
 Each user also chooses their own
 [user interface language](/en/organization-settings/user-management.html#user-interface-language), under **Edit profile** in
