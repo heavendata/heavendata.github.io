@@ -59,6 +59,8 @@ Drag an attribute to the column where it belongs. The attribute that splits a le
 
 Open **Products** in the sidebar and choose **New product**. Select the product type, then the variant configuration, and check that the product editor shows each attribute where you expect it.
 
+Each product variant is published on its own; see [Publish or unpublish product variants](/en/products/publish-product-variants.html).
+
 ## Variant fields in an export
 
 An exported product row carries its variant structure as fields — **Variant dimensions**, **Variant path**, **Parent variant ID** and **Has product variants**. What each holds: [record keys](/en/reference/record-keys.html#product-keys).

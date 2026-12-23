@@ -52,7 +52,7 @@ In a product with product variants, each product variant is published on its own
 1. In the product editor, select the **Levels** bar and choose **New color**. Choose the color, then **Create**. The page opens on that color.
 2. Open **Levels** again and choose **New size**. Choose the size, then **Create**. The page opens on the new product variant.
 3. Fill in the product variant's SKU and every other field marked `*`, including those on the color and on the whole product, which you open from the **Levels** bar too.
-4. Open ⋯ **More actions** and choose **Publish or unpublish product variants**. Turn on the toggle of each product variant that is ready, then choose the button that counts them, for example **Publish 1 product variant**. To set several in one press, see [Publish or unpublish product variants](/en/products/publish-product-variants.html).
+4. Open ⋯ **More actions** and choose **Publish or unpublish product variants**. Turn on the toggle of each product variant that is ready, then choose the button that counts them, for example **Publish 1 product variant**. To set a whole level or all product variants in one press, see [Publish or unpublish product variants](/en/products/publish-product-variants.html).
 
 ### Published and internal version
 

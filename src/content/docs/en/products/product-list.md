@@ -45,10 +45,12 @@ The **Actions** button opens a menu of what you can do with the selected rows. I
 Action | What it does
 --- | ---
 Publish | Publishes the selected products or product variants.
-Unpublish | Unpublishes the selected products or product variants. To choose among the product variants of one product, select its status in the **Status** column; see [Publish or unpublish product variants](/en/products/publish-product-variants.html).
+Unpublish | Unpublishes the selected products or product variants.
 Delete | Deletes the selected products or product variants.
 Change product type | Gives the selected products another [product type](/en/concepts/product-types.html), with one of its variant configurations.
 Bulk edit | Opens **Bulk edit products** — or **Bulk edit product variants** while **List product variants** is on — to change attribute values on every selected row at once.
+
+**To publish or unpublish chosen product variants of one product,** select the product's status in the **Status** column; see [Publish or unpublish product variants](/en/products/publish-product-variants.html).
 
 **A product type applies to the whole product.** So after a select all with **List product variants** on, **Change product type** cannot be chosen, and the menu says: *Turn off List product variants and select products first. A product type applies to the whole product.* Turn **List product variants** off, select the products, and choose **Change product type** again. With product variant rows ticked one at a time, **Change product type** can be chosen, and it changes the whole products they belong to, including product variants you didn't select.
 

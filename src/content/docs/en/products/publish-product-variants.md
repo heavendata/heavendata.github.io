@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-The **Publish or unpublish product variants** window sets, for each product variant of one product, whether your [channels](/en/channels.html) get it. You can set one product variant, every product variant of a level such as a color, or all of them in one press. Nothing changes for your channels until you choose the button at the bottom of the window.
+The **Publish or unpublish product variants** window sets, for each product variant of one product, whether your [channels](/en/channels.html) get it. Nothing changes for your channels until you choose the button at the bottom of the window.
 
 You need the permission to publish products. To publish or unpublish many products at once, use **Actions** on the [product list](/en/products/product-list.html#acting-on-a-selection) instead.
 
@@ -16,7 +16,7 @@ You need the permission to publish products. To publish or unpublish many produc
 | The product editor | Open ⋯ **More actions** and choose **Publish or unpublish product variants**, or select the status beside the product's name. The product needs at least one product variant. | Publish, unpublish, and publish saved changes |
 | The product list | Select the product's status in the **Status** column. | Publish and unpublish |
 
-The window lists the product's product variants. When the product is split more than once, for example by color and then by size, they are listed under their level, here the color.
+The window lists the product's product variants. When the product is split more than once, for example by color and then by size, the sizes are grouped under each color.
 
 ## Publish or unpublish
 
@@ -24,21 +24,23 @@ The window lists the product's product variants. When the product is split more 
    - **One product variant:** turn its toggle on to publish it, or off to unpublish it.
    - **Every product variant of a level:** in the level's row, choose **Not published** or **Published** beside **All**.
    - **Every product variant in the list:** in the header of the **Status** column, choose **Not published** or **Published** beside **All**.
+
+   Beside **All**, **Not published** or **Published** is highlighted while every product variant it covers is set that way. When they differ, neither is highlighted.
 2. Check the rows you changed. Each says **Will be published** or **Will be unpublished**, and a line under the list says what your channels start or stop getting.
 3. Choose the button that counts your changes, for example **Publish 2 and unpublish 1 product variant**. The button appears once you have changed something.
-
-**Not published** or **Published** is highlighted while every product variant it covers is set that way. When they differ, neither is.
 
 Unpublishing deletes nothing: channels and the [brand portal](/en/brand-portal/overview.html) stop getting the product variant, and its data stays in heavendata.
 
 ## Publish saved changes
 
-A product variant with the status **Modified** is published, but your channels don't have its latest saved changes yet. In the product editor's window, the **Changes** column names the fields that changed.
+A product variant with the status **Modified** is published, but your channels don't have its latest saved changes yet.
+
+To publish the changes of every published product variant of the product, choose **Publish changes** at the top of the product editor. To choose which ones go out, use the window. Only the window opened from the product editor can do this; its **Changes** column names the fields that changed.
 
 1. Tick **Publish changes** on each product variant whose changes should go out. To tick or untick all of them in one press, use the box beside **All** in the header of the **Changes** column.
 2. Choose the button that counts them, for example **Publish changes to 3 product variants**.
 
-A product variant you turn off has no **Publish changes** box, because it is about to be unpublished.
+A product variant whose toggle you turn off has no **Publish changes** box, because it is about to be unpublished.
 
 To start with every box ticked, open the arrow beside **Publish changes** at the top of the product editor and choose **Review changes**. The window then shows only the modified product variants.
 
