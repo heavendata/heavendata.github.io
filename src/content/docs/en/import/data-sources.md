@@ -196,7 +196,7 @@ if a source should stop running on its own, disable or delete the data source in
 
 **Data format**, under **Connection and format**, says how the source's files write dates,
 numbers and several values in one cell: **Date format**, the decimal and thousands separators
-for numbers and for prices, **Value separator** and **Timezone**. It applies to every
+for numbers and for prices, and **Value separator**. It applies to every
 dataset of the source. These are the settings a one-off import offers on its
 [Map columns](/en/import/import-products.html#2--map-columns) step, and they mean the same
 thing here. The choices of [Date format](/en/import/import-products.html#date-format), and
@@ -218,12 +218,6 @@ be saved. The field turns red and says:
 
 Enter the pattern the files use — `dd.MM.yyyy` for dates such as `03.04.2026` — or choose
 one of the other formats, then save again.
-
-### Timezone
-
-The **Timezone** under **Data format** is not used: a saved data source shows `UTC` there, and
-the source reads its dates as [an import does](/en/import/import-products.html#date-format).
-The schedule's **Timezone** is a separate setting.
 
 ## Choosing the file for a dataset
 
@@ -300,6 +294,31 @@ you can still run it by hand — with the actions its connection offers, once it
 details they need, or with **Run stored files** on a past run. You can use that to try a
 new data source before you enable it — but it is not a trial run: it imports for real,
 with the source's publish settings.
+
+### Setting the schedule
+
+An **SFTP pull** or **HTTP pull** source's schedule is under **Automatic runs** in its editor.
+**Frequency** is **Never (manual only)**, **Daily** or **Hourly**, and the editor shows only the
+fields that apply to it:
+
+| Field | Shown for | What it sets |
+| --- | --- | --- |
+| **Days** | **Daily**, **Hourly** | The days the source runs on, one checkbox for each day from **Mon** to **Sun**. At least one has to be checked. |
+| **Run at a set time** | **Daily**, **Hourly** | Whether you choose the time yourself. |
+| **Hour** | **Daily** at a set time | The hour it runs at, from 0 to 23. |
+| **Minute** | **Daily** and **Hourly** at a set time | The minute it runs at, from 0 to 59. An hourly source runs at this minute of every hour. |
+| **Time zone** | **Daily** and **Hourly** at a set time | The time zone that the days and the time are in. It does not change how dates in the files are read. |
+
+With **Run at a set time** unchecked, heavendata picks the time: a daily source runs at the same
+time each day, an hourly one at the same minute of each hour, and the days are counted in UTC.
+
+With no day checked, the editor says *Choose at least one day.* and the source cannot be saved.
+To stop the schedule, choose **Never (manual only)** or clear **Enabled**.
+
+The **Schedule** column of the data sources list names the days when the source does not run on
+all of them, for example `Every Mon, Wed, Fri (06:00)` or `Hourly on Mon–Fri (minute 15)`. A
+source that runs every day shows `Daily (06:00)` or `Hourly (minute 15)`. The column is empty for
+**Never (manual only)** and for an **FTP push** source, which has no schedule.
 
 ### Unchanged files
 

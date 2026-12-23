@@ -20,15 +20,50 @@ We'll read all product data from our product database. If you can see the produc
 
 ## General
 
-These are some general setting for your feed.
+The **General** page names the channel, turns it on, and sets when it runs on its own.
 
-| Field name | Description 
-| --- | ---
-| Name | Name of your channel. Used inside the user interface only.
-| Enabled | Disabled channels will not be updated, so please enable them.
-| Frequency | Defines how often the products in this feed will be updated.
-| Do not execute before | This in an enhanced feature. Example: Let's assume you have an import job, that updates your prices once a day at 8 am and you want to create a feed that should be updated once a day too. Now we should generate this feed after the import was done, so e.g. not before 8.30 am to ensure we have up-to-date price data.
-| Entities to export | Set the checkbox for 'Product data'
+| Field | What it sets |
+| --- | --- |
+| **Name** | The channel's name in the channels list and in its run history. |
+| **Enabled** | Whether the channel runs on its schedule. You can still run a disabled channel by hand, once its [**Publishing** step is complete](/en/channels.html#saving-a-channel-before-publishing-is-complete). |
+| **Frequency** | How often the channel runs: **Never (manual only)**, **Daily** or **Hourly**. |
+| **Days** | The days it runs on, one checkbox for each day from **Mon** to **Sun**. At least one has to be checked. |
+| **Run at a set time** | Whether you choose the time yourself. |
+| **Hour**, **Minute** | The time it runs at: **Hour** from 0 to 23, **Minute** from 0 to 59. An hourly channel has only **Minute**, and runs at that minute of every hour. |
+| **Time zone** | The time zone that the days and the time are in. |
+
+### When the channel runs
+
+The page shows only the schedule fields that apply:
+
+| Frequency | Fields shown | With **Run at a set time** checked, also |
+| --- | --- | --- |
+| **Never (manual only)** | None: the channel runs only when someone starts it | — |
+| **Daily** | **Days**, **Run at a set time** | **Hour**, **Minute**, **Time zone** |
+| **Hourly** | **Days**, **Run at a set time** | **Minute**, **Time zone** |
+
+**To run only on some days, clear the others.** An hourly channel with **Mon** to **Fri**
+checked runs every hour on those days and not at the weekend. With no day checked, the page
+says *Choose at least one day.* and the channel cannot be saved.
+
+**With Run at a set time unchecked, heavendata picks the time.** A daily channel then runs at the
+same time each day, an hourly one at the same minute of each hour, and the days are counted in
+UTC. Set a time when the days have to follow your own time zone.
+
+**Set a time when the channel has to run after an import.** If a data source updates your prices
+daily at 08:00, a channel that runs daily at 08:30 in the same time zone exports the new prices,
+as long as the import has finished by then.
+
+The **Schedule** column of the channels list sums the schedule up:
+
+| Schedule | What the column shows |
+| --- | --- |
+| Daily at 06:00, every day | `Daily (06:00)` |
+| Daily at 06:00, on some days | `Every Mon, Wed, Fri (06:00)` |
+| Hourly at minute 15, every day | `Hourly (minute 15)` |
+| Hourly at minute 15, Monday to Friday | `Hourly on Mon–Fri (minute 15)` |
+| No set time | The same without the parentheses: `Daily`, `Every Mon, Wed, Fri`, `Hourly on Mon–Fri` |
+| Never (manual only) | Nothing |
 
 ## Filter
 

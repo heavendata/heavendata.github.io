@@ -92,7 +92,6 @@ A column you do not map is not imported, so **leave a column unmapped to leave t
 | **Decimal separator**, **Thousands separator** | How numbers in the file are written: the decimal point, and what groups thousands | `.` and `,` |
 | **Currency decimal separator**, **Currency thousands separator** | The same, for prices | `.` and `,` |
 | **Value separator** | What separates several values in one cell | `\|` |
-| **Timezone** | Not used on an import | none |
 
 When the step opens, both decimal separators are set to the one your file uses, and the thousands separators to the other character — a file that writes `12,50` opens with `,` and `.`.
 
