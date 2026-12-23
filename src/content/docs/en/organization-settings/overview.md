@@ -6,7 +6,7 @@ sidebar:
   label: "Organizations & accounts"
 ---
 
-An **organization** is a heavendata customer. It has one or more **accounts**, each
+An **organization** is a heavendata customer. It has **accounts**, each
 holding its own product data, and **users**, who work in those accounts as far as their
 permissions allow. You manage all of them in
 [Organization settings](/en/organization-settings.html).
@@ -30,7 +30,7 @@ organization has accounts for several. It isn't the account's web address: chang
 doesn't change where users open the account.
 
 Each account has its own company website. The one you enter when you sign up is kept with
-your first account. An account you add with **New account** has none until you enter it here.
+your first account. Every other account has none until you enter it here.
 
 You need to be an organization administrator.
 
@@ -38,7 +38,8 @@ You need to be an organization administrator.
    and select **Accounts** in the menu bar.
 2. Select the account. Under **Account details**, **Company website** shows the website as
    a link that opens in a new tab, or **Not set**.
-3. To change it, select **Edit account** under **Administration**.
+3. To change it, select **Edit account** under **Administration**. An account that is
+   [pending deletion](/en/organization-settings/delete-account-or-organization.html) can't be edited.
 4. Enter the website in **Company website (optional)**, or empty the field to clear it.
 5. Select **Save**. The page says **Account updated**.
 
@@ -48,7 +49,7 @@ enter a domain name with a dot in it, such as `example.com`, without spaces.
 
 ## Users
 
-Each user is one person who signs in to heavendata; logins aren't shared. A user can belong
+Each user is one person who signs in to heavendata. A user can belong
 to more than one organization and work in several accounts with the same sign-in. To add
 someone to your organization, see
 [Adding users](/en/organization-settings/user-management.html#adding-users).
