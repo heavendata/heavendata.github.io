@@ -174,7 +174,9 @@ While anything is marked **Will be deleted**, **Save** first asks, for example, 
 If **Save** is refused, your changes stay on the page, and a message at the top says why and links to the attribute or section it concerns. If somebody else changed the product type, or a section that you changed too, while you had the page open, the message offers two ways on instead of a link:
 
 - **Reload page** shows the other person's changes and drops yours.
-- **Save anyway** saves your page over theirs, after asking you to confirm. An attribute they added to a section you overwrite is deleted from it and from every product type. Unlike a normal delete, this keeps the values of every attribute deleted from that section, whether they added it or you deleted it: they show again if you create an attribute with the same code and type. **Save anyway** goes away once you change the page again; choose **Save** then. On a product type not yet created, **Save anyway** is called **Create anyway**.
+- **Save anyway** saves your page over theirs, after asking you to confirm. An attribute they added to a section you overwrite is deleted from it and from every product type. **Save anyway** goes away once you change the page again; choose **Save** then. On a product type not yet created, **Save anyway** is called **Create anyway**.
+
+Unlike a normal delete, **Save anyway** does not delete the values of the attributes it deletes from an overwritten section, whether somebody else added them or you deleted them. Each product keeps them until it is next saved, by hand, by an import or by a bulk edit. To get them back, create an attribute with the same code and type before then, and include it in every product type that had it.
 
 ### Delete a product type
 
