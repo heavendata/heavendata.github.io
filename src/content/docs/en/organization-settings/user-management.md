@@ -72,8 +72,9 @@ you typed.
 
 Each user sees heavendata in their own **User interface language**. It sets the language
 of the app and Organization settings, and how dates, numbers and money are written there.
-It doesn't translate your product data,
-and the brand portal has [its own language menu](/en/brand-portal/overview.html#language).
+It doesn't translate your
+product data. The brand portal has
+[its own language menu](/en/brand-portal/overview.html#language).
 
 These are the languages offered, listed as the field shows them:
 
@@ -106,8 +107,8 @@ they open or reload heavendata.
 
 | How the user joins | The language they start with |
 | --- | --- |
-| [Signs up](/en/start/sign-up.html), or accepts an invitation as a new user | The one shown in the language menu at the bottom of that page. The menu starts with the closest match to their browser's language, or **English, United States** when there is none, and they can choose another. |
-| Is added in one of your verified email domains | The one you choose under **User interface language** when you [add them](#adding-users). It starts as **English, United States**. |
+| [Signs up](/en/start/sign-up.html), or accepts an invitation as a new user | The closest match to their browser's language, or **English, United States** when there is none — unless they chose another in the language menu at the bottom of the sign-in, sign-up or invitation page. |
+| Is added in one of your verified email domains | The one you choose under **User interface language** when you [add them](#adding-users). It starts as **English, United States**. A user who already had a heavendata login keeps their own language. |
 
 ### Links you share
 
