@@ -72,8 +72,10 @@ skips the whole sign-in, code included. You can choose either, or both.
 | When you sign out in that browser | It stays: your next sign-in there skips the code | It ends: you sign in again |
 | To end it from another browser | [Sign out of all other browsers](#sign-out-of-all-other-browsers) | [Sign out of that browser](#sign-out-of-one-browser), or of all other browsers |
 
-Changing or resetting your password, removing a way to sign in, or turning two-factor
-authentication off also ends the trust, in every browser.
+Setting, changing or resetting your password, removing Google or Microsoft, or turning
+two-factor authentication off also ends the trust, in every browser. Removing a passkey
+doesn't: to end the trust then too,
+[sign out of all other browsers](#sign-out-of-all-other-browsers).
 
 ### Create new recovery codes
 
