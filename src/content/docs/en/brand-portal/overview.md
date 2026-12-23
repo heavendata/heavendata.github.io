@@ -91,8 +91,9 @@ no attribute set downloads all attributes that are not internal.
 
 The portal has no language setting: each visitor chooses the language from the menu at
 the top right, which shows the current language as its code. The language changes the
-portal's own texts — its menus, buttons and messages — and how it writes numbers and
-dates. The menu lists:
+portal's own texts (its menus, buttons and messages), how it writes numbers and dates,
+and which value of a [translatable attribute](#product-data-in-the-portals-language) it
+shows. The menu lists:
 
 | Language | Code |
 |---|---|
@@ -114,3 +115,14 @@ The portal opens in the first of these that applies:
    doesn't matter: a browser set to `en-GB` gets **English, United States**, and one set
    to `nl-BE` gets **Nederlands, Nederland (Dutch, Netherlands)**.
 4. **English, United States**.
+
+### Product data in the portal's language
+
+A translatable attribute that holds one value per language, such as a text, is shown in
+the portal's language. The portal looks for the value under the language's code, such as
+`fr-BE`, then under the code without the region, `fr`.
+
+Here the region matters: a product name you have only in French (France), `fr-FR`, isn't
+shown in **Français, Belgique (French, Belgium)**. The product's page then leaves the
+attribute out, and the product list leaves its cell empty. The portal doesn't use your
+[fallback languages](/en/concepts/languages.html#fallback-languages).
