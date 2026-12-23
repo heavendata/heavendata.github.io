@@ -90,25 +90,28 @@ no attribute set downloads all attributes that are not internal.
 ## Language
 
 A visitor chooses the portal's language from the menu at the top right, which shows
-the current language as its code, for example `en-US`. It lists **English**,
-**Deutsch (German)** and **Български (Bulgarian)**. The language changes the portal's
-own texts — its menus, buttons and messages — and how it writes numbers and dates.
+the current language as its code. The language changes the portal's own texts — its
+menus, buttons and messages — and how it writes numbers and dates. The menu lists:
+
+| Language | Code |
+|---|---|
+| **Deutsch, Deutschland (German, Germany)** | `de-DE` |
+| **English, United States** | `en-US` |
+| **Français, Belgique (French, Belgium)** | `fr-BE` |
+| **Nederlands, Nederland (Dutch, Netherlands)** | `nl-NL` |
+| **Български (Bulgarian)** | `bg-BG` |
 
 The portal opens in the first of these that applies:
 
-1. The `lang` parameter in the address: `en-US`, `de-DE` or `bg-BG`. To send a
-   partner a link that opens in Bulgarian, add `?lang=bg-BG` to the portal's **URL**.
-   Any other value is ignored, and so is the language the portal remembered: the
-   portal goes straight to the browser's languages (3).
-2. The language the portal remembered in that browser.
-3. The first language in the visitor's browser settings that the portal has, as
-   `en-US`, `de-DE` or `bg-BG`, or as just `en`, `de` or `bg` — a browser that asks
-   for Bulgarian gets Bulgarian. A regional variant such as `en-GB` or `de-AT` counts
-   only when the browser also lists the language on its own. Otherwise, English.
+1. The `lang` parameter in the address, with one of the codes above. To send a partner
+   a link that opens in French, add `?lang=fr-BE` to the portal's **URL**. Any other
+   value, such as `fr` or `de-AT`, is ignored.
+2. The language the visitor last chose in that browser, from the menu or by opening a
+   link with `?lang=`. The portal remembers it for a year.
+3. The first language in the visitor's browser settings that the portal has. The region
+   doesn't matter: a browser set to `en-GB` gets **English, United States**, and one set
+   to `nl-BE` gets **Nederlands, Nederland (Dutch, Netherlands)**.
+4. **English, United States**.
 
-The portal remembers the language in the visitor's browser for a year: the one from
-the first visit, from a link with `?lang=`, or the one last chosen from the menu. A
-later change to the browser's language settings does not change it; the menu does —
-except on a page whose address still holds `?lang=`, where that language wins again
-when the page reloads. Open another page of the portal first, then choose from the
-menu.
+On a page whose address still holds `?lang=`, a choice from the menu has no effect,
+because the address comes first. Open another page of the portal, then choose from the menu.

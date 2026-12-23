@@ -109,6 +109,11 @@ money are written as in that country; for Bulgarian, as in Bulgaria.
 - **Nederlands, Nederland (Dutch, Netherlands)**
 - **Български (Bulgarian)**
 
+Options that share a language show the same text; only the way dates, numbers and money
+are written differs. The exception is **Deutsch, Schweiz (German, Switzerland)**: there
+the app's German text also follows Swiss spelling, with *ss* instead of *ß* and quotation marks
+written «…» instead of „…“.
+
 ### Change another user's language
 
 You can do this for a user you added in one of your verified email domains.
