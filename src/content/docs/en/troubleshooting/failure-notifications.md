@@ -44,7 +44,7 @@ longer shown there.
 ## When an email is sent
 
 **You get one email when a channel or data source starts failing, not one for every failed run.** The next one comes
-only after a run has ended without failing and a later run fails again. Emails about warnings work the same way.
+only after a run has ended without failing, or after a save, and a later run fails again.
 
 | Email | Sent when |
 | --- | --- |
