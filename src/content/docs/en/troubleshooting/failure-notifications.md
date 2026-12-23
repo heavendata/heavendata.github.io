@@ -7,7 +7,7 @@ sidebar:
 **Settings → Failure notifications** is where you choose who gets an email when a
 [run](/en/troubleshooting/background-jobs.html) of a channel or data source fails. The people you choose are the
 **recipients**. There is one list for each account, and it covers all of the account's channels and data
-sources. Until someone adds a recipient, nobody gets an email about a failed run.
+sources. Until someone adds a recipient, nobody gets a failure notification about a failed run.
 
 You also get an email if heavendata
 [disables a channel or data source](#when-a-channel-or-data-source-is-disabled) because its runs failed for 7 days.
@@ -34,8 +34,9 @@ the **View channels** or **View data sources** permission, and organization admi
 goes only to recipients who can view channels, and one about a data source only to those who can view data sources.
 
 **A recipient who loses access stops getting the emails.** That is a user who can no longer view channels or data
-sources, or who has left your organization. They stay in **Users to notify**, marked **No access**, until someone removes them. If they
-get access again before that, the emails start again too.
+sources, or who was removed from your organization. They stay in **Users to notify**, marked **No access**, until
+someone removes them. If they get access again before that, the emails start again too. A user who was deleted is no
+longer shown there.
 
 ## When an email is sent
 
@@ -45,7 +46,7 @@ English, with times in UTC.
 | Email | Sent when | Sent again |
 | --- | --- | --- |
 | *Run of channel "‹name›" failed* | A run fails, and the run before it didn't, or there was none | After a run has ended without failing, at the next failed run |
-| *Run of channel "‹name›" completed with warnings* — only if you chose it | A run ends as **Completed** with a warning or an error in its steps, and the completed run before it had none, or a run has failed since | After a run has completed without any, or has failed, at the next run with warnings |
+| *Run of channel "‹name›" completed with warnings* — only if you chose it | A run ends as **Completed** with a warning or an error in its steps, and the last run before it that wasn't **Skipped** had none or failed, or there was none | After a run has completed without any, or has failed, at the next run with warnings |
 | *Channel "‹name›" disabled* | heavendata [disables the channel](#when-a-channel-or-data-source-is-disabled) | Each time heavendata disables it |
 
 For a data source, the emails say *data source* instead of *channel*.
@@ -54,7 +55,7 @@ For a data source, the emails say *data source* instead of *channel*.
   too, you get another email. The same goes for one whose runs complete with warnings.
 - **Only enabled channels and data sources count.** A disabled one that you run by hand sends no email.
 - **A Skipped run counts as not failing** when its files were unchanged or missing. A run that was skipped because a
-  newer one replaced it doesn't count at all.
+  newer one replaced it usually doesn't count at all. For emails about warnings, no Skipped run counts.
 
 ### What the emails say
 
@@ -91,7 +92,7 @@ channels.
 
 1. Open its [run history](/en/troubleshooting/background-jobs.html#finding-a-run) and read why the last run failed.
 2. Fix the cause, and run it by hand to check.
-3. Turn **Enabled** back on. The 7 days start again from that save.
+3. Turn **Enabled** back on. The 7 days are then counted from the first run that fails after that save.
 
 **Saving a failing channel or data source also starts the 7 days again**, for example when you enter a new password.
 For a channel, only a save that changes something counts.
