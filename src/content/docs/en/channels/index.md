@@ -30,13 +30,13 @@ enabled nor run by hand.
 ## When a feed was last fetched
 
 **A channel's Dashboard shows when another system last fetched each feed**, so you can check
-that the receiving system still reads it, and how often. The line is under the feed's URL, and
-only on a channel that publishes by **HTTP pull**.
+that the receiving system still reads it. It is a line under the feed's URL, shown only on a
+channel that publishes by **HTTP pull**.
 
 | The line says | What it means |
 |---|---|
 | *Last fetched 9 hours ago* | The last fetch of the feed's file. Point at the line for the date and time. |
-| *No fetch recorded since ‹date›* | No fetch is on record. The date is November 19, 2026, when recording began. From mid-February 2027 it moves along, because a fetch is kept for 90 days. A fetch before the date isn't known. |
+| *No fetch recorded since ‹date›* | No fetch is recorded since that date; an earlier one isn't known. Recording began on November 19, 2026, and a fetch is kept for 90 days. |
 
 | Request to the feed's URL | Counts as a fetch? |
 |---|---|
@@ -49,7 +49,7 @@ only on a channel that publishes by **HTTP pull**.
 **Every reader counts, you included.** Opening the feed's URL yourself moves the time, and so does
 a second system that reads the same feed. The dashboard doesn't show who fetched it.
 
-The time belongs to the file name. If you rename a feed's file, the line starts again without a
+Fetches are recorded per file name. If you rename a feed's file, the line starts again without a
 fetch. A feed with a date placeholder in its file name, such as `products_{yyyyMMdd}.csv`, shows the last fetch
 of the file that its latest run wrote.
 
