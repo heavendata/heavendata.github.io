@@ -84,9 +84,9 @@ A **Pattern** has placeholders, and the node fills them with its input values, n
 
 - An input that gives one text takes one number.
 - An input that gives **No output**, **Empty value** or empty text also takes one number, and its placeholder is left blank.
-- A list takes one number per item, so the values after it move up. An empty list takes none.
+- A list takes one number per item, so the values after a longer list get higher numbers. An empty list takes none.
 
-**Apply when the inputs are empty** decides what happens when a placeholder has no value with its number, such as `{1}` when the only input gives one text. Despite its name, it doesn't change what an empty input gives. With the pattern `{0} / {1}` and one input that gives `Cotton`:
+**Apply when the inputs are empty** decides what happens when a placeholder has no value with its number, such as `{1}` when the only input gives one text. An empty list takes no number, so it can cause this. An input that gives **No output**, **Empty value** or empty text can't, because it takes its number: despite the setting's name, its placeholder is left blank either way. With the pattern `{0} / {1}` and one input that gives `Cotton`:
 
 | **Apply when the inputs are empty** | The node gives |
 | --- | --- |
