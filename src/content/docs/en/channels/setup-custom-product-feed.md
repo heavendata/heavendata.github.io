@@ -93,7 +93,7 @@ On a translatable text attribute, a feed's filter selects a product or a custom 
 
 ### Only the images that changed
 
-**To export only the products whose images changed recently, filter on the asset attribute's Last updated.** Some receiving systems download every image a feed lists, each time they import it, whether or not the file changed. With this condition it downloads far fewer files. A system that sends `If-None-Match` or `If-Modified-Since` when it requests an image already skips unchanged files, and doesn't need this.
+**To export only the products whose images changed recently, filter on the asset attribute's Last updated.** Some receiving systems download every image a feed lists, each time they import it, whether or not the file changed. With this condition it downloads only the images of those products. A system that sends `If-None-Match` or `If-Modified-Since` when it requests an image already skips unchanged files, and doesn't need this.
 
 The condition is offered in the filter of a product feed and of a template product feed.
 
