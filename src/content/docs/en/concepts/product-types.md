@@ -171,10 +171,10 @@ Apart from **Delete product type**, nothing you do on the page is saved until yo
 
 While anything is marked **Will be deleted**, **Save** first asks, for example, *Save and delete 1 attribute and 1 section?* and lists each one with the number of product types it is removed from. **Save and delete** saves the page and deletes them, with their values on every product. This can't be undone.
 
-If **Save** is refused, your changes stay on the page, and a message at the top says why and links to the attribute or section it concerns. When somebody else changed the product type or one of the sections you changed after you opened the page, the message offers two ways on:
+If **Save** is refused, your changes stay on the page, and a message at the top says why and links to the attribute or section it concerns. When somebody else changed the product type or one of the sections you changed after you opened the page, the message offers two ways on instead of a link:
 
 - **Reload page** shows the other person's changes and drops yours.
-- **Save anyway** saves your page over theirs. An attribute they added to a section you overwrite is deleted from it and from every product type, but its values stay on the products. The app asks before it does this. The button goes away once you change the page again; choose **Save** then. On a product type not yet created it is called **Create anyway**.
+- **Save anyway** saves your page over theirs. An attribute they added to a section you overwrite is deleted from it and from every product type. The app asks before it does this. The values of an attribute deleted from an overwritten section, one they added or one you deleted, are kept: they show again once you create an attribute with the same code and type. The button goes away once you change the page again; choose **Save** then. On a product type not yet created it is called **Create anyway**.
 
 ### Delete a product type
 
