@@ -93,9 +93,8 @@ signed in, it takes you to the **Sign in** page.
   [Sign in with a passkey](/en/organization-settings/sign-in-security.html#sign-in-with-a-passkey).
 
 **Last used** marks the way you signed in last time in this browser: beside **Email address**
-for your password, or on the button for Google, Microsoft or a passkey. Use the same one again
-if you don't remember which you chose. The mark stays after you sign out, and doesn't show who
-signed in. A browser you haven't signed in with yet shows no mark.
+for your password, or on the button for Google, Microsoft or a passkey. If you don't remember
+which you chose, use the marked one. The mark stays after you sign out.
 
 If you have two-factor authentication on and didn't use a passkey, heavendata then asks for the code from your
 authenticator app, or a recovery code — see
@@ -107,3 +106,17 @@ authenticator app, or a recovery code — see
 | **Locked out**, or **Couldn't verify the code. Too many wrong codes were entered. Try again in 5 minutes.** | Ten wrong passwords or codes in a row lock you out for 5 minutes. Wait, then try again. |
 | **Couldn't sign in with Google. Your email address isn't confirmed. Reset your password to confirm it.** (or Microsoft) | Use [Forgot your password?](/en/organization-settings/sign-in-security.html#forgot-your-password): resetting the password confirms your address. |
 | **Couldn't verify the code. Check that your device's time is correct, and enter the newest code.** | Enter the code your authenticator app shows now. |
+
+### Stay signed in
+
+After you sign in, heavendata asks **Stay signed in?**.
+
+- **Yes, stay signed in** keeps you signed in in this browser after you close it, until you
+  haven't used heavendata there for 30 days.
+- **No** ends your sign-in when you close the browser.
+
+heavendata doesn't ask when you ticked **Don't ask again in this browser** before, or when an
+organization you belong to
+[doesn't allow staying signed in](/en/organization-settings/user-management.html#allow-users-to-stay-signed-in).
+To see where you're signed in, open
+[Signed-in browsers](/en/organization-settings/sign-in-security.html#signed-in-browsers).

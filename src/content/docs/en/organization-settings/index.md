@@ -39,10 +39,9 @@ What you see depends on your permissions: **Accounts** is there only if you may
 manage accounts, and an item under **Team** or **Settings** that you lack the
 permission for is shown but can't be selected.
 
-How you sign in yourself — your password, Google and Microsoft, passkeys,
-two-factor authentication — and the browsers you're signed in on aren't in Organization
-settings: each user manages them on their own
-[Security page](/en/organization-settings/sign-in-security.html).
+Each user manages how they sign in, and the browsers they're signed in on, on their own
+[Security page](/en/organization-settings/sign-in-security.html), not in Organization
+settings.
 Each user also chooses their own
 [user interface language](/en/organization-settings/user-management.html#user-interface-language), under **Edit profile** in
 the user menu.

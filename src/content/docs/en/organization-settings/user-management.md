@@ -47,7 +47,7 @@ Each is a permission on its own: an **Edit** or **Delete** permission doesn't in
 | **Delete data sources** | Delete a data source. |
 
 A user sees only the actions their permissions allow: an action they may not take is
-left out, not shown greyed out. The one control that stays is **Enabled** in the lists:
+left out, not shown grayed out. The one control that stays is **Enabled** in the lists:
 without the **Edit** permission it shows whether the channel or data source is on, but
 can't be switched.
 
@@ -201,26 +201,24 @@ and select **Save**.
 
 ## Allow users to stay signed in
 
-When users sign in, they can choose to stay signed in after they close the browser. Every organization
-allows this until an organization administrator turns it off. Turn it off when your policy
-requires every sign-in to end with the browser.
+When users sign in, they can choose to
+[stay signed in](/en/start/sign-up.html#stay-signed-in) after they close the browser. Every
+organization allows this at first. As your organization's administrator, you can turn it off,
+for example when your policy requires every sign-in to end with the browser.
 
 1. [Open Organization settings](/en/organization-settings.html#open-organization-settings).
 2. In the menu bar, select **Dashboard**, then **Edit organization**.
 3. Clear **Allow users to stay signed in**.
 4. Select **Save**.
 
-The checkbox is there only for an organization administrator.
-
 What happens to your users:
 
 - From then on, they aren't asked whether to stay signed in, and each new sign-in ends when
   they close the browser.
-- A browser that already stays signed in keeps that sign-in until it ends. Users can end it
-  earlier under
+- A browser that already stays signed in keeps that sign-in until it ends, for example after
+  30 days without use. Users can end it earlier under
   [Signed-in browsers](/en/organization-settings/sign-in-security.html#signed-in-browsers) on
-  their Security page, which also names your organization as the one that doesn't allow
-  staying signed in.
+  their Security page.
 - A user who belongs to several organizations can stay signed in only while all of them allow
   it.
 
