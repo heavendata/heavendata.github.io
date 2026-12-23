@@ -122,13 +122,13 @@ you sign in in this browser. To be asked again, select **Ask again whether to st
 under [Signed-in browsers](/en/organization-settings/sign-in-security.html#signed-in-browsers)
 on your Security page.
 
-Staying signed in also skips the two-factor code. To skip only the code, see
-[Trust a browser or stay signed in](/en/organization-settings/sign-in-security.html#trust-a-browser-or-stay-signed-in).
-
 heavendata also doesn't ask when an organization you belong to
 [doesn't allow staying signed in](/en/organization-settings/user-management.html#allow-users-to-stay-signed-in).
 To see where you're signed in, open
 [Signed-in browsers](/en/organization-settings/sign-in-security.html#signed-in-browsers).
+
+Staying signed in also skips the two-factor code. To skip only the code, see
+[Trust a browser or stay signed in](/en/organization-settings/sign-in-security.html#trust-a-browser-or-stay-signed-in).
 
 ### Sign in again without losing your changes
 

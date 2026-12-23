@@ -304,10 +304,11 @@ If a page open in another browser has unsaved changes, it keeps them and asks yo
 again: see
 [Sign in again without losing your changes](/en/start/sign-up.html#sign-in-again-without-losing-your-changes).
 
-Setting, changing or resetting your password, removing Google or Microsoft, or turning
-two-factor authentication off also makes every browser ask for the two-factor code again, even
-where you ticked **Trust this browser for 30 days**. Removing a passkey doesn't: to make every
-browser ask again, [sign out of all other browsers](#sign-out-of-all-other-browsers).
+If you have two-factor authentication on, setting, changing or resetting your password, or
+removing Google or Microsoft, also makes every browser ask for the code again at the next
+sign-in, even where you ticked **Trust this browser for 30 days**. Removing a passkey doesn't:
+to make every browser ask again,
+[sign out of all other browsers](#sign-out-of-all-other-browsers).
 
 ## Emails about your sign-in
 
