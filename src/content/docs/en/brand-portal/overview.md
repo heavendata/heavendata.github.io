@@ -1,6 +1,6 @@
 ---
 title: "Brand portal settings"
-description: "Who can see your brand portal, which settings decide what it shares, and how to set up its downloads, and which language it opens in."
+description: "Who can see your brand portal, which settings decide what it shares, how to set up its downloads, and which language it opens in."
 sidebar:
   order: 1
   label: "Portal settings"
@@ -89,9 +89,10 @@ no attribute set downloads all attributes that are not internal.
 
 ## Language
 
-Each visitor chooses the portal's language, from the menu at the top right, which shows
-the current language as its code. There is no setting for it. The language changes the portal's own texts — its
-menus, buttons and messages — and how it writes numbers and dates. The menu lists:
+The portal has no language setting: each visitor chooses the language from the menu at
+the top right, which shows the current language as its code. The language changes the
+portal's own texts — its menus, buttons and messages — and how it writes numbers and
+dates. The menu lists:
 
 | Language | Code |
 |---|---|
