@@ -310,7 +310,8 @@ fields that apply to it:
 | **Time zone** | **Daily** and **Hourly** at a set time | The time zone that the days and the time are in. It does not change how dates in the files are read. |
 
 With **Run at a set time** unchecked, heavendata picks the time: a daily source runs at the same
-time each day, an hourly one at the same minute of each hour, and the days are counted in UTC.
+time each day, an hourly one at the same minute of each hour. Both the time and the days are in
+UTC. Set a time when the schedule has to follow your own time zone.
 
 With no day checked, the editor says *Choose at least one day.* and the source cannot be saved.
 To stop the schedule, choose **Never (manual only)** or clear **Enabled**.

@@ -29,8 +29,8 @@ The **General** page names the channel, turns it on, and sets when it runs on it
 | **Frequency** | How often the channel runs: **Never (manual only)**, **Daily** or **Hourly**. |
 | **Days** | The days it runs on, one checkbox for each day from **Mon** to **Sun**. At least one has to be checked. |
 | **Run at a set time** | Whether you choose the time yourself. |
-| **Hour**, **Minute** | The time it runs at: **Hour** from 0 to 23, **Minute** from 0 to 59. An hourly channel has only **Minute**, and runs at that minute of every hour. |
-| **Time zone** | The time zone that the days and the time are in. |
+| **Hour**, **Minute** | The time it runs at: **Hour** from 0 to 23, **Minute** from 0 to 59, both required. An hourly channel has only **Minute**, and runs at that minute of every hour. |
+| **Time zone** | The time zone that the days and the time are in. For a new channel it starts as your browser's. |
 
 ### When the channel runs
 
@@ -47,8 +47,9 @@ checked runs every hour on those days and not at the weekend. With no day checke
 says *Choose at least one day.* and the channel cannot be saved.
 
 **With Run at a set time unchecked, heavendata picks the time.** A daily channel then runs at the
-same time each day, an hourly one at the same minute of each hour, and the days are counted in
-UTC. Set a time when the days have to follow your own time zone.
+same time each day, an hourly one at the same minute of each hour. Both the time and the days
+are in UTC, so a daily run moves by an hour on your clock when daylight saving time starts or
+ends. Set a time when the schedule has to follow your own time zone.
 
 **Set a time when the channel has to run after an import.** If a data source updates your prices
 daily at 08:00, a channel that runs daily at 08:30 in the same time zone exports the new prices,
