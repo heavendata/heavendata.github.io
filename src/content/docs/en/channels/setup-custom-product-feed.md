@@ -36,7 +36,22 @@ A feed contains every product unless you give it a filter. To set one, open the 
 
 A filter is built the same way as the product list's: conditions on fields, combined into groups by AND or OR — see [Filter](/en/products/product-list.html#filter).
 
+**A condition on a translatable text attribute looks at all of your account's languages.** A feed has no working language, so it can select other products than the product list does with the same filter; see [Conditions on a translatable attribute](#conditions-on-a-translatable-attribute).
+
 **A condition on an attribute that has since been deleted is ignored.** The feed then contains the products the rest of the filter matches, which can be more or fewer than before, and it keeps running. See [Filters and sorts that named the attribute](/en/concepts/attributes.html#filters-and-sorts-that-named-the-attribute).
+
+### Conditions on a translatable attribute
+
+On a translatable text attribute, a feed's filter selects a product or a custom entity record like this:
+
+| Condition | Selected when |
+| --- | --- |
+| *equals*, *contains*, *starts with*, *ends with* | The condition is true for the value in at least one language. |
+| *not equal*, *does not contain*, *does not start with*, *does not end with* | The condition is true for the value in every language. A missing value counts as true. |
+| *is empty* | The attribute has no value in any language. |
+| *is not empty* | The attribute has a value in at least one language. |
+
+**A translatable number, date or yes/no attribute is different.** A product feed refuses every condition on it, and the run fails. A custom entity feed reads the condition in the account's default language only, and the run fails when the account has no default language.
 
 ## Mapping
 

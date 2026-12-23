@@ -32,20 +32,7 @@ The preview renders **at most five products**, not the whole catalog — each wi
 
 **When nothing matches**, the panel shows *No products match the search* (or *… the filter*, with no search) and **Clear search** or **Reset filter**, instead of a file of header and footer alone. While the channel's own Filter applies and has a condition, it adds *The preview includes only products the channel's filter lets through* — that filter may be why.
 
-### Conditions on a translatable field
-
-**A condition on a translatable text field is matched in every language of the account.** That holds for the preview's search and filter, and for the channel's own Filter, which a run uses too:
-
-| Condition | Matches when |
-| --- | --- |
-| *equals*, *contains*, *starts with*, *ends with* | the value in at least one language matches |
-| *not equal*, *does not contain*, *does not start with*, *does not end with* | the value matches in none of the languages; a field with no value in any language is included |
-| **is empty** | the field has no value in any language |
-| **is not empty** | the field has a value in at least one language |
-
-So **is empty** does not find a product that is missing only one of its translations.
-
-**On a field with one number, date or yes/no value per language,** a product feed refuses every condition: the preview and a run fail. A custom entity feed matches the condition in the account's default language only.
+**A condition on a translatable text attribute looks at all of your account's languages**, in the preview's search and filter as in the channel's own Filter: **is empty** shows a product only when the attribute has no value in any language. The rule for every condition, and the attributes a feed refuses one on, are in [Conditions on a translatable attribute](/en/channels/setup-custom-product-feed.html#conditions-on-a-translatable-attribute).
 
 ## See everything that is available
 
@@ -94,7 +81,7 @@ Check **Options → Template language**. If it says **Liquid**, the examples in 
 ## Before you enable a channel
 
 - The preview shows what you expect, for more than one product.
-- A product with **empty** optional attributes still renders — this is what breaks in production. To find one, [choose it in the preview](#choosing-what-the-preview-renders) with a filter on that attribute and the condition **is empty**. For a translatable text attribute, that finds the products with [no value in any language](#conditions-on-a-translatable-field).
+- A product with **empty** optional attributes still renders — this is what breaks in production. To find one, [choose it in the preview](#choosing-what-the-preview-renders) with a filter on that attribute and the condition **is empty**. To find a product that has no value in just one language, filter the [product list](/en/products/product-list.html#filter) with that language as your working language, then search the preview for its SKU.
 - A product **without variants** renders; looping over `variants` handles both. Search the preview for the SKU of one.
 - Every value going into XML is escaped with `export.xmlize`.
 - `debug.dump` has been removed.

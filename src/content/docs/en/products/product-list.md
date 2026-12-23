@@ -80,6 +80,8 @@ The search box also finds several values at once, such as several SKUs. To searc
 
 A group matches when **all** of its conditions match (AND) or when **at least one** does (OR); to switch, click the badge at the top of the group, which shows its level and its logic, such as **L0 · AND** or **L1 · OR**. The list updates as soon as every condition is complete, and the **Filter** button is highlighted while a filter is applied.
 
+**A condition on a translatable attribute is tested in your [working language](/en/concepts/languages.html#working-language).** With German selected, **is empty** on the description finds the products with no German description, also when they have an English one.
+
 **A filter reaches a field whether or not its column is shown.** To find products created last week, filter on **Created on**; there is no need to add a column for it first.
 
 The field list is grouped. Besides **Attributes**, which holds your custom attributes, it offers these fields:
@@ -123,7 +125,7 @@ Products | **All products**; **Filtered products (n)** — the products the list
 Data | **Published data** — only published products, with the values that are published; or **Latest saved data** — every product with its saved changes, including those that aren't published yet.
 Format | **Excel workbook** or **CSV file**.
 
-**Filtered products (n)** applies the list's filter in the [working language](/en/concepts/languages.html#working-language) selected in the list, so a condition on a translatable attribute is read in the export as it is in the list. For example, with German selected, a filter for products whose description **is empty** exports the products with no German description, also when they have an English one. The language selects the products only; it does not limit which languages the file contains.
+**Filtered products (n)** applies the list's filter in your working language, as the list does. The working language does not limit which languages the file contains.
 
 To export the asset files your products use, select **Include asset files** on the **Assets** tab. The export is then a ZIP file with every asset the exported products use; otherwise each asset is exported as a download URL.
 
