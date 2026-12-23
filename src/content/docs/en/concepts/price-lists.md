@@ -5,7 +5,7 @@ sidebar:
   order: 1.7
 ---
 
-A **price list** is a named set of prices in one currency — retail prices in euros, or wholesale prices in Swiss francs. Every price a product variant has belongs to exactly one price list. Imports create the price lists their prices need and find them again on the next run; you see and edit every list under **Settings → Price lists**.
+A **price list** is a named set of prices in one currency — retail prices in euros, or wholesale prices in Swiss francs. Every price a product variant has belongs to exactly one price list. Imports create the price lists their prices need and find them again on the next run; you see and edit every list under **Settings → Price lists**. You can also create one while you add a price in the product editor, without choosing a type: see [Create a price list by naming it](/en/products/product-variant-prices.html#create-a-price-list-by-naming-it).
 
 ## What a price list has
 
@@ -76,8 +76,6 @@ The page needs the permission **Manage price lists**. Organization administrator
 
 ### Create or edit a price list
 
-You can also create a price list while you add a price to a product variant, by typing a new name: see [Create a price list by naming it](/en/products/product-variant-prices.html#create-a-price-list-by-naming-it). It then has a name and a currency, and no type. That way needs only the permission **Edit products**.
-
 1. Under **Settings → Price lists**, select **New price list** — or select a list's row to edit it.
 2. Under **General**, fill in:
    - **Name**. Its hint, *An import that brings this price list overwrites the name.*, holds for a list with an external ID; on a list without one, see [what makes the next import create another list](#what-makes-the-next-import-create-another-list).
@@ -120,6 +118,7 @@ Each exported price carries its price list: the list's own `id`, which never cha
 
 ## Related articles
 
+- [Edit a product variant's prices](/en/products/product-variant-prices.html) — see, add, change and delete prices in the product editor
 - [Money attributes](/en/concepts/money-attributes.html) — an amount in one currency as an attribute, and how it differs from a price
 - [Field processing pipeline nodes](/en/reference/pipeline-nodes.html#nodes) — **Build price** and every other node
 - [Data sources](/en/import/data-sources.html) — importing files again and again, such as a price file
