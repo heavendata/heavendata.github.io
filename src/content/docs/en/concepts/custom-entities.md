@@ -19,33 +19,33 @@ We could create product attributes for those data, but then we'd have to type it
 
 1. Create custom entity "Manufacturers"
 2. Add the "name", "url", "phone number", "repair contact" attributes in custom entity settings
-3. Go to **Settings > Attributes & sections** and, in a section, add an attribute "manufacturer" with **New attribute → Custom entity reference**, which creates an **Object reference** attribute. Select "Manufacturers" as its **Target**.
+3. Go to **Settings > Attributes & sections** and, in a section, add an attribute "manufacturer" with **New attribute → Object reference (custom entity records)**, which creates an **Object reference** attribute. Select "Manufacturers" as its **Target**.
 4. Enable the "manufacturer" attribute in relevant [product types](./product-types.html#attribute-sections).
 
 ## Custom entity settings
 
-Navigate to "Settings" > "Custom entities". Click "New custom entity" or select an existing one.
+Open **Settings > Custom entities**, then select **New custom entity** or an existing one.
 
 ### General
 
 |Form field |Description |
 --- | ---
-|Name | Name of custom entity as used inside of app.
-|Key  | Key to use as in URLs or technical export formats.
+|Name | The custom entity's name in the app.
+|Key  | The key used in URLs and technical export formats.
 |Label attribute | The attribute whose value is shown as the record's name in lists, links and references. Every record needs a value for it, so its **Required** setting is always on.
 |Identifier attribute | The attribute an import matches existing records on, unless a data source's **Match by** names another. Optional for the custom entity: without one, **Import** on the list creates a new record from every row. When it has one, every record needs a value for it, so its **Required** setting is always on.
 
-While an attribute is the label attribute or the identifier attribute, its **Required** toggle cannot be switched off, and a hint under it says why. Choose a different attribute for the role and the toggle returns to the setting you gave it.
+While an attribute is the label attribute or the identifier attribute, its **Required** toggle can't be turned off, and a hint under it says why. Choose a different attribute for the role and the toggle returns to the setting you gave it.
 
 ### Attributes
 
-Here you define which data a record of the custom entity holds. **New attribute** offers the same attributes as it does in a section of [Attributes & sections](./attributes.html), except **Assets**.
+Here you define which data a record of the custom entity holds. **New attribute** adds one, and offers the same choices as it does in a section of [Attributes & sections](./attributes.html).
 
-**New attribute** adds an attribute. To open one again, select its name or ✎ **Edit attribute** on its row. The attributes are listed in their order, one row per attribute, as a section's attributes are on [Attributes & sections](./attributes.html#a-sections-attributes). Two things differ here:
+The attributes are listed in their order, one row per attribute, as a section's attributes are on [Attributes & sections](./attributes.html#a-sections-attributes). To change an attribute, select its name or ✎ **Edit attribute** on its row. Two things differ here:
 
 | | On a custom entity |
 | --- | --- |
-| The property words | **Translatable** and **Required** only. **Required** shows while the attribute's **Required** toggle is on, and so always on the label attribute and the identifier attribute. Here **Required** means a record needs a value for the attribute to be saved, as the line above the rows says. |
+| The properties | **Translatable** and **Required** only. **Required** shows while the attribute's **Required** toggle is on, and so always on the label attribute and the identifier attribute. Here **Required** means a record can't be saved without a value for the attribute. |
 | ⋯ **More actions** | **Delete**, **Move up** and **Move down**. |
 
 Move an attribute by dragging its row by the handle, or with **Move up** and **Move down**. Every change to the attributes, a move included, is saved only when you choose **Save**, and lost if you leave the page without saving.
