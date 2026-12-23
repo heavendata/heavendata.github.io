@@ -47,12 +47,19 @@ Starting a run does not cancel one that is already going. If a run is already qu
 
 ### A run that failed without getting started, or without finishing
 
-Two failures are not about your data at all. The run's step says which it was:
+When a run's step says one of these, your data is not the cause:
 
 | The step says | What happened | What to do |
 | --- | --- | --- |
 | *Couldn't start the run. Another import into this account is still running. Try again once it has finished.* | Only one import into an account runs at a time. This one waited 60 minutes for the import ahead of it, which was still running | Import again once the other import has finished |
-| *Couldn't finish the run. It stopped responding and was ended automatically. Run it again.* | The run was still **Queued** or **Running** 6 hours after it was created, so it was ended and marked **Failed** rather than left showing as in progress | Run it again |
+| *Couldn't finish the run. It stopped responding and was ended automatically. Run it again.* | The run was still **Queued** or **Running** 6 hours after it was created, so it was ended and marked **Failed** | Run it again |
+| *Couldn't finish the run. An error on our side stopped it. Any changes already made are kept. Start a new run, and contact support if it fails again. Reference: ‹reference›* | A fault in heavendata ended the run before it was done. What the run had already changed stays changed | Start a new run. If it fails the same way, contact support |
+
+### An error on our side
+
+Other steps, such as one dataset's step in an import, can also say that an error on our side stopped them. Do what the step says: some ask you to run the import or export again first, others to contact support straight away.
+
+**When you contact support, quote the ID the step gives:** a **Reference**, which identifies the run, or a **Request ID**, which identifies one failure within it. If the step gives neither, quote the **Reference** from the run's details.
 
 ## Reading a run
 
@@ -123,7 +130,7 @@ A data source that fetches its files from a server, and a channel that delivers 
 | **The file isn't there** — imports only | The connection and sign-in worked, but there is no file at the path the dataset names | **The dataset** — its file name, and the source's base path or base URL. Or the file has not been delivered yet |
 | **The settings are incomplete** — no host, for example | The settings leave out something the connection needs, so there is nothing to connect to | **The settings.** Add what the message names |
 | **An unexpected error**, a **download that failed**, or the server **reported an error** | Something other than the cases above went wrong on the way | **The step's log file.** Its error entry quotes what the connection or the server reported, which the step's message leaves out |
-| **An error on our side** | The fault is ours, not the server's or the settings' | **Contact support**, and quote the reference the step gives. It is the same id the run's details show as **Reference** |
+| **An error on our side** | The fault is ours, not the server's or the settings' | **Contact support**, and quote the [ID the step gives](#an-error-on-our-side) |
 
 A data source's messages call its settings its *connection settings*: they are under **Connection and format** in the data source's editor. A channel's are in its **Publishing** step. What each import message says, and what to change, is in [when a file could not be fetched](/en/import/data-sources.html#when-a-file-could-not-be-fetched).
 
@@ -135,7 +142,7 @@ A step's files sit under **Input and result files**, with a **Download** beside 
 
 That is the point of keeping them: by the time anyone looks into a run that went wrong, the file on the supplier's server has often been replaced, so downloading it again answers a different question. The copy under the step does not change.
 
-**A channel run offers the file it created.** Each feed of the run has a step that says it created the feed, and that step has a **Download** button with the file's name. It saves the file exactly as that run wrote it, whatever has happened since to the copy it delivered. Runs from before 20 October 2026, and some from that day, have no such button.
+**A channel run offers the file it created.** Each feed of the run has a step that says it created the feed, and that step has a **Download** button with the file's name. It saves the file exactly as that run wrote it, whatever has happened since to the copy it delivered.
 
 That makes a run the way to check a channel's whole output before you rely on it. Start one with **Run now**: a channel does not have to be enabled to be run by hand, only its **Publishing** complete. The run delivers its file as **Publishing** says, like any other run, so make sure the other side expects it.
 
