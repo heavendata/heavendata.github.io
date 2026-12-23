@@ -1,6 +1,6 @@
 ---
 title: "User management"
-description: "Invite or add users to your organization, give them permissions for channels and data sources, choose the language heavendata is shown in, verify an email domain, and require two-factor authentication."
+description: "Invite or add users to your organization, give them permissions for channels and data sources, choose your user interface language, verify an email domain, and require two-factor authentication."
 sidebar:
   order: 2
 ---
@@ -10,6 +10,7 @@ invite anyone by email, or add them at once when your organization has verified
 their [email domain](#email-domains), and decide what each user may do with
 [channels and data sources](#permissions-for-channels-and-data-sources). You can also
 [require two-factor authentication](#require-two-factor-authentication) for every user.
+Each user chooses the [language heavendata is shown in](#user-interface-language) for themselves.
 
 ## Users
 
@@ -63,7 +64,7 @@ An organization administrator may do all of this without any of the six permissi
 | The address ends in | The button reads | What happens |
 | --- | --- | --- |
 | Any domain that isn't one of your verified email domains | **Invite user** | We email the user an invitation to join your organization. You can add a message of your own to it first, under **Invitation message (optional)**. You then see the **Invitations** page, which shows each invitation's status: **Waiting for response**, **Accepted** or **Declined**. Once the user accepts, they're on the users list. |
-| One of your verified email domains | **Add user** | You can also set the user's **User interface language** and **Preferred language**. The user is added at once, without an invitation, and we send them no email — so tell them yourself. They sign in for the first time through **Forgot your password?** on the sign-in page. If the address already has a heavendata login, that user is only added to your organization, as an accepted invitation would add them. |
+| One of your verified email domains | **Add user** | You can also set the user's [**User interface language**](#user-interface-language) and **Preferred language**. The user is added at once, without an invitation, and we send them no email — so tell them yourself. They sign in for the first time through **Forgot your password?** on the sign-in page. If the address already has a heavendata login, that user is only added to your organization, as an accepted invitation would add them. |
 
 **Cancel**, or the Back button at the top of the page, asks before it discards what
 you typed.
@@ -72,23 +73,11 @@ you typed.
 
 Each user sees heavendata in their own **User interface language**. It sets the language
 of the app and Organization settings, and how dates, numbers and money are written there.
-It doesn't translate your
-product data. The brand portal has
+A link you share opens in the reader's language, not in yours.
+
+It doesn't translate your product data: that is shown in each user's
+[working language](/en/concepts/languages.html#working-language). The brand portal has
 [its own language menu](/en/brand-portal/overview.html#language).
-
-These are the languages offered, listed as the field shows them:
-
-| User interface language | Language | Dates, numbers and money as in |
-| --- | --- | --- |
-| **Deutsch, Deutschland (German, Germany)** | German | Germany |
-| **Deutsch, Österreich (German, Austria)** | German | Austria |
-| **Deutsch, Schweiz (German, Switzerland)** | German | Switzerland |
-| **English, United Kingdom** | English | United Kingdom |
-| **English, United States** | English | United States |
-| **Français, Belgique (French, Belgium)** | French | Belgium |
-| **Nederlands, België (Dutch, Belgium)** | Dutch | Belgium |
-| **Nederlands, Nederland (Dutch, Netherlands)** | Dutch | Netherlands |
-| **Български (Bulgarian)** | Bulgarian | Bulgaria |
 
 ### Change your language
 
@@ -99,21 +88,39 @@ These are the languages offered, listed as the field shows them:
 
 Other tabs you have open change to the new language when you reload them.
 
-To change it for a user you added in one of your verified email domains, select them under
-**Team** > **Users**, then **Edit user profile**. They see the new language the next time
-they open or reload heavendata.
+### Languages offered
+
+Each option names a language and, except for Bulgarian, a country. Dates, numbers and
+money are written as in that country; for Bulgarian, as in Bulgaria.
+
+- **Deutsch, Deutschland (German, Germany)**
+- **Deutsch, Österreich (German, Austria)**
+- **Deutsch, Schweiz (German, Switzerland)**
+- **English, United Kingdom**
+- **English, United States**
+- **Français, Belgique (French, Belgium)**
+- **Nederlands, België (Dutch, Belgium)**
+- **Nederlands, Nederland (Dutch, Netherlands)**
+- **Български (Bulgarian)**
+
+### Change another user's language
+
+You can do this for a user you added in one of your verified email domains.
+
+1. [Open Organization settings](/en/organization-settings.html#open-organization-settings).
+2. Select **Team** > **Users**, then the user.
+3. Select **Edit user profile** and choose the **User interface language**.
+4. Select **Save**.
+
+The user sees the new language the next time they open or reload heavendata.
 
 ### The language a new user starts with
 
 | How the user joins | The language they start with |
 | --- | --- |
-| [Signs up](/en/start/sign-up.html), or accepts an invitation as a new user | The closest match to their browser's language, or **English, United States** when there is none — unless they chose another in the language menu at the bottom of the sign-in, sign-up or invitation page. |
-| Is added in one of your verified email domains | The one you choose under **User interface language** when you [add them](#adding-users). It starts as **English, United States**. A user who already had a heavendata login keeps their own language. |
-
-### Links you share
-
-A link to a page in the app has no language in it: whoever opens it sees the page in their
-own **User interface language**, not in yours.
+| [Signs up](/en/start/sign-up.html), or accepts an invitation as a new user | The one they chose in the language menu at the bottom of the sign-in, sign-up or invitation page. If they chose none, the closest match to their browser's language, or **English, United States** when there is none. |
+| Is added in one of your verified email domains | The one you choose when you [add them](#adding-users). The field is preset to **English, United States**. |
+| Already had a heavendata login | The one they already have. |
 
 ## Email domains
 

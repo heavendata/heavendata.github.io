@@ -43,3 +43,6 @@ How you sign in yourself — your password, Google and Microsoft, passkeys,
 two-factor authentication — isn't in Organization settings: each user manages it on
 their own
 [Security page](/en/organization-settings/sign-in-security.html).
+Each user also chooses their own
+[user interface language](/en/organization-settings/user-management.html#user-interface-language), under **Edit profile** in
+the user menu.

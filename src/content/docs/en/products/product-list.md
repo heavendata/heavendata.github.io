@@ -26,7 +26,7 @@ Views | Save and restore list views; see [Product views](#product-views).
 Columns | Opens **Manage columns**, where you choose which attributes the list shows as columns.
 Categories | Filter product list by category.
 Filter | Filter the list by your custom attributes and the product's other fields, whether or not they are shown as columns; see [Filter](#filter).
-Language | The language picker: choose your [working language](/en/concepts/languages.html#working-language). It decides which value of a translatable attribute you see and which label each attribute is shown by. It does not change the language of the app itself.
+Language | The language picker: choose your [working language](/en/concepts/languages.html#working-language). It decides which value of a translatable attribute you see and which label each attribute is shown by. It does not change the [language of the app itself](/en/organization-settings/user-management.html#user-interface-language).
 
 ## Selecting products
 
