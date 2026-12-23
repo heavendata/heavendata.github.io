@@ -16,10 +16,6 @@ Each file a data source imports is a **dataset**: one file and the mapping that
 turns its columns into product data, so a source with a product file and a price file has
 two datasets.
 
-A column of file URLs can fill an **Assets** attribute, of products and of custom entity
-records alike: the import downloads the files — see
-[Columns that hold file URLs](/en/import/import-products.html#columns-that-hold-file-urls).
-
 For a one-off file, use the product list's **Import** menu instead —
 [Import or delete products from a file](/en/import/import-products.html).
 
@@ -209,6 +205,10 @@ how to write a custom pattern, are explained there.
 Unlike that step, a data source does not set its separators from a file: set them to what
 the source's files use.
 
+**Value separator** also separates the URLs in a column of images or documents. The import
+downloads the files into an **Assets** attribute, for products and custom entity records
+alike — see [Columns that hold file URLs](/en/import/import-products.html#columns-that-hold-file-urls).
+
 ### A custom Date format needs a pattern
 
 With **Date format** set to **Custom format** and **Pattern** left empty, the source cannot
@@ -366,7 +366,8 @@ Until the file is imported again:
 
 - a value you changed by hand keeps your change, even if the file has another value;
 - a product you deleted by hand stays deleted, even if the file lists it;
-- an image the supplier replaced behind the same URL is not picked up;
+- an image the supplier replaced behind the same URL is not picked up, because the run doesn't
+  look at the [URLs in the file](/en/import/import-products.html#columns-that-hold-file-urls);
 - the dataset's own actions for **Products not in the file** do not run.
 
 #### Importing unchanged files on every run

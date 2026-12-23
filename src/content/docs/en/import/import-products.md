@@ -206,27 +206,29 @@ SHIRT-1;"https://img.example.com/shirt-front.jpg|https://img.example.com/shirt-b
 SHIRT-2;"https://img.example.com/polo-front.jpg|https://img.example.com/polo-back.jpg"
 ```
 
-In a CSV file, put a cell with several URLs in quotation marks, as here. Without them, a file with many URLs can be read with `|` as its **Field separator** — the preview on the **Upload** step then shows the URLs spread over several columns.
+In a CSV file, put a cell with several URLs in quotation marks, as here. Without them, the import may take `|` for the **Field separator** when the file has many URLs, and the preview on the **Upload** step shows the URLs spread over several columns. Then add the quotation marks and upload the file again.
 
 The files the cell lists replace the files the attribute held, and an empty cell removes them all.
 
 This works the same in an import from a [data source](/en/import/data-sources.html) and in an import of [custom entity records](/en/concepts/custom-entities.html#import-records).
 
+**The import drops the query of a URL**, the part from `?` on, so a URL that needs its query can bring in the wrong file without a warning.
+
 | The cell holds | What the import does |
 | --- | --- |
 | A URL that starts with `https://`, `http://`, `ftp://` or `sftp://` | Downloads the file. If the server needs a sign-in, see [Files on a server that needs a sign-in](#files-on-a-server-that-needs-a-sign-in). |
-| A URL without its protocol, such as `img.example.com/shirt.jpg` | Downloads the file with the protocol of the remote server set up for that host, or over HTTP if there is none. |
+| A URL without its protocol, such as `img.example.com/shirt.jpg` | Downloads the file with the protocol of the [remote server](#files-on-a-server-that-needs-a-sign-in) set up for that host, or over HTTP if there is none. |
 | The URL heavendata gives a file of the same account, as an export writes it | Uses that file without downloading it. So you can export products, then remove, reorder or add image URLs in the file, and import it again. |
 | A URL with a protocol and a query, such as `https://img.example.com/image?id=5` | Leaves out the `?` and everything after it: for `image?id=5` and `image?id=6` alike, it downloads `https://img.example.com/image`. Use URLs that work without a query. |
 | A path or file name without a host, such as `/images/shirt.jpg` | Can't download it, even with a remote server set up. Write the host in front of the path. |
 
-**A file that hasn't changed isn't downloaded again.** The import remembers which URL a file came from. When a later import meets the same URL, it asks the server whether the file has changed since, and keeps the file it has if the server says no. An HTTP server that doesn't answer that question sends the file again on every import. A data source that runs on its own doesn't look at the URLs of an [unchanged import file](/en/import/data-sources.html#unchanged-files) at all.
+**An image or document that hasn't changed isn't downloaded again.** The import remembers which URL a file came from. When a later import meets the same URL, it asks the server whether the image or document has changed since, and keeps the one it has if the server says no. An HTTP server that doesn't answer that question sends it again on every import. A data source that runs on its own skips a [data file that hasn't changed](/en/import/data-sources.html#unchanged-files), and so the URLs in it.
 
 ### When a file can't be downloaded
 
 **If one URL of a cell fails, the attribute keeps the files it had**, and none of the cell's other files are added. The rest of the row is imported, and the row counts as created or updated.
 
-The run still ends as **Completed**, so look in its log file: select **View details**, then **View** beside the log file. Each URL that failed has a warning with its row and attribute, which begins *The record was imported without this field's value.* and goes on:
+The run still ends as **Completed**, so look in its log file: select **View details**, then **View** beside the log file. For a data source, that log file is on the dataset's step — see [Reading what a run did](/en/import/data-sources.html#reading-what-a-run-did). Each URL that failed has a warning with its row and attribute, which begins *The record was imported without this field's value.* and goes on:
 
 | The warning says | What to do |
 | --- | --- |
