@@ -36,24 +36,11 @@ Labels do not use [fallback languages](./languages.html#fallback-languages). An 
 | --- | --- | --- |
 | **Name** | The attribute's **General** tab | The attribute's one name, the same in every language. Shown wherever the attribute has no label in your working language. |
 | **Label translations** | The attribute's **Label translations** tab, one field per language | What the attribute is called in each language. Optional. |
-| **Help text** | The attribute's **General** tab | A short text that tells whoever fills in the attribute what belongs in it. Optional. See [Help text](#help-text). |
+| **Help text** | The attribute's **General** tab | What belongs in the attribute, for whoever fills it in. Optional. See [Help text](#help-text). |
 | **Help text translations** | The attribute's **Help text translations** tab, one field per language | The help text in each language. Optional. |
 | **Code** | The attribute's **General** tab, when you create it | Identifies the attribute in imports, exports and templates. The same in every language, and locked once the attribute is saved. To match attributes in a file you exported, use the code: a label changes with the working language. |
 
 Labels are separate from **Translatable**: every attribute can have labels, while **Translatable** decides whether the attribute's *values* differ per language.
-
-### Help text
-
-A help text tells whoever fills in an attribute what belongs in it, such as *Weight without packaging*. Attributes of products and of [custom entities](./custom-entities.html) can both have one. A person opens it from the **?** button after the attribute's label:
-
-- in the product editor, on the product and on each product variant;
-- on a custom entity record's page;
-- in the dialog that creates a product variant;
-- in a data source, where the action **Update attribute values** sets an attribute.
-
-An attribute without a help text has no **?** button. The **Bulk edit** window shows no help texts.
-
-The app shows the help text in the person's [working language](./languages.html#working-language). A language with no help text of its own shows the one from the **General** tab, so write that one first; like labels, help texts do not use fallback languages. The text is shown as you wrote it, with its line breaks and without formatting.
 
 ### Finding an attribute
 
@@ -66,6 +53,21 @@ The app shows the help text in the person's [working language](./languages.html#
 A section's own page has no search. Every name and code is shown in full, however long, so your browser's find in page (Ctrl+F, or ⌘F on a Mac) finds an attribute in a long section by either.
 
 The **Attributes list** shows every attribute with its **Label**, **Code**, **Section**, **Type**, **Roles** and **Visibility**, and whether it is **Translatable**. To open it, choose **Attributes list** beside the page under **Settings → Attributes & sections**. Select a row, or its ✎ **Edit attribute**, to change the attribute; select the name under **Section** to open its section.
+
+## Help text
+
+A help text tells whoever fills in an attribute what belongs in it, such as *Weight without packaging*. Attributes of products and of [custom entities](./custom-entities.html) can both have one. A person opens it from the **?** button after the attribute's label:
+
+- in the product editor, on the product and on each product variant;
+- on a custom entity record's page;
+- in the dialog that creates a product variant;
+- in a data source's **Update attribute values** action, on the attribute it sets.
+
+The bulk edit windows show no help texts.
+
+Write it in **Help text** on the attribute's **General** tab, and in other languages on its **Help text translations** tab. Where the attribute has no help text in a person's [working language](./languages.html#working-language), they see the one from the **General** tab, so write that one first. Like labels, help texts do not use [fallback languages](./languages.html#fallback-languages).
+
+The text is shown as you wrote it, with its line breaks and without formatting.
 
 ## Create and change attributes
 
