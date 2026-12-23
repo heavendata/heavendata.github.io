@@ -29,7 +29,9 @@ The window lists the product's product variants. When the product is split more 
 2. Check the rows you changed. Each says **Will be published** or **Will be unpublished**, and a line under the list says what your channels start or stop getting.
 3. Choose the button that counts your changes, for example **Publish 2 and unpublish 1 product variant**. The button appears once you have changed something.
 
-Unpublishing deletes nothing: channels and the [brand portal](/en/brand-portal/overview.html) stop getting the product variant, and its data stays in heavendata.
+Unpublishing doesn't delete the product variant: channels and the [brand portal](/en/brand-portal/overview.html) stop getting it, and its data stays in heavendata.
+
+**When a published product or a record of a [custom entity](/en/concepts/custom-entities.html) uses the product variant in a required field,** the app asks before it unpublishes anything, and names what uses it. If you confirm, it also unpublishes those products and empties that field on those records. Emptying the field can't be undone. If you choose **Cancel**, nothing in the window is applied, including what you publish in the same step.
 
 ## Publish saved changes
 
