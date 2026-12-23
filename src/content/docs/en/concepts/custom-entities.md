@@ -24,7 +24,7 @@ We could create product attributes for those data, but then we'd have to type it
 
 ## Custom entity settings
 
-Open **Settings > Custom entities**, then select **New custom entity** or an existing one.
+Open **Settings → Custom entities** and select a custom entity. To create one, select **New custom entity**, then **Blank custom entity** or a ready-made one.
 
 ### General
 
@@ -39,9 +39,9 @@ While an attribute is the label attribute or the identifier attribute, its **Req
 
 ### Attributes
 
-Here you define which data a record of the custom entity holds. **New attribute** adds one, and offers the same choices as it does in a section of [Attributes & sections](./attributes.html).
+Here you define which data a record of the custom entity holds. **New attribute** adds an attribute, with the same choices as in an attribute section. To change an attribute, select its name or ✎ **Edit attribute** on its row.
 
-The attributes are listed in their order, one row per attribute, as a section's attributes are on [Attributes & sections](./attributes.html#a-sections-attributes). To change an attribute, select its name or ✎ **Edit attribute** on its row. Two things differ here:
+The attributes are listed in their order, and each row has the same parts as in an attribute section — see [A section's attributes](./attributes.html#a-sections-attributes). Two things differ here:
 
 | | On a custom entity |
 | --- | --- |
