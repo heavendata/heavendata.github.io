@@ -39,6 +39,8 @@ In a narrow window, scroll the table sideways to see the dates.
 
 **Valid today** says only that today is within the price's dates. A price with neither date is valid every day, and several prices can be valid today.
 
+**An export carries each date you set here as the start of that day, in UTC.** In a JSON feed, a **Valid until** of April 8 reads `2026-04-08T00:00:00+00:00`, although the price is valid until the end of that day. A template or a shop that compares the time as well must count the whole last day. The keys are in [Record keys](/en/reference/record-keys.html#prices).
+
 ## Search and sort
 
 - **Search price lists** shows only the prices whose price list has the text in its name.

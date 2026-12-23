@@ -110,7 +110,7 @@ Spaces at the start and end of a value are removed; capital and small letters ar
 
 If a product got a price in the list meanwhile, the page says *Couldn't delete the price list. A product now has a price in it. Reload the page.*
 
-**A list your imports no longer use stays until you delete it.** Its prices leave a product variant when an import brings that variant other prices. A product variant the import no longer mentions keeps its old prices. Published products count too: a list stays in use while a published product still has a price in it.
+**A list your imports no longer use stays until you delete it.** Its prices leave a product variant when an import brings that variant other prices, or when you [delete them in the product editor](/en/products/product-variant-prices.html#change-or-delete-a-price). A product variant the import no longer mentions keeps its old prices until then. Published products count too: a list stays in use while a published product still has a price in it.
 
 ## Prices in an export
 
