@@ -92,14 +92,15 @@ Open **Settings → Product types** and select the product type. It opens on the
 | Form field | What it is |
 | --- | --- |
 | Name | The product type's name as the app shows it. |
-| Key | What an import uses to say which product type it means. It is filled in when you create the product type, and you can change it. |
+| Key | What an import uses to say which product type it means. You can change it. |
 
-The key that is filled in depends on how you create the product type:
+How a new product type gets its key depends on how you create it:
 
 - **From a blank one,** the key follows the name as you type. It is lowercase and keeps only the letters a to z and digits; whatever stands between them, such as spaces, `&` or `ö`, becomes one `_`: *Fishing rods* gets `fishing_rods`.
 - **From a ready-made one,** the key comes with it, such as `tops-and-shirts`, and stays the same when you change the name.
+- **With Duplicate** on the **Product types** list, the key starts empty. Enter one, or change the name: the key then follows the name as for a blank one.
 
-If another product type already has that key, the filled-in key gets a number: `fishing_rods-2`, then `fishing_rods-3`. Renaming a saved product type does not change its key.
+If another product type already has that key, the filled-in key gets a number: `fishing_rods-2`, then `fishing_rods-3`. A key you enter yourself is not checked, so make sure no other product type has it: an import that names a shared key uses only one of the two. Renaming a saved product type does not change its key.
 
 ### Attribute sections
 
