@@ -95,8 +95,8 @@ next page.
 An API client gets no refresh token. When the access token expires, calls are refused
 with `401`: request a new token the same way.
 
-When the token URL refuses the request, the answer's `error_description` says why and
-what to do:
+If the token URL answers `invalid_client` or `invalid_scope`, its `error_description`
+says what to do:
 
 | `error` | `error_description` |
 | --- | --- |
