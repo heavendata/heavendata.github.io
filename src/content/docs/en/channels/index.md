@@ -64,8 +64,8 @@ You need the **Edit channels** permission.
 **A restore is refused if the channel's FTP username has been taken** since you deleted it.
 The message above the list says *Its username for the heavendata FTP server is already in
 use.* If one of your own channels or data sources uses that username, give that one another
-username and restore the channel again. A data source gives up its old username only when you
-save it while it is enabled. If none of yours uses it, contact support: usernames are
+username and restore the channel again. When you change a data source's username, save it
+while it is enabled: saved disabled, it keeps the old one. If none of yours uses it, contact support: usernames are
 unique across all heavendata accounts.
 
 ## Versions
@@ -107,8 +107,8 @@ with the keys the channel keeps rather than the editor's labels. A removed line 
 `−`, an added line `+`, and a long run of unchanged lines is folded behind
 **Show ‹n› unchanged lines**.
 
-Restoring a [deleted channel](#restore-a-deleted-channel) disables it without keeping a
-version, so that change shows among the changes of the last save.
+Restoring a [deleted channel](#restore-a-deleted-channel) that was enabled disables it without
+keeping a version, so that change shows among the changes of the last save.
 
 To see what restoring a version would replace, select its row and choose **Current version**
 under **Compare with**; **Previous version** goes back to what the save changed. The first
@@ -137,6 +137,7 @@ in the channel editor, and the channel runs on the restored version's schedule.
 |---|---|
 | **Passwords** | They stay as they are now, so a restore cannot undo a password change. |
 | **A version with a different publishing method** | If the version delivers by another publishing method than the channel does now — **File transfer** where the channel now uses **FTP server**, say — that method has no password after the restore. The dialog says so; if the method uses a password, enter it under **Publishing** before the channel runs. |
+| **A File transfer version with a different host name** | It has no password after the restore. The dialog says so; enter the password under **Publishing** before the channel runs. |
 | **An HTTP pull version with a different authentication method** | If the version and the channel both use **HTTP pull** but with different authentication methods — a username and password in one, an access key in the other, or none now — the version comes back without its password or access key — an enabled version with a username and password is refused instead (next row). The dialog does not warn about this case. Enter it again under **Publishing**. |
 | **An enabled HTTP pull version that signs in with a username and password** | If the channel has no password for it now — because it uses another publishing method or another authentication method — the restore is refused: an enabled channel is never saved without that password. The channel stays as it is; edit it by hand, and enter the password under **Publishing**. |
 | **A version that cannot run** | It is restored as disabled — see [Saving a channel before Publishing is complete](#saving-a-channel-before-publishing-is-complete). A message says what to fill in, for example *Version restored as disabled. Enter a host name under Publishing to enable this channel.* |
