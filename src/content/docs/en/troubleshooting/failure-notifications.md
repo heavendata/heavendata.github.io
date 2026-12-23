@@ -49,7 +49,7 @@ only after a run has ended without failing, or after a save, and a later run fai
 | Email | Sent when |
 | --- | --- |
 | *Run of channel "‹name›" failed* | A run fails, and the run before it didn't, or there was none |
-| *Run of channel "‹name›" completed with warnings* — only if you chose it | A run is **Completed** with a warning or an error in its steps, and the run before it had none, or failed, or there was none |
+| *Run of channel "‹name›" completed with warnings* — only if you chose it | A run is **Completed** with a warning or an error in its steps, and the last run before it that wasn't skipped had none, or failed, or there was none |
 | *Channel "‹name›" disabled* | heavendata [disables the channel](#when-a-channel-or-data-source-is-disabled) |
 
 For a data source, the emails say *data source* instead of *channel*. All emails are in English, with times in UTC.
