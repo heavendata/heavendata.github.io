@@ -211,35 +211,41 @@ This works the same in an import from a [data source](/en/import/data-sources.ht
 
 | The cell holds | What the import does |
 | --- | --- |
-| A URL that starts with `https://`, `http://`, `ftp://` or `sftp://` | Downloads the file. If the server asks for a sign-in, put the username and password in a [remote server](#files-on-a-server-that-needs-a-sign-in) or in the URL. An SFTP URL always needs a username from one of the two. |
+| A URL that starts with `https://`, `http://`, `ftp://` or `sftp://` | Downloads the file. If the server needs a sign-in, see [Files on a server that needs a sign-in](#files-on-a-server-that-needs-a-sign-in). |
 | A URL without its protocol, such as `img.example.com/shirt.jpg` | Downloads the file with the protocol of the remote server set up for that host, or over HTTP if there is none. |
 | The URL heavendata gives a file of the same account, as an export writes it | Uses that file without downloading it. So you can export products, then remove, reorder or add image URLs in the file, and import it again. |
+| A URL with a query, such as `https://img.example.com/image?id=5` | Leaves out the `?` and everything after it, and downloads what is at the rest of the URL. Use URLs that work without a query. |
 | A path or file name without a host, such as `/images/shirt.jpg` | Can't download it, even with a remote server set up. Write the host in front of the path. |
 
-**A file is downloaded again only when it has changed.** The import remembers which URL a file came from. When a later import meets the same URL, it asks the server whether the file has changed since, and keeps the file it has if not. A data source that runs on its own doesn't look at the URLs of an [unchanged import file](/en/import/data-sources.html#unchanged-files) at all.
+**A file that hasn't changed isn't downloaded again.** The import remembers which URL a file came from. When a later import meets the same URL, it asks the server whether the file has changed since, and keeps the file it has if the server says no. An HTTP server that doesn't answer that question sends the file again on every import. A data source that runs on its own doesn't look at the URLs of an [unchanged import file](/en/import/data-sources.html#unchanged-files) at all.
 
 ### When a file can't be downloaded
 
 **If one URL of a cell fails, the attribute keeps the files it had**, and none of the cell's other files are added. The rest of the row is imported, and the row counts as created or updated.
 
-The run still ends as **Completed**, so look in its log file: select **View details**, then the log file. Each URL that failed has a warning with its row and attribute, which begins *The record was imported without this field's value.* and goes on:
+The run still ends as **Completed**, so look in its log file: select **View details**, then **View** beside the log file. Each URL that failed has a warning with its row and attribute, which begins *The record was imported without this field's value.* and goes on:
 
 | The warning says | What to do |
 | --- | --- |
 | *There's no file at "‹url›".* | Correct the URL in the file. |
-| *The remote server at "‹url›" refused the download.* — often with the server's answer, such as *It answered: "403 Forbidden".* | Check the URL, and the sign-in details of its remote server. |
-| *The remote server at "‹url›" refused the sign-in.* | Check the username and password in the URL or in the remote server. |
+| *The remote server at "‹url›" refused the download.* — often with the server's answer, such as *It answered: "403 Forbidden".* | Check the URL. If the server needs a sign-in, check the sign-in details of its remote server: *401 Unauthorized* means that they are missing or wrong. |
+| *The remote server at "‹url›" refused the sign-in.* | An FTP or SFTP server didn't accept the username and password. Check them in the URL or in the remote server. |
 | *The remote server at "‹url›" didn't answer.* | Check the URL, its host name first. |
 | *"‹value›" isn't a URL that can be downloaded, and no remote server matches it.* | Write the whole URL with its host. For an SFTP URL without a username, add a remote server or put the username in the URL. |
-| *"‹url›" couldn't be downloaded.* | Import again. If it fails again, contact support with the request ID the warning shows. |
+| *"‹url›" couldn't be downloaded.* | Import again. If it fails again, contact support, with the request ID if the warning shows one. |
 
 Then import the file again.
 
 ### Files on a server that needs a sign-in
 
-A **remote server** holds the sign-in details for a server your files are on, so that they don't have to be in every URL. Add one under **Settings → Assets → Remote servers** with **New remote server**, and choose **HTTP server**, **FTP server** or **SSH / SFTP server**.
+A **remote server** holds the sign-in details for a server your files are on, and the import signs in with them. Add one under **Settings → Assets → Remote servers** with **New remote server**, and choose **HTTP server**, **FTP server** or **SSH / SFTP server**.
 
-The import uses it for every URL whose host is the remote server's **Host** and whose path starts with its **Path**. If several match, the one with the longest path is used.
+| The file's URL starts with | Where the username and password can be |
+| --- | --- |
+| `https://` or `http://` | In a remote server only. A username and password in the URL are ignored. |
+| `ftp://` or `sftp://` | In a remote server, or in the URL: `sftp://user:password@files.example.com/shirt.jpg`. An SFTP URL always needs a username from one of the two. |
+
+The import uses a remote server for the URLs of its protocol whose host is its **Host** and whose path starts with its **Path**. If several match, the one with the longest path is used.
 
 To try it before you import, open **⋯** on the **Remote servers** page, select **Test URL**, and enter a URL as your file writes it.
 
