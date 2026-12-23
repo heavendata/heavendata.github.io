@@ -103,8 +103,8 @@ If a restore fails, the channel is unchanged, and the message says why:
 |---|---|
 | *Couldn't restore the version. Some of its settings are no longer valid, so the channel is unchanged. Edit the channel to set them by hand.* | The version no longer passes today's checks — for example, a filter condition in it is incomplete. You can still compare it; copy the settings you need into the channel by hand. |
 | *Couldn't restore the version. Its username for the heavendata FTP server is already in use. …* | The version publishes by **FTP server** with a username another channel uses now. Edit the channel by hand, with another username. |
-| *Couldn't restore the version. It no longer exists. Reload the page.* | The version was deleted in the meantime, because newer ones took its place. |
-| *Couldn't restore the version. The channel was deleted. …* | Someone deleted the channel in the meantime. [Restore the channel](#restore-a-deleted-channel) first, then the version. |
+| *Couldn't restore the version. It no longer exists. Reload the page.* | The version is no longer kept, or the channel was deleted in the meantime. After reloading, the page says so if the channel was deleted: [restore the channel](#restore-a-deleted-channel) first. |
+| *Couldn't restore the version. The channel was deleted. …* | The channel was deleted while the dialog was open. [Restore the channel](#restore-a-deleted-channel) first, then the version. |
 | Any other message starting *Couldn't restore the version.* | For example, the version is enabled and signs in to **HTTP pull** with a username and password the channel has no password for (above). Edit the channel by hand. |
 
 If two people save the same channel at once, the last save wins, a restore included. Both
@@ -125,7 +125,7 @@ To delete a channel, open its menu in the **Channels** list, choose **Delete**, 
 | Part of the channel | While the channel is deleted |
 |---|---|
 | **Runs** | It does not run on its schedule and can't be run by hand. A run still waiting in the queue exports nothing and ends as **Skipped**. |
-| **Feed URL** | It answers `404 Not Found`, so the systems that fetch the feed no longer get the file. |
+| **Feed URL** | It answers `404 Not Found`, so the systems that fetch the feed no longer get the file. A feed with a password or an access key still answers a request without the right one with `401 Unauthorized`. |
 | **Login to the heavendata FTP server** | It is refused. The username is free, so another channel or data source can take it. |
 | **The channel's pages** | They don't open. A link or bookmark to one says that the channel was deleted. |
 
@@ -134,14 +134,19 @@ To delete a channel, open its menu in the **Channels** list, choose **Delete**, 
 You need the **Edit channels** permission.
 
 1. Open **Channels**, and choose **Show deleted channels** in the **More actions** menu (⋯)
-   at the top. Deleted channels appear among the others, marked **Deleted**.
+   at the top. Deleted channels appear among the others, marked **Deleted**, until you leave
+   or reload the page.
 2. Choose **Restore** in the channel's row.
-3. Check the channel, then turn on **Enabled** so that it runs on its schedule again.
+3. Check the channel. If it runs on a schedule, turn on **Enabled** to start the schedule
+   again.
 
 **A restored channel is always disabled**, even if it was enabled when you deleted it, so it
 sends nothing on its schedule until you turn it on. Its settings, passwords and versions are
-as they were, and its feed URL is the same: it serves the last exported file again as soon
-as the channel is restored.
+as they were. Its feed URL is the same, and serves the last exported file, if there is one,
+as soon as the channel is restored.
+
+Restoring a channel isn't a save, so it adds no version. On the **Versions** page, the change
+to disabled shows among the changes of the last save.
 
 **A restore is refused if the channel's FTP username has been taken** since you deleted it.
 The message above the list says *Its username for the heavendata FTP server is already in
