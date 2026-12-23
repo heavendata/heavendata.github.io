@@ -16,7 +16,7 @@ You need the permission to publish products. To publish or unpublish many produc
 | The product editor | Open ⋯ **More actions** and choose **Publish or unpublish product variants**, or select the status beside the product's name. The product needs at least one product variant. | Publish, unpublish, and publish saved changes |
 | The product list | Select the product's status in the **Status** column. | Publish and unpublish |
 
-The window lists the product's levels, such as its colors, with the product variants under them.
+The window lists the product's product variants. When the product is split more than once, for example by color and then by size, they are listed under their level, here the color.
 
 ## Publish or unpublish
 
@@ -29,7 +29,7 @@ The window lists the product's levels, such as its colors, with the product vari
 
 **Not published** or **Published** is highlighted while every product variant it covers is set that way. When they differ, neither is.
 
-An unpublished product variant keeps its data in heavendata. Only your channels stop getting it.
+Unpublishing deletes nothing: channels and the [brand portal](/en/brand-portal/overview.html) stop getting the product variant, and its data stays in heavendata.
 
 ## Publish saved changes
 
@@ -40,14 +40,14 @@ A product variant with the status **Modified** is published, but your channels d
 
 A product variant you turn off has no **Publish changes** box, because it is about to be unpublished.
 
-To start with every box ticked, open the arrow beside **Publish changes** at the top of the product editor and choose **Review changes**.
+To start with every box ticked, open the arrow beside **Publish changes** at the top of the product editor and choose **Review changes**. The window then shows only the modified product variants.
 
 ## Show only some product variants
 
-In the product editor's window, **Status** above the list filters it: **All**, **Published** or **Modified**, each with its number of product variants. **Published** includes the modified ones.
+In the product editor's window, **Status** above the list filters it: **All**, **Published** or **Modified**, each with its number of product variants. **Published** includes the modified ones. While you filter by **Published** or **Modified**, the rows of the levels show only their name.
 
 **The controls in the column headers change only the product variants the filter shows.** What you set before you filter stays set, and the button counts it even while its row is hidden.
 
 ## If the publish is refused
 
-The window stays open, keeps what you set, and says why. When one of the product variants you publish is refused, for example because a required value is missing, none of them is published. Product variants you unpublish in the same step are still unpublished. What a product variant needs is on [What refuses a publish](/en/products.html#what-refuses-a-publish).
+The window stays open, keeps what you set, and says why. When one of the product variants you publish is refused, for example because a required value is missing, none of them is published. Product variants you unpublish in the same step are still unpublished in that case. What a product variant needs is on [What refuses a publish](/en/products.html#what-refuses-a-publish).
