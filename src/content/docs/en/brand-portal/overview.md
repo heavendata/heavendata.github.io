@@ -1,6 +1,6 @@
 ---
 title: "Brand portal settings"
-description: "Who can see your brand portal, which settings decide what it shares, and how to set up its downloads and language."
+description: "Who can see your brand portal, which settings decide what it shares, and how to set up its downloads, and which language it opens in."
 sidebar:
   order: 1
   label: "Portal settings"
@@ -89,8 +89,8 @@ no attribute set downloads all attributes that are not internal.
 
 ## Language
 
-A visitor chooses the portal's language from the menu at the top right, which shows
-the current language as its code. The language changes the portal's own texts — its
+Each visitor chooses the portal's language, from the menu at the top right, which shows
+the current language as its code. There is no setting for it. The language changes the portal's own texts — its
 menus, buttons and messages — and how it writes numbers and dates. The menu lists:
 
 | Language | Code |
@@ -104,14 +104,12 @@ menus, buttons and messages — and how it writes numbers and dates. The menu li
 The portal opens in the first of these that applies:
 
 1. The `lang` parameter in the address, with one of the codes above. To send a partner
-   a link that opens in French, add `?lang=fr-BE` to the portal's **URL**. Any other
-   value, such as `fr` or `de-AT`, is ignored.
-2. The language the visitor last chose in that browser, from the menu or by opening a
-   link with `?lang=`. The portal remembers it for a year.
+   a link that opens in French, add `?lang=fr-BE` to the portal's address. Any other
+   value, such as `fr` or `de-AT`, is ignored. While the address holds one of the codes,
+   a choice from the menu has no effect: open another page of the portal first, then choose.
+2. The language the visitor last chose in the browser they are using, from the menu
+   or by opening a link with `?lang=`. The portal remembers it for a year.
 3. The first language in the visitor's browser settings that the portal has. The region
    doesn't matter: a browser set to `en-GB` gets **English, United States**, and one set
    to `nl-BE` gets **Nederlands, Nederland (Dutch, Netherlands)**.
 4. **English, United States**.
-
-On a page whose address still holds `?lang=`, a choice from the menu has no effect,
-because the address comes first. Open another page of the portal, then choose from the menu.
