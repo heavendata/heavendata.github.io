@@ -122,6 +122,8 @@ An **Assets** attribute is imported from file URLs: the import downloads each fi
 
 If a URL can't be downloaded, the record is imported, that attribute keeps the files it had, and the import log says why. [Columns that hold file URLs](/en/import/import-products.html#columns-that-hold-file-urls) covers which URLs work and what each warning means.
 
+If the attribute is **Required**, a record can't be left without a file: the row is **not imported** when its cell is empty, or when a file for a new record can't be downloaded. The import log names the attribute. A record that already has files in the attribute is still updated when a download fails, and keeps them.
+
 #### Records a data source deletes
 
 A dataset of a [data source](/en/import/data-sources.html) can delete the records that no row of its file matches, each time it is imported — the dataset's **Records not in the file** tab. A record that a published product or another record uses in a required field is **not deleted** by an import: the import log lists it as skipped and names what uses it, and the import goes on to delete the other records. To delete such a record, replace it where it is used and import again, or delete it on the list — see [Delete records](#delete-records).

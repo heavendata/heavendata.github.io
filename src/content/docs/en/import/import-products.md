@@ -220,13 +220,14 @@ This works the same in an import from a [data source](/en/import/data-sources.ht
 | A URL without its protocol, such as `img.example.com/shirt.jpg` | Downloads the file with the protocol of the [remote server](#files-on-a-server-that-needs-a-sign-in) set up for that host, or over HTTP if there is none. |
 | The URL heavendata gives a file of the same account, as an export writes it | Uses that file without downloading it. So you can export products, then remove, reorder or add image URLs in the file, and import it again. |
 | A URL with a protocol and a query, such as `https://img.example.com/image?id=5` | Leaves out the `?` and everything after it: for `image?id=5` and `image?id=6` alike, it downloads `https://img.example.com/image`. Use URLs that work without a query. |
+| A URL with a protocol and a `+` in its path, such as `https://img.example.com/a+b.jpg` | Reads the `+` as a space, and so looks for another file, `a b.jpg`. Write the `+` as `%2B`: `https://img.example.com/a%2Bb.jpg`. |
 | A path or file name without a host, such as `/images/shirt.jpg` | Can't download it, even with a remote server set up. Write the host in front of the path. |
 
 **An image or document that hasn't changed isn't downloaded again.** The import remembers which URL a file came from. When a later import meets the same URL, it asks the server whether the image or document has changed since, and keeps the one it has if the server says no. An HTTP server that doesn't answer that question sends it again on every import. A data source that runs on its own skips a [data file that hasn't changed](/en/import/data-sources.html#unchanged-files), and so the URLs in it.
 
 ### When a file can't be downloaded
 
-**If one URL of a cell fails, the attribute keeps the files it had**, and none of the cell's other files are added. The rest of the row is imported, and the row counts as created or updated.
+**If one URL of a cell fails, the attribute keeps the files it had**, and none of the cell's other files are added. For a translatable attribute, that goes for all its languages: if a URL in the column of one language fails, the files in the row's other language columns aren't added either. The rest of the row is imported, and the row counts as created or updated — except a new custom entity record whose **Required** attribute is left without a file, which is [not imported](/en/concepts/custom-entities.html#asset-attribute-columns-in-an-import-file).
 
 The run still ends as **Completed**, so look in its log file: select **View details**, then **View** beside the log file. For a data source, that log file is on the dataset's step — see [Reading what a run did](/en/import/data-sources.html#reading-what-a-run-did). Each URL that failed has a warning with its row and attribute, which begins *The record was imported without this field's value.* and goes on:
 
@@ -239,7 +240,7 @@ The run still ends as **Completed**, so look in its log file: select **View deta
 | *"‹value›" isn't a URL that can be downloaded, and no remote server matches it.* | Write the whole URL with its host. For an SFTP URL without a username, add a remote server or put the username in the URL. |
 | *"‹url›" couldn't be downloaded.* | Import again. If it fails again, contact support, with the request ID if the warning shows one. |
 
-Then import the file again.
+Then import the file again. A data source usually doesn't do that on its own: its file is [unchanged](/en/import/data-sources.html#unchanged-files), so its next automatic run leaves it out. Start the import yourself, for example with [**Run stored files**](/en/import/data-sources.html#running-a-past-import-again).
 
 ### Files on a server that needs a sign-in
 

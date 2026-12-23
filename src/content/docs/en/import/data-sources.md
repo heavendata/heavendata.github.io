@@ -357,7 +357,9 @@ An unchanged file is still imported when one of these is true:
 | **Import unchanged files** is on | [Every run imports every file](#importing-unchanged-files-on-every-run) |
 
 An import that completed counts as the file's last import even when some of its records
-were refused. To try those records again without a new file, use
+were refused, or when a file behind one of its URLs
+[couldn't be downloaded](/en/import/import-products.html#when-a-file-cant-be-downloaded).
+To try those records again without a new file, use
 [**Run stored files**](#running-a-past-import-again).
 
 #### What stays as it is
