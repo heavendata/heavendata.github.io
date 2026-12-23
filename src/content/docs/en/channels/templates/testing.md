@@ -81,7 +81,7 @@ Check **Options → Template language**. If it says **Liquid**, the examples in 
 ## Before you enable a channel
 
 - The preview shows what you expect, for more than one product.
-- A product with **empty** optional attributes still renders — this is what breaks in production. To find one, [choose it in the preview](#choosing-what-the-preview-renders) with a filter on that attribute and the condition **is empty**. To find a product that has no value in just one language, filter the [product list](/en/products/product-list.html#filter) with that language as your working language, then search the preview for its SKU.
+- A product with **empty** optional attributes still renders — this is what breaks in production. To find one, [choose it in the preview](#choosing-what-the-preview-renders) with a filter on that attribute and the condition **is empty**. On a translatable text attribute, that finds the products with no value in any language; on some other translatable attributes, such as a number, a product feed [refuses the condition](/en/channels/setup-custom-product-feed.html#conditions-on-a-translatable-attribute).
 - A product **without variants** renders; looping over `variants` handles both. Search the preview for the SKU of one.
 - Every value going into XML is escaped with `export.xmlize`.
 - `debug.dump` has been removed.

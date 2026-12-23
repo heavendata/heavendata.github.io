@@ -51,7 +51,7 @@ On a translatable text attribute, a feed's filter selects a product or a custom 
 | *is empty* | The attribute has no value in any language. |
 | *is not empty* | The attribute has a value in at least one language. |
 
-**A translatable number, date or yes/no attribute is different.** A product feed refuses every condition on it, and the run fails. A custom entity feed reads the condition in the account's default language only, and the run fails when the account has no default language.
+**A translatable number, number range, money, date, yes/no or asset attribute is different.** A product feed refuses every condition on it, and the run fails. A custom entity feed reads the condition in the account's default language only, and the run fails when the account has no default language.
 
 ## Mapping
 
