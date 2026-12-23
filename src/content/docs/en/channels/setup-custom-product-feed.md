@@ -103,7 +103,7 @@ The condition is offered in the filter of a product feed and of a template produ
 
 The period counts back from the moment the channel runs, so the feed stays current without editing. A day is 24 hours, not a calendar day.
 
-**The condition works only in AND groups.** If its group, or any group around it, is set to OR, the row says so, and **Done** doesn't close the filter until you fix it.
+**The condition works only in AND groups.** If its group, or any group around it, is set to OR, the row says so. Until you fix it, **Done** doesn't close the filter of a product feed, and a template channel can't be saved.
 
 If you delete the asset attribute, its condition is ignored. A feed with no other condition then lists every product, so edit or remove the feed.
 
@@ -116,7 +116,7 @@ If you delete the asset attribute, its condition is ignored. A feed with no othe
 | A product was published for the first time | Yes, for every asset attribute that holds images. |
 | The file of an image was replaced | Yes, at once on a published product, without publishing it again. |
 | The name or file name of an image was changed | Yes, at once on a published product, without publishing it again. |
-| The settings of an [image variant](/en/assets/asset-variants.html) were changed | No. To send all images again, remove the **Last updated** condition until the receiving system has imported the feed once, then add it back. |
+| The settings of an [image variant](/en/assets/asset-variants.html) were changed | No. To send all images again, remove the **Last updated** condition until the receiving system has imported the feed once, then add it back. Don't do it right after the change: the stored images are cleared in the background, and until then a request can still [return the old image](/en/assets/asset-variants.html#crop-position). |
 | Something else about the product changed, such as a price or a text | No. |
 
 If the images of one product variant changed, the condition keeps every row of that product. The other conditions of your filter can still leave rows out.
@@ -130,22 +130,26 @@ Use one feed for the product data of all products, and one for the changed image
 | All products | None, or your usual filter | Everything except the images |
 | Changed images | Your usual filter, and the asset attribute's **Last updated** within the period | The column that identifies the product, and the images |
 
-**Give the changed-images feed its own file name.** To add it, choose **New feed** under **Feeds**, then **Product data**. Two product feeds in one CSV channel are both called `products.csv` at first, and so share one URL. Open the new feed, choose **Edit file settings**, and enter a **File name** such as `changed-images.csv`. If the two feeds need different schedules, put them in separate channels.
+**A product that starts to match your usual filter later isn't in the changed-images feed,** unless its images changed within the period too. With a filter on a status attribute, for example, a product joins the all-products feed when its status changes, but its images aren't sent until they change. To send them right away, remove the **Last updated** condition until the receiving system has imported the changed-images feed once, then add it back.
+
+**If your images are in more than one asset attribute, create a changed-images feed for each.** Two **Last updated** conditions in one feed keep only the products whose images changed in both attributes, because the condition doesn't work in an OR group.
+
+**Give each changed-images feed its own file name.** To add it, choose **New feed** under **Feeds**, then **Product data**. Two product feeds in one CSV channel are both called `products.csv` at first, and so share one URL. Open the new feed, choose **Edit file settings**, and enter a **File name** such as `changed-images.csv`. If the two feeds need different schedules, put them in separate channels.
 
 To move a receiving system over from one feed with everything, keep that feed as the all-products feed:
 
 1. Check that the receiving system keeps its images when a feed has no image column, and when a product is missing from the changed-images feed.
 2. Create the changed-images feed, run the channel, and have the receiving system import the feed on a schedule.
 3. Let the receiving system import the all-products feed, still with all images, once more. An import from before November 18, 2026, isn't enough: heavendata records image changes only since November 17, 2026.
-4. Remove the image column from the all-products feed.
+4. Remove the image column from the all-products feed. If **Add attributes the mapping doesn't use** is on under **Edit file settings**, turn it off and map the attributes you need, or the feed still contains the images.
 
 #### Choose the period
 
-**The period has to cover the time between two runs of the channel plus the time between two fetches by the receiving system.** To cover a failed run as well, add the time between two runs once more. If the channel publishes by **HTTP pull**, its **Dashboard** shows [when the feed was last fetched](/en/channels.html#when-a-feed-was-last-fetched).
+**The period has to cover the longest time between two runs of the channel plus the longest time between two fetches by the receiving system.** A channel that runs only from **Mon** to **Fri** has its longest gap over the weekend, even if it runs every hour on those days. To cover a failed run as well, add the longest time between two runs once more. If the channel publishes by **HTTP pull**, its **Dashboard** shows [when the feed was last fetched](/en/channels.html#when-a-feed-was-last-fetched).
 
 | The channel runs | The feed is fetched | Shortest period | With one failed run covered |
 | --- | --- | --- | --- |
-| Every hour | Every hour | 2 hours | 3 hours |
+| Every hour, every day of the week | Every hour | 2 hours | 3 hours |
 | Every day | Every day | 2 days | 3 days |
 
 A change is listed again in every run within the period, so a longer period is safe, but the receiving system downloads the same images more often.
