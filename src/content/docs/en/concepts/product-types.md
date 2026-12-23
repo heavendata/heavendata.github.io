@@ -137,7 +137,7 @@ Some rows offer fewer levels, and the line under the row or under the section's 
 | Change an attribute | Select its name or ✎ **Edit attribute**, make the change and choose **Done**. |
 | Rename a section | Choose ✎ **Rename section** on the section. |
 | Move an attribute | Drag its row by the handle, within the section or into another one. Or choose ⋯ **More actions**, then **Move up**, **Move down** or **Move to section**, which asks for the **Section** and the **Position** in it. The attribute keeps its values, and is in the new section in every product type that includes it. |
-| Move a section | Drag it by its handle. Or choose ⋯ **More actions**, then **Move up** or **Move down** to move it one place, or **Move after** to move it any distance: choose the section it should follow, or **Move to top** to put it first. If the section is then out of view, the page scrolls to it. The order is saved for the sections with an included attribute. |
+| Move a section | Drag it by its handle. Or choose ⋯ **More actions**, then **Move up** or **Move down** to move it one place, or **Move after** to move it any distance: choose the section it should follow, or **Move to top** to put it first. After a move from the menu, the page scrolls to the section if it is out of view. The order is saved for the sections with an included attribute. |
 | Delete an attribute | Choose ⋯ **More actions → Delete** on its row. While a variant configuration splits by it, the delete is refused: change the variant configuration first. |
 | Delete a section and all its attributes | Choose ⋯ **More actions → Delete section** on the section. |
 
