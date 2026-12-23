@@ -11,7 +11,7 @@ somewhere — a feed URL, a file server, or an inbox.
 
 Formatting is one choice with two branches. Use a **standard format** (CSV,
 Excel, JSON and others) when the receiving system will take a table, and shape
-each field with the per-field pipeline. Use a
+each field with the field processing pipeline. Use a
 [**custom template**](/en/channels/templates.html) when the output has to match an exact
 document structure the other side specified.
 
@@ -26,6 +26,45 @@ enabled nor run by hand.
 |---|---|
 | **File transfer** | a host name, and for SFTP a username |
 | **Email** | a **Subject**, and at least one address under **Recipients**, one address per line. Addresses typed on one line, separated by commas, semicolons or spaces, keep the channel disabled. |
+
+## Deleting and restoring a channel
+
+**Deleting a channel stops it but keeps it**, with its settings, passwords and versions, so
+you can restore it. There is no time limit, and a deleted channel is never removed on its own.
+
+To delete a channel, open its menu in the **Channels** list, choose **Delete**, then
+**Delete channel**. This needs the
+[**Delete channels** permission](/en/organization-settings/user-management.html#permissions-for-channels-and-data-sources).
+
+### What stops when you delete a channel
+
+| Part of the channel | While the channel is deleted |
+|---|---|
+| **Runs** | It does not run on its schedule and can't be run by hand. A run still waiting in the queue exports nothing and ends as **Skipped**. |
+| **Feed URL** | It answers `404 Not Found`, so the systems that fetch the feed no longer get the file. A feed protected with a username and password still answers `401 Unauthorized` to a request without them. |
+| **Signing in to the heavendata FTP server** | The channel's username is refused. It is free, so another channel or data source can take it. |
+| **The channel's pages** | They don't open. A link or bookmark to one says that the channel was deleted. |
+
+### Restore a deleted channel
+
+**A restored channel is always disabled**, so nothing runs on its schedule until you enable
+it. Other systems can fetch its files again at once, though: the feed URL is the same as
+before and serves the last exported file, if there is one, and the username for the heavendata
+FTP server works again.
+
+You need the **Edit channels** permission.
+
+1. Open **Channels**, and choose **Show deleted channels** in the **More actions** menu (⋯)
+   at the top. Deleted channels appear among the others, marked **Deleted**, until you leave
+   or reload the page.
+2. Choose **Restore** in the channel's row.
+3. If the channel runs on a schedule, turn on **Enabled** to start the schedule again.
+
+**A restore is refused if the channel's FTP username has been taken** since you deleted it.
+The message above the list says *Its username for the heavendata FTP server is already in
+use.* If one of your own channels or data sources uses that username, give that one another
+username and restore the channel again. If none does, contact support: usernames are unique
+across all heavendata accounts.
 
 ## Versions
 
@@ -45,7 +84,7 @@ left, after **Dashboard** and **Run history**. Only users with the
 | **Creating a channel** | Keeps nothing: there is no earlier version yet. Versions are kept from October 2026 on, so a channel last saved before then has only its current version until its next save. |
 | **How many** | Up to 500 earlier versions per channel, besides the current one. The save that would keep a 501st deletes the oldest. |
 | **Passwords** | Never kept: a version holds no password, and the page never shows one. So a save that changes only a password keeps no version. |
-| **Deleting the channel** | Keeps every version. They are on the **Versions** page again once you [restore the channel](#restore-a-deleted-channel). |
+| **Deleting the channel** | Keeps every version, for when you [restore the channel](#restore-a-deleted-channel). |
 
 ### The list
 
@@ -65,6 +104,9 @@ with the version before it. The channel's settings are shown as they are stored 
 with the keys the channel keeps rather than the editor's labels. A removed line is marked
 `−`, an added line `+`, and a long run of unchanged lines is folded behind
 **Show ‹n› unchanged lines**.
+
+Restoring a [deleted channel](#restore-a-deleted-channel) disables it without keeping a
+version, so that change shows among the changes of the last save.
 
 To see what restoring a version would replace, select its row and choose **Current version**
 under **Compare with**; **Previous version** goes back to what the save changed. The first
@@ -91,7 +133,7 @@ in the channel editor, and the channel runs on the restored version's schedule.
 
 | What happens to… | When you restore |
 |---|---|
-| **Passwords** | They stay as they are now. A restore never brings back an old password, so it cannot undo a password change. |
+| **Passwords** | They stay as they are now, so a restore cannot undo a password change. |
 | **A version with a different publishing method** | If the version delivers by another publishing method than the channel does now — **File transfer** where the channel now uses **FTP server**, say — that method has no password after the restore. The dialog says so; if the method uses a password, enter it under **Publishing** before the channel runs. |
 | **An HTTP pull version with a different authentication method** | If the version and the channel both use **HTTP pull** but with different authentication methods — a username and password in one, an access key in the other, or none now — the version comes back without its password or access key — an enabled version with a username and password is refused instead (next row). The dialog does not warn about this case. Enter it again under **Publishing**. |
 | **An enabled HTTP pull version that signs in with a username and password** | If the channel has no password for it now — because it uses another publishing method or another authentication method — the restore is refused: an enabled channel is never saved without that password. The channel stays as it is; edit it by hand, and enter the password under **Publishing**. |
@@ -103,53 +145,9 @@ If a restore fails, the channel is unchanged, and the message says why:
 |---|---|
 | *Couldn't restore the version. Some of its settings are no longer valid, so the channel is unchanged. Edit the channel to set them by hand.* | The version no longer passes today's checks — for example, a filter condition in it is incomplete. You can still compare it; copy the settings you need into the channel by hand. |
 | *Couldn't restore the version. Its username for the heavendata FTP server is already in use. …* | The version publishes by **FTP server** with a username another channel uses now. Edit the channel by hand, with another username. |
-| *Couldn't restore the version. It no longer exists. Reload the page.* | The version is no longer kept, or the channel was deleted in the meantime. After reloading, the page says so if the channel was deleted: [restore the channel](#restore-a-deleted-channel) first. |
+| *Couldn't restore the version. It no longer exists. Reload the page.* | The version is no longer kept, or the channel was deleted in the meantime. Reload the page. If it then says that the channel was deleted, [restore the channel](#restore-a-deleted-channel) first. |
 | *Couldn't restore the version. The channel was deleted. …* | The channel was deleted while the dialog was open. [Restore the channel](#restore-a-deleted-channel) first, then the version. |
 | Any other message starting *Couldn't restore the version.* | For example, the version is enabled and signs in to **HTTP pull** with a username and password the channel has no password for (above). Edit the channel by hand. |
 
 If two people save the same channel at once, the last save wins, a restore included. Both
 earlier states are kept as versions.
-
-## Deleting and restoring a channel
-
-**Deleting a channel stops it but keeps it**, with its settings, passwords and versions, so
-you can restore it at any time. There is no time limit, and a channel can't be deleted
-permanently on its own.
-
-To delete a channel, open its menu in the **Channels** list, choose **Delete**, then
-**Delete channel**. This needs the
-[**Delete channels** permission](/en/organization-settings/user-management.html#permissions-for-channels-and-data-sources).
-
-### What stops when you delete a channel
-
-| Part of the channel | While the channel is deleted |
-|---|---|
-| **Runs** | It does not run on its schedule and can't be run by hand. A run still waiting in the queue exports nothing and ends as **Skipped**. |
-| **Feed URL** | It answers `404 Not Found`, so the systems that fetch the feed no longer get the file. A feed with a password or an access key still answers a request without the right one with `401 Unauthorized`. |
-| **Login to the heavendata FTP server** | It is refused. The username is free, so another channel or data source can take it. |
-| **The channel's pages** | They don't open. A link or bookmark to one says that the channel was deleted. |
-
-### Restore a deleted channel
-
-You need the **Edit channels** permission.
-
-1. Open **Channels**, and choose **Show deleted channels** in the **More actions** menu (⋯)
-   at the top. Deleted channels appear among the others, marked **Deleted**, until you leave
-   or reload the page.
-2. Choose **Restore** in the channel's row.
-3. Check the channel. If it runs on a schedule, turn on **Enabled** to start the schedule
-   again.
-
-**A restored channel is always disabled**, even if it was enabled when you deleted it, so it
-sends nothing on its schedule until you turn it on. Its settings, passwords and versions are
-as they were. Its feed URL is the same, and serves the last exported file, if there is one,
-as soon as the channel is restored.
-
-Restoring a channel isn't a save, so it adds no version. On the **Versions** page, the change
-to disabled shows among the changes of the last save.
-
-**A restore is refused if the channel's FTP username has been taken** since you deleted it.
-The message above the list says *Its username for the heavendata FTP server is already in
-use.* If one of your own channels or data sources uses that username, give that one another
-username and restore the channel again. If none does, contact support: usernames are unique
-across all heavendata accounts.

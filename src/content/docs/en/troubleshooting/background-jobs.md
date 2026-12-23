@@ -41,7 +41,7 @@ Starting a run does not cancel one that is already going. If a run is already qu
 | **Running** | In progress now |
 | **Completed** | Ended without an error |
 | **Failed** | Stopped because of an error. The details will say what went wrong |
-| **Skipped** | The run did nothing. A newer run of the same thing replaced it, every file it would import was [unchanged](/en/import/data-sources.html#unchanged-files), its channel was deleted, or an import had no file for any dataset. In the last three cases, the run's steps say so |
+| **Skipped** | The run did nothing. A newer run of the same thing replaced it, every file it would import was [unchanged](/en/import/data-sources.html#unchanged-files), its channel was [deleted](/en/channels.html#deleting-and-restoring-a-channel), or an import had no file for any dataset. In the last three cases, the run's steps say so |
 
 **Completed does not mean every record was updated.** A run can complete having skipped records it could not match, having left out an [unchanged file](/en/import/data-sources.html#unchanged-files), or having written warnings. To see what actually happened, open the run and read its steps.
 
