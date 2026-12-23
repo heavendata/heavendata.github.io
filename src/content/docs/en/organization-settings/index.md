@@ -30,7 +30,7 @@ Organization settings is navigated from the menu bar across the top of every pag
 | --- | --- |
 | The organization's name | **Select organization**, where you switch to another organization. |
 | **Dashboard** | The organization's details and its accounts, with **Edit organization**, where you can [require two-factor authentication](/en/organization-settings/user-management.html#require-two-factor-authentication) and [decide whether users may stay signed in](/en/organization-settings/user-management.html#allow-users-to-stay-signed-in). Under **Administration** you can [delete the organization](/en/organization-settings/delete-account-or-organization.html#delete-an-organization). |
-| **Accounts** | The organization's accounts, where you can [delete an account](/en/organization-settings/delete-account-or-organization.html#delete-an-account). |
+| **Accounts** | The organization's [accounts](/en/organization-settings/overview.html#accounts), where you can [see and change an account's company website](/en/organization-settings/overview.html#see-change-or-clear-an-accounts-company-website) and [delete an account](/en/organization-settings/delete-account-or-organization.html#delete-an-account). |
 | **Team** | **Users**, **User groups** and **Invitations**, where you [add users](/en/organization-settings/user-management.html#adding-users). |
 | **Transactions** | The organization's invoices. |
 | **Settings** | **Billing** and **Email domains**, where you add [email domains](/en/organization-settings/user-management.html#email-domains). |
