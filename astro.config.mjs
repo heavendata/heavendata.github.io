@@ -140,6 +140,7 @@ export default defineConfig({
           items: [
             { slug: 'en/channels' },
             { slug: 'en/channels/setup-custom-product-feed' },
+            { slug: 'en/channels/settings-and-prices' },
             {
               label: 'Template channels',
               collapsed: true,

@@ -10,6 +10,8 @@ Image variants are made for PNG, JPEG, GIF, TIFF, WebP, BMP, PSD, AVIF and JXL i
 
 To create one, go to **Settings** > **Assets** > **Image variants** and select **New image variant**. Enter a **Name** and a **Key**, then fill in the [image variant settings](#image-variant-settings).
 
+**Export**, in the **More actions** menu (⋯) of the same page, writes all, the filtered or the selected image variants to an Excel or a CSV file. The same data is available as a feed: see [Export settings and prices](/en/channels/settings-and-prices.html#image-variants).
+
 ## The key in the asset URL
 
 You specify which image variant to use by providing the key as part of the asset URL: the public address of an asset is made of your account, the key and the asset ID. A file name can follow the asset ID, but it is ignored. Open an asset in the cloud drive and select **Details** > **URLs** to see its URL for each image variant.

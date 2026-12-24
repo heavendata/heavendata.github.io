@@ -54,6 +54,8 @@ A section's own page has no search. Every name and code is shown in full, howeve
 
 The **Attributes list** shows every attribute with its **Label**, **Code**, **Section**, **Type**, **Roles** and **Visibility**, and whether it is **Translatable**. To open it, choose **Attributes list** beside the page under **Settings → Attributes & sections**. Select a row, or its ✎ **Edit attribute**, to change the attribute; select the name under **Section** to open its section.
 
+**Export**, in the **More actions** menu (⋯) of the **Attributes list**, writes all, the filtered or the selected attributes to an Excel or a CSV file, with every field whichever columns the list shows. **Attributes & sections** exports the sections the same way. Both are also available as a feed: see [Export settings and prices](/en/channels/settings-and-prices.html).
+
 ## Help text
 
 A help text tells whoever fills in an attribute what belongs in it, such as *Weight without packaging*. Attributes of products and of [custom entities](./custom-entities.html) can both have one. A person opens it from the **?** button after the attribute's label:

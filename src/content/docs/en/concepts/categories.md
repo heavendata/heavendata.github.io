@@ -73,7 +73,9 @@ Three things to know when you do:
 
 To find products by category, use **Categories** in the [product list](/en/products/product-list.html) toolbar. It lists every category tree, primary or not, and shows the products in the category you pick or in any of its subcategories.
 
-Categories reach an export through a template channel, which reads them as `_categories` — the name, the category key, the sort index and the path of each. See [the data in a template → Categories](/en/channels/templates/data.html#categories). The field list of a CSV, Excel or JSON feed doesn't offer them.
+A product's categories reach an export through a template channel, which reads them as `_categories` — the name, the category key, the sort index and the path of each. See [the data in a template → Categories](/en/channels/templates/data.html#categories). The field list of a product feed in CSV, Excel or JSON doesn't offer them.
+
+To export the category trees themselves, choose **Export** in the **More actions** menu (⋯) under **Settings → Categories**: it writes every category of all, the filtered or the selected category trees to an Excel or a CSV file. The same data is available as a feed: see [Export settings and prices](/en/channels/settings-and-prices.html#categories).
 
 ## Categories an import maintains
 

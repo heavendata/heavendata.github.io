@@ -9,6 +9,19 @@ sidebar:
 A **channel** takes a selection of your products, formats it, and delivers it
 somewhere — a feed URL, a file server, or an inbox.
 
+## What a feed can contain
+
+A channel has one or more feeds, and each feed reads one kind of record. You choose it with
+**New feed** under **Feeds**:
+
+| New feed | One record for each |
+|---|---|
+| **Product data** | Product variant, or product without product variants — see [Custom product feeds](/en/channels/setup-custom-product-feed.html) |
+| A custom entity, by its name | [Record of the custom entity](/en/concepts/custom-entities.html) |
+| **Attributes**, **Attribute sections**, **Languages**, **Image variants**, **Categories**, **Price lists** or **Product variant prices** | Setting or price of your account, with every field listed in [Export settings and prices](/en/channels/settings-and-prices.html) |
+
+## Choosing the format
+
 Formatting is one choice with two branches. Use a **standard format** (CSV,
 Excel, JSON and others) when the receiving system will take a table, and shape
 each field with the field processing pipeline. Use a

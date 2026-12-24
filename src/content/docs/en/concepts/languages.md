@@ -19,6 +19,8 @@ Your account's languages are the languages a translatable attribute can hold a v
 | **Required** | A check mark when it is a [required language](#required-languages). |
 | **Created**, **Updated** | When the language was added and last changed. |
 
+**Export**, in the **More actions** menu (⋯), writes all, the filtered or the selected languages to an Excel or a CSV file. The same data is available as a feed: see [Export settings and prices](/en/channels/settings-and-prices.html#languages).
+
 ## A language's settings
 
 A language's page groups its settings in three sections.

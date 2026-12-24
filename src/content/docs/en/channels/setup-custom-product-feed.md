@@ -77,6 +77,10 @@ To start its schedule again, fix the cause and turn **Enabled** back on, which g
 [Failure notifications](/en/troubleshooting/failure-notifications.html) tell the users you choose by email when the
 channel starts failing and when it is disabled.
 
+## Feeds
+
+Under **Feeds**, choose **New feed** and what the feed reads: **Product data**, a custom entity, or one of your account's settings or its prices, such as **Attributes** or **Price lists**. This page describes product feeds. The seven feeds of settings and prices, with the steps to deliver one to an FTP server, are in [Export settings and prices](/en/channels/settings-and-prices.html).
+
 ## Filter
 
 A feed contains every product unless you give it a filter. To set one, open the feed under **Feeds** and choose **Add filter** in its header, beside **Edit file settings** and **Transpose**; once the filter has conditions, the button reads **Filter (‹n›)**. A [template channel](/en/channels/templates.html) has its **Filter** under **Options** instead.
@@ -209,7 +213,7 @@ What each key holds is in [record keys](/en/reference/record-keys.html#product-k
 
 A custom entity feed offers **Record ID**, **Custom entity key**, **Created on** and **Last updated** besides its attributes. What each key holds, including the keys a record carries that the source list does not offer, is in [record keys](/en/reference/record-keys.html).
 
-**Categories** are not offered as a source; a template reads them as `_categories` — see [categories in a template](/en/channels/templates/data.html#categories).
+**A product feed doesn't offer the product's categories as a source**; a template reads them as `_categories` — see [categories in a template](/en/channels/templates/data.html#categories). To send your category trees themselves, add a [**Categories** feed](/en/channels/settings-and-prices.html#categories).
 
 **Variant configuration ID** and **Language code** are not offered as sources. No exported record contains them, so a column mapped from either was always empty. A feed that still maps one keeps the column, and its mapping row shows *This field is no longer available, so this column stays empty. Remove the row or map another field.*
 

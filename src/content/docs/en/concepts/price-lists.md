@@ -71,6 +71,7 @@ Changes on the import's side work the same way: a file that changes the case of 
 - **External IDs** shows each ID with its system in brackets: `4711 (erp), SHOP-17 (shop)`.
 - **Status** reads **No prices** for a list that can be deleted — see [Delete a price list](#delete-a-price-list).
 - **Search price lists** finds lists by name or external ID.
+- **Export**, in the **More actions** menu (⋯), writes all, the filtered or the selected price lists to an Excel or a CSV file. The same data is available as a feed: see [Export settings and prices](/en/channels/settings-and-prices.html#price-lists).
 
 The page needs the permission **Manage price lists**. Organization administrators have it. How a permission is given to a user is in [User management](/en/organization-settings/user-management.html). Importing prices needs no permission of its own.
 
@@ -115,6 +116,8 @@ If a product got a price in the list meanwhile, the page says *Couldn't delete t
 ## Prices in an export
 
 Each exported price carries its price list: the list's own `id`, which never changes, its name, currency and type, and its external IDs. The keys, in a template and in a JSON feed, are listed in [Record keys](/en/reference/record-keys.html#prices).
+
+For a file with one row for each price instead, export [**Product variant prices**](/en/channels/settings-and-prices.html#product-variant-prices).
 
 ## Related articles
 

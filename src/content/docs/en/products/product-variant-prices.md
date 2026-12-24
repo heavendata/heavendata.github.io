@@ -117,3 +117,4 @@ This is a warning, and both prices are saved. If you meant one price to follow t
 - [Price lists](/en/concepts/price-lists.html): what a price list has, and how imports find and create them
 - [Money attributes](/en/concepts/money-attributes.html): the other way to keep a selling price
 - [Record keys](/en/reference/record-keys.html#prices): what an exported price carries
+- [Export settings and prices](/en/channels/settings-and-prices.html#product-variant-prices): a file with one row for each price

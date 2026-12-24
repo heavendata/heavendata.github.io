@@ -122,6 +122,7 @@ Product views save your list settings so you can restore them quickly. A view sa
 
 Option | Choices
 --- | ---
+What to export | **Product data**, or [**Product variant prices**](#exporting-prices). Not shown while the list shows archived products.
 Columns | **All product attributes**, or **Visible product attributes (n)** — only the attributes shown as columns in the list.
 Products | **All products**; **Filtered products (n)** — the products the list matches with its search, categories and filters applied; or **Selected products (n)** — the rows you selected. While **List product variants** is on, the last option reads **Selected product variants (n)**, and the export holds the product variants you selected.
 Data | **Published data** — only published products, with the values that are published; or **Latest saved data** — every product with its saved changes, including those that aren't published yet.
@@ -132,3 +133,7 @@ Format | **Excel workbook** or **CSV file**.
 To export the asset files your products use, select **Include asset files** on the **Assets** tab. The export is then a ZIP file with every asset the exported products use; otherwise each asset is exported as a download URL.
 
 Click **Export** to start it. The export runs in the background.
+
+### Exporting prices
+
+**Product variant prices** writes one row for each price instead of one row for each product variant: the product variant, the price list, the price, the sale price and the dates. Only published prices are exported. **Products** and **Format** are chosen as above; **Columns**, **Data** and the other tabs aren't shown, because the file always has the same columns. They are listed in [Export settings and prices](/en/channels/settings-and-prices.html#product-variant-prices), which also says how to send the prices as a feed.
