@@ -22,11 +22,14 @@ const walk = (dir) =>
 
 // --- the build produced a site at all ---------------------------------------
 const pages = walk(DIST).filter((f) => f.endsWith('.html'));
-console.log(`built ${pages.length} HTML pages`);
-// Floor, not a target. 56 at the 2026-09-02 restructure (35 pages + 21
-// redirects); this only has to catch "the build silently emitted almost
-// nothing", so leave generous headroom and raise it when it starts to bite.
-if (pages.length < 50) fail(`expected at least 50 pages, got ${pages.length}`);
+// Redirect pages do not count towards the floor: there are more than 50 of them, so
+// they alone would pass it on a build that lost every page of the documentation.
+const contentPages = pages.filter((f) => !/<meta http-equiv="refresh"/i.test(readFileSync(f, 'utf8')));
+console.log(`built ${pages.length} HTML pages, ${pages.length - contentPages.length} of them redirects`);
+// Floor, not a target. 64 content pages on 2026-12-25; this only has to catch "the
+// build silently emitted almost nothing", so leave generous headroom and raise it
+// when it starts to bite.
+if (contentPages.length < 50) fail(`expected at least 50 content pages, got ${contentPages.length}`);
 
 // --- the things whose absence breaks the whole site -------------------------
 for (const [path, why] of [
