@@ -18,8 +18,8 @@ contact details, and download:
 
 ## Who can see your brand portal
 
-**The brand portal has no login.** Anyone who has its address — the **URL** under
-**General settings** — can open it and sees everything you share there. There is no
+**The brand portal has no login.** Anyone who has its **Web address**, shown under
+**General settings**, can open it and sees everything you share there. There is no
 invitation. What a visitor gets is decided by these settings:
 
 | Setting | Where | What it controls |
@@ -60,13 +60,13 @@ product list opens with the attributes that hold `system.basecode`, `product.sku
 `product.name`, and a product's page is headed by its base code and name.
 
 When the brand portal is disabled, **Settings → Brand portal** offers **Enable brand
-portal**. It opens **General settings**, where **Subdomain**, **Public brand name**,
+portal**. It opens **General settings**, where **Web address**, **Public brand name**,
 **Contact email**, **Contact name** and **Contact phone** are required. After you
 save, the settings page shows these sections:
 
 | Section | What you set |
 |---|---|
-| **General settings** | **Subdomain**, the start of the portal's address; **Public brand name**; **Description**, the text the portal's home page shows under **About**; **Contact**. **URL** shows the portal's address. **Edit** changes them. Under **Design**: the **Logo**, the **Header image** across the top of the portal's pages, and the **Primary design color**. |
+| **General settings** | **Web address**, where visitors open the portal, such as `https://example.productdata.cloud`; **Public brand name**; **Description**, the text the portal's home page shows under **About**; **Contact**. **Edit** changes them; of the web address, you enter only the first part (`example`); the rest is shown after the field. Under **Design**: the **Logo**, the **Header image** across the top of the portal's pages, and the **Primary design color**. |
 | **News** | The posts the portal's home page shows. **New post** writes one. |
 | **Products** | **Share product data**; the **Default sort order** of the portal's product list; under **Image variants**, which [image variants](/en/assets/asset-variants.html) a visitor can download; and under **Product data downloads**, the collections and attribute sets described [next](#product-data-downloads). |
 | **Cloud drive** | **Share cloud drive files**. |
