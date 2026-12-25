@@ -67,11 +67,11 @@ as yourself asks for the same scopes by their name in the API.
 
 **An API client can only read [product views](/en/products/product-list.html#product-views),
 and only those that are visible to other users.** A product view is saved by a user, and an
-API client acts for no user. A call to create, change or delete one is refused with `403`
-and the error type `user-required`, even if the API client has the scope **Manage
-products**. To save product views through the API,
-[sign in as yourself](/en/api.html#sign-in-as-yourself) with the scope
-`catalog:products:write`. You can change and delete only the product views you saved.
+API client acts for no user. Even with the scope **Manage products**, its call to create,
+change or delete one is refused with `403` and the error type `user-required`. To save
+product views through the API, [sign in as yourself](/en/api.html#sign-in-as-yourself) with
+the scope `catalog:products:write`. Through the API, you can change and delete only the
+product views you saved, even after the user who saved another one has left the account.
 
 ## Edit the name or the scopes
 
