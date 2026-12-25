@@ -114,15 +114,15 @@ The condition is offered in the filter of every product feed and custom entity f
 | --- | --- |
 | **Last updated** | Records changed within the period. For a product, [what counts as a change](#what-moves-a-products-last-updated) is below. |
 | **Created** | Records created within the period. In a product feed, that is when the product was first published. A product that was unpublished and published again counts from the new publish. |
-| A **Date** attribute of your own, such as a release date | Records whose date lies within the period, **or in the future**. |
+| A **Date** attribute of your own, such as a release date | Records whose date lies within the period, **or in the future**. In a product feed, a [translatable](#conditions-on-a-translatable-attribute) **Date** attribute makes the run fail. |
 
 1. In the filter, choose **Add condition** and pick the field.
 2. Choose the operator **Within the last**.
 3. Enter a whole number and choose **hours** or **days**.
 
-**A day is 24 hours, not a calendar day.** `7 days` in a channel that runs at 15:00 starts at 15:00 a week earlier. A **Date** attribute that holds a day without a time counts from midnight at the start of that day, so `30 days` keeps today and the 29 days before it. Use days for such an attribute: `6 hours` leaves out today's date in a run after 06:00.
+**A day is 24 hours, not a calendar day.** `7 days` in a channel that runs at 15:00 starts at 15:00 a week earlier. A **Date** attribute that holds a day without a time counts from 00:00 UTC on that day, so `30 days` keeps today and the 29 days before it, with today being the day in UTC. Use days for such an attribute: `6 hours` leaves out today's date in a run after 06:00 UTC.
 
-**The condition works only in AND groups.** If its group, or any group around it, is set to OR, the row says so, and the filter can't be saved until you fix it.
+**The condition works only in AND groups.** If its group, or any group around it, is set to OR, the row says so, and the filter can't be saved until you fix it. A group you add with **Add group** starts as OR.
 
 To export only the products whose images changed, use the asset attribute's own **Last updated** instead: see [Only the images that changed](#only-the-images-that-changed).
 
@@ -132,17 +132,21 @@ A product feed contains published products, so the date is the published product
 
 | What happened | Does it count? |
 | --- | --- |
-| The product, or one of its product variants, was published | Yes, from the moment it is published, even if nothing changed. |
-| The product was edited but not published | No, not until it is published. |
-| An import with **Apply changes to published products** on contained the product | Yes, even if its values stayed the same. |
-| An image of the product was replaced, renamed or deleted | Yes, at once, without publishing the product again. |
+| The product, or one of its product variants, was published | Yes, even if nothing changed. |
+| One of its product variants was unpublished | Yes. |
+| The product was edited, and the change isn't published yet | No, not until it is published. |
+| An import with any of the [publish settings](/en/import/data-sources.html#publish-settings) on read a row for the product | Yes, even if its values stayed the same. |
+| The file of an image was replaced, or its name or file name was changed | Yes, at once, without publishing the product again. |
 | A custom entity record the product links to was deleted | Yes, at once, without publishing the product again. |
+| A linked record, category, price list or tag was renamed | No. |
 
-The date belongs to the whole product. If one product variant changed, the condition keeps every row of that product, unless another condition of your filter leaves a row out.
+**An import of your whole catalog puts every published product it contains into the feed.** If you import all products every night with a publish setting on, the feed lists them all after each import. Import only the changed products to keep it small.
+
+**Last updated** and **Created** belong to the whole product: the condition keeps every row of the product, even if only one product variant changed. A **Date** attribute that is set per product variant is checked for each product variant, so only the rows with a matching date are kept.
 
 #### Use the feed for updates
 
-**Choose a period longer than the gap between two runs plus the gap between two fetches.** For a channel that runs every hour and a system that fetches every hour, that is at least 2 hours. [Choose the period](#choose-the-period) has the details, a margin for failed runs, and what to do after a longer gap.
+**Choose a period that covers the longest time between two runs of the channel plus the longest time between two fetches.** For a channel that runs every hour and a system that fetches every hour, that is at least 2 hours. [Choose the period](#choose-the-period) has the details, a margin for failed runs, and what to do after a longer gap.
 
 **A product that is deleted or unpublished is missing from the feed, and nothing in the feed says so.** Check that the receiving system keeps products that a file doesn't contain. To have it remove products you no longer publish, also give it a feed of all products, for example once a day.
 
@@ -167,7 +171,7 @@ If you delete the asset attribute, its condition is ignored. A feed with no othe
 | What happened | Does it count? |
 | --- | --- |
 | An image was added to the product, taken off it or moved to another position | Yes, from the moment the product is published. How old the image file is makes no difference. |
-| An image was deleted from the account, and so from the product | Yes, at once on a published product, without publishing it again. |
+| An image was deleted from the account | An image that a product uses can't be deleted. Take it off the product and publish the product first, which counts as a change. |
 | A product was published for the first time | Yes, for every asset attribute that holds images. |
 | The file of an image was replaced | Yes, at once on a published product, without publishing it again. |
 | The name or file name of an image was changed | Yes, at once on a published product, without publishing it again. |
