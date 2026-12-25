@@ -107,6 +107,20 @@ Prices and delivery windows cannot be filtered on.
 
 Click the filter icon in a column header and define the filter in the menu that opens. A column header filter applies to that one column; to combine conditions, or to filter on a field that is not shown as a column, use **Filter** instead.
 
+### When the list takes too long to load
+
+Finding the products may take 15 seconds. If a search or a filter needs longer, heavendata stops it, and this message is shown instead of the rows:
+
+*Couldn't load the products. Finding them took longer than the 15 seconds it may take, so it was stopped. Narrow the list to a product type or a category, or remove search terms and conditions that match part of a value, such as those with "Contains". Contact support if it still fails.*
+
+Your products are unchanged. There is no **Try again** button, because the same search would take as long again. Change what the list looks for instead:
+
+- **Narrow the list to a category or a product type.** Choose a category under **Categories**, or add a condition on **Product type** under **Filter**.
+- **Remove conditions that match part of a value,** such as **contains**, in **Filter** and in the column headers.
+- **Search for fewer values** if you entered several in the search box.
+
+The list loads again after each change. If the message starts with *Couldn't load more products.* and is shown below the rows, the rows above it are loaded and only the ones after them are missing; the same changes help.
+
 ## Product views
 
 Product views save your list settings so you can restore them quickly. A view saves
