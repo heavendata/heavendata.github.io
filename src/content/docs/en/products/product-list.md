@@ -127,11 +127,11 @@ Prices and delivery windows cannot be filtered on.
 
 Click the filter icon in a column header and define the filter in the menu that opens. A column header filter applies to that one column; to combine conditions, or to filter on a field that is not shown as a column, use **Filter** instead.
 
-**For Created, Last updated, Categories and Variant configuration, use [Filter](#filter) in the toolbar.** The filter in the header of these four columns doesn't work reliably. With **Contains**, the list shows *Couldn't load the products.* With **Equals** and a date, it shows *No products match your search or filter*, even if there are products from that day. Click **Reset** in that filter to see the rows again.
+**For Created, Last updated, Categories and Variant configuration, use [Filter](#filter) in the toolbar.** The filter in the header of these four columns doesn't work reliably. With **Contains**, the list shows *Couldn't load the products.* With **Equals** and a date, it shows *No products match your search or filter*, even if there are products from that day. Click **Reset** in that filter to see the rows again. Use **Filter** for the columns of your **Date**, **Object reference** and **Measurement set** attributes too: their header filter is the same.
 
 ### What a condition matches
 
-These rules apply to **Filter** and to the column header filters. The filter of a [feed](/en/channels/setup-custom-product-feed.html#filter) follows them too, except on a translatable attribute.
+These rules apply to **Filter** and to the column header filters. The filter of a [feed](/en/channels/setup-custom-product-feed.html#filter) follows them too, and the feed contains only the product variants that match. On a translatable attribute, a feed's filter [works differently](/en/channels/setup-custom-product-feed.html#conditions-on-a-translatable-attribute).
 
 **A condition that excludes something also finds the products that have no value.** **Not equal** `red` on the color finds the products in another color and the products with no color:
 
@@ -142,14 +142,14 @@ These rules apply to **Filter** and to the column header filters. The filter of 
 | **Lower than**, **Lower or equal**, **Greater than**, **Greater or equal**, **Between** | No |
 | **Is empty**, **Is null** | Yes, and no others |
 | **Is not empty**, **Is not null** | No. It finds all products that have a value. |
-| A yes/no attribute with **Value** switched on | No |
-| A yes/no attribute with **Value** switched off | Yes, together with the products set to no |
+| **Yes** on a yes/no attribute (in **Filter**: **Value** switched on) | No |
+| **No** on a yes/no attribute (in **Filter**: **Value** switched off) | Yes, together with the products set to no |
 
 Which of these conditions you can choose depends on the field.
 
-**To leave out the products with no value,** add a second condition on the same field to the same AND group: **Is not empty** or **Is not null**, whichever the field offers. For a number, **Filter** offers neither, so replace **Not equal** by two conditions in an OR group: **Greater than** `5` and **Lower than** `5` find every number other than 5, and no product without one.
+**To leave out the products with no value,** add a second condition on the same field to the same AND group: **Is not empty** or **Is not null**, whichever the field offers. For a number, **Filter** offers neither, so replace **Not equal** by two conditions in an OR group: **Greater than** `5` and **Lower than** `5` find every number other than 5, and no product without one. A yes/no attribute has no such condition: a filter can't separate the products set to no from the products with no value.
 
-**An asset attribute is filtered by its number of assets, and a product without assets has 0.** So, unlike in the table, **Equals** `0` and **Lower than** `1` find the products without assets. In **Filter**, choose **Count** under **Property** first.
+**An asset attribute is filtered by its number of assets, and a product without assets has 0.** So, unlike in the table, **Equals** `0` and **Lower than** `1` find the products without assets. In **Filter**, choose **Count** under **Property** first. **Not equal** doesn't work on the count: use **Greater than** and **Lower than** in an OR group instead.
 
 **A condition on a translatable attribute is tested in your [working language](/en/concepts/languages.html#working-language).** With German selected, **Is empty** on the description finds the products with no German description, also when they have an English one.
 
