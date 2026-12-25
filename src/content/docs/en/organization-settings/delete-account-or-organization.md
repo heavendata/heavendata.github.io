@@ -62,7 +62,7 @@ to every account of a deleted organization:
 - Nobody can open or use the account in heavendata, in the apps or through the API.
 - No import or export runs, and nothing is delivered to your channels.
 - Feeds, links to your files, FTP credentials, the asset inbox and the brand portal stop
-  answering, as for an account that doesn't exist.
+  working, as for an account that doesn't exist.
 - All data is kept, and the account keeps its web address, so nobody else can take it.
 - The account can't be edited and its plan can't be changed.
 
@@ -81,8 +81,8 @@ before.
 
 **An organization:** an administrator
 [opens Organization settings](/en/organization-settings.html#open-organization-settings)
-for the organization, selects **Dashboard** and, under **Administration**, **Cancel deletion**. This brings back
-every account that was deleted with the organization. An account that was deleted on its
+for the organization, selects **Dashboard** and, under **Administration**, **Cancel
+deletion**. This brings back every account that was deleted with the organization. An account that was deleted on its
 own before stays pending deletion, with its own date.
 
 If an account was deleted together with its organization, you can't cancel its deletion on
