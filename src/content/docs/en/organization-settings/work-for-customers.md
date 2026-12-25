@@ -166,11 +166,13 @@ The page says **Deletion canceled**, and within 3 minutes your users can work ag
 that were deleted with the organization.
 
 If only an account of a **Partner-controlled** customer was deleted, not its organization, the
-customer stays on your profile as before. Open its Organization settings, select **Accounts**,
-then the account, and select **Cancel deletion**.
+customer stays on your profile as before. To cancel the deletion, an organization administrator of
+your organization opens the customer's Organization settings, selects **Accounts**, then the
+account, and selects **Cancel deletion**.
 
-If the customer is **Customer-controlled**, only an organization administrator of its own can cancel
-a deletion, even when one of your users deleted the account or organization.
+If the customer is **Customer-controlled**, your organization can't cancel a deletion, even when one
+of your users deleted the account or organization. Ask the customer to
+[cancel it](/en/organization-settings/delete-account-or-organization.html#cancel-the-deletion).
 
 ## "… has no organization administrator of its own"
 
