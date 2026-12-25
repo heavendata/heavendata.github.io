@@ -95,12 +95,13 @@ deletion first.
 
 Everyone who had access when it was deleted receives these emails: the organization's
 administrators, and every user with a permission on the account, directly or through a
-user group. For an organization, each email lists its accounts. The emails are in English.
+user group. For an organization, each email names its accounts: up to
+three, then how many more there are. The emails are in English.
 
 | Email | Sent |
 | --- | --- |
 | **Account "‹name›" pending deletion** · **Organization "‹name›" pending deletion** | Right after the deletion. It names who deleted it and when its data is permanently deleted, and has a **Cancel deletion** button for those who can cancel. |
-| **Account "‹name›" is permanently deleted on ‹date and time›** · **Organization "‹name›" is permanently deleted on ‹date and time›** | On the last working day, Monday to Friday, before that date, so there is always a working day to cancel. If the date is a Saturday, Sunday or Monday, that is the Friday before. Public holidays count as working days. It has the **Cancel deletion** button too. |
+| **Account "‹name›" is permanently deleted on ‹date and time›** · **Organization "‹name›" is permanently deleted on ‹date and time›** | On the last working day, Monday to Friday, before that date, so there is always a working day to cancel. If the date is a Saturday, Sunday or Monday, that is the Friday before. Public holidays count as working days. It has the same button. |
 | **Account "‹name›" permanently deleted** · **Organization "‹name›" permanently deleted** | Once the data is permanently deleted. |
 
 The first two emails give the time in UTC, for example `28 November 2026 at 23:00 UTC`.
