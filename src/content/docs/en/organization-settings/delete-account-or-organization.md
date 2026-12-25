@@ -28,7 +28,7 @@ Whoever may delete an account or an organization may also cancel its deletion.
 | Who may | A user who may manage accounts and that account's settings | An administrator of the organization |
 | Where | **Accounts**, then the account | **Dashboard** |
 | You confirm by | Selecting **Delete account** again | Typing the organization's name |
-| Who still finds it in Organization settings while pending | Everyone who can open **Accounts** | The organization's administrators only |
+| Who still finds it in Organization settings while pending | Everyone who can open **Accounts** | The organization's administrators, and those of a partner that controls it |
 
 ## Delete an account
 
@@ -114,6 +114,10 @@ before.
 for the organization, selects **Dashboard** and, under **Administration**, **Cancel
 deletion**. This brings back every account that was deleted with the organization. An account that was deleted on its
 own before stays pending deletion, with its own date.
+
+If a partner controls the organization, the partner's organization administrators can cancel its
+deletion too: see
+[Cancel a customer's deletion](/en/organization-settings/work-for-customers.html#cancel-a-customers-deletion).
 
 If an account was deleted together with its organization, you can't cancel its deletion on
 its own: the page says **The organization is pending deletion too.** Cancel the organization's

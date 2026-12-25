@@ -1,6 +1,6 @@
 ---
 title: "Work for customers as a partner"
-description: "Accept a customer's partner invitation, open your customers' accounts, create an organization for a customer, hand over control of it, and end your access."
+description: "Accept a customer's partner invitation, open your customers' accounts, create an organization for a customer, hand over control of it, cancel its deletion, and end your access."
 sidebar:
   order: 4
 ---
@@ -143,6 +143,25 @@ The customer needs an
 
 Within 3 minutes your users can no longer open the customer's accounts. The customer keeps its
 organization and all its data. To work for it again, you need a new invitation from it.
+
+## Cancel a customer's deletion
+
+While a customer is
+[pending deletion](/en/organization-settings/delete-account-or-organization.html#while-it-is-pending-deletion),
+nobody can open its accounts, and the user menu leaves the customer out. If the customer is
+**Partner-controlled**, the organization administrators of your organization can cancel the
+deletion, and find the customer on their profile:
+
+1. Open your profile, with the logo at the top left of Organization settings.
+2. Under **Customers**, find the customer. It has the label **Pending deletion** where its accounts
+   would be. Select **Manage**.
+3. The customer's **Dashboard** opens and says when its data is permanently deleted. Under
+   **Administration**, select **Cancel deletion**.
+
+The page says **Deletion canceled**, and your users can work in the customer's accounts again.
+
+If the customer is **Customer-controlled**, only an organization administrator of its own can cancel
+the deletion.
 
 ## "… has no organization administrator of its own"
 
