@@ -82,7 +82,7 @@ The search box also finds several values at once, such as several SKUs. To searc
 
 A group matches when **all** of its conditions match (AND) or when **at least one** does (OR); to switch, click the badge at the top of the group, which shows its level and its logic, such as **L0 · AND** or **L1 · OR**. The list updates as soon as every condition is complete, and the **Filter** button is highlighted while a filter is applied.
 
-**A condition on a translatable attribute is tested in your [working language](/en/concepts/languages.html#working-language).** With German selected, **is empty** on the description finds the products with no German description, also when they have an English one.
+**A condition on a translatable attribute is tested in your [working language](/en/concepts/languages.html#working-language).** With German selected, **Is empty** on the description finds the products with no German description, also when they have an English one.
 
 **A filter reaches a field whether or not its column is shown.** To find products created last week, filter on **Created**; there is no need to add a column for it first.
 
@@ -95,7 +95,7 @@ The field list is grouped. Besides **Attributes**, which holds your custom attri
 | Dates | Created | When the product was created. |
 | Dates | Last updated | When the product was last changed. |
 | Classification | Product type | The product's [product type](/en/concepts/product-types.html), picked from a list. |
-| Classification | Categories | One [category](/en/concepts/categories.html), picked from a list. **linked directly to** finds products assigned to that category itself; **linked to, including subcategories** also finds products in any category below it. |
+| Classification | Categories | One [category](/en/concepts/categories.html), picked from a list. **Linked directly to** finds products assigned to that category itself; **Linked to, including subcategories** also finds products in any category below it. |
 | Classification | Status | **Draft**, **Published**, **Modified** or **Partially published** — the same four values as the filter in the **Status** column header. |
 | Product variants | Variant configuration ID | The product's variant configuration: which attributes split it into product variants, level by level (for example color, then size), picked from a list. Every product uses exactly one of its product type's variant configurations; see [product variants](/en/concepts/product-variants.html). |
 
@@ -109,17 +109,17 @@ Click the filter icon in a column header and define the filter in the menu that 
 
 ### When the list takes too long to load
 
-Finding the products may take 15 seconds. If a search or a filter needs longer, heavendata stops it, and this message is shown instead of the rows:
+heavendata stops looking for products after 15 seconds and shows this message instead of the rows:
 
 *Couldn't load the products. Finding them took longer than the 15 seconds it may take, so it was stopped. Narrow the list to a product type or a category, or remove search terms and conditions that match part of a value, such as those with "Contains". Contact support if it still fails.*
 
-Your products are unchanged. There is no **Try again** button, because the same search would take as long again. Change what the list looks for instead:
+Your products are unchanged. There is no **Try again** button, because the same search would run into the limit again. Change what the list looks for instead:
 
-- **Narrow the list to a category or a product type.** Choose a category under **Categories**, or add a condition on **Product type** under **Filter**.
-- **Remove conditions that match part of a value,** such as **contains**, in **Filter** and in the column headers.
-- **Search for fewer values** if you entered several in the search box.
+- **Narrow the list to a category or a product type.** Select a category under **Categories**, or add a condition on **Product type** under **Filter**. The list loads again at once.
+- **Remove conditions that match part of a value,** such as those with **Contains**. Under **Filter**, the list loads again when you delete the condition; in a column header, click **Reset** in the filter menu.
+- **Remove search terms.** After you remove one of several values from the search box, press Enter to search again. Until you do, the list still shows the message for the old search.
 
-The list loads again after each change. If the message starts with *Couldn't load more products.* and is shown below the rows, the rows above it are loaded and only the ones after them are missing; the same changes help.
+If the message starts with *Couldn't load more products.* and is shown below the rows, the rows above it are loaded and only the ones after them are missing. It gives the same advice.
 
 ## Product views
 
