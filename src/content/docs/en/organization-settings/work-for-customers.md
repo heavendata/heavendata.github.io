@@ -156,22 +156,21 @@ and find the customer on their profile:
 1. Open your profile, with the logo at the top left of Organization settings.
 2. Under **Customers**, find the customer. It has the label **Pending deletion** where its accounts
    would be. Select **Manage**.
-3. The customer's **Dashboard** opens and says when its data is permanently deleted. Under
+3. The customer's **Dashboard** opens and says when its data is permanently deleted. **Cancel
+   deletion** in one of the
+   [emails about the deletion](/en/organization-settings/delete-account-or-organization.html#emails-about-the-deletion)
+   leads there too. Under
    **Administration**, select **Cancel deletion**.
-
-**Cancel deletion** in one of the
-[emails about the deletion](/en/organization-settings/delete-account-or-organization.html#emails-about-the-deletion)
-leads there too.
 
 The page says **Deletion canceled**, and within 3 minutes your users can work again in the accounts
 that were deleted with the organization.
 
 If only an account of a **Partner-controlled** customer was deleted, not its organization, the
-customer stays on your profile as before. Open its Organization settings, select **Accounts**, then the account, and select **Cancel
-deletion**.
+customer stays on your profile as before. Open its Organization settings, select **Accounts**,
+then the account, and select **Cancel deletion**.
 
 If the customer is **Customer-controlled**, only an organization administrator of its own can cancel
-the deletion of the organization, even when one of your users deleted it.
+a deletion, even when one of your users deleted the account or organization.
 
 ## "… has no organization administrator of its own"
 
