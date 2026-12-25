@@ -309,15 +309,18 @@ Defines how other systems can access this feed.
 
 #### Changing the host name or password of a file transfer
 
-A saved password is only sent to the host it was entered for, and it is never shown. So when you
-edit a channel that publishes by **File transfer**, the **Password** field under **Publishing** is
-empty, and the line under it says what saving it empty does:
+When you edit a channel that publishes by **File transfer**, the **Password** field under
+**Publishing** is empty, because a saved password is never shown.
+
+- **To change the password,** type the new one and save.
+- **After changing Host name,** type the password for the new host before you save. A saved password
+  is only sent to the host it was entered for.
+
+While a password is saved and the field is empty, the line under it says what saving does:
 
 | The line under **Password** | When it shows | If you save with the field empty |
 | --- | --- | --- |
-| *Leave empty to keep the saved password.* | A password is saved, and **Host name** is the saved one | The saved password is kept |
-| *The saved password isn't used with a new host name, so enter the password for this host, or leave empty if it needs none.* | A password is saved, and you changed **Host name** | The saved password is deleted. Changing the host name back later doesn't bring it back |
-| No line | No password is saved | The channel still has no password |
+| *Leave empty to keep the saved password.* | **Host name** is the saved one | The saved password is kept |
+| *The saved password isn't used with a new host name, so enter the password for this host, or leave empty if it needs none.* | You changed **Host name** | The saved password is deleted. Changing the host name back later doesn't bring it back |
 
-To change the password, type the new one and save. Changing **Protocol**, **Port**, **Path** or
-**Username** keeps the saved password.
+Changing **Protocol**, **Port**, **Path** or **Username** keeps the saved password.

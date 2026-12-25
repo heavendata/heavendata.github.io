@@ -125,7 +125,7 @@ Each product dataset's log file names the settings it ran with —
 
 ### Test connection
 
-Under the source's connection settings, **Test connection** checks, from our servers,
+Under **Connection and format**, **Test connection** checks, from our servers,
 that the server can be reached and that the credentials are accepted. The result appears
 on the same line: **Connection works**, or the reason it did not.
 
@@ -163,6 +163,29 @@ A data source cannot fetch over FTP. When a supplier offers only FTP:
 - or have them upload the files to the [heavendata FTP server](/en/import/ftp-pull.html),
   with an **FTP push** source.
 
+### Changing an SFTP password
+
+To change the password of a saved **SFTP pull** source, type the new one and save. The field is
+empty because a saved password is never shown. While one is saved, the line under the field says
+*Leave empty to keep the saved password.*
+
+To stop a source from running on its own, disable or delete it. Emptying the password field
+doesn't do that: the saved password stays.
+
+#### A new host name needs the password again
+
+**A saved password is only sent to the host it was entered for.** After you change **Host name**,
+type the password for the new host before you save. Until you do, the line under the password
+field says:
+
+> The saved password isn't used with a new host name, so enter the password for this host,
+> or leave empty if it needs none.
+
+If you save with the field empty, the saved password is deleted, and changing the host name back
+later doesn't bring it back.
+
+Changing the port, the base path or the username keeps the saved password.
+
 ### If the server's certificate is not trusted
 
 An **HTTP pull** source connects over HTTPS by verifying the server's certificate. If
@@ -182,31 +205,6 @@ tampered with.
 
 The option is specific to HTTP sources. An SFTP server proves its identity by host key
 rather than by certificate, so the setting does not apply to **SFTP pull**.
-
-### Changing an SFTP password
-
-On a saved **SFTP pull** source the password field is **empty**, because a saved password is
-never shown. While one is saved, the line under the field says *Leave empty to keep the saved
-password.*
-
-- To **keep** it, leave the field empty.
-- To **change** it, type the new password and save.
-
-You can't clear a saved password to stop a source from running: an empty field keeps it.
-Disable or delete the data source instead.
-
-#### A new host name needs the password again
-
-**A saved password is only sent to the host it was entered for.** When you change **Host name**
-and the password field is empty, the line under it changes to:
-
-> The saved password isn't used with a new host name, so enter the password for this host,
-> or leave empty if it needs none.
-
-Type the password for the new host, then save. If you save with the field empty, the saved
-password is deleted, and changing the host name back later doesn't bring it back.
-
-Changing the port, the base path or the username keeps the saved password.
 
 ## Data format
 
