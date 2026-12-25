@@ -90,8 +90,8 @@ Windows, run them in Git Bash or WSL.
    ```
 
 The call answers with the first page of the list: `items`, and `nextCursor` for the
-next page. To get only some of the items, see
-[Filter lists in the heavendata API](/en/api/filter-lists.html).
+next page. To get only some of the products, published products or records of a custom
+entity, see [Filter lists in the heavendata API](/en/api/filter-lists.html).
 
 If the token URL answers `invalid_client` or `invalid_scope`, its `error_description`
 says what to do:

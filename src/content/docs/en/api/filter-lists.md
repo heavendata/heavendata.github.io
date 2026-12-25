@@ -134,7 +134,7 @@ Both need the scope `catalog:setup:read`. Each attribute has these three fields:
 | `operators` | The operators the attribute's type takes, whether or not it is filterable |
 | `indexed` | Whether the attribute is marked **Indexed** in the app |
 
-An attribute is filterable if it is marked **Indexed**. A product attribute with the role `system.identifier` or
+An attribute must be marked **Indexed** to be filterable. A product attribute with the role `system.identifier` or
 `system.basecode`, and a custom entity's label attribute and identifier attribute, don't need it.
 
 The search's entry in the API reference, and in the
@@ -165,7 +165,8 @@ Without **Indexed**, the search is refused with `400` and the error type `reques
 
 > The attribute "color" isn't marked Indexed, so a filter doesn't take its value. Turn on Indexed for the attribute in the app, or leave "values.color" out of the filter.
 
-Only the API needs **Indexed**: the app and [an AI client](/en/ai-clients/find-products.html) filter by the attribute without it.
+The app doesn't need **Indexed** to filter by an attribute, and neither does
+[an AI client](/en/ai-clients/find-products.html) that searches products.
 
 If `indexed` is `true` and `filterable` is still `false`, the attribute is one that
 [can't be filtered](#what-cant-be-filtered), or its index wasn't built, for example because the account
@@ -184,7 +185,7 @@ If that doesn't help, or for a product's attribute, contact support.
 | `isempty` | Is missing or empty. Send no `value` |
 | `isnotempty` | Is there. Send no `value` |
 
-A field takes only some of them, depending on its type. [Fields a filter takes](#fields-a-filter-takes) lists them
+Which of them a field takes depends on its type. [Fields a filter takes](#fields-a-filter-takes) lists them
 for the built-in fields; for a custom attribute, read its `operators`.
 
 - **Letter case makes no difference:** `eq` `"red"` also finds "Red".
@@ -227,8 +228,9 @@ To make the query faster:
 
 For **published products and records**, read what changed:
 
-1. Send `updatedSince` in the `GET` call, or `updatedAt` `gte` in the search.
-2. Next time, send the `updatedAt` of the newest item you have read, minus 90 seconds. The newest changes are listed only
+1. The first time, read the whole list.
+2. After that, send `updatedSince` in the `GET` call, or `updatedAt` `gte` in the search, with the `updatedAt` of the
+   newest item you have read, minus 90 seconds. The newest changes are listed only
    after 90 seconds.
 3. Now and then, read the whole list. If it no longer has an item of your copy, get that item by its ID, and remove
    it from your copy only if the answer is `404`. An item that changed in the last 90 seconds, or while you read the
