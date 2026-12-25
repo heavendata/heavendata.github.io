@@ -116,14 +116,16 @@ On a product type's page, the rows of a section that holds a [common attribute](
 
 ### Move an attribute
 
-**Within its section:** drag its row by the handle; a line shows where the row will land, and Escape puts it back where it was. Without a mouse, choose **Move up** or **Move down** under ⋯: each moves the row one place.
+**Within its section:** on a product type's page, on **Common attributes** or on the section's own page, drag its row by the handle; a line shows where the row will land, and Escape puts it back where it was. Without a mouse, choose **Move up** or **Move down** under ⋯: each moves the row one place. The new order is saved with the page.
 
 **To another section:** the attribute stays the same attribute. It keeps its values and its code, and every product type that includes it still does.
 
 - **On a product type's page or on Common attributes:** drag the row into the other section, or choose ⋯ **More actions → Move to section**. The move is saved with the page.
 - **On the Attributes list:** choose ⋯ **More actions → Move to section** on the attribute's row. The move is saved as soon as you choose **Move**.
 
-**Move to section** asks for the **Section** and the **Position** in it: at the start, after an attribute you choose, or at the end. Moving a [common attribute](./common-attributes.html) to another section, or moving any attribute into a section that holds one, works on **Common attributes** only.
+**Move to section** asks for the **Section** and the **Position** in it: **At the start**, after an attribute you choose, or **At the end**, which is already chosen.
+
+Moving a [common attribute](./common-attributes.html) to another section, or moving any attribute into a section that holds one, works on **Common attributes** only. On the **Attributes list**, a common attribute's row therefore has no ⋯.
 
 ## Delete an attribute
 
