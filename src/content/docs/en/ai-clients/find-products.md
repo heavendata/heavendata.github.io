@@ -5,29 +5,26 @@ sidebar:
   order: 3
 ---
 
-Ask your AI client in your own words. It can find, count and sort your products by any of your
-custom attributes and by the fields heavendata keeps for every product, such as **Last updated**.
-An attribute doesn't have to be marked **Indexed** for this.
+Ask your AI client in your own words. It can find and count your products by any of your
+custom attributes and by the fields heavendata keeps for every product, such as **Last updated**, and
+sort what it finds. An attribute doesn't have to be marked **Indexed** for this.
 
-This applies to Claude, ChatGPT and any other AI client you have connected to heavendata. To
-connect one, see [Connect Claude to heavendata](/en/ai-clients/connect-claude.html) or
-[Connect ChatGPT to heavendata](/en/ai-clients/connect-chatgpt.html).
+First [connect Claude or another AI client](/en/ai-clients/connect-claude.html), or
+[connect ChatGPT](/en/ai-clients/connect-chatgpt.html).
 
 For example:
 
 - "Which products have no German description?"
 - "Show me the products changed since 1 December, the latest first."
 - "How many shoes are red or blue and in the category Sale?"
-- "List the jackets that weigh less than 500 g, the lightest first."
+- "List the jackets that weigh less than 500 g."
 
 ## What you can filter by
-
-These are the fields every product has:
 
 | Field | What you can ask for |
 | --- | --- |
 | Product type | One or several product types, or all others |
-| Category | Products in a category or in any category below it, or in no category |
+| Category | Products in a category or its subcategories, at any depth, or in no category |
 | Tags | Products with a tag, with any or all of several tags, without a tag, or with no tags |
 | SKU and article number | An exact value, several values, or part of a value |
 | Created and Last updated | Before, after or between dates |
@@ -36,9 +33,9 @@ Your custom attributes can be filtered by their type:
 
 | Attribute type | What you can ask for |
 | --- | --- |
-| Text and HTML formatted text | An exact value, several values, or a value that contains, starts with or ends with a text, or doesn't |
+| Text and HTML formatted text | An exact value, several values, or a value that does or doesn't contain, start with or end with a text |
 | Integer number, Number with decimals, Money and Date | Equal to, less than, greater than or between values |
-| Yes/no | Yes or no |
+| Yes/no | Yes, or no. *No* also finds the products with no value |
 | Option list and Country list | Any, all or none of several options or countries, or how many a product has |
 | Object reference | The products that refer to a certain product or custom entity record, or don't |
 | Measurement set | Each measurement as a number, such as a width under 40 |
@@ -46,12 +43,15 @@ Your custom attributes can be filtered by their type:
 
 For every attribute type, you can also ask for the products with no value, or with any value.
 
-You can combine conditions with *and* and *or*, such as "red, and either in the category Sale or
-with no description".
+You can combine conditions with *and* and *or*, such as "red, and either tagged Sale or with
+no description". Each product variant is tested on its own: a product is found when at least one of
+its product variants matches all conditions.
 
-Products can't be filtered by their status or by their prices in a price list.
+Products can't be filtered by their **Status** or by their prices in a price list.
 
 To find out what your account offers, ask: "Which attributes can I filter shoes by, and how?"
+If a request names a field your products don't have, or a condition its type doesn't take, heavendata
+refuses it and tells your AI client what it can use instead.
 
 ## Search for a text
 
@@ -65,6 +65,9 @@ A condition on a translatable attribute matches a value in **any** of the accoun
 you name a language. So "products without a German description" and "products without a
 description" are different questions: the first also finds the products that have only an English one.
 
+A search can name only one language. For "an English description but no German one", let your AI client make
+two searches and compare the results.
+
 To sort by a translatable attribute, or to compare its values by order, name a language: "sort by
 the German name".
 
@@ -75,23 +78,24 @@ your time zone: "changed since 1 December, 8:00, Berlin time".
 
 ## Sort the products
 
-You can sort by any field you can filter by, in either direction: "the most expensive first",
-"by when they were created, the oldest first". You can't sort by how many options, countries or
-assets a product has.
+You can sort by **Created**, **Last updated** and the article number, and by your text, number, money
+and date attributes: "sort them by when they were created, the oldest first".
+
+If an attribute holds one value for each product variant, such as a size, only the descending order
+works: "the largest size first".
 
 ## Product variants
 
 You can ask for product variants instead of products, such as "the product variants in size 42".
-Each product variant is tested on its own: a product is found when at least one of its product
-variants matches all conditions. Counts are always counts of products.
+A sort orders the products, and lists each one's product variants
+together. Counts are always counts of products.
 
 ## Long results and slow searches
 
 | Limit | What to do |
 | --- | --- |
-| A result holds up to 50 products, and your AI client asks for the next ones | Ask for the count first, or ask for an [export](/en/ai-clients/connect-claude.html#what-claude-can-do), which can use the same conditions and holds every match |
+| A result holds up to 50 products, and your AI client asks for the next ones | Ask for the count first, or ask for an export, which holds every match. |
 | A search reaches the first 10,000 products or product variants | Narrow the search, or ask for an export |
 | A search that takes longer than 15 seconds is stopped | Name a product type or a category, or leave out conditions on part of a text |
 
-If a request names a field your products don't have, or a condition its type doesn't
-take, heavendata refuses it and tells your AI client what it can use instead.
+An export can't be filtered by tags.
