@@ -91,8 +91,8 @@ With a Gmail address, the company name, web address and company website start em
 you sign up for a customer, or when your address ends in a two-part ending such as `.co.uk`:
 `example.co.uk` fills in *Co*.
 
-The **Web address** is required and needs at least 6 characters: the letters a–z, numbers and
-hyphens. heavendata works it out from the company name as you type, until you change the web
+The **Web address** is required and needs at least 6 characters. Use only the letters a–z,
+numbers and hyphens. heavendata works it out from the company name as you type, until you change the web
 address yourself. When a short name gives fewer than 6 characters, `-pim` is added: *Acme*
 becomes `acme-pim`. After a refused **Create account**, changing the company name no longer
 updates the web address.
@@ -112,7 +112,7 @@ can skip, and then asks how to set it up — see
 | **Couldn't create the account. Fix the fields marked in red and try again.** | Each marked field says what to change, for example **Enter a given name.**, **Enter a family name.**, **Enter a password.** or, under **Password**, **Enter at least 15 characters.** Everything you entered is kept. |
 | **This web address isn't available. Choose another web address.** | That web address is taken or reserved. Enter another under **Web address**. |
 | **This password is too common, so it's easy to guess. Choose another password.** | Choose a password that is harder to guess. |
-| **Enter a website, such as example.com.** | Enter a domain name with a dot in it and no spaces, or empty the field. |
+| **Enter a website, such as example.com.** | Enter a domain name with a dot in it and no spaces under **Company website**, or leave the field empty. |
 | **Couldn't use your Google account. Google didn't share your email address. Sign in or sign up with your email address.** (or Microsoft) | Sign up with your email address instead. |
 | **Couldn't sign in with Google. You canceled the sign-in. Choose another way to sign in.** (or Microsoft), on the **Sign in** page | Select **Sign up** below the sign-in form and start again. |
 | **Couldn't finish the sign-up. The page was open for more than 60 minutes. Sign up again.** | Start again from **Sign up with Google** or **Sign up with Microsoft**. |
