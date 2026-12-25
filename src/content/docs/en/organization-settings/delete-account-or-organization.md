@@ -20,19 +20,18 @@ see [Exporting products](/en/products/product-list.html#exporting-products) — 
 
 ## Account or organization — what differs
 
-A user of the organization who may delete an account or the organization may also cancel its
-deletion. A partner's users can delete them too, as far as the
-[partner's permissions](/en/organization-settings/give-a-partner-access.html) allow, but only the
-administrators of a partner that controls the organization
-[can cancel](/en/organization-settings/work-for-customers.html#cancel-a-customers-deletion).
-
 | | Delete an account | Delete an organization |
 | --- | --- | --- |
 | Covers | One account and its product data | The organization and every one of its accounts, with its users' access, user groups and billing details |
-| Who may | A user who may manage accounts and that account's settings | An administrator of the organization |
+| Who may delete it | A user who may manage accounts and that account's settings | An administrator of the organization |
+| Who can cancel the deletion | The same users | The same users |
 | Where | **Accounts**, then the account | **Dashboard** |
 | You confirm by | Selecting **Delete account** again | Typing the organization's name |
-| Who can still open it in Organization settings while pending | Everyone who can open **Accounts** | The organization's administrators, and those of a partner that controls it |
+
+**Partners:** a [partner's](/en/organization-settings/give-a-partner-access.html) users can delete an
+account or the organization too, if the partner has all permissions. To cancel a deletion, a partner's
+user must be an administrator of the partner, and the organization must be
+[**Partner-controlled**](/en/organization-settings/work-for-customers.html#see-your-organizations-customers).
 
 ## Delete an account
 
@@ -116,11 +115,12 @@ before.
 **An organization:** an administrator
 [opens Organization settings](/en/organization-settings.html#open-organization-settings)
 for the organization, selects **Dashboard** and, under **Administration**, **Cancel
-deletion**. This brings back every account that was deleted with the organization. An account that was deleted on its
-own before stays pending deletion, with its own date.
-
-An administrator of a partner that controls the organization finds it on their profile instead: see
+deletion**. An administrator of the partner of a **Partner-controlled** organization finds the
+organization on their profile instead: see
 [Cancel a customer's deletion](/en/organization-settings/work-for-customers.html#cancel-a-customers-deletion).
+
+Canceling brings back every account that was deleted with the organization. An account that was deleted on its
+own before stays pending deletion, with its own date.
 
 If an account was deleted together with its organization, you can't cancel its deletion on
 its own: the page says **The organization is pending deletion too.** Cancel the organization's
@@ -130,7 +130,7 @@ deletion first.
 
 Everyone who had access when it was deleted receives these emails: the organization's
 administrators, and every user with a permission on a deleted account, directly or
-through a user group. The emails are in English. For an organization, each email names its
+through a user group, or as a user of a partner. The emails are in English. For an organization, each email names its
 accounts: up to three, then how many more there are.
 
 | Email | When, and what is in it |
