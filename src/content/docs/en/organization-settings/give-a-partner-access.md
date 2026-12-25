@@ -20,8 +20,8 @@ If you are the partner, see
 
 ## Invite a partner
 
-You need to be an organization administrator, or have the permissions **Manage users** and
-**Browse users directory**.
+You need to be an organization administrator, or have the permissions **Use administration
+console**, **Browse users directory** and **Manage users**.
 
 1. [Open Organization settings](/en/organization-settings.html#open-organization-settings).
 2. In the menu bar, select **Team** > **Partners**, then **New partner**.
@@ -37,16 +37,16 @@ The partner is now on the **Partners** list under the invited email address, wit
 **Invited**. Once it accepts, the list shows the organization's name and the status
 **Active**.
 
-The invitation expires after 60 days. If it is declined or has expired, it leaves the list,
-and you can send a new one.
+The invitation expires after 60 days and then leaves the list within a day. A declined one
+leaves it at once.
 
-To take back an invitation nobody has accepted yet, open the **⋯** menu of its row and select
-**Withdraw invitation**. The link in the email stops working.
+To take back an invitation nobody has accepted yet, open the **⋯** menu of its row, select
+**Withdraw invitation** and confirm. The link in the email stops working.
 
 | The page says | What to do |
 | --- | --- |
-| **You can't invite your own organization. Enter the email address of a user of another organization.** | The address belongs to one of your own users. Enter the address of someone who isn't a user of your organization. |
-| **‹email› already has an invitation from you. Withdraw it first to send a new one.** | Withdraw the earlier invitation on the **Partners** list, then invite again. |
+| **Couldn't invite the partner. You can't invite your own organization. Enter the email address of a user of another organization.** | The address belongs to one of your own users. Enter the address of someone who isn't a user of your organization. |
+| **Couldn't invite the partner. ‹email› already has an invitation from you. Withdraw it first to send a new one.** | Withdraw the earlier invitation on the **Partners** list, then invite again. |
 
 ## Set what the partner may do
 
@@ -87,8 +87,8 @@ they are signed in.
 
 **Have you already added the partner's people as users?** A person who is also a user of your
 organization has only the permissions of that user, not the partner's. Once the partner is
-active and has its permissions, select **Remove from organization** for each of them under
-**Team** > **Users**. They then work in your accounts through the partner.
+active and has its permissions, open each of them under **Team** > **Users** and select
+**Remove from organization**. They then work in your accounts through the partner.
 
 ## Who controls the access
 
@@ -105,8 +105,8 @@ then keeps all permissions until you change them.
 
 ## Remove a partner
 
-Removing is the only way to end a partner's access: it can't be paused. You can remove a
-customer-controlled partner.
+Remove a partner when you no longer work with it. You can do this for a customer-controlled
+partner.
 
 1. Select **Team** > **Partners**, then the partner.
 2. Open the **⋯** menu at the top right and select **Remove partner**.

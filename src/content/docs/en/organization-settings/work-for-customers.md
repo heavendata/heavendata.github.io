@@ -34,16 +34,18 @@ doesn't open, ask the customer to allow it.
 
 **New to heavendata?** [Sign up](/en/start/sign-up.html) with the email address the invitation
 was sent to. That creates your organization, with you as its administrator. Then select
-**View invitation** in the email again.
+**View invitation** in the email again. If you have a heavendata login but no organization of
+your own, create one with **New organization** on your profile first: select the logo at the top
+left of Organization settings to get there.
 
 If you can't accept, the page says why:
 
 | The page says | What to do |
 | --- | --- |
-| **This invitation was sent to another email address, so you can't accept it.** … | Select **Sign out** and sign in with the address the email was sent to, or ask the customer to invite the address you use. |
-| **Only an organization administrator can accept a partner invitation for their organization.** … | Ask an administrator of your organization to ask the customer for an invitation of their own. |
+| **This invitation was sent to another email address, so you can't accept it.** … | Select **Sign out**, select **View invitation** in the email again and sign in with the address the email was sent to. Or ask the customer to invite the address you use. |
+| **Only an organization administrator can accept a partner invitation for their organization.** … | Ask an administrator of your organization to ask the customer for an invitation of their own. If you are an administrator, your organization is this customer's partner already: look for the customer on the [**Customers** page](#see-your-organizations-customers). |
 | **This invitation has expired.** … | An invitation can be accepted for 60 days. Ask the customer for a new one. |
-| **This invitation can no longer be used.** … | It was accepted, declined or withdrawn already, or the link is incomplete. If you accepted it, you find the customer in the [user menu](#open-a-customers-account). Otherwise ask the customer for a new one. |
+| **This invitation can no longer be used.** … | It was accepted, declined or withdrawn already, it expired, or the link is incomplete. If you accepted it, you find the customer in the [user menu](#open-a-customers-account). Otherwise ask the customer for a new one. |
 
 ## Open a customer's account
 
@@ -60,8 +62,8 @@ A customer whose organization you are also a user of is listed with your own org
 instead, and there you have the permissions of that user.
 
 Which accounts you can open, and what you can do in them, depends on the permissions the customer
-set. If they let you into its Organization settings, **Organization settings** is beside the
-customer in the menu.
+set. If they let you into its Organization settings, the menu has **Organization settings**
+beside the customer, and the list on your profile has **Manage**.
 
 An AI client or another program that you sign in to with your heavendata user can work in
 your customers' accounts too, as far as the same permissions allow.
@@ -69,7 +71,8 @@ your customers' accounts too, as far as the same permissions allow.
 **You may be asked for two-factor authentication.** A customer's sign-in rules apply to you as
 well. If one of your customers
 [requires two-factor authentication](/en/organization-settings/user-management.html#require-two-factor-authentication),
-you're asked to turn it on when you next sign in.
+you're asked to turn it on when you next sign in, unless you sign in with a
+[passkey](/en/organization-settings/sign-in-security.html#passkeys).
 
 ## See your organization's customers
 
@@ -97,11 +100,11 @@ administrator.
 
 1. On the **Customers** page, select **New customer**.
 2. Enter the **Organization name**, usually the customer's company name.
-3. Enter the **Account name** of its first account, and the **Web address** its users will open
+3. Enter the **Account name** of its first account, or keep **Production**, and the **Web address** its users will open
    it at.
 4. Under **Control**, choose who controls your access:
    - **Customer-controlled**: you start with all permissions, but the customer's own
-     administrators can change them or remove you.
+     users can change them or remove you once it has some.
    - **Partner-controlled**: you keep all permissions until you hand control over.
 5. Select **Create**.
 
