@@ -31,10 +31,11 @@ Every ready-made product type creates these 13 attributes in three sections, unl
 | Weight and dimensions | Width | Number | The width of the product, in centimeters. |
 | Weight and dimensions | Height | Number | The height of the product, in centimeters. |
 
-Three more things hold for every ready-made product type:
+Four more things hold for every ready-made product type:
 
 - **The roles are assigned.** SKU, Article number, Name and Images get the roles the app needs to identify products ([Attribute roles](/en/concepts/attribute-roles.html#a-ready-made-product-type-assigns-the-required-roles)).
 - **Every one has the variant configuration *No product variants***, for products sold in one version. The *Variant configurations* column below lists the others; all but ten product types have at least one, and half of them split by Color first, then by size or another attribute. See [Product variants](/en/concepts/product-variants.html).
+- **Its attributes start as Optional**, so a missing value doesn't stop you from publishing. The SKU is **Required**, and an attribute your account already has can be too ([what Create creates](/en/concepts/product-types.html#create-it)). Choose another [requirement level](/en/concepts/product-types.html#requirement-levels) for the values you need.
 - **No selling price.** No ready-made product type creates a money attribute for one. Keep it in a money attribute of your own, or as prices in price lists — see [Money attributes and prices](/en/concepts/money-attributes.html#money-attributes-and-prices).
 
 Most of a product type's own attributes, listed below, offer values to pick from and accept any other value you type. A value list is created in the language the product type is created in. Only Name and Description can be created **Translatable** ([when](/en/concepts/product-types.html#which-language-a-ready-made-product-type-is-created-in)).

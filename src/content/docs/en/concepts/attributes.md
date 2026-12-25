@@ -110,9 +110,24 @@ The property words mean:
 | **Common** | Shown on a product type's page and on a section's own page. The attribute is in every product type and always included. See [Common attributes](./common-attributes.html). |
 | **Translatable** | The attribute has one value per language. |
 | **Internal** | The attribute is hidden from the brand portal. Channels still export it. |
-| **Required** | **Required** is turned on for the attribute itself: in every product type that includes it, a product variant needs a value for it to be published. |
+| **Required** | **Required** is turned on for the attribute itself: in every product type that includes it, a product variant needs a value for it to be published. See [Required attributes](#required-attributes). An attribute that only a product type asks for does not show this word. |
 
 On a product type's page, the rows of a section that holds a [common attribute](./common-attributes.html) have no handle, no ✎ and no ⋯, and selecting a name opens nothing. You can still set the [requirement level](./product-types.html#requirement-levels) of its other attributes and move the section. Make any other change on **Common attributes**.
+
+### Required attributes
+
+There are two places to require a value before a product variant can be published:
+
+| To require it in | Set |
+| --- | --- |
+| Every product type that includes the attribute, also ones you create later | **Required** on the **General** tab of the attribute's window |
+| One product type | The [requirement level](./product-types.html#requirement-levels) **Required** on that product type's page |
+
+**Required on the attribute is a minimum.** While it is on, no product type can ask for less: a product type that includes the attribute has it as **Required**, and can otherwise only leave it out.
+
+**When you turn it off, each product type goes back to its own level**: the one set on its page, or on [Common attributes](./common-attributes.html) for a common attribute. Where none was set, the attribute is **Optional**. The attribute with the role `system.identifier`, usually the SKU, always stays **Required**.
+
+On an attribute of a [custom entity](./custom-entities.html), **Required** means that a record can't be saved without a value. Custom entities have no requirement levels.
 
 ### Move an attribute
 

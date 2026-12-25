@@ -17,7 +17,7 @@ for what a field or a product type *means* rather than how to change it, see
 
 A product variant can't be published while:
 
-- an attribute marked **Required** [has no value](#required-attributes),
+- a **Required** attribute [has no value](#required-attributes),
 - an attribute that holds several items has [fewer than its **Minimum count**](#minimum-count),
 - a value that must be unique is already in use, or
 - a file in a field didn't finish uploading.
@@ -27,6 +27,8 @@ A value set on the product counts for each of its product variants. A missing va
 The same check runs however the product is published: from the product editor, with **Publish** on the [product list](/en/products/product-list.html) for one product or a selection, and by an import that publishes.
 
 ### Required attributes
+
+An attribute is **Required** for a product variant when that is its [requirement level](/en/concepts/product-types.html#requirement-levels) in the product's product type. The level is set on the product type's page, or on [Common attributes](/en/concepts/common-attributes.html) for every product type. An attribute with **Required** turned on in its own window is **Required** in [every product type that includes it](/en/concepts/attributes.html#required-attributes). A missing value in a **Recommended** or **Optional** attribute never refuses a publish.
 
 A text counts as a value when it is not empty, a measurement set when it has every one of its measurements, and an attribute that holds several items, such as **Assets**, when it holds at least one.
 
@@ -61,3 +63,15 @@ An **Assets** attribute that is **Translatable** is counted in each language on 
 The field isn't marked while items are missing; only the refused publish tells you. In the product editor, for example:
 
 `Couldn't publish. Images holds 1 asset, but takes at least 2 assets. Add more, then publish again. Nothing was published.`
+
+## Which fields the product editor marks
+
+The label of each attribute's field, on the product and on each product variant, shows the attribute's [requirement level](/en/concepts/product-types.html#requirement-levels) in the product's product type. Asset attributes show it too, beside their name.
+
+| After the label | Requirement level | Without a value |
+| --- | --- | --- |
+| `*` | **Required** | The product variant can't be published. |
+| `(recommended)` | **Recommended** | It can be published. Your team wants a value here. |
+| Nothing | **Optional** | It can be published. |
+
+**On a translatable attribute, the mark is for your [working language](/en/concepts/languages.html#working-language)** and can change when you switch it. A **Required** attribute can have no `*` in a language that isn't required, and its publish is still refused while a required language has no value. The message then names that language.
