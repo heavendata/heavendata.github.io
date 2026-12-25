@@ -124,7 +124,7 @@ An attribute keeps its values and its code when you move it, and every product t
 | The section's own page | Drag the row, or ⋯ **More actions → Move up** or **Move down** | Not here: use the **Attributes list** | With the section's **Save** |
 | The **Attributes list** | Not here: use one of the pages above | ⋯ **More actions → Move to section** | As soon as you choose **Move** |
 
-**Dragging:** drag the row by its handle. A line shows where the row will land, and Escape puts it back where it was. **Move up** and **Move down** each move the row one place.
+Drag a row by its handle: a line shows where it will land, and Escape puts it back. **Move up** and **Move down** move it one place.
 
 **Move to section** asks for the **Section** and the **Position** in it: **At the start**, after an attribute you choose, or **At the end**, which is already chosen.
 
