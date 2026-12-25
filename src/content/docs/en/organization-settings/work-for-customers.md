@@ -105,7 +105,7 @@ administrator.
    it at.
 4. Under **Control**, choose who controls your access:
    - **Customer-controlled**: you start with all permissions, but the customer's own
-     users can change them or remove you once it has some.
+     administrators, once it has some, can change them or remove you.
    - **Partner-controlled**: you keep all permissions until you hand control over.
 5. Select **Create**.
 

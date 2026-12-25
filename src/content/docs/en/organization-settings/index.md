@@ -37,8 +37,8 @@ Organization settings is navigated from the menu bar across the top of every pag
 | **Settings** | **Billing** and **Email domains**, where you add [email domains](/en/organization-settings/user-management.html#email-domains). |
 
 What you see depends on your permissions: **Accounts** and **Customers** are there only for an
-organization administrator, and **Team** and **Settings** list only what you have the
-permission for.
+administrator who is one of the organization's own users, and items under **Team** and
+**Settings** that you lack the permission for are left out.
 
 Each user manages how they sign in, and the browsers they're signed in on, on their own
 [Security page](/en/organization-settings/sign-in-security.html), not in Organization

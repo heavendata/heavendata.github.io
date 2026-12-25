@@ -45,7 +45,7 @@ To take back an invitation nobody has accepted yet, open the **⋯** menu of its
 
 | The page says | What to do |
 | --- | --- |
-| **Couldn't invite the partner. You can't invite your own organization. Enter the email address of a user of another organization.** | The address belongs to one of your own users. Enter the address of an administrator of the partner who isn't a user of your organization. If they all are, remove one under **Team** > **Users** with **Remove from organization** first, then invite them. |
+| **Couldn't invite the partner. You can't invite your own organization. Enter the email address of a user of another organization.** | The address belongs to one of your own users. Enter the address of an administrator of the partner who isn't a user of your organization. If they all are, [remove one as a user](#people-you-already-added-as-users) first, then invite them. |
 | **Couldn't invite the partner. ‹email› already has an invitation from you. Withdraw it first to send a new one.** | Withdraw the earlier invitation on the **Partners** list, then invite again. |
 
 ## Set what the partner may do
@@ -87,12 +87,18 @@ they are signed in.
   or [don't allow users to stay signed in](/en/organization-settings/user-management.html#allow-users-to-stay-signed-in),
   that holds for the partner's users as for your own.
 
-**Have you already added the partner's people as users?** A person who is also a user of your
-organization has only the permissions of that user, not the partner's. Once the partner is
-active and has its permissions, open each of them under **Team** > **Users** and select
-**Remove from organization**. They then work in your accounts through the partner. Only the
-administrator you invite can't be a user of your organization: remove that person before you
-send the invitation.
+### People you already added as users
+
+A person who is also a user of your organization has only the permissions of that user, not the
+partner's. To have them work in your accounts through the partner instead, remove them as users:
+open each of them under **Team** > **Users** and select **Remove from organization**.
+
+- **The administrator you invite**: remove this person before you send the invitation. They can't
+  open your accounts again until the partner has accepted and you have set its permissions.
+- **Everyone else**: remove them once the partner is active and has its permissions.
+
+A user you added in one of your verified email domains has **Delete user** instead, which deletes
+their heavendata login everywhere. Leave such a user as they are.
 
 ## Who controls the access
 
@@ -121,6 +127,6 @@ set are deleted. To work with the partner again, invite it again.
 
 **API clients keep working.** A partner that was an organization administrator, or was
 partner-controlled before, could create [API clients](/en/api/api-clients.html) and copy their
-secrets. In each account, under **Settings** > **API clients**, delete the ones you no longer
+secrets. As an organization administrator, open **Settings** > **API clients** in each account, delete the ones you no longer
 need and [regenerate the secret](/en/api/api-clients.html#regenerate-the-secret) of the others
 the partner knows.
