@@ -74,4 +74,4 @@ On the product and on each product variant, the product editor marks each attrib
 | `(recommended)` | **Recommended** | A value is asked for, but a missing one doesn't refuse the publish. |
 | Nothing | **Optional** | No value is asked for. |
 
-**On a translatable attribute, the mark is only about your [working language](/en/concepts/languages.html#working-language)** and can change when you switch it. A **Required** attribute can be without its `*` while your working language isn't a required language, and the publish is still refused while a required language has no value. A translatable **Option list** holds the same options in every language, so its mark doesn't change.
+**On a translatable attribute, the mark is only about your [working language](/en/concepts/languages.html#working-language)** and can change when you switch it. A **Required** attribute can show `(recommended)` or no mark while your working language isn't a required language, and the publish is still refused while a required language has no value. A translatable **Option list** holds the same options in every language, so its mark doesn't change.
