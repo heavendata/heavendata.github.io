@@ -68,7 +68,7 @@ ChatGPT can do only what your own permissions allow in the account.
 
 | You can ask it to | Notes |
 | --- | --- |
-| Find products and product variants, and read their attribute values and prices | By text, SKU, article number, product type, category or attribute value, in each of the account's languages |
+| Find products and product variants, and read their attribute values and prices | By text, SKU, article number, product type, category, tag, last update or any attribute value, in each of the account's languages, sorted as you ask. See [Find products with an AI client](/en/ai-clients/find-products.html) |
 | Count products | In total, per product type, per category or per tag |
 | Look up how the account is set up | Attributes, categories, product types, price lists, tags, product views, languages, and custom entities with their records |
 | Export products | As an Excel, CSV or JSON file, with a link to download it. The file is kept for 1 day |
