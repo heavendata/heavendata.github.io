@@ -130,7 +130,7 @@ To export only the products whose images changed, use the asset attribute's own 
 
 #### What moves a product's Last updated
 
-A product feed contains published products, so the date is the published product's. A custom entity record has no published version: its **Last updated** moves each time the record is saved.
+A product feed contains published products, so the date is the published product's. A custom entity record has no published version: its **Last updated** moves each time the record is saved, and also when the file of an asset in it is replaced, the asset's name or file name is changed, or a record it links to is deleted.
 
 | What happened | Does it count? |
 | --- | --- |
@@ -140,13 +140,14 @@ A product feed contains published products, so the date is the published product
 | An import with any of the [publish settings](/en/import/data-sources.html#publish-settings) on read a row for the product | Yes, even if its values stayed the same. |
 | The file of an image was replaced, or its name or file name was changed | Yes, at once, without publishing the product again. |
 | A custom entity record the product links to was deleted | Yes, at once, without publishing the product again. |
+| A tag was added to the product or taken off it | No, although the published product has the change at once. If your filter also has a condition on **Tags**, a product you tag isn't in the feed until something else in this table counts. |
 | A linked record, category, price list or tag was renamed | No. |
 
 **An import of your whole catalog puts every published product it contains into the feed.** If you import all products every night with a publish setting on, the feed lists them all after each import. Import only the changed products to keep it small.
 
 #### Use the feed for updates
 
-**A product that is deleted or unpublished is missing from the feed, and nothing in the feed says so.** Check that the receiving system keeps products that a file doesn't contain. To have it remove products you no longer publish, also give it a feed of all products, for example once a day.
+**A product that is deleted or unpublished is missing from the feed, and nothing in the feed says so.** Check that the receiving system keeps products that a file doesn't contain. To have it remove products you no longer publish, also give it a feed of all products, for example once a day, and have it remove the products missing from that feed only.
 
 **Give a second product feed in the same channel its own file name.** Two product feeds in one channel with the format CSV are both called `products.csv` at first, and so share one URL. To add a feed, choose **New feed** under **Feeds**, then **Product data**. Open the new feed, choose **Edit file settings**, and enter a **File name** such as `changed-products.csv`. If the two feeds need different schedules, put them in separate channels.
 
@@ -182,7 +183,7 @@ If you delete the asset attribute, its condition is ignored. A feed with no othe
 | What happened | Does it count? |
 | --- | --- |
 | An image was added to the product, taken off it or moved to another position | Yes, from the moment the product is published. How old the image file is makes no difference. |
-| An image was deleted from the account | Not possible while a product uses the image. Taking it off the product and publishing the product counts. |
+| An image was deleted from the account | In the cloud drive, you can't delete an image that a product uses. Taking it off the product and publishing the product counts. If an inbox with **Delete files** on deletes it during a sync, that counts at once on a published product, without publishing it again. |
 | A product was published for the first time | Yes, for every asset attribute that holds images. |
 | The file of an image was replaced | Yes, at once on a published product, without publishing it again. |
 | The name or file name of an image was changed | Yes, at once on a published product, without publishing it again. |
