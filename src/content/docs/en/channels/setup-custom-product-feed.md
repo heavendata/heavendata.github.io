@@ -140,7 +140,7 @@ A product feed contains published products, so the date is the published product
 | An import with any of the [publish settings](/en/import/data-sources.html#publish-settings) on read a row for the product | Yes, even if its values stayed the same. |
 | The file of an image was replaced, or its name or file name was changed | Yes, at once, without publishing the product again. |
 | A custom entity record the product links to was deleted | Yes, at once, without publishing the product again. |
-| A tag was added to the product or taken off it | No, although the published product has the change at once. If your filter also has a condition on **Tags**, a product you tag isn't in the feed until something else in this table counts. |
+| A tag was added to the product or taken off it | No, although the published product has the change at once. If your filter also has a condition on **Tags**, tagging a product doesn't put it in the feed when its last change is older than the period. |
 | A linked record, category, price list or tag was renamed | No. |
 
 **An import of your whole catalog puts every published product it contains into the feed.** If you import all products every night with a publish setting on, the feed lists them all after each import. Import only the changed products to keep it small.
