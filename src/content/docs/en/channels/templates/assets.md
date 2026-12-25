@@ -17,6 +17,8 @@ Loop over it rather than indexing into it unless the attribute is required — `
 {{ end }}
 ```
 
+The attribute is absent on a product that never had an asset in it, and also on one whose assets were all removed. The loop then writes nothing.
+
 Each asset carries:
 
 | Property | Description |
