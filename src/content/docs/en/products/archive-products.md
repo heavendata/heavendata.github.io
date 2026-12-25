@@ -42,7 +42,7 @@ After **Archive product**, the page shows the archived product. Archiving every 
 ## What archiving does
 
 - **What is published is unpublished.** Channels and the [brand portal](/en/brand-portal/overview.html) stop getting it.
-- **The data is kept:** every value in every language, the assets, the categories and the prices. Only an asset, a product or a custom entity record that you delete later also disappears from the archived product.
+- **The data is kept:** every value in every language, the assets, the categories and the prices. If you later delete an asset, a product or a custom entity record that the archived product uses, it disappears from the archived product too.
 - **It counts as gone for everything that works with your current products:** the list's search, filters and counts under **Latest saved data**, feeds and exports of the latest saved data, the products in the heavendata API, and [imports](#imports-and-archived-products).
 - **Its product type and variant configuration can't be deleted** while the archived product uses them.
 
@@ -60,6 +60,10 @@ On the product list, open the **Latest saved data** menu in the list toolbar, be
 Click a product to view it. Its status is **Archived**, and you can read every value but change none. To build a new product from it, choose **Duplicate** in the row's ⋯ menu; the copy isn't archived. You need the permission **Edit products** for this.
 
 **If only some product variants are archived,** the product is in both lists: **Archived** shows the archived product variants, **Latest saved data** the others. The two parts have a page each, linked at the top: **3 archived product variants** opens the archived part, **4 other product variants** the rest.
+
+:::caution[Unarchive before you change the product type]
+If you change the product type of the rest, its archived product variants can't be unarchived anymore, not even after you change it back. The app then says that the product was deleted.
+:::
 
 ## Unarchive
 
@@ -92,8 +96,7 @@ When you unarchive many products, the others are still unarchived. The job's log
 | --- | --- |
 | Another product or product variant now has the same value in your [identifier attribute](/en/concepts/attribute-roles.html), usually the SKU | Give the other one another value or delete it, then unarchive again. |
 | The product would have the same product variant twice | Delete one of the two, then unarchive again. |
-| The product now has another product type or another variant configuration than its archived product variants | Change the product back to the product type and variant configuration the message names, then unarchive again. |
-| The rest of the product was deleted, and only some product variants are in the archive | These product variants can't be unarchived. You can still view, export and delete them. |
+| Only some product variants are archived, and the rest of the product was deleted or got another product type since | These product variants can't be unarchived. You can still view, export and delete them. |
 
 If you no longer need the archived product, you can delete it instead.
 
