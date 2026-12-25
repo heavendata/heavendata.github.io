@@ -71,6 +71,22 @@ Write it in **Help text** on the attribute's **General** tab, and in other langu
 
 The text is shown as you wrote it, with its line breaks and without formatting.
 
+## Required attributes
+
+A product variant can't be published while a required attribute has no value ([What refuses a publish](/en/products.html#what-refuses-a-publish)). For a translatable attribute, your account's [required languages](./languages.html#required-languages) decide which languages need one. There are three places to make an attribute required:
+
+| To require it in | Set |
+| --- | --- |
+| Every product type that includes the attribute, also ones you create later | **Required** on the **General** tab of the attribute's window |
+| Every product type, by making the attribute common | The requirement level **Required** on [Common attributes](./common-attributes.html) |
+| One product type | The [requirement level](./product-types.html#requirement-levels) **Required** on that product type's page |
+
+**Required on the attribute overrides the other two.** While it is on, every product type that includes the attribute has it as **Required**, whatever level was set before. The attribute with the role `system.identifier`, usually the SKU, always stays **Required**.
+
+**When you turn it off, each product type goes back to its own level**: the one set on its page, or on [Common attributes](./common-attributes.html) for a common attribute. Where none was set, the attribute is **Optional**.
+
+On an attribute of a [custom entity](./custom-entities.html), **Required** means that a record can't be saved without a value. Custom entities have no requirement levels.
+
 ## Create and change attributes
 
 The usual place to create and change attributes is the page of a product type that needs them: you create the attribute and include it in one step. You can also work on a section or a single attribute without opening a product type. Wherever you change an attribute, the change reaches every product type that includes it.
@@ -110,25 +126,9 @@ The property words mean:
 | **Common** | Shown on a product type's page and on a section's own page. The attribute is in every product type and always included. See [Common attributes](./common-attributes.html). |
 | **Translatable** | The attribute has one value per language. |
 | **Internal** | The attribute is hidden from the brand portal. Channels still export it. |
-| **Required** | **Required** is turned on for the attribute itself: in every product type that includes it, a product variant needs a value for it to be published. See [Required attributes](#required-attributes). An attribute that only a product type asks for does not show this word. |
+| **Required** | **Required** is turned on for the attribute itself. An attribute that is **Required** only in a product type or on **Common attributes** does not show this word. See [Required attributes](#required-attributes). |
 
 On a product type's page, the rows of a section that holds a [common attribute](./common-attributes.html) have no handle, no ✎ and no ⋯, and selecting a name opens nothing. You can still set the [requirement level](./product-types.html#requirement-levels) of its other attributes and move the section. Make any other change on **Common attributes**.
-
-### Required attributes
-
-There are three places to require a value before a product variant can be published:
-
-| To require it in | Set |
-| --- | --- |
-| Every product type that includes the attribute, also ones you create later | **Required** on the **General** tab of the attribute's window |
-| Every product type, by making the attribute common | The requirement level **Required** on [Common attributes](./common-attributes.html) |
-| One product type | The [requirement level](./product-types.html#requirement-levels) **Required** on that product type's page |
-
-**Required on the attribute is a minimum.** While it is on, no product type can ask for less: every product type that includes the attribute has it as **Required**.
-
-**When you turn it off, each product type goes back to its own level**: the one set on its page, or on [Common attributes](./common-attributes.html) for a common attribute. Where none was set, the attribute is **Optional**. The attribute with the role `system.identifier`, usually the SKU, always stays **Required**.
-
-On an attribute of a [custom entity](./custom-entities.html), **Required** means that a record can't be saved without a value. Custom entities have no requirement levels.
 
 ### Move an attribute
 

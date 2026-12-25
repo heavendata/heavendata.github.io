@@ -10,12 +10,12 @@ A common attribute is in every product type of your account, including the ones 
 ## Make an attribute common
 
 1. In the sidebar, open **Settings → Common attributes**. The page lists every section of your account with its attributes.
-2. Choose a [requirement level](./product-types.html#requirement-levels) on the attribute's row: **Required**, **Recommended** or **Optional**. It applies in every product type. If **Required** is turned on for the attribute itself, **Required** is the only level you can choose ([Required attributes](./attributes.html#required-attributes)).
+2. On the attribute's row, choose the [requirement level](./product-types.html#requirement-levels) **Required**, **Recommended** or **Optional**. Any of the three makes the attribute common, and the level applies in every product type. If **Required** is turned on for the attribute itself, the row offers only **Required** and **Not included** ([Required attributes](./attributes.html#required-attributes)).
 3. Choose **Save**.
 
 If your account does not have the attribute yet, choose **New attribute** in the section it belongs to, or **New section** first. A new attribute is included as **Optional**, or as **Required** if you turn on **Required** in its window, so it is common as soon as you save.
 
-To stop an attribute being common, set it to **Not included** and choose **Save**. A product type that already included the attribute before it became common keeps it, at the level it had there.
+To stop an attribute being common, set it to **Not included** and choose **Save**. A product type that already included the attribute before it became common keeps it, at the level it had there. The others no longer include it.
 
 ## What a common attribute changes on a product type's page
 

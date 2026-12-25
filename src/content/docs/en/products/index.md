@@ -28,7 +28,7 @@ The same check runs however the product is published: from the product editor, w
 
 ### Required attributes
 
-An attribute is **Required** for a product variant when that is its [requirement level](/en/concepts/product-types.html#requirement-levels) in the product's product type. The level is set on the product type's page, or on [Common attributes](/en/concepts/common-attributes.html) for every product type. An attribute with **Required** turned on in its own window is **Required** in [every product type that includes it](/en/concepts/attributes.html#required-attributes). A missing value in a **Recommended** or **Optional** attribute never refuses a publish.
+An attribute is **Required** for a product variant when that is its [requirement level](/en/concepts/product-types.html#requirement-levels) in the product's product type. [Required attributes](/en/concepts/attributes.html#required-attributes) lists the places to set it. The product editor [marks these fields](#which-fields-the-product-editor-marks).
 
 A text counts as a value when it is not empty, a measurement set when it has every one of its measurements, and an attribute that holds several items, such as **Assets**, when it holds at least one.
 
@@ -66,12 +66,12 @@ No mark on the field says that items are missing; only the refused publish tells
 
 ## Which fields the product editor marks
 
-The label of each attribute's field, on the product and on each product variant, shows the attribute's [requirement level](/en/concepts/product-types.html#requirement-levels) in the product's product type. Asset attributes show it too, beside their name.
+On the product and on each product variant, the product editor marks each attribute whose [requirement level](/en/concepts/product-types.html#requirement-levels) in the product's product type is **Required** or **Recommended**. The mark stands after the attribute's name, for asset attributes too.
 
-| After the label | Requirement level | What it means for publishing |
+| After the name | Requirement level | What it means for publishing |
 | --- | --- | --- |
 | `*` | **Required** | The product variant can't be published without a value. |
-| `(recommended)` | **Recommended** | Your team wants a value here, but a missing one doesn't refuse the publish. |
+| `(recommended)` | **Recommended** | A value is asked for, but a missing one doesn't refuse the publish. |
 | Nothing | **Optional** | No value is asked for. |
 
-**On an attribute with a value per language, the mark is only about your [working language](/en/concepts/languages.html#working-language)** and can change when you switch it. A **Required** attribute can show `(recommended)` or nothing in a language that isn't required, and the publish is still refused while a required language has no value. The message then names that language.
+**On a translatable attribute, the mark is only about your [working language](/en/concepts/languages.html#working-language)** and can change when you switch it. A **Required** attribute can be without its `*` while your working language isn't a required language, and the publish is still refused while a required language has no value. A translatable **Option list** holds the same options in every language, so its mark doesn't change.

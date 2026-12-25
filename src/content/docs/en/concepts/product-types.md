@@ -121,11 +121,11 @@ The requirement level on an attribute's row says whether this product type inclu
 | Requirement level | What it means |
 | --- | --- |
 | **Required** | Included. A product variant can't be published while the attribute has no value. |
-| **Recommended** | Included. The product editor marks the field `(recommended)`, but a missing value never blocks publishing. |
+| **Recommended** | Included. A value is asked for, but a missing one never blocks publishing. |
 | **Optional** | Included. No value is asked for. |
 | **Not included** | The product type does not have the attribute. The product editor does not show it on products of this type. |
 
-The product editor shows the level [after each field's label](/en/products.html#which-fields-the-product-editor-marks).
+The product editor [marks **Required** and **Recommended** fields](/en/products.html#which-fields-the-product-editor-marks). For a translatable attribute, the [required languages](./languages.html#required-languages) decide which languages need a value.
 
 To set a whole section at once, choose ⋯ **More actions → Set requirement level for all** on the section. An attribute that can't take the level you choose keeps its own.
 
