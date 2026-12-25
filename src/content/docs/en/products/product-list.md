@@ -40,7 +40,7 @@ The columns for dates, the product ID, categories and variant configuration show
 
 | Column | What it shows | Sorts the list |
 | --- | --- | --- |
-| **Created** | The date and time the product was created. | Yes |
+| **Created** | The date and time the product was created. Archiving a whole product sets a new date, and so does unarchiving it. | Yes |
 | **Last updated** | The date and time the product last changed; see [What moves Last updated](#what-moves-last-updated). | Yes |
 | **Product ID** | The ID of the product. | Yes |
 | **Categories** | Every category the product is assigned to, each with its path from the top-level category, for example *Clothing › Jackets › Rain; Sale*. Hover over a cell that is cut off to see all of them. A product in no category has an empty cell. Categories assigned to a single product variant aren't shown. | No |
@@ -50,7 +50,7 @@ The columns for dates, the product ID, categories and variant configuration show
 
 **Created, Last updated and Product ID belong to the whole product.** With **List product variants** on, every product variant of a product shows the same dates and the same product ID, even if only one of them changed.
 
-The filter in the column header doesn't work for **Created**, **Last updated**, **Categories** and **Variant configuration**; see [Column header filters](#column-header-filters).
+The filter in the column header doesn't work reliably for **Created**, **Last updated**, **Categories** and **Variant configuration**; see [Column header filters](#column-header-filters).
 
 ## Selecting products
 
@@ -129,7 +129,7 @@ Prices and delivery windows cannot be filtered on.
 
 Click the filter icon in a column header and define the filter in the menu that opens. A column header filter applies to that one column; to combine conditions, or to filter on a field that is not shown as a column, use **Filter** instead.
 
-**For Created, Last updated, Categories and Variant configuration, use [Filter](#filter) in the toolbar.** The filter in the header of these four columns can't filter them. Applying it to **Created** or **Categories**, for example, shows *Couldn't load the products.* instead of the rows.
+**For Created, Last updated, Categories and Variant configuration, use [Filter](#filter) in the toolbar.** The filter in the header of these four columns doesn't work reliably. With **Contains**, the list shows *Couldn't load the products.* With **Equals** and a date, it shows *No products match your search or filter*, even if there are products from that day. Click **Reset** in that filter to see the rows again.
 
 ### When the list takes too long to load
 
