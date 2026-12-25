@@ -35,17 +35,17 @@ with a `@gmail.com` address can be refused too.
 6. Tick **I agree to the terms and conditions and have read the privacy policy.** and select
    **Create account**.
 
-**No confirmation email, or one called Your Sign-Up?** If the address already has a heavendata
-user, the page still says **Check your inbox**, but the email you get is **Your
-Sign-Up**, telling you that a user with your address already exists. Sign in instead, or
-use [Forgot your password?](/en/organization-settings/sign-in-security.html#forgot-your-password).
-Otherwise check your spam folder, or select **Sign up with another address** if you mistyped
-yours.
-
 **You started to sign up with this address before, but never finished?** Don't reset your
 password: that doesn't continue the sign-up. Select **Confirm email address** in the first
 email again. If it no longer works, see **Something went wrong...** under
 [When a sign-up is refused](#when-a-sign-up-is-refused).
+
+**No confirmation email, or one called Your Sign-Up?** If the address already has a heavendata
+user, the page still says **Check your inbox**, but the email you get is **Your
+Sign-Up**, telling you that a user with your address already exists. If you finished that sign-up, sign in instead, or
+use [Forgot your password?](/en/organization-settings/sign-in-security.html#forgot-your-password).
+Otherwise check your spam folder, or select **Sign up with another address** if you mistyped
+yours.
 
 ## Sign up with Google or Microsoft
 
@@ -59,8 +59,8 @@ email again. If it no longer works, see **Something went wrong...** under
 5. Tick **I agree to the terms and conditions and have read the privacy policy.** and select
    **Create account** within 60 minutes of signing in at Google or Microsoft.
 
-With Google or Microsoft, nothing is created until you select **Create account**. You don't
-choose a password: you sign in with Google or Microsoft, and can
+When Google or Microsoft confirms your address, nothing is created until you select **Create
+account**. You don't choose a password: you sign in with Google or Microsoft, and can
 [set a password](/en/organization-settings/sign-in-security.html#set-a-password) later.
 
 **The sign-up page opens again and shows your address?** Google or Microsoft didn't confirm
@@ -85,8 +85,7 @@ you select **Create account**. For `anja.berger@example.com`, the page opens wit
 | **Web address** | `example` | Where you and your team open the account: `https://example.heavendata.app`. |
 | **Company website (optional)** | `example.com` | Kept with your account. You can [change it later](/en/organization-settings/overview.html#see-change-or-clear-an-accounts-company-website). |
 
-When your address is at a personal email provider such as Gmail, the company name, web address
-and company website start empty.
+With a Gmail address, the company name, web address and company website start empty.
 
 **Replace the company name and the company website when they aren't right**, for example when
 you sign up for a customer, or when your address ends in a two-part ending such as `.co.uk`:
