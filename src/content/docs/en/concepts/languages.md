@@ -59,9 +59,9 @@ An Excel export and a JSON export leave the value empty. The product editor and 
 
 ## Requirement levels
 
-A language's requirement level says how strongly translatable attributes ask for a value in it. Attributes have a [requirement level](/en/concepts/product-types.html#requirement-levels) of their own in each product type. In each language, the weaker of the two levels counts, as long as at least one of your languages is [as strong as the attribute](#no-language-as-strong-as-the-attribute):
+A language's requirement level says how strongly translatable attributes ask for a value in it. Attributes have a [requirement level](/en/concepts/product-types.html#requirement-levels) of their own in each product type. In each language, the weaker of the two levels counts; **Required** is the strongest level and **Optional** the weakest:
 
-| The attribute is | In a **Required** language | In a **Recommended** language | In an **Optional** language |
+| The attribute is | In a language set to **Required** | In a language set to **Recommended** | In a language set to **Optional** |
 | --- | --- | --- | --- |
 | **Required** | Required | Recommended | Not asked for |
 | **Recommended** | Recommended | Recommended | Not asked for |
@@ -70,11 +70,15 @@ A language's requirement level says how strongly translatable attributes ask for
 - **Required:** a product variant can't be published without a value in this language.
 - **Recommended:** the product editor marks the field `(recommended)` while this is your working language. A missing value never blocks publishing.
 
-Only a value in the language itself counts, never one in its fallback language. A translatable **Option list** holds the same options in every language, so languages' levels don't apply to it. See [Which fields the product editor marks](/en/products.html#which-fields-the-product-editor-marks) for the marks in full.
+The table applies while at least one of your languages is as strong as the attribute; otherwise, see [No language as strong as the attribute](#no-language-as-strong-as-the-attribute). A translatable **Option list** holds the same options in every language, so languages' levels don't apply to it. [Which fields the product editor marks](/en/products.html#which-fields-the-product-editor-marks) describes the marks in full.
 
-### Which level to choose
+A changed requirement level applies from the next publish on, and so does deleting a language.
 
-Use **Required** only where a missing value breaks an integration or is hard to add later, or where the law asks for product information in that language. Use **Recommended** for a language whose texts can follow after the launch. For example, set German and English to **Required** and French to **Recommended**: products go out as soon as the German and English texts are there, and the product editor marks the French fields as recommended.
+### Required languages
+
+A required language is a language set to **Required**. Several languages can be required at once. For a **Required** translatable attribute, a publish checks every required language and no other. [What refuses a publish](/en/products.html#what-refuses-a-publish) shows the message you get when a value is missing.
+
+**A value in the fallback language doesn't count.** In the [example above](#fallback-languages), set English (United Kingdom) to **Required** and English (United States) to **Optional**: a product variant can't be published without a British English name, and a CSV export or a template still fills the American English name from the British one. If you set English (United States) to **Required** instead, or as well, every product variant needs an American English value of its own, even where it would be the same text.
 
 ### No language as strong as the attribute
 
@@ -82,22 +86,12 @@ While none of your languages is at the attribute's level or a stronger one, the 
 
 | The attribute is | While | What it asks for |
 | --- | --- | --- |
-| **Required** | No language is **Required** | A value in at least one language, or the product variant can't be published |
-| **Recommended** | Every language is **Optional** | A value in any one language; a missing one never blocks publishing |
+| **Required** | No language is set to **Required** | A value in at least one language, or the product variant can't be published |
+| **Recommended** | Every language is set to **Optional** | A value in any one language; a missing one never blocks publishing |
 
-The product editor then marks the field with the attribute's own level in every language, also after one language has a value.
+### Which level to choose
 
-## Required languages
-
-A required language is a language with the requirement level **Required**: one a product variant must have its own value in, for every **Required** translatable attribute, before it can be published. An attribute is **Required** when that is its [requirement level](/en/concepts/product-types.html#requirement-levels) in the product's product type.
-
-Several languages can be required at once. A publish checks no other languages, unless [no language is required](#no-language-as-strong-as-the-attribute).
-
-**A value in the fallback language doesn't count.** In the [example above](#fallback-languages), set English (United Kingdom) to **Required** and English (United States) to **Optional**: a product variant can't be published without a British English name, and a CSV export or a template still fills the American English name from the British one. If you set English (United States) to **Required** instead, or as well, every product variant needs an American English value of its own, even where it would be the same text.
-
-While your working language is a required language, the product editor marks an empty **Required** translatable text field with `Required.` A refused publish names each language the value is missing in — see [Products → What refuses a publish](/en/products.html#what-refuses-a-publish) for the message and what else refuses a publish.
-
-A changed requirement level applies from the next publish on, and so does deleting a required language.
+Use **Required** only where a missing value breaks an integration or is hard to add later, or where the law asks for product information in that language. Use **Recommended** for a language whose texts can follow after the launch. For example, set German and English to **Required** and French to **Recommended**: products can go out as soon as the German and English texts are there.
 
 ## Language codes in an import
 
@@ -105,11 +99,13 @@ An import puts a row's values into a language when the column mapped to **Langua
 
 ## Working language
 
-Your **working language** is the one of these languages you see and edit product data in. It decides which value of a translatable attribute you see, which [label](/en/concepts/attributes.html#name-and-labels) each attribute is shown by — in **Settings** too — and which [help text](/en/concepts/attributes.html#help-text) its **?** button shows. On the products list it is also the language a [filter](/en/products/product-list.html#what-a-condition-matches) on a translatable attribute is tested in. It is your own choice, kept in your browser, and it is not the [language of the app itself](/en/organization-settings/user-management.html#user-interface-language). It is not a required language either: choosing it checks nothing.
+Your **working language** is the one of these languages you see and edit product data in. It decides which value of a translatable attribute you see, which [label](/en/concepts/attributes.html#name-and-labels) each attribute is shown by — in **Settings** too — and which [help text](/en/concepts/attributes.html#help-text) its **?** button shows. On the products list it is also the language a [filter](/en/products/product-list.html#what-a-condition-matches) on a translatable attribute is tested in. It is your own choice, kept in your browser, and it is not the [language of the app itself](/en/organization-settings/user-management.html#user-interface-language). Choosing it changes no language's requirement level, but it decides [which fields the product editor marks](/en/products.html#which-fields-the-product-editor-marks).
 
 Choose it with the language picker — the globe button showing a code such as `en-US` — on the products list, in the product editor and on custom entity pages. **Settings** has no language picker of its own and follows your working language. Until you choose one, the app uses the first language in the language picker's list.
 
 ## Related articles
 
+- [Product types](/en/concepts/product-types.html#requirement-levels) — set an attribute's requirement level
+- [Products](/en/products.html#what-refuses-a-publish) — what refuses a publish, and which fields the product editor marks
 - [Attributes & sections](/en/concepts/attributes.html) — make an attribute translatable or required
 - [Translatable attributes in templates](/en/channels/templates/translations.html) — reading a value in a language, with its fallback

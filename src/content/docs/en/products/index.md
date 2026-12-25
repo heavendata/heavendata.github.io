@@ -84,8 +84,10 @@ On the product and on each product variant, the product editor marks each attrib
 
 **On a translatable attribute, the mark also depends on your [working language](/en/concepts/languages.html#working-language)** and can change when you switch it:
 
-- **While a language is a [required language](/en/concepts/languages.html#required-languages),** a **Required** attribute shows `*` only in the required languages. In a language with the requirement level **Recommended** it shows `(recommended)`, and in an **Optional** one no mark. The publish is still refused while a required language has no value.
-- **While no language is required,** a **Required** attribute shows `*` in every language, but a value in any one of them is enough to publish.
-- **A Recommended attribute** shows no mark in an **Optional** language while another language is **Required** or **Recommended**.
+- **While a language is a [required language](/en/concepts/languages.html#required-languages),** a **Required** attribute shows `*` only in the required languages. In a language set to **Recommended** it shows `(recommended)`, and in one set to **Optional** no mark. The publish is still refused while a required language has no value.
+- **While no language is required,** a **Required** attribute shows `*` in every language, but a value in any one of them is enough to publish. The mark stays after one language has a value.
+- **A Recommended attribute** shows `(recommended)` in each language set to **Required** or **Recommended**. While every language is set to **Optional**, it shows it in all of them.
 
 A translatable **Option list** holds the same options in every language, so its mark doesn't change.
+
+Beside the mark, a **Required** text field you leave empty shows the error `Required.` On a translatable attribute, it appears only while your working language is a required language.
