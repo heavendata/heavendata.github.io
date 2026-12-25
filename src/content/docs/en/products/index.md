@@ -90,4 +90,4 @@ On the product and on each product variant, the product editor marks each attrib
 
 A translatable **Option list** holds the same options in every language, so its mark doesn't change.
 
-Beside the mark, a **Required** text field you leave empty shows the error `Required.` On a translatable attribute, it appears only while your working language is a required language.
+Some **Required** text fields also show the error `Required.` when you leave them empty, on a translatable attribute only while your working language is a required language. Not every empty field shows it, so go by the mark.
