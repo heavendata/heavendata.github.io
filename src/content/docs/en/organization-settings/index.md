@@ -37,10 +37,10 @@ Organization settings is navigated from the menu bar across the top of every pag
 | **Transactions** | The organization's invoices. |
 | **Settings** | **Billing** and **Email domains**, where you add [email domains](/en/organization-settings/user-management.html#email-domains). |
 
-What you see depends on your permissions: **Accounts** and **Customers** are there only for an
-organization administrator, and items under **Team** and **Settings** that you lack the
-permission for are left out. **Customers** never shows in an organization you work for as a
-partner.
+What you see depends on your permissions. **Accounts** and **Customers** are there only for an
+organization administrator, and **Customers** never shows in an organization you work for as a
+partner. **Team** and **Settings** leave out items you lack the permission for. If an entry you
+do see opens **Not allowed**, ask an organization administrator for the permission.
 
 Each user manages how they sign in, and the browsers they're signed in on, on their own
 [Security page](/en/organization-settings/sign-in-security.html), not in Organization
