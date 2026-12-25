@@ -121,7 +121,7 @@ On a product type's page, the rows of a section that holds a [common attribute](
 **To another section:** the attribute stays the same attribute. It keeps its values and its code, and every product type that includes it still does.
 
 - **On a product type's page or on Common attributes:** drag the row into the other section, or choose ⋯ **More actions → Move to section**. The move is saved with the page.
-- **On the Attributes list:** choose ⋯ **More actions → Move to section** on the attribute's row. The move is saved as soon as you choose **Move**.
+- **On the Attributes list:** choose ⋯ **More actions → Move to section** on the attribute's row. The move is saved as soon as you choose **Move**. Use it, or **Common attributes**, for an attribute whose section also holds a common attribute: on a product type's page, that row can't be moved.
 
 **Move to section** asks for the **Section** and the **Position** in it: **At the start**, after an attribute you choose, or **At the end**, which is already chosen.
 
