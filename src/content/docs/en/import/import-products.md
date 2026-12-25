@@ -213,7 +213,7 @@ ROD-1;ROD-1;Travel rod;Rods;;
 
 It creates two products: a shirt with two product variants, and a fishing rod. The two shirt rows become one product because they have the same article number; without that column, each row would create a product of its own.
 
-1. On **Map columns**, map the columns as usual: `sku` to the identifier attribute, `name` to the product name, `article` to the attribute with the [base code](/en/concepts/attribute-roles.html) role, and `color` and `size` to the attributes that split the shirts into product variants.
+1. On **Map columns**, map the columns as usual: `sku` to the identifier attribute, `name` to the product name, `article` to the attribute with the [base code](/en/concepts/attribute-roles.html) role, and `color` and `size` to the attributes that split the shirts into product variants. The product type of the shirts has to include the base code attribute, or each shirt row creates a product of its own.
 2. Under **Variant configuration from a column**, choose the column in **Column** — here `kind`. Its row under **Columns of the file** now shows it mapped to **Variant configuration**.
 3. The values of the column are listed with the number of rows that hold each, counted over the whole file. For each value, choose the variant configuration its new products get, for example **Tops & shirts (Color, then size)** for `Shirts` and **Fishing rods (No product variants)** for `Rods`. The list names the product type first and, where the product type has more than one variant configuration, the variant configuration in parentheses.
 4. On [Import options](#3--import-options), turn on **Create new products**. You can leave **Default product type** empty.
