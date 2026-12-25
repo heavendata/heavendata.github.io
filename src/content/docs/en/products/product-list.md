@@ -22,9 +22,9 @@ Actions | The button with the list icon at the start of the toolbar. It opens th
 Search | Search in products; see [Search text box](#search-text-box).
 List product variants | Shows one row for each product variant instead of one row for each product. Turn it off to go back to product rows.
 Row height | Set the height of the list rows: **x0.5**, **x1** or **x1.5**.
-Views | Save and restore product views; see [Product views](#product-views).
+Views | Save and use product views; see [Product views](#product-views).
 Columns | Opens **Manage columns**, where you choose which attributes and other fields the list shows as columns; see [Choosing columns](#choosing-columns).
-Categories | Filter product list by category.
+Categories | Filter the list by category.
 Filter | Filter the list by your custom attributes and the product's other fields, whether or not they are shown as columns; see [Filter](#filter).
 Language | The language picker: choose your [working language](/en/concepts/languages.html#working-language). It decides which value of a translatable attribute you see and which label each attribute is shown by. It does not change the [language of the app itself](/en/organization-settings/user-management.html#user-interface-language).
 
@@ -193,7 +193,7 @@ A product view saves the product list's settings under a name, so you can bring 
 * the filters, the category and the search
 * the row height, and whether **List product variants** is on
 
-It saves the settings, not the products: a product view always shows the products that match its filters now.
+It saves the settings, not the products: a product view always shows the products that match its filters, category and search now. Your [working language](/en/concepts/languages.html#working-language) isn't part of it.
 
 **To save the list's current settings as a new product view:**
 
@@ -203,26 +203,23 @@ It saves the settings, not the products: a product view always shows the product
 4. To share the view, turn on **Visible to other users**. Otherwise only you see it.
 5. Click **Save**. The list now shows the new view.
 
-**To use a product view,** click **Views** and then the view's name. The view replaces the list's current settings, including changes you haven't saved. An icon with people marks each view that is visible to other users.
+**To use a product view,** click **Views** and then the view's name. Choosing another view replaces the list's current settings, including changes you haven't saved. An icon with people marks each view that is visible to other users.
 
-**To rename one of your views, or to change who sees it,** point at the view in the menu and click **Edit view**, the pencil icon beside its name. **Delete view**, the trash can icon, deletes it after you confirm.
+### Save or discard changes to a view
 
-### Who can change a product view
+When you change the list while it shows a product view, for example by adding a column or a filter, the view itself stays as it is. Open **Views** to choose what happens to your changes:
 
-**Only the user who saved a product view can change or delete it.** Everyone else can use a view that is visible to other users, but **Edit view** and **Delete view** aren't shown beside it.
-
-If the user who saved a view that is visible to other users is no longer in the account, every user can change and delete it. It then has to stay visible to other users.
-
-### When you change a view's settings
-
-When you change the list while it shows a product view, for example by adding a column or a filter, the saved view stays as it is. Open **Views** to choose what happens to your changes:
-
-| View | What you can do with your changes |
+| Button | What it does with your changes |
 | --- | --- |
-| One you can change | **Save** saves them to the view. If it is visible to other users, they get the changed settings when they select it; a user who already has the app open has to reload the page first. |
-| Another user's, which you can't change | **Save as new** saves them, with the view's other settings, as a view of your own. The other user's view doesn't change. |
+| **Save** | Saves them to the view. It is shown only for a view you can change. Other users get the changed settings when they next select the view; anyone who already has the app open has to reload the page first. |
+| **Save as new** | Saves them, with the view's other settings, as a new view of your own. Use it to keep changes to another user's view. |
+| **Restore** | Discards them and brings back the view's saved settings. |
 
-In both cases, **Restore** discards your changes and brings back the view's saved settings. Clicking the name of the view you changed doesn't: your changes stay.
+### Who can change or delete a view
+
+**While the user who saved a product view is in the account, only that user can change or delete it.** Everyone else can use it if it is visible to other users, but doesn't see **Edit view** and **Delete view** beside it. Once that user is no longer in the account, everyone who sees the view can change and delete it, but it has to stay visible to other users.
+
+**To rename a view, or to change who sees it,** click **Views**, point at the view and click **Edit view**, the pencil icon beside its name. **Delete view**, the trash can icon, deletes the view after you confirm.
 
 ## Exporting products
 
