@@ -97,7 +97,7 @@ The field list is grouped. Besides **Attributes**, which holds your custom attri
 | Classification | Product type | The product's [product type](/en/concepts/product-types.html), picked from a list. |
 | Classification | Categories | One [category](/en/concepts/categories.html), picked from a list. **Linked directly to** finds products assigned to that category itself; **Linked to, including subcategories** also finds products in any category below it. |
 | Classification | Status | **Draft**, **Published**, **Modified** or **Partially published** — the same four values as the filter in the **Status** column header. |
-| Product variants | Variant configuration ID | The product's variant configuration: which attributes split it into product variants, level by level (for example color, then size), picked from a list. Every product uses exactly one of its product type's variant configurations; see [product variants](/en/concepts/product-variants.html). |
+| Product variants | Variant configuration | The product's variant configuration: which attributes split it into product variants, level by level (for example color, then size), picked from a list. Every product uses exactly one of its product type's variant configurations; see [product variants](/en/concepts/product-variants.html). |
 
 A **Variant ID** or **Product ID** is entered in full, in the form `3f2b91c4-7a10-4d8e-9c55-0b1e6a2d8f77`.
 
