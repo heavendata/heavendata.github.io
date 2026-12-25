@@ -63,15 +63,18 @@ scope allows.
 Attributes, product types, attribute roles, custom entities themselves (as opposed to
 their records) and published products can only be viewed through the API. **View
 products** also covers product views and product exports. A program in which you sign in
-as yourself asks for the same scopes by their name in the API.
+as yourself asks for the same scopes by their name in the API. For such a program,
+**Manage products** also covers creating, changing and deleting product views.
 
-**An API client can only read [product views](/en/products/product-list.html#product-views),
-and only those that are visible to other users.** A product view is saved by a user, and an
-API client acts for no user. Even with the scope **Manage products**, its call to create,
-change or delete one is refused with `403` and the error type `user-required`. To save
-product views through the API, [sign in as yourself](/en/api.html#sign-in-as-yourself) with
-the scope `catalog:products:write`. Through the API, you can change and delete only the
-product views you saved, even after the user who saved another one has left the account.
+**An API client can read the
+[product views](/en/products/product-list.html#product-views) that have Visible to other
+users turned on, but can't create, change or delete any.** A product view is saved by a
+user, and an API client acts for no user. Even with the scope **Manage products**, such a
+call is refused with `403` and the
+[error type](https://api.heavendata.app/#description/errors) `user-required`. To save
+product views through the API,
+[sign in as yourself](/en/api.html#sign-in-as-yourself) with the scope
+`catalog:products:write`.
 
 ## Edit the name or the scopes
 
