@@ -8,7 +8,8 @@ sidebar:
 You delete an account, or a whole organization with all its accounts, in
 [Organization settings](/en/organization-settings.html). Nothing is deleted at once: for
 30 days the account or organization is **pending deletion**, and the deletion can be
-canceled. After those 30 days it can no longer be canceled, by you or by support.
+canceled. After those 30 days its data is permanently deleted, and the deletion can no
+longer be canceled, by you or by support.
 
 ## Before you delete: export your data
 
@@ -36,7 +37,8 @@ Whoever may delete an account or an organization may also cancel its deletion.
 2. Select the account.
 3. Under **Administration**, in **Delete account**, select **Delete account**.
 4. The confirmation **Delete this account?** says that nobody can use the account from now
-   on and gives the date its data is permanently deleted. Select **Delete account**.
+   on and gives the date and time, in UTC, its data is permanently deleted. Select
+   **Delete account**.
 
 The page says **Account pending deletion**. The account's status is now **Pending
 deletion**, in the **Accounts** list and on its page.
@@ -46,8 +48,8 @@ deletion**, in the **Accounts** list and on its page.
 1. [Open Organization settings](/en/organization-settings.html#open-organization-settings)
    for the organization and select **Dashboard** in the menu bar.
 2. Under **Administration**, select **Delete organization**.
-3. The page **Delete organization "‹name›"?** lists what is deleted and gives the date. Under
-   **Organization name**, type the organization's name exactly as shown.
+3. The page **Delete organization "‹name›"?** lists what is deleted and gives the date and
+   time, in UTC. Under **Organization name**, type the organization's name exactly as shown.
 4. Select **Delete organization**.
 
 The page says **Organization pending deletion** and takes you to your profile.
@@ -64,12 +66,13 @@ From the moment you delete, until the deletion is canceled:
 - The account can't be renamed and its plan can't be changed.
 
 A user of the organization who opens the account's address sees **"‹name›" is pending
-deletion**, with the date its data is permanently deleted and who can cancel the deletion.
+deletion**, with the date and time, in UTC, its data is permanently deleted and who can
+cancel the deletion.
 Anyone else sees **Access denied**.
 
 ## Cancel the deletion
 
-You can cancel a deletion until the date shown.
+You can cancel a deletion until the date and time shown, which is in UTC.
 
 The app doesn't open a pending account. To get to the right page from there, open the
 account's address: the page **"‹name›" is pending deletion** has **Open Organization
@@ -96,7 +99,10 @@ user group. For an organization, each email lists its accounts. The emails are i
 
 | Email | Sent |
 | --- | --- |
-| **Account "‹name›" pending deletion** · **Organization "‹name›" pending deletion** | Right after the deletion. It names who deleted it and the date, and has a **Cancel deletion** button for those who can cancel. |
-| **Account "‹name›" is permanently deleted on ‹date›** · **Organization "‹name›" is permanently deleted on ‹date›** | The day before that date. |
+| **Account "‹name›" pending deletion** · **Organization "‹name›" pending deletion** | Right after the deletion. It names who deleted it and when its data is permanently deleted, and has a **Cancel deletion** button for those who can cancel. |
+| **Account "‹name›" is permanently deleted on ‹date and time›** · **Organization "‹name›" is permanently deleted on ‹date and time›** | On the last working day, Monday to Friday, before that date, so there is always a working day to cancel. If the date is a Saturday, Sunday or Monday, that is the Friday before. Public holidays count as working days. It has the **Cancel deletion** button too. |
+| **Account "‹name›" permanently deleted** · **Organization "‹name›" permanently deleted** | Once the data is permanently deleted. |
+
+The emails give the time in UTC, for example `28 November 2026 at 23:00 UTC`.
 
 Canceling the deletion stops the emails still to come.
