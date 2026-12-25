@@ -183,8 +183,8 @@ Option list and a Country list take `eq` but not `neq`: use `notin` with a list,
 - **Where a field holds several values**, such as `categoryIds`, `tags` or an Option list, `eq` finds the items that
   have the value among others. To find the items that have two values, join two `eq` conditions with `and`.
 - **Negative operators also match items with no value:** `neq` `"red"` finds the products without a color
-  too. To leave them out, add a condition with `isnotempty`. For a Yes/no attribute, `eq` `false` also finds the items
-  with no value.
+  too. To leave them out, add a condition with `isnotempty`. A Yes/no attribute is the exception: no value counts as
+  `false`, so `eq` `false` finds the items with no value and `neq` `false` doesn't.
 - **One product variant must match the whole filter**, groups included. "Red and size 42" doesn't find a product that
   has a red variant in size 40 and a blue one in size 42. In the same way, `neq` `"red"` finds a product with a red
   and a green variant, because the green one matches. A product that is found comes with all its product variants.
