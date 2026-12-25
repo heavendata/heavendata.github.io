@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-Archive a product, or some of its product variants, when you no longer sell it but want to keep its data. Your [channels](/en/channels.html) and the [brand portal](/en/brand-portal/overview.html) stop getting it, and nobody can change it. It is no longer among your current products, which the product list shows as **Latest saved data**. Archiving deletes nothing, and you can [unarchive](#unarchive) the product at any time.
+Archive a product, or some of its product variants, when you no longer sell it but want to keep its data. Your [channels](/en/channels.html) and the [brand portal](/en/brand-portal/overview.html) stop getting it, and nobody can change it. It is no longer among your current products, which the product list shows as **Latest saved data**. Archiving deletes nothing, and you can [unarchive](#unarchive) the product later, unless something [changed in the meantime that prevents it](#if-the-unarchive-is-refused).
 
 | | Archived | Unpublished | Deleted |
 | --- | --- | --- | --- |
@@ -70,6 +70,8 @@ To export archived products, see [Exporting archived products](/en/products/prod
 ## Unarchive
 
 An unarchived product comes back as a draft, with its data as it was. It is never published by unarchiving: [publish](/en/products.html#what-refuses-a-publish) it when channels should get it again.
+
+**If only some product variants were archived,** they come back with their own values as they were. The values they share with the rest of the product, for example a description set on the product, are the ones in **Latest saved data** now.
 
 | To unarchive | Do this |
 | --- | --- |

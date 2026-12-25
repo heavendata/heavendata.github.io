@@ -88,6 +88,7 @@ Under **Archived**, search, filters, columns, sorting and **List product variant
 
 - **The products can't be changed.** Clicking a product opens it to view, if you have the permission **Edit products**.
 - **Actions offers Unarchive and Delete only.** Each needs its [permission](/en/products/archive-products.html).
+- **Filtering on Status doesn't help.** The list shows every archived product as **Archived**, but the filter counts it as **Draft**. **Published**, **Modified** and **Partially published** find nothing, also in a [product view](#product-views).
 - **The page toolbar has Export only.** **Import** and **New product** are not shown.
 - **If a product is only partly archived,** the list shows its archived product variants here and the others under **Latest saved data**.
 
