@@ -135,7 +135,7 @@ These rules apply to **Filter** and to the column header filters.
 | --- | --- |
 | **Equals**, **Contains**, **Starts with**, **Ends with**, **In**, **Includes**, **Includes any of**, **Includes all of** | No |
 | **Not equal**, **Does not contain**, **Does not start with**, **Does not end with**, **Not in**, **Does not include**, **Includes none of** | Yes |
-| **Lower than**, **Lower or equal**, **Greater than**, **Greater or equal** | No |
+| **Lower than**, **Lower or equal**, **Greater than**, **Greater or equal**, **Between** | No |
 | **Is empty**, **Is null** | Yes, only these products |
 | **Is not empty**, **Is not null** | No, every other product |
 | A yes/no attribute, switched on | No |
@@ -143,9 +143,9 @@ These rules apply to **Filter** and to the column header filters.
 
 Which of these conditions you can choose depends on the field.
 
-**To leave out the products with no value,** add a second condition on the same field to the same AND group: **Is not empty**, or **Is not null** on a date. A number offers neither. Filter it with **Greater than**, **Lower than**, **Greater or equal** or **Lower or equal** instead, which never find a product with no value.
+**To leave out the products with no value,** add a second condition on the same field to the same AND group: **Is not empty** or **Is not null**, whichever the field offers. For a number, **Filter** offers neither. Use **Greater than**, **Lower than**, **Greater or equal** or **Lower or equal** there instead, which never find a product with no value.
 
-**An asset attribute is filtered by its Count, and no assets count as 0.** So **Equals** `0` finds the products without assets.
+**An asset attribute is filtered by its number of assets, and a product without assets has 0.** So, unlike in the table, **Equals** `0` and **Lower than** `1` find the products without assets. In **Filter**, choose **Count** under **Property** first.
 
 **Letter case makes no difference.** `red` also finds `Red` and `RED`.
 
