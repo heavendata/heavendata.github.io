@@ -34,7 +34,7 @@ A text counts as a value when it is not empty, a measurement set when it has eve
 | --- | --- |
 | Not translatable | A value. |
 | Translatable, and no language is a [required language](/en/concepts/languages.html#required-languages) | A value in at least one language. |
-| Translatable, and one or more languages are required | A value of its own in each required language. A value in a language's [fallback language](/en/concepts/languages.html#fallback-languages) doesn't count. |
+| Translatable, and one or more languages are required | A value of its own in each required language. A value in a language's [fallback language](/en/concepts/languages.html#fallback-languages) doesn't count. An **Option list** holds the same options in every language, so one chosen option is enough. |
 
 **An attribute whose last item is removed has no value.** If **Images** is **Required** and you remove every image from a published product in the product editor, channels keep getting the product with its images, and its next publish is refused until you add one.
 
