@@ -80,7 +80,7 @@ you select **Create account**. For `anja.berger@example.com`, the page opens wit
 
 | Field | Filled in | What it is for |
 | --- | --- | --- |
-| **Given name** and **Family name** | *Anja* and *Berger*, when the part before the *@* has the form `givenname.familyname` | Your user. When you sign up with Google or Microsoft, your name comes from there instead. |
+| **Given name** and **Family name** | *Anja* and *Berger*, when the part before the *@* has the form `givenname.familyname`. Anything from a `+` up to the *@* is ignored, so `anja.berger+pim@example.com` gives the same names. | Your user. When you sign up with Google or Microsoft, your name comes from there instead. |
 | **Company name (optional)** | *Example* | The name of your organization and its first account. When you leave it empty, both get your own name. |
 | **Web address** | `example` | Where you and your team open the account: `https://example.heavendata.app`. |
 | **Company website (optional)** | `example.com` | Kept with your account. You can [change it later](/en/organization-settings/overview.html#see-change-or-clear-an-accounts-company-website). |
@@ -109,7 +109,7 @@ can skip, and then asks how to set it up — see
 | --- | --- |
 | **This address can't be used to sign up. Enter your work email address.**, or **Couldn't sign up with ‹your address›. Sign up with your work email address instead.** | [Use your work email address](#use-your-work-email-address). |
 | **Couldn't verify the sign-up. Try again, and contact support if it fails again.** | The bot check couldn't confirm you. Try again; if a puzzle appears, solve it. The page loads the bot check from Google: behind a firewall, allow the addresses in [Data center → Web addresses](/en/reference/data-center.html#web-addresses). |
-| **Couldn't create the account. Fix the fields marked in red and try again.** | Each marked field says what to change. Everything you entered is kept. |
+| **Couldn't create the account. Fix the fields marked in red and try again.** | Each marked field says what to change, for example **Enter a given name.**, **Enter a family name.**, **Enter a password.** or, under **Password**, **Enter at least 15 characters.** Everything you entered is kept. |
 | **This web address isn't available. Choose another web address.** | That web address is taken or reserved. Enter another under **Web address**. |
 | **This password is too common, so it's easy to guess. Choose another password.** | Choose a password that is harder to guess. |
 | **Enter a website, such as example.com.** | Enter a domain name with a dot in it and no spaces, or empty the field. |
