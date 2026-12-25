@@ -28,7 +28,7 @@ Whoever may delete an account or an organization may also cancel its deletion.
 | Who may | A user who may manage accounts and that account's settings | An administrator of the organization |
 | Where | **Accounts**, then the account | **Dashboard** |
 | You confirm by | Selecting **Delete account** again | Typing the organization's name |
-| Who still sees it while pending | Everyone who can open **Accounts** | The organization's administrators only |
+| Who still finds it in Organization settings while pending | Everyone who can open **Accounts** | The organization's administrators only |
 
 ## Delete an account
 
@@ -56,53 +56,51 @@ The page says **Organization pending deletion** and takes you to your profile.
 
 ## While it is pending deletion
 
-From the moment you delete, until the deletion is canceled:
+From the moment you delete, until the deletion is canceled, this applies to the account, or
+to every account of a deleted organization:
 
 - Nobody can open or use the account in heavendata, in the apps or through the API.
 - No import or export runs, and nothing is delivered to your channels.
-- Feeds, links to your files, FTP logins, the asset inbox and the brand portal stop
+- Feeds, links to your files, FTP credentials, the asset inbox and the brand portal stop
   answering, as for an account that doesn't exist.
 - All data is kept, and the account keeps its web address, so nobody else can take it.
-- The account can't be renamed and its plan can't be changed.
+- The account can't be edited and its plan can't be changed.
 
 A user of the organization who opens the account's address sees **"‹name›" is pending
 deletion**, with the date and time, in UTC, its data is permanently deleted and who can
-cancel the deletion.
-Anyone else sees **Access denied**.
+cancel the deletion. For whoever may cancel it, **Open Organization settings** on that page
+leads straight to where they do. Anyone else sees **Access denied**.
 
 ## Cancel the deletion
 
 You can cancel a deletion until the date and time shown, which is in UTC.
 
-The app doesn't open a pending account. To get to the right page from there, open the
-account's address: the page **"‹name›" is pending deletion** has **Open Organization
-settings** for whoever may cancel the deletion, and it takes you straight there.
-
 **An account:** in Organization settings, select **Accounts**, then the account, and select
 **Cancel deletion**. The page says **Deletion canceled**, and the account works again as
 before.
 
-**An organization:** an administrator opens Organization settings for the organization,
-selects **Dashboard** and, under **Administration**, **Cancel deletion**. This brings back
+**An organization:** an administrator
+[opens Organization settings](/en/organization-settings.html#open-organization-settings)
+for the organization, selects **Dashboard** and, under **Administration**, **Cancel deletion**. This brings back
 every account that was deleted with the organization. An account that was deleted on its
 own before stays pending deletion, with its own date.
 
-An account that was deleted together with its organization can't be canceled on its own:
-the page says **The organization is pending deletion too.** Cancel the organization's
+If an account was deleted together with its organization, you can't cancel its deletion on
+its own: the page says **The organization is pending deletion too.** Cancel the organization's
 deletion first.
 
 ## Emails about the deletion
 
 Everyone who had access when it was deleted receives these emails: the organization's
-administrators, and every user with a permission on the account, directly or through a
-user group. For an organization, each email names its accounts: up to
-three, then how many more there are. The emails are in English.
+administrators, and every user with a permission on a deleted account, directly or
+through a user group. The emails are in English. For an organization, each email names its
+accounts: up to three, then how many more there are.
 
-| Email | Sent |
+| Email | When, and what is in it |
 | --- | --- |
 | **Account "‹name›" pending deletion** · **Organization "‹name›" pending deletion** | Right after the deletion. It names who deleted it and when its data is permanently deleted, and has a **Cancel deletion** button for those who can cancel. |
-| **Account "‹name›" is permanently deleted on ‹date and time›** · **Organization "‹name›" is permanently deleted on ‹date and time›** | On the last working day, Monday to Friday, before that date, so there is always a working day to cancel. If the date is a Saturday, Sunday or Monday, that is the Friday before. Public holidays count as working days. It has the same button. |
-| **Account "‹name›" permanently deleted** · **Organization "‹name›" permanently deleted** | Once the data is permanently deleted. |
+| **Account "‹name›" is permanently deleted on ‹date and time›** · **Organization "‹name›" is permanently deleted on ‹date and time›** | On the last working day (Monday to Friday) before that date, so you have at least that day to cancel. For a Saturday, Sunday or Monday, that is the Friday before. Public holidays count as working days. It has the same button. |
+| **Account "‹name›" permanently deleted** · **Organization "‹name›" permanently deleted** | Once the data is permanently deleted. It gives the date. |
 
 The first two emails give the time in UTC, for example `28 November 2026 at 23:00 UTC`.
 
