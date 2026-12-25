@@ -33,13 +33,14 @@ Your custom attributes can be filtered by their type:
 
 | Attribute type | What you can ask for |
 | --- | --- |
-| Text and HTML formatted text | An exact value, several values, or a value that does or doesn't contain, start with or end with a text |
+| Text | An exact value, several values, or a value that does or doesn't contain, start with or end with a text |
+| HTML formatted text | A value that does or doesn't contain a text. The HTML tags are part of the value, so "waterproof jacket" isn't found where only one of the two words is bold |
 | Integer number, Number with decimals, Money and Date | Equal to, less than, greater than or between values |
 | Yes/no | Yes, or no. *No* also finds the products with no value |
 | Option list and Country list | Any, all or none of several options or countries, or how many a product has |
 | Object reference | The products that refer to a certain product or custom entity record, or don't |
 | Measurement set | Each measurement as a number, such as a width under 40 |
-| Assets | How many assets the attribute holds |
+| Assets | How many assets the attribute holds, unless the attribute is translatable |
 
 For every attribute type, you can also ask for the products with no value, or with any value.
 
@@ -47,7 +48,13 @@ You can combine conditions with *and* and *or*, such as "red, and either tagged 
 no description". Each product variant is tested on its own: a product is found when at least one of
 its product variants matches all conditions.
 
-Products can't be filtered by their **Status** or by their prices in a price list.
+A category includes its subcategories only when every product must be in it. In an *or*, such as "red
+or in the category Sale", name the subcategories too.
+
+Your AI client can't filter products by their **Status** itself. Save a
+[product view](/en/products/product-list.html#product-views) with that filter in the product list,
+then name it: "the products in my view Drafts". Products can't be filtered by their prices in a
+price list.
 
 To find out what your account offers, ask: "Which attributes can I filter shoes by, and how?"
 If a request names a field your products don't have, or a condition its type doesn't take, heavendata
@@ -56,8 +63,10 @@ refuses it and tells your AI client what it can use instead.
 ## Search for a text
 
 If you only give a text, such as "trail runner", heavendata looks for it in the product name and
-in identifiers such as the SKU, article number and GTIN. To search another attribute, name it:
-"products with *waterproof* in the description". Letter case makes no difference.
+in identifiers such as the SKU, article number and GTIN. It finds them by their
+[attribute roles](/en/concepts/attribute-roles.html), and only in attributes that hold text. To search
+another attribute, name it: "products with *waterproof* in the description". Letter case makes no
+difference.
 
 ## Languages
 
@@ -65,37 +74,43 @@ A condition on a translatable attribute matches a value in **any** of the accoun
 you name a language. So "products without a German description" and "products without a
 description" are different questions: the first also finds the products that have only an English one.
 
-A search can name only one language. For "an English description but no German one", let your AI client make
-two searches and compare the results.
+A search can name only one language. For "an English description but no German one", let your AI
+client make two searches and compare the results.
 
 To sort by a translatable attribute, or to compare its values by order, name a language: "sort by
-the German name".
+the German name". Name one too for any condition on a translatable attribute that doesn't hold text,
+such as a number, a money amount or a date.
 
 ## Dates and times
 
 A date without a time means the start of that day in UTC. If the hours matter, give the time and
 your time zone: "changed since 1 December, 8:00, Berlin time".
 
+The time in a **Date** attribute has no time zone. Ask for it as it was entered, without a time zone:
+"available from 1 December, 8:00".
+
 ## Sort the products
 
 You can sort by **Created**, **Last updated** and the article number, and by your text, number, money
 and date attributes: "sort them by when they were created, the oldest first".
 
-If an attribute holds one value for each product variant, such as a size, only the descending order
-works: "the largest size first".
+If an attribute holds one value for each product variant, such as a price in a money attribute, only
+the descending order works: "the most expensive first".
 
 ## Product variants
 
 You can ask for product variants instead of products, such as "the product variants in size 42".
-A sort orders the products, and lists each one's product variants
-together. Counts are always counts of products.
+A sort orders the products and lists each one's product variants together. Counts are always counts
+of products.
 
 ## Long results and slow searches
 
 | Limit | What to do |
 | --- | --- |
-| A result holds up to 50 products, and your AI client asks for the next ones | Ask for the count first, or ask for an export, which holds every match. |
+| A result holds up to 50 products, and your AI client asks for the next ones | Ask for the count first, or ask for an export, which holds every match |
 | A search reaches the first 10,000 products or product variants | Narrow the search, or ask for an export |
 | A search that takes longer than 15 seconds is stopped | Name a product type or a category, or leave out conditions on part of a text |
 
-An export can't be filtered by tags.
+In an export, your AI client can't filter by tags itself, and a category doesn't include its
+subcategories unless you name them. Save a product view with the tags or the category, then ask for
+an export of the view: there, a category includes its subcategories.
