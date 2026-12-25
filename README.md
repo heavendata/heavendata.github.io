@@ -18,11 +18,11 @@ pnpm install
 pnpm dev
 ```
 
-The `.npmrc` pins `use-node-version`, so `pnpm` installs and runs the Node the site
-builds with (Astro refuses an older 22.x) for every `pnpm` script and `pnpm exec`.
-
 Then open <http://localhost:4321>. The dev server hot-reloads on save, so you can
 check a change before it goes anywhere.
+
+The `.npmrc` pins `use-node-version`, so `pnpm` installs and runs the Node the site
+builds with (Astro refuses an older 22.x) for every `pnpm` script and `pnpm exec`.
 
 ```bash
 pnpm build     # production build into dist/
