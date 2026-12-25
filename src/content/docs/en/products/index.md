@@ -28,19 +28,23 @@ The same check runs however the product is published: from the product editor, w
 
 ### Required attributes
 
+A text counts as a value when it is not empty, a measurement set when it has every one of its measurements, and an attribute that holds several items, such as **Assets**, when it holds at least one.
+
 | The **Required** attribute is | To be published, the product variant needs |
 | --- | --- |
-| Not translatable | A value. A text counts when it is not empty; a measurement set needs every one of its measurements; an attribute that holds several items, such as **Assets**, needs at least one. |
+| Not translatable | A value. |
 | Translatable, and no language is a [required language](/en/concepts/languages.html#required-languages) | A value in at least one language. |
 | Translatable, and one or more languages are required | A value of its own in each required language. A value in a language's [fallback language](/en/concepts/languages.html#fallback-languages) doesn't count. |
 
-**An attribute whose last item is gone has no value**, just like one that was never filled. If **Images** is **Required** and you remove every image from a published product in the product editor, channels keep getting the product with its images, and its next publish is refused until you add one.
+**An attribute whose last item is removed has no value.** If **Images** is **Required** and you remove every image from a published product in the product editor, channels keep getting the product with its images, and its next publish is refused until you add one.
 
 **The refusal names the attribute and each required language the value is missing in.** For a product without product variants, the product editor says for example:
 
 `Couldn't publish Trail Runner. Short title isn't set in American English (United States) on Trail Runner. Set it there, then publish again. Nothing was published.`
 
-The product editor names the attribute by its label; the product list, and the log file you get after publishing a selection, can name it by its code. With several languages missing, the message lists them: `… isn't set in American English (United States) or British English (United Kingdom) on …`. For an attribute that is not translatable it names no language. Choose the language the message names as your [working language](/en/concepts/languages.html#working-language), fill in the value, and publish again. An import run's log files name the missing languages too: *This field needs a value in American English (United States).*
+The product editor names the attribute by its label; the product list, and the log file you get after publishing a selection, can name it by its code. With several languages missing, the message lists them: `… isn't set in American English (United States) or British English (United Kingdom) on …`. For an attribute that is not translatable it names no language. An import run's log files name the missing languages too: *This field needs a value in American English (United States).*
+
+Choose the language the message names as your [working language](/en/concepts/languages.html#working-language), fill in the value, and publish again.
 
 ### Minimum count
 

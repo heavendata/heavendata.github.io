@@ -282,7 +282,7 @@ The IDs, **Created**, **Last updated** and the product type fields are read-only
 
 ## Output
 
-### File Content
+### File content
 Machines need a fixed format to be able to read a feed. When creating a feed, you need to specify which format the other system expects.
 
 #### Comma separated values (CSV)
@@ -292,12 +292,12 @@ That's the most common format. It's just a text file where the first row contain
 Used if this channel is intended for manual processing. E.g. combine it with the **Email** transfer to send updates to other departments.
 
 #### JSON
-This will create a JSON array with one JSON object for each product variant, and one for a product that has no product variants. A column without a value is `null`. An **Assets** attribute whose assets were all removed has no value, so its column is `null`, not an empty list.
+This will create a JSON array with one JSON object for each product variant, and one for a product that has no product variants. A column without a value is `null`. An attribute that holds several items, such as **Assets**, has no value once all of them are removed, so its column is `null`, not an empty list.
 
 #### Custom template
 A format of your own, such as XML or HTML, is not chosen here. Create a [template channel](/en/channels/templates.html) from the **Template product feed** card instead. Its own templates write the output.
 
-### File Transfer
+### File transfer
 Defines how other systems can access this feed.
 
 | Transfer | Description
