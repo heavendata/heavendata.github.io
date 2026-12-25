@@ -42,6 +42,11 @@ use [Forgot your password?](/en/organization-settings/sign-in-security.html#forg
 Otherwise check your spam folder, or select **Sign up with another address** if you mistyped
 yours.
 
+**You started to sign up with this address before, but never finished?** Don't reset your
+password: that doesn't continue the sign-up. Select **Confirm email address** in the first
+email again. If it no longer works, see **Something went wrong...** under
+[When a sign-up is refused](#when-a-sign-up-is-refused).
+
 ## Sign up with Google or Microsoft
 
 1. Open `https://www.heavendata.app/sign-up` and select **Sign up with Google** or **Sign up
@@ -114,7 +119,7 @@ can skip, and then asks how to set it up — see
 | **Couldn't finish the sign-up. The page was open for more than 60 minutes. Sign up again.** | Start again from **Sign up with Google** or **Sign up with Microsoft**. |
 | **Couldn't create the account. Another user already signs in with this Google account. Sign in with Google instead, or sign up with another email address.** (or Microsoft) | Your Google account was added to another heavendata user while the page was open. Sign in with Google, or sign up with another email address. |
 | **Couldn't create the account. Your sign-up is already finished. Open Organization settings to change the account.** | You're signed in as a user who already belongs to an organization. To work in one of its accounts, open the account's address. To sign up with another email address, sign out first. |
-| **Something went wrong...** after selecting **Confirm email address** in the email | The link is more than one day old, or you've already finished signing up. If you finished, sign in. If you never confirmed your address, [sign up with Google or Microsoft](#sign-up-with-google-or-microsoft) with the same address: once Google or Microsoft confirms it, your sign-up continues at **Create your account**. Otherwise contact support; signing up again with your email address doesn't send a new link. |
+| **Something went wrong...** after selecting **Confirm email address** in the email | The link is more than one day old, or you've already finished signing up. If you finished, sign in. If you never confirmed your address, [sign up with Google or Microsoft](#sign-up-with-google-or-microsoft) with the same address: once Google or Microsoft confirms it, your sign-up continues at **Create your account**. Otherwise contact support. Signing up again with your email address sends a new link only when you never confirmed the address and started the sign-up more than 30 days ago. |
 
 ## Sign in
 
