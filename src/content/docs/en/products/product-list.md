@@ -86,7 +86,7 @@ The list opens on **Latest saved data**: all your products that aren't [archived
 
 Under **Archived**, search, filters, columns, sorting and **List product variants** work as usual, but on the archived products only. What differs:
 
-- **The products can't be changed.** Clicking a product opens it to view.
+- **The products can't be changed.** Clicking a product opens it to view, if you have the permission **Edit products**.
 - **Actions offers Unarchive and Delete only.** Each needs its [permission](/en/products/archive-products.html).
 - **The page toolbar has Export only.** **Import** and **New product** are not shown.
 - **If a product is only partly archived,** the list shows its archived product variants here and the others under **Latest saved data**.
@@ -261,7 +261,7 @@ Click **Export** to start it. The export runs in the background.
 
 ### Exporting archived products
 
-An export contains either your current products or your archived ones, whichever the list shows. To export archived products, choose [**Archived**](#archived-products-in-the-list) in the list toolbar first, then click **Export**. **All products** then means all archived products, and the file holds the data they were archived with. **What to export** and **Data** aren't shown, because archived products have no published data and no published prices.
+An export contains either your current products or your archived ones, whichever the list shows. To export archived products, choose [**Archived**](#archived-products-in-the-list) in the list toolbar first, then click **Export**. **All products** then means all archived products, and the file holds their latest saved data. **What to export** and **Data** aren't shown, because archived products have no published data and no published prices.
 
 ### Exporting prices
 

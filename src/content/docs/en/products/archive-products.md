@@ -29,7 +29,7 @@ What you need permission for:
 1. Open the product and open ⋯ **More actions**.
 2. Choose what to archive:
    - **Archive product** archives the whole product with all its product variants. Confirm with **Archive product**.
-   - **Archive product variants** opens a window where you tick the product variants to archive, or a level, such as a color, to archive it with everything below it. Confirm with the button that counts them, for example **Archive 2 product variants**. The rest of the product stays as it is.
+   - **Archive product variants**, offered on a product with product variants, opens a window. Tick the product variants to archive, or a level, such as a color, to archive it with everything below it. Confirm with the button that counts what you ticked, for example **Archive 2 product variants**. The rest of the product stays as it is.
 
 After **Archive product**, the page shows the archived product. Archiving every product variant archives the whole product.
 
@@ -42,24 +42,24 @@ After **Archive product**, the page shows the archived product. Archiving every 
 ## What archiving does
 
 - **What is published is unpublished.** Channels and the [brand portal](/en/brand-portal/overview.html) stop getting it.
-- **The data is kept as it was saved:** every value in every language, the assets, the categories and the prices.
+- **The data is kept:** every value in every language, the assets, the categories and the prices. Only an asset, a product or a custom entity record that you delete later also disappears from the archived product.
 - **It counts as gone for everything that works with your current products:** the list's search, filters and counts under **Latest saved data**, feeds and exports of the latest saved data, the products in the heavendata API, and [imports](#imports-and-archived-products).
 - **Its product type and variant configuration can't be deleted** while the archived product uses them.
 
 **Fields that refer to the product:** if it was published, archiving removes it from every field that refers to it, on products and on records of a [custom entity](/en/concepts/custom-entities.html), just as unpublishing does. Unarchiving doesn't bring those references back. References to a product that wasn't published are kept.
 
-**When a published product or a custom entity record uses it in a required field,** what happens depends on where you archive it:
+**When the product is published, and another published product or a custom entity record uses it in a required field,** what happens depends on where you archive it:
 
 - **On the product's page,** the app asks first and names what uses it. If you confirm, the published products that use it are unpublished too, and the field is emptied on the records.
-- **With Actions on the product list,** that product is not archived, and the others are. The job's log file names it and says why.
+- **With Actions on the product list,** that product is not archived, and the others are. The job's log file says that it is in use, but not by what. To see what uses it, archive it on its page.
 
 ## Find and view archived products
 
 On the product list, open the **Latest saved data** menu in the list toolbar, beside the language picker, and choose **Archived**. The list then shows only archived products; see [Archived products in the list](/en/products/product-list.html#archived-products-in-the-list).
 
-Click a product to view it. Its status is **Archived**, and you can read every value but change none. To build a new product from it, choose **Duplicate** in the row's ⋯ menu; the copy isn't archived.
+Click a product to view it. Its status is **Archived**, and you can read every value but change none. To build a new product from it, choose **Duplicate** in the row's ⋯ menu; the copy isn't archived. You need the permission **Edit products** for this.
 
-**If only some product variants are archived,** the product is in both lists: **Archived** shows the archived product variants, **Latest saved data** the others. A link at the top of each product page, such as **3 archived product variants**, opens the other one.
+**If only some product variants are archived,** the product is in both lists: **Archived** shows the archived product variants, **Latest saved data** the others. The two parts have a page each, linked at the top: **3 archived product variants** opens the archived part, **4 other product variants** the rest.
 
 ## Unarchive
 
@@ -82,17 +82,17 @@ Say you archived the color red with its sizes, and later created red again in th
 
 Archiving works the same way: if you archive the new red too, the two are joined under **Archived**, and the values of the red you archive last win.
 
-**Only the same product variant twice is refused,** for example when both reds have the size L. Nothing of that product is moved. Delete the L you no longer need, then try again.
+**The same product variant can't be joined,** for example when both reds have the size L. The app then refuses, and nothing of that product is moved. Delete the L you no longer need, then try again.
 
 ### If the unarchive is refused
 
-When you unarchive many products, the others are still unarchived. The job's log file names each refused one and says why.
+When you unarchive many products, the others are still unarchived. The job's log file has a line for each refused one that says why. If the line doesn't name the product, unarchive the products that are still under **Archived** one at a time: the app then names the product with the reason.
 
 | Why it is refused | What to do |
 | --- | --- |
 | Another product or product variant now has the same value in your [identifier attribute](/en/concepts/attribute-roles.html), usually the SKU | Give the other one another value or delete it, then unarchive again. |
 | The product would have the same product variant twice | Delete one of the two, then unarchive again. |
-| The product now has another product type or another variant configuration than its archived product variants | Change the product type of the product back, then unarchive again. |
+| The product now has another product type or another variant configuration than its archived product variants | Change the product back to the product type and variant configuration the message names, then unarchive again. |
 | The rest of the product was deleted, and only some product variants are in the archive | These product variants can't be unarchived. You can still view, export and delete them. |
 
 If you no longer need the archived product, you can delete it instead.
@@ -101,16 +101,23 @@ If you no longer need the archived product, you can delete it instead.
 
 **Deleting is permanent.** It removes the archived product with all its data.
 
-- **On the product's page,** open ⋯ **More actions** and choose **Delete product** or **Delete product variants**.
+- **On the product's page,** open ⋯ **More actions** and choose **Delete product**, or **Delete product variants** to delete only some. If only some of its product variants are archived, the page offers **Delete product variants** only.
 - **On the product list under Archived,** choose **Delete** in a row's ⋯ menu, or select rows, click **Actions** and choose **Delete**.
 
-If only some product variants of a product are archived, this deletes only those; the others stay under **Latest saved data**. The other way round, deleting the product under **Latest saved data** leaves its archived product variants under **Archived**.
+If only some product variants of a product are archived, deleting it on the list deletes only those; the others stay under **Latest saved data**. The other way round, deleting the product under **Latest saved data** leaves its archived product variants under **Archived**.
 
 ## Imports and archived products
 
 **An import doesn't see archived products.** It never changes, publishes or deletes one, and the actions for [products not in the file](/en/import/data-sources.html#products-not-in-any-file) leave them alone.
 
-A row with the identifier of an archived product is treated like a row for a product you never had. If the import may create products, the row creates a new one with the same identifier, and the archived product can then [not be unarchived](#if-the-unarchive-is-refused) until you delete or change the new one. Otherwise the row is skipped.
+A row with the identifier of an archived product or product variant is treated like a row with a new identifier. If the import may not create products, the row is skipped. If it may, the row brings the product or product variant back a second time:
+
+| The row's article number | What the row creates |
+| --- | --- |
+| Belongs to a product with product variants that isn't archived, for example because you archived only one of its sizes | A product variant of that product |
+| Belongs to no such product, or the row has none | A new product |
+
+The archived one stays in the archive, and [can't be unarchived](#if-the-unarchive-is-refused) as long as the second one exists with the same identifier or, within the same product, the same color and size.
 
 So if your ERP keeps sending products you archived, take them out of the file, or don't let the import create products:
 
