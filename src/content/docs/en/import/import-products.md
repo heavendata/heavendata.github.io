@@ -84,6 +84,8 @@ A column you do not map is not imported, so **leave a column unmapped to leave t
 
 **Translations** have one target per language: a translatable attribute *Name* is offered as **Name** and as **Name (en)**, **Name (de)** and so on, for each language of your account.
 
+**A file with several kinds of product**, such as shirts and shoes, can give each kind its own product type — see [Several product types in one file](#several-product-types-in-one-file).
+
 **Next** stays disabled until a column is mapped to the identifier attribute — or, if your account has one, to the article number attribute, the one with the [base code](/en/concepts/attribute-roles.html) role, by which the import then finds each product. A row found by its article number addresses the product as a whole, not one of its product variants. Until then the step names the identifier attribute — for an identifier attribute called *SKU*: *Map a column to "SKU", the identifier attribute, before you continue.*
 
 **Data format**, under the rows, sets how numbers, lists and dates in the file are read:
@@ -134,9 +136,42 @@ A custom format needs a pattern: until you enter one, **Next** stays disabled an
 | A date written another way, while the Date format is still the default | It is still read where it can be, month before day — so choose a format whenever your file writes the day first. |
 | An Excel cell formatted as a date | It is read as the date it is, whatever the Date format says. |
 
+#### Several product types in one file
+
+If a column of your file says what kind of product each row is, one import can create products of several [product types](/en/concepts/product-types.html). You choose a [variant configuration](/en/concepts/product-variants.html) for each value of that column, and with it the product type. This applies to new products only: a product the file updates keeps its product type and variant configuration.
+
+For example, the column `kind` of this file tells shirts from fishing rods:
+
+```csv
+sku;name;kind;color;size
+SHIRT-1;Linen shirt;Shirts;red;M
+SHIRT-2;Linen shirt;Shirts;blue;L
+ROD-1;Travel rod;Rods;;
+```
+
+1. On **Map columns**, under **Variant configuration from a column**, choose the column in **Column** — here `kind`. The rows above now show it mapped to **Variant configuration**.
+2. The values of the column are listed with the number of rows that hold each, counted over the whole file. For each value, choose the variant configuration its new products get, for example **Tops & shirts (Color, then size)** for `Shirts` and **Fishing rods (No product variants)** for `Rods`. The list names the product type first and, where the product type has more than one variant configuration, the variant configuration in parentheses.
+3. On [Import options](#3--import-options), turn on **Create new products**. You can leave **Default product type** empty.
+
+What a row that creates a new product gets:
+
+| The row's value in the column | With a **Default product type** | Without one |
+| --- | --- | --- |
+| Has a variant configuration | That variant configuration | That variant configuration |
+| Is left at **No variant configuration** | The default product type | The row is skipped |
+| Is empty — the list doesn't show empty cells | The default product type | The row is skipped |
+
+A row that lacks a value its variant configuration splits by gets another one of the same product type or is skipped, as [Import options](#3--import-options) explains.
+
+So you can leave a kind of product out of an import: set no variant configuration for its value, and no default product type. **Review** says which of the two happens to those rows before you start.
+
+**A column with more than 50 different values isn't listed**, and you can't set variant configurations for its values. Choose a column that names the kind of product, not one that differs from row to row.
+
+**If your file already names the product type**, by a product type's ID or key or by a variant configuration's ID, map that column to **Variant configuration** in the rows above and leave the values under **Variant configuration from a column** as they are. The import then reads each value as that ID or key, and does the same with a column of more than 50 values. In both cases **Default product type** is required to create new products.
+
 #### What is remembered for the next file
 
-When the import starts, your account remembers each mapped column — its name, its attribute and its conversion. The next file with a column of the same name opens with it mapped, tagged **Earlier import**. Only an import that starts is remembered.
+When the import starts, your account remembers each mapped column — its name, its attribute and its conversion, and the variant configurations you chose for [its values](#several-product-types-in-one-file). The next file with a column of the same name opens with it mapped, tagged **Earlier import**. Only an import that starts is remembered.
 
 The **Data format** and the **Import options** are not remembered; set them for each file.
 
@@ -148,8 +183,8 @@ The options decide whether the import may create products, and what it publishes
 
 | Option | What it does |
 | --- | --- |
-| **Create new products** | Lets a row whose identifier matches no product create one. A row that lacks a value its product type needs to split it into product variants is skipped. |
-| **Default product type** | The [product type](/en/concepts/product-types.html) a new product is created with when its row names none. Required while **Create new products** is on — **Next** stays disabled until you choose one. |
+| **Create new products** | Lets a row whose identifier matches no product create one. A row that lacks a value its variant configuration splits by, such as a size, gets another variant configuration of the same product type that fits it, such as **No product variants**. If none fits, the row is skipped. |
+| **Default product type** | The [product type](/en/concepts/product-types.html) a new product is created with when its row names none. Required while **Create new products** is on — **Next** stays disabled until you choose one. Optional once you give the values of a column their variant configurations — see [Several product types in one file](#several-product-types-in-one-file). |
 | **Publish new products** | New products are published, so channels get them. |
 | **Create drafts without publishing** | New products aren't published — channels get them only once you publish them. Selected by default. |
 
