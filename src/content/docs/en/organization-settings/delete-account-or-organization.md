@@ -61,7 +61,8 @@ If your organization works for customers
 it is the only partner of a customer that has no organization administrator of its own. Nobody
 could manage that customer anymore.
 
-When you select **Delete organization**, nothing is deleted, and the message names the customer:
+After you type the name and select **Delete organization**, nothing is deleted, and the message
+names the customer:
 
 > Couldn't delete the organization. This organization is the only partner of "‹customer›", which
 > has no organization administrator of its own. Invite one as a user of "‹customer›" first, so
@@ -72,11 +73,12 @@ there are.
 
 1. For each of these customers, [bring in one of its own
    people](/en/organization-settings/work-for-customers.html#bring-in-the-customers-own-people)
-   as an organization administrator. It counts once that person has accepted the invitation.
+   as an organization administrator. If they get an invitation, they count once they have accepted
+   it.
 2. Delete your organization again.
 
-A customer's other partner doesn't count while that partner's organization is pending deletion
-itself.
+Organizations that are pending deletion themselves don't count: such a customer doesn't stop you,
+and such a partner isn't another partner of the customer.
 
 ## While it is pending deletion
 
