@@ -46,7 +46,7 @@ A product feed writes one row per product variant, and one row for a product tha
 | `id.entityid` | Variant ID | Identifiers | The ID of the product variant this row is. On a product's top level — the only row of a product without product variants — it is the product's own ID, the same as `meta.rootid`. |
 | `meta.rootid` | Product ID | Identifiers | The ID of the product the row belongs to. The same on every row of one product. |
 | `meta.parentid` | Parent variant ID | Identifiers | The ID of the level above this row in the product's variants — the product itself, or an intermediate level for a product with several variant levels. Not on the product's top level. |
-| `meta.created` | Created on | Dates | When the product was created. The same on every row of one product. |
+| `meta.created` | Created | Dates | When the product was created. The same on every row of one product. |
 | `meta.updated` | Last updated | Dates | When the product was last changed. The same on every row of one product. |
 | `meta.producttype.key` | Product type key | Classification | The key of the product's product type, for example `shirt`. |
 | `meta.producttype.name` | Product type name | Classification | The display name of the product's product type, for example `Shirt`. |
@@ -121,7 +121,7 @@ A custom entity channel writes one row per record. These six keys are on the row
 | --- | --- | --- | --- |
 | `id.entityid` | Record ID | Identifiers | The ID of the record. |
 | `meta.typekey` | Custom entity key | Classification | The key of the custom entity the record belongs to, as set in its settings. |
-| `meta.created` | Created on | Dates | When the record was created. |
+| `meta.created` | Created | Dates | When the record was created. |
 | `meta.updated` | Last updated | Dates | When the record was last changed. |
 | `meta.name` | *Not offered* | — | The value of the custom entity's **label attribute**. To map it, pick that attribute itself under **Attributes**. |
 | `meta.identifier` | *Not offered* | — | The value of the custom entity's **identifier attribute**. To map it, pick that attribute itself under **Attributes**. |

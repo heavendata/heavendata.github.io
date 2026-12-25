@@ -84,7 +84,7 @@ A group matches when **all** of its conditions match (AND) or when **at least on
 
 **A condition on a translatable attribute is tested in your [working language](/en/concepts/languages.html#working-language).** With German selected, **is empty** on the description finds the products with no German description, also when they have an English one.
 
-**A filter reaches a field whether or not its column is shown.** To find products created last week, filter on **Created on**; there is no need to add a column for it first.
+**A filter reaches a field whether or not its column is shown.** To find products created last week, filter on **Created**; there is no need to add a column for it first.
 
 The field list is grouped. Besides **Attributes**, which holds your custom attributes, it offers these fields:
 
@@ -92,7 +92,7 @@ The field list is grouped. Besides **Attributes**, which holds your custom attri
 | --- | --- | --- |
 | Identifiers | Variant ID | The ID of one product variant. |
 | Identifiers | Product ID | The ID of a product, which matches all its product variants. |
-| Dates | Created on | When the product was created. |
+| Dates | Created | When the product was created. |
 | Dates | Last updated | When the product was last changed. |
 | Classification | Product type | The product's [product type](/en/concepts/product-types.html), picked from a list. |
 | Classification | Categories | One [category](/en/concepts/categories.html), picked from a list. **linked directly to** finds products assigned to that category itself; **linked to, including subcategories** also finds products in any category below it. |
