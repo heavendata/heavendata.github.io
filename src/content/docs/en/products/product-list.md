@@ -186,12 +186,43 @@ In the product list, **Last updated** is the date of the latest saved data. For 
 
 ## Product views
 
-Product views save your list settings so you can restore them quickly. A view saves
+A product view saves the product list's settings under a name, so you can bring them back in one step. It saves
 
 * the visible columns
 * the sorting
 * the filters, the category and the search
 * the row height, and whether **List product variants** is on
+
+It saves the settings, not the products: a product view always shows the products that match its filters now.
+
+**To save the list's current settings as a new product view:**
+
+1. Click **Views** in the list toolbar.
+2. Click **Save as new**.
+3. Enter a **Name**.
+4. To share the view, turn on **Visible to other users**. Otherwise only you see it.
+5. Click **Save**. The list now shows the new view.
+
+**To use a product view,** click **Views** and then the view's name. The view replaces the list's current settings, including changes you haven't saved. An icon with people marks each view that is visible to other users.
+
+**To rename one of your views, or to change who sees it,** click **Edit view**, the pencil icon beside its name. **Delete view**, the trash can icon, deletes it.
+
+### Who can change a product view
+
+**Only the user who saved a product view can change or delete it.** Everyone else can use a view that is visible to other users, but **Edit view** and **Delete view** aren't shown beside it.
+
+If the user who saved a view is no longer in the account, every user can change and delete it. The view then has to stay visible to other users.
+
+### When you change a view's settings
+
+When you change the list while it shows a product view, for example by adding a column or a filter, the saved view stays as it is. Open **Views** to choose what happens to your changes:
+
+| Whose view it is | What you can do with your changes |
+| --- | --- |
+| Yours | **Save** saves them to the view. If it is visible to other users, they get the changed settings the next time they select it. |
+| Another user's | **Save as new** saves them, with the view's other settings, as a view of your own. The other user's view doesn't change. |
+
+In both cases, **Restore** discards your changes and brings back the view's saved settings.
 
 ## Exporting products
 
