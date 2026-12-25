@@ -45,6 +45,10 @@ deletion**, in the **Accounts** list and on its page.
 
 ## Delete an organization
 
+You can't delete your organization while it is the only partner of a customer that has no
+organization administrator of its own: see
+[If your organization is a customer's only partner](#if-your-organization-is-a-customers-only-partner).
+
 1. [Open Organization settings](/en/organization-settings.html#open-organization-settings)
    for the organization and select **Dashboard** in the menu bar.
 2. Under **Administration**, select **Delete organization**.
@@ -58,27 +62,20 @@ The page says **Organization pending deletion** and takes you to your profile.
 
 If your organization works for customers
 [as their partner](/en/organization-settings/work-for-customers.html), you can't delete it while
-it is the only partner of a customer that has no organization administrator of its own. Nobody
-could manage that customer anymore.
+it is the only partner of a customer that has no organization administrator of its own. A customer
+that is pending deletion doesn't stop you. Another partner that is pending deletion doesn't count,
+so you are still the customer's only partner.
 
-After you type the name and select **Delete organization**, nothing is deleted, and the message
-names the customer:
-
-> Couldn't delete the organization. This organization is the only partner of "‹customer›", which
-> has no organization administrator of its own. Invite one as a user of "‹customer›" first, so
-> someone can manage it.
-
+If you try, nothing is deleted, and the message names the customer: **Couldn't delete the
+organization. This organization is the only partner of "‹customer›", which has no organization
+administrator of its own. Invite one as a user of "‹customer›" first, so someone can manage it.**
 If this applies to several customers, the message names up to three of them and says how many more
 there are.
 
 1. For each of these customers, [bring in one of its own
    people](/en/organization-settings/work-for-customers.html#bring-in-the-customers-own-people)
-   as an organization administrator. If they get an invitation, they count once they have accepted
-   it.
+   as an organization administrator. An invited user counts only after accepting the invitation.
 2. Delete your organization again.
-
-Organizations that are pending deletion themselves don't count: such a customer doesn't stop you,
-and such a partner isn't another partner of the customer.
 
 ## While it is pending deletion
 

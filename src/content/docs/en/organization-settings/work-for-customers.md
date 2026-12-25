@@ -150,5 +150,5 @@ heavendata says this instead of asking you to confirm **Hand over control** or *
 nobody could manage the customer without you. [Bring in one of the customer's own people](#bring-in-the-customers-own-people) as an
 organization administrator, then try again.
 
-Deleting your own organization can be refused for the same reason: see
+Deleting your own organization is refused too, while it is such a customer's only partner: see
 [If your organization is a customer's only partner](/en/organization-settings/delete-account-or-organization.html#if-your-organization-is-a-customers-only-partner).
