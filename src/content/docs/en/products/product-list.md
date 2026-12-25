@@ -20,9 +20,9 @@ Element | Description
 --- | ---
 Actions | The button with the list icon at the start of the toolbar. It opens the actions for the rows you selected; see [Acting on a selection](#acting-on-a-selection).
 Search | Search in products; see [Search text box](#search-text-box).
-List product variants | Shows one row for each product variant instead of one row for each product. Click it again to go back to product rows.
+List product variants | Shows one row for each product variant instead of one row for each product. Turn it off to go back to product rows.
 Row height | Set the height of the list rows: **x0.5**, **x1** or **x1.5**.
-Views | Save and restore list views; see [Product views](#product-views).
+Views | Save and restore product views; see [Product views](#product-views).
 Columns | Opens **Manage columns**, where you choose which attributes and other fields the list shows as columns; see [Choosing columns](#choosing-columns).
 Categories | Filter product list by category.
 Filter | Filter the list by your custom attributes and the product's other fields, whether or not they are shown as columns; see [Filter](#filter).
@@ -31,39 +31,26 @@ Language | The language picker: choose your [working language](/en/concepts/lang
 ## Choosing columns
 
 1. Click **Columns** in the list toolbar. **Manage columns** opens.
-2. Select each attribute or field you want as a column, and clear the ones you don't. **Search attributes** finds one by name.
+2. Tick the checkbox of each attribute or field you want as a column, and untick the ones you don't. Click the checkbox, not the name: clicking a name selects that row and unticks all the others. **Search attributes** finds a row by its name.
 3. Click **Done**.
 
-Besides your custom attributes, **Manage columns** offers the fields you can [filter](#filter) on. Only **Status** is missing there, because the list always shows it. The list keeps your columns in this browser; to use them elsewhere, save them in a [product view](#product-views).
+Besides your custom attributes, **Manage columns** offers the fields you can [filter](#filter) on. The list always shows **Status**, so **Manage columns** doesn't offer it. The list keeps your columns in this browser; to use them elsewhere, save them in a [product view](#product-views).
 
-These columns show what the platform keeps for every product:
+The columns for dates, the product ID, categories and variant configuration show:
 
 | Column | What it shows | Sorts the list |
 | --- | --- | --- |
 | **Created** | The date and time the product was created. | Yes |
 | **Last updated** | The date and time the product last changed; see [What moves Last updated](#what-moves-last-updated). | Yes |
 | **Product ID** | The ID of the product. | Yes |
-| **Categories** | Every category the product is assigned to, each with its path from the top-level category, for example *Clothing › Jackets › Rain; Sale*. Hover over a cell that is cut off to see all of them. A product in no category has an empty cell. | No |
+| **Categories** | Every category the product is assigned to, each with its path from the top-level category, for example *Clothing › Jackets › Rain; Sale*. Hover over a cell that is cut off to see all of them. A product in no category has an empty cell. Categories assigned to a single product variant aren't shown. | No |
 | **Variant configuration** | The name of the product's [variant configuration](/en/concepts/product-variants.html). | No |
 
 **To see the products changed last at the top,** add the **Last updated** column and click its header until the arrow points down.
 
 **Created, Last updated and Product ID belong to the whole product.** With **List product variants** on, every product variant of a product shows the same dates and the same product ID, even if only one of them changed.
 
-**Created**, **Last updated**, **Categories** and **Variant configuration** have no filter in the column header. Use [**Filter**](#filter) for them.
-
-### What moves Last updated
-
-The product list shows the latest saved data, so **Last updated** is the date of the saved product, published or not. A product feed uses the date of the published product, which [moves at other times](/en/channels/setup-custom-product-feed.html#what-moves-a-products-last-updated).
-
-| What happened | Does Last updated move? |
-| --- | --- |
-| A value, price or category of the product, or of one of its product variants, was changed and saved | Yes |
-| The product was published | Yes, even if nothing had changed |
-| An import read a row for the product | Yes, even if its values stayed the same |
-| The file of an asset the product uses was replaced, or the asset's name or file name was changed | Yes, although nobody edited the product |
-| A custom entity record the product links to was deleted | Yes |
-| A linked record or a category was renamed | No |
+The filter in the column header doesn't work for **Created**, **Last updated**, **Categories** and **Variant configuration**; see [Column header filters](#column-header-filters).
 
 ## Selecting products
 
@@ -109,7 +96,7 @@ The search box also finds several values at once, such as several SKUs. To searc
 
 ### Filter
 
-**Filter** in the list toolbar builds a filter from the fields a product has: your own custom attributes, and the fields the platform keeps for every product, such as when it was created, its product type, its categories and its status.
+**Filter** in the list toolbar builds a filter from the fields a product has: your own custom attributes, and the fields heavendata keeps for every product, such as when it was created, its product type, its categories and its status.
 
 1. Click **Filter**.
 2. Click **Add condition**.
@@ -120,8 +107,6 @@ The search box also finds several values at once, such as several SKUs. To searc
 A group matches when **all** of its conditions match (AND) or when **at least one** does (OR); to switch, click the badge at the top of the group, which shows its level and its logic, such as **L0 · AND** or **L1 · OR**. The list updates as soon as every condition is complete, and the **Filter** button is highlighted while a filter is applied.
 
 **A condition on a translatable attribute is tested in your [working language](/en/concepts/languages.html#working-language).** With German selected, **Is empty** on the description finds the products with no German description, also when they have an English one.
-
-To find products created last week, filter on **Created**.
 
 The field list is grouped. Besides **Attributes**, which holds your custom attributes, it offers these fields:
 
@@ -144,6 +129,8 @@ Prices and delivery windows cannot be filtered on.
 
 Click the filter icon in a column header and define the filter in the menu that opens. A column header filter applies to that one column; to combine conditions, or to filter on a field that is not shown as a column, use **Filter** instead.
 
+**For Created, Last updated, Categories and Variant configuration, use [Filter](#filter) in the toolbar.** The filter in the header of these four columns can't filter them: the list then shows *Couldn't load the products.* until you click **Reset** in that filter.
+
 ### When the list takes too long to load
 
 heavendata stops looking for products after 15 seconds and shows this message instead of the rows:
@@ -157,6 +144,19 @@ Your products are unchanged. There is no **Try again** button, because loading t
 - **Remove search terms.** If you remove only some of the values in the search box, press Enter afterwards to search again.
 
 If the message starts with *Couldn't load more products.* and is shown below the rows, the rows above it are loaded and only the ones after them are missing. This message asks for the same changes.
+
+## What moves Last updated
+
+In the product list, **Last updated** is the date of the latest saved data. For the date a product feed uses, see [What moves a product's Last updated](/en/channels/setup-custom-product-feed.html#what-moves-a-products-last-updated).
+
+| What happened | Does Last updated move? |
+| --- | --- |
+| A value, price or category of the product, or of one of its product variants, was changed and saved | Yes |
+| The product was published | Yes, even if nothing had changed |
+| An import read a row for the product | Yes, even if its values stayed the same |
+| The file of an asset the product uses was replaced, or the asset's name or file name was changed | Yes |
+| A custom entity record the product links to was deleted | Yes |
+| A linked record or a category was renamed | No |
 
 ## Product views
 
@@ -174,10 +174,12 @@ Product views save your list settings so you can restore them quickly. A view sa
 Option | Choices
 --- | ---
 What to export | **Product data**, or [**Product variant prices**](#exporting-prices). Not shown while the list shows archived products.
-Columns | **All product attributes**, or **Visible product attributes (n)** — only the attributes shown as columns in the list.
+Columns | **All product attributes**, or **Visible product attributes (n)** — only the attributes and fields shown as columns in the list.
 Products | **All products**; **Filtered products (n)** — the products the list matches with its search, categories and filters applied; or **Selected products (n)** — the rows you selected. While **List product variants** is on, the last option reads **Selected product variants (n)**, and the export holds the product variants you selected.
 Data | **Published data** — only published products, with the values that are published; or **Latest saved data** — every product with its saved changes, including those that aren't published yet.
 Format | **Excel workbook** or **CSV file**.
+
+**With Visible product attributes, the columns Categories and Variant configuration are empty in the file.**
 
 **Filtered products (n)** applies the list's filter in your working language, as the list does. The working language does not limit which languages the file contains.
 
