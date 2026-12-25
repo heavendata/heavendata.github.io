@@ -198,7 +198,7 @@ In the product list, **Last updated** is the date of the latest saved data. For 
 | An import read a row for the product | Yes, even if its values stayed the same |
 | The file of an asset the product uses was replaced, or the asset's name or file name was changed | Yes |
 | A custom entity record the product links to was deleted | Yes |
-| The whole product was archived or unarchived | Yes |
+| The product, or some of its product variants, was archived or unarchived | Yes |
 | A linked record or a category was renamed | No |
 
 ## Product views
