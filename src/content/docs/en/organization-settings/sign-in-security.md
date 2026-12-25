@@ -2,7 +2,7 @@
 title: "Security for your sign-in"
 description: "Turn on two-factor authentication, sign in with a passkey, add or remove Google and Microsoft, set or reset your password, and see which browsers you're signed in on and sign out of them."
 sidebar:
-  order: 3
+  order: 5
 ---
 
 Your **Security** page at `https://www.heavendata.app/security` is where you manage how

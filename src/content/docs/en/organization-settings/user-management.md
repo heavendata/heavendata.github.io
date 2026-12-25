@@ -20,6 +20,9 @@ organization. Select a user under **Team** > **Users** to give them permissions 
 your accounts, directly or through a user group, or to make them an
 **Organization administrator**.
 
+The people of an agency, a reseller or another company don't have to be added one by one: [give
+the company access as a partner](/en/organization-settings/give-a-partner-access.html) instead.
+
 What else you can do with a user depends on how they joined:
 
 | The user | You can |

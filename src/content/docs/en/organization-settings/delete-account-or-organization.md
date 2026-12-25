@@ -2,7 +2,7 @@
 title: "Delete an account or an organization"
 description: "Delete an account or a whole organization in Organization settings, what happens during the 30 days it is pending deletion, how to cancel the deletion, and the emails everyone with access receives."
 sidebar:
-  order: 4
+  order: 6
 ---
 
 You delete an account, or a whole organization with all its accounts, in

@@ -31,13 +31,14 @@ Organization settings is navigated from the menu bar across the top of every pag
 | The organization's name | **Select organization**, where you switch to another organization. |
 | **Dashboard** | The organization's details and its accounts, with **Edit organization**, where you can [require two-factor authentication](/en/organization-settings/user-management.html#require-two-factor-authentication) and [decide whether users may stay signed in](/en/organization-settings/user-management.html#allow-users-to-stay-signed-in). Under **Administration** you can [delete the organization](/en/organization-settings/delete-account-or-organization.html#delete-an-organization). |
 | **Accounts** | The organization's [accounts](/en/organization-settings/overview.html#accounts), where you can [see and change an account's company website](/en/organization-settings/overview.html#see-change-or-clear-an-accounts-company-website) and [delete an account](/en/organization-settings/delete-account-or-organization.html#delete-an-account). |
-| **Team** | **Users**, **User groups** and **Invitations**, where you [add users](/en/organization-settings/user-management.html#adding-users). |
+| **Customers** | The organizations yours [works for as a partner](/en/organization-settings/work-for-customers.html). |
+| **Team** | **Users**, **User groups** and **Invitations**, where you [add users](/en/organization-settings/user-management.html#adding-users), and **Partners**, where you [give another company access](/en/organization-settings/give-a-partner-access.html). |
 | **Transactions** | The organization's invoices. |
 | **Settings** | **Billing** and **Email domains**, where you add [email domains](/en/organization-settings/user-management.html#email-domains). |
 
-What you see depends on your permissions: **Accounts** is there only if you may
-manage accounts, and an item under **Team** or **Settings** that you lack the
-permission for is shown but can't be selected.
+What you see depends on your permissions: an entry you lack the permission for is left out,
+also under **Team** and **Settings**. **Customers** is there only for the organization's own
+administrators.
 
 Each user manages how they sign in, and the browsers they're signed in on, on their own
 [Security page](/en/organization-settings/sign-in-security.html), not in Organization

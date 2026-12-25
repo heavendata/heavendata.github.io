@@ -1,0 +1,116 @@
+---
+title: "Give a partner access"
+description: "Let an agency, a reseller or another company work in your heavendata accounts: invite it as a partner, set what its users may do, see who controls the access, and remove it."
+sidebar:
+  order: 3
+---
+
+To let another company, such as your agency or reseller, work in your accounts, invite it as
+a **partner**. A partner is an organization of its own on heavendata. Once it accepts, every
+user of that organization can work in your accounts, with the permissions you set for the
+partner.
+
+You set the permissions once, for the whole partner. When someone joins the partner's
+organization they get the same access, and when someone leaves it they lose it; you have
+nothing to do. To give access to a single person instead,
+[add them as a user](/en/organization-settings/user-management.html#adding-users).
+
+If you are the partner, see
+[Work for customers as a partner](/en/organization-settings/work-for-customers.html).
+
+## Invite a partner
+
+You need to be an organization administrator, or have the permissions **Manage users** and
+**Browse users directory**.
+
+1. [Open Organization settings](/en/organization-settings.html#open-organization-settings).
+2. In the menu bar, select **Team** > **Partners**, then **New partner**.
+3. Enter the **Email address** of an organization administrator of the partner. Only this
+   person can accept the invitation, and only for an organization they administer.
+4. Add a **Message (optional)**. The invitation email quotes it.
+5. Leave **Organization administrator** off to choose the partner's permissions after it
+   accepts. Turn it on to give the partner's users all permissions on all your accounts and
+   in Organization settings from the start.
+6. Select **Invite partner**.
+
+The partner is now on the **Partners** list under the invited email address, with the status
+**Invited**. Once it accepts, the list shows the organization's name and the status
+**Active**.
+
+The invitation expires after 60 days. If it is declined or has expired, it leaves the list,
+and you can send a new one.
+
+To take back an invitation nobody has accepted yet, open the **⋯** menu of its row and select
+**Withdraw invitation**. The link in the email stops working.
+
+| The page says | What to do |
+| --- | --- |
+| **You can't invite your own organization. Enter the email address of a user of another organization.** | The address belongs to one of your own users. Enter the address of someone who isn't a user of your organization. |
+| **‹email› already has an invitation from you. Withdraw it first to send a new one.** | Withdraw the earlier invitation on the **Partners** list, then invite again. |
+
+## Set what the partner may do
+
+A partner you invited without **Organization administrator** can do nothing at first: the list
+shows **No permissions yet** under its name. Set its permissions once it has accepted:
+
+1. Select **Team** > **Partners**, then the partner.
+2. Under **Account**, set each permission the partner's users need to **Allow**. Each of your
+   accounts has its own section. To open an account at all, they need **Start application** on
+   it.
+3. To let them into your Organization settings too, set **Use administration console** to
+   **Allow** under **Organization**, and the other permissions they need there.
+4. Select **Save**.
+
+A permission left at **Not set**, or set to **Deny**, isn't given. What the channel and data
+source permissions allow is listed in
+[Permissions for channels and data sources](/en/organization-settings/user-management.html#permissions-for-channels-and-data-sources).
+
+To give the partner's users every permission on every account, turn on **Organization
+administrator** on the same page and select **Save**. That deletes the permissions you set one
+by one, so if you turn it off again later, set them anew.
+
+A permission you take away stops working for the partner's users within 3 minutes, even while
+they are signed in.
+
+## What the partner's people can and can't do
+
+- **They aren't users of your organization.** They aren't listed under **Team** > **Users**,
+  and you can't put them in a user group. You see the partner, not a list of its people.
+- **They can't manage your partners.** Only your own users can invite, change or remove one,
+  whatever permissions the partner has.
+- **They can't pass the access on.** The partner's own partners get no access to your
+  accounts.
+- **Your sign-in rules apply to them.** If you
+  [require two-factor authentication](/en/organization-settings/user-management.html#require-two-factor-authentication)
+  or [don't allow users to stay signed in](/en/organization-settings/user-management.html#allow-users-to-stay-signed-in),
+  that holds for the partner's users as for your own.
+
+**Have you already added the partner's people as users?** A person who is also a user of your
+organization has only the permissions of that user, not the partner's. Once the partner is
+active and has its permissions, select **Remove from organization** for each of them under
+**Team** > **Users**. They then work in your accounts through the partner.
+
+## Who controls the access
+
+**Control** on the **Partners** list says who sets the partner's permissions:
+
+| Control | What it means for you |
+| --- | --- |
+| **Customer-controlled** | You set the partner's permissions and can remove it. Every partner you invite is customer-controlled. |
+| **Partner-controlled** | The partner always has all permissions, including deleting your organization. You can't change them or remove the partner. This can be the case when the partner created your organization for you. |
+
+Only a partner-controlled partner can change this: ask it to
+[hand over control](/en/organization-settings/work-for-customers.html#hand-over-control). It
+then keeps all permissions until you change them.
+
+## Remove a partner
+
+Removing is the only way to end a partner's access: it can't be paused. You can remove a
+customer-controlled partner.
+
+1. Select **Team** > **Partners**, then the partner.
+2. Open the **⋯** menu at the top right and select **Remove partner**.
+3. Select **Remove partner** again to confirm.
+
+Within 3 minutes the partner's users can no longer open your accounts. The permissions you
+set are deleted. To work with the partner again, invite it again.
