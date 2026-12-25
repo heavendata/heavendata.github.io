@@ -306,3 +306,18 @@ Defines how other systems can access this feed.
 | FTP server | We store the generated feed on the heavendata FTP server. Other systems can sign in to this server using the username and password you provide to read the products. The username is required, and some are refused — see [choosing a username](/en/import/ftp-pull.html#choosing-a-username).
 | File transfer | We save the generated file on external file servers. If a delivery can't reach the server, the run's step says why, and what to do next — see [when a run can't reach a server](/en/troubleshooting/background-jobs.html#when-a-run-cant-reach-a-server).
 | Email | We send the generated file by email
+
+#### Changing the host name or password of a file transfer
+
+A saved password is only sent to the host it was entered for, and it is never shown. So when you
+edit a channel that publishes by **File transfer**, the **Password** field under **Publishing** is
+empty, and the line under it says what saving it empty does:
+
+| The line under **Password** | When it shows | If you save with the field empty |
+| --- | --- | --- |
+| *Leave empty to keep the saved password.* | A password is saved, and **Host name** is the saved one | The saved password is kept |
+| *The saved password isn't used with a new host name, so enter the password for this host, or leave empty if it needs none.* | A password is saved, and you changed **Host name** | The saved password is deleted. Changing the host name back later doesn't bring it back |
+| No line | No password is saved | The channel still has no password |
+
+To change the password, type the new one and save. Changing **Protocol**, **Port**, **Path** or
+**Username** keeps the saved password.

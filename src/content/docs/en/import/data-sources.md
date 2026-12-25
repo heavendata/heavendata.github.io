@@ -126,8 +126,7 @@ Each product dataset's log file names the settings it ran with —
 ### Test connection
 
 Under the source's connection settings, **Test connection** checks, from our servers,
-that the server can be reached and that the credentials are accepted. It does not ask for
-a password: leave the password field empty and it uses the saved one. The result appears
+that the server can be reached and that the credentials are accepted. The result appears
 on the same line: **Connection works**, or the reason it did not.
 
 The reason names the cause the way a failed run does: no server found at the host, a
@@ -138,6 +137,10 @@ authentication settings. The causes, and which end each points at, are in
 
 It tests **what is on the screen**, not only what was saved — so you can change a host
 name or a username and check the new value before saving it.
+
+On an **SFTP pull** source, an empty password field means the saved password, as long as the
+host name is the saved one. With a new host name, the test uses only the password you type —
+see [a new host name needs the password again](#a-new-host-name-needs-the-password-again).
 
 ### The SFTP port
 
@@ -182,15 +185,28 @@ rather than by certificate, so the setting does not apply to **SFTP pull**.
 
 ### Changing an SFTP password
 
-On a saved **SFTP pull** source the password field is **empty**, with the hint *"Leave
-empty to keep the saved password."* The stored password is still in place — it is not
-shown back to you.
+On a saved **SFTP pull** source the password field is **empty**, because a saved password is
+never shown. While one is saved, the line under the field says *Leave empty to keep the saved
+password.*
 
 - To **keep** it, leave the field empty.
 - To **change** it, type the new password and save.
 
-There is no way to empty a stored password. A source without one cannot connect, so
-if a source should stop running on its own, disable or delete the data source instead.
+You can't remove a saved password on its own. If a source should stop running on its own,
+disable or delete the data source instead.
+
+#### A new host name needs the password again
+
+**A saved password is only sent to the host it was entered for.** When you change **Host name**
+and the password field is empty, the line under it changes to:
+
+> The saved password isn't used with a new host name, so enter the password for this host,
+> or leave empty if it needs none.
+
+Type the password for the new host, then save. If you save with the field empty, the saved
+password is deleted, and changing the host name back later doesn't bring it back.
+
+Changing the port, the base path or the username keeps the saved password.
 
 ## Data format
 
