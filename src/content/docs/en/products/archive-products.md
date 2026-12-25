@@ -94,7 +94,7 @@ When you unarchive many products, the others are still unarchived. The job's log
 
 | Why it is refused | What to do |
 | --- | --- |
-| Another product or product variant now has the same value in your [identifier attribute](/en/concepts/attribute-roles.html), usually the SKU | Give the other one another value or delete it, then unarchive again. |
+| Another product, or a product variant of another product, now has the same value in your [identifier attribute](/en/concepts/attribute-roles.html), usually the SKU | Give the other one another value or delete it, then unarchive again. |
 | The product would have the same product variant twice | Delete one of the two, then unarchive again. |
 | Only some product variants are archived, and the rest of the product was deleted or got another product type since | These product variants can't be unarchived. You can still view, export and delete them. |
 
@@ -120,7 +120,7 @@ A row with the identifier of an archived product or product variant is treated l
 | Belongs to a product with product variants that isn't archived, for example because you archived only one of its sizes | A product variant of that product |
 | Belongs to no such product, or the row has none | A new product |
 
-The archived one stays in the archive, and [can't be unarchived](#if-the-unarchive-is-refused) as long as the second one exists with the same identifier or, within the same product, the same color and size.
+The archived one stays in the archive, and [can't be unarchived](#if-the-unarchive-is-refused) as long as the second one is another product with the same identifier, or a product variant of the same product with the same color and size.
 
 So if your ERP keeps sending products you archived, take them out of the file, or don't let the import create products:
 
