@@ -155,9 +155,9 @@ The options decide whether the import may create products, and what it publishes
 | **Publish new products** | New products are published, so channels get them. |
 | **Create drafts without publishing** | New products aren't published — channels get them only once you publish them. Selected by default. |
 
-**An archived product counts as no product.** The import doesn't find or change [archived products](/en/products/archive-products.html). With **Create new products** off, a row with the identifier of an archived product or product variant is skipped. With it on, the row [creates it a second time](/en/products/archive-products.html#imports-and-archived-products).
-
 **Default product type**, **Publish new products** and **Create drafts without publishing** can be changed only while **Create new products** is on.
+
+**The import doesn't see [archived products](/en/products/archive-products.html).** With **Create new products** off, a row for an archived product or product variant is skipped; with it on, the row [creates it a second time](/en/products/archive-products.html#imports-and-archived-products).
 
 Under **Existing products**, choose what channels get when a row updates a product that already exists:
 
@@ -305,7 +305,7 @@ Your file needs one column: the identifier of each product or product variant to
 
 1. On the product list, select **Import** → **Products to delete**.
 2. **Upload** your file. Format detection, **File format** and the preview work as they do [for an import](#1--upload), except that while the file is read the step says *Upload a file to continue.* rather than *Reading the file…*, and it shows no **Errors** list: check the preview before you go on.
-3. On **Map columns**, map the column that holds the identifiers to the identifier attribute: unless it is mapped already, select **Select a field** beside it and choose the one entry offered, the identifier attribute, shown with its key — `data.` followed by its code, for example `data.product_sku`. **Next** stays disabled until the column is mapped.
+3. On **Map columns**, map the column that holds the identifiers to the identifier attribute. If it isn't mapped already, select **Select a field** beside it. The only entry offered is the identifier attribute, shown with its key: `data.` followed by its code, for example `data.product_sku`. **Next** stays disabled until the column is mapped.
 4. On **Review**, read what will be deleted. The step names your file and the column it reads, and ends with a warning:
    > Deleted products and product variants are unpublished first, so channels stop getting them. This can't be undone.
 5. Select **Delete products**. The deletion starts and its job takes the place of the steps, as [for an import](#after-you-start-the-import); its sentence counts the records deleted — *default (uploaded as delete.csv): imported — 12 records deleted*. 
@@ -314,7 +314,7 @@ Your file needs one column: the identifier of each product or product variant to
 | --- | --- |
 | A product | The product with all its product variants |
 | One product variant | That product variant, with any product variants below it. The rest of the product stays |
-| Nothing, or only an [archived product](/en/products/archive-products.html#delete-archived-products) | Nothing — the row is skipped and the log says so |
+| Nothing, or only an archived product ([delete archived products](/en/products/archive-products.html#delete-archived-products) on the product list instead) | Nothing — the row is skipped and the log says so |
 | A product or product variant that a published product or record still requires | Nothing — the row is skipped with a warning in the log, and the other rows go on |
 
 References to a deleted product from other products are removed.

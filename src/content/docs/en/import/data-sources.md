@@ -427,10 +427,8 @@ read, even if the run left out another file because it was unchanged.
 
 An import doesn't see [archived products](/en/products/archive-products.html): no row matches
 one, and the actions for **Products not in the file** and **Products not in any file** leave
-them alone. A row with the identifier of an archived product or product variant is treated
-like a row with a new identifier: it can create that product or product variant a second time.
-If your file keeps listing products you archived, see
-[how to prevent that](/en/products/archive-products.html#imports-and-archived-products).
+them alone. A row for an archived product or product variant can create it a second time; see
+[Imports and archived products](/en/products/archive-products.html#imports-and-archived-products).
 
 ### Running only some datasets
 

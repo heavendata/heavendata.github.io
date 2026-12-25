@@ -41,7 +41,7 @@ The columns for dates, the product ID, categories and variant configuration show
 
 | Column | What it shows | Sorts the list |
 | --- | --- | --- |
-| **Created** | The date and time the product was created. [Archiving](/en/products/archive-products.html) a whole product sets a new date, and so does unarchiving it. | Yes |
+| **Created** | The date and time the product was created. [Archiving](/en/products/archive-products.html) or unarchiving a whole product replaces it with a new date. | Yes |
 | **Last updated** | The date and time the product last changed; see [What moves Last updated](#what-moves-last-updated). | Yes |
 | **Product ID** | The ID of the product. | Yes |
 | **Categories** | Every category the product is assigned to, each with its path from the top-level category, for example *Clothing › Jackets › Rain; Sale*. Hover over a cell that is cut off to see all of them. A product in no category has an empty cell. Categories assigned to a single product variant aren't shown. | No |
@@ -71,14 +71,14 @@ Action | What it does
 --- | ---
 Publish | Publishes the selected products or product variants. See [What refuses a publish](/en/products.html#what-refuses-a-publish).
 Unpublish | Unpublishes the selected products or product variants.
-Archive | Takes the selected products or product variants out of the list and unpublishes them, without deleting their data. See [Archive products](/en/products/archive-products.html).
+Archive | Moves the selected products or product variants from **Latest saved data** to **Archived** and unpublishes them, without deleting their data. See [Archive products](/en/products/archive-products.html).
 Delete | Deletes the selected products or product variants.
 Change product type | Gives the selected products another [product type](/en/concepts/product-types.html), with one of its variant configurations.
 Bulk edit | Opens **Bulk edit products** — or **Bulk edit product variants** while **List product variants** is on — to change attribute values on every selected row at once.
 
 **To publish or unpublish chosen product variants of one product,** select the product's status in the **Status** column; see [Publish or unpublish product variants](/en/products/publish-product-variants.html).
 
-**A product type applies to the whole product.** So after a select all with **List product variants** on, **Change product type** cannot be chosen, and the menu says: *Turn off List product variants and select products first. A product type applies to the whole product.* Turn **List product variants** off, select the products, and choose **Change product type** again. With product variant rows ticked one at a time, **Change product type** can be chosen, and it changes the whole products they belong to, including product variants you didn't select.
+**A product type applies to the whole product.** So after a select all with **List product variants** on, **Change product type** cannot be chosen, and the menu says: *Turn off List product variants and select products first. A product type applies to the whole product.* Turn **List product variants** off, select the products, and choose **Change product type** again. With product variant rows ticked one at a time, **Change product type** can be chosen, and it changes the whole products they belong to, including product variants you didn't select. If some product variants of a product are archived, [unarchive them first](/en/products/archive-products.html#what-archiving-does).
 
 ## Archived products in the list
 
@@ -197,6 +197,7 @@ In the product list, **Last updated** is the date of the latest saved data. For 
 | An import read a row for the product | Yes, even if its values stayed the same |
 | The file of an asset the product uses was replaced, or the asset's name or file name was changed | Yes |
 | A custom entity record the product links to was deleted | Yes |
+| The whole product was archived or unarchived | Yes |
 | A linked record or a category was renamed | No |
 
 ## Product views
@@ -248,7 +249,7 @@ Option | Choices
 What to export | **Product data**, or [**Product variant prices**](#exporting-prices).
 Columns | **All product attributes**, or **Visible product attributes (n)** — only the attributes and fields shown as columns in the list.
 Products | **All products**; **Filtered products (n)** — the products the list matches with its search, categories and filters applied; or **Selected products (n)** — the rows you selected. While **List product variants** is on, the last option reads **Selected product variants (n)**, and the export holds the product variants you selected.
-Data | **Published data** — only published products, with the values that are published; or **Latest saved data** — every product with its saved changes, including those that aren't published yet.
+Data | **Published data** — only published products, with the values that are published; or **Latest saved data** — every product that isn't archived, with its saved changes, including those that aren't published yet.
 Format | **Excel workbook** or **CSV file**.
 
 **With Visible product attributes, the Categories column is exported without its values.**
@@ -261,7 +262,7 @@ Click **Export** to start it. The export runs in the background.
 
 ### Exporting archived products
 
-An export contains either your current products or your archived ones, whichever the list shows. To export archived products, choose [**Archived**](#archived-products-in-the-list) in the list toolbar first, then click **Export**. **All products** then means all archived products, and the file holds their latest saved data. **What to export** and **Data** aren't shown, because archived products have no published data and no published prices.
+An export contains either your current products or your archived ones, whichever the list shows. To export archived products, choose [**Archived**](#archived-products-in-the-list) in the list toolbar first, then click **Export**. **All products** then means all archived products, and the file holds what was last saved for each. **What to export** and **Data** aren't shown, because archived products have no published data and no published prices.
 
 ### Exporting prices
 
