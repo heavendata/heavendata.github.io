@@ -23,10 +23,47 @@ Search | Search in products; see [Search text box](#search-text-box).
 List product variants | Shows one row for each product variant instead of one row for each product. Click it again to go back to product rows.
 Row height | Set the height of the list rows: **x0.5**, **x1** or **x1.5**.
 Views | Save and restore list views; see [Product views](#product-views).
-Columns | Opens **Manage columns**, where you choose which attributes the list shows as columns.
+Columns | Opens **Manage columns**, where you choose which attributes and other fields the list shows as columns; see [Choosing columns](#choosing-columns).
 Categories | Filter product list by category.
 Filter | Filter the list by your custom attributes and the product's other fields, whether or not they are shown as columns; see [Filter](#filter).
 Language | The language picker: choose your [working language](/en/concepts/languages.html#working-language). It decides which value of a translatable attribute you see and which label each attribute is shown by. It does not change the [language of the app itself](/en/organization-settings/user-management.html#user-interface-language).
+
+## Choosing columns
+
+1. Click **Columns** in the list toolbar. **Manage columns** opens.
+2. Select each attribute or field you want as a column, and clear the ones you don't. **Search attributes** finds one by name.
+3. Click **Done**.
+
+Besides your custom attributes, **Manage columns** offers the fields you can [filter](#filter) on. Only **Status** is missing there, because the list always shows it. The list keeps your columns in this browser; to use them elsewhere, save them in a [product view](#product-views).
+
+These columns show what the platform keeps for every product:
+
+| Column | What it shows | Sorts the list |
+| --- | --- | --- |
+| **Created** | The date and time the product was created. | Yes |
+| **Last updated** | The date and time the product last changed; see [What moves Last updated](#what-moves-last-updated). | Yes |
+| **Product ID** | The ID of the product. | Yes |
+| **Categories** | Every category the product is assigned to, each with its path from the top-level category, for example *Clothing › Jackets › Rain; Sale*. Hover over a cell that is cut off to see all of them. A product in no category has an empty cell. | No |
+| **Variant configuration** | The name of the product's [variant configuration](/en/concepts/product-variants.html). | No |
+
+**To see the products changed last at the top,** add the **Last updated** column and click its header until the arrow points down.
+
+**Created, Last updated and Product ID belong to the whole product.** With **List product variants** on, every product variant of a product shows the same dates and the same product ID, even if only one of them changed.
+
+**Created**, **Last updated**, **Categories** and **Variant configuration** have no filter in the column header. Use [**Filter**](#filter) for them.
+
+### What moves Last updated
+
+The product list shows the latest saved data, so **Last updated** is the date of the saved product, published or not. A product feed uses the date of the published product, which [moves at other times](/en/channels/setup-custom-product-feed.html#what-moves-a-products-last-updated).
+
+| What happened | Does Last updated move? |
+| --- | --- |
+| A value, price or category of the product, or of one of its product variants, was changed and saved | Yes |
+| The product was published | Yes, even if nothing had changed |
+| An import read a row for the product | Yes, even if its values stayed the same |
+| The file of an asset the product uses was replaced, or the asset's name or file name was changed | Yes, although nobody edited the product |
+| A custom entity record the product links to was deleted | Yes |
+| A linked record or a category was renamed | No |
 
 ## Selecting products
 
@@ -84,7 +121,7 @@ A group matches when **all** of its conditions match (AND) or when **at least on
 
 **A condition on a translatable attribute is tested in your [working language](/en/concepts/languages.html#working-language).** With German selected, **Is empty** on the description finds the products with no German description, also when they have an English one.
 
-To find products created last week, filter on **Created**; there is no need to add its column first.
+To find products created last week, filter on **Created**.
 
 The field list is grouped. Besides **Attributes**, which holds your custom attributes, it offers these fields:
 
@@ -93,7 +130,7 @@ The field list is grouped. Besides **Attributes**, which holds your custom attri
 | Identifiers | Variant ID | The ID of one product variant. |
 | Identifiers | Product ID | The ID of a product, which matches all its product variants. |
 | Dates | Created | When the product was created. |
-| Dates | Last updated | When the product was last changed. |
+| Dates | Last updated | When the product last changed; see [What moves Last updated](#what-moves-last-updated). |
 | Classification | Product type | The product's [product type](/en/concepts/product-types.html), picked from a list. |
 | Classification | Categories | One [category](/en/concepts/categories.html), picked from a list. **Linked directly to** finds products assigned to that category itself; **Linked to, including subcategories** also finds products in any category below it. |
 | Classification | Status | **Draft**, **Published**, **Modified** or **Partially published** — the same four values as the filter in the **Status** column header. |
