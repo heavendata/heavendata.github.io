@@ -68,7 +68,7 @@ The **Actions** button opens a menu of what you can do with the selected rows. I
 
 Action | What it does
 --- | ---
-Publish | Publishes the selected products or product variants.
+Publish | Publishes the selected products or product variants. See [What refuses a publish](/en/products.html#what-refuses-a-publish).
 Unpublish | Unpublishes the selected products or product variants.
 Delete | Deletes the selected products or product variants.
 Change product type | Gives the selected products another [product type](/en/concepts/product-types.html), with one of its variant configurations.

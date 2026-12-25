@@ -15,20 +15,20 @@ for what a field or a product type *means* rather than how to change it, see
 
 ## What refuses a publish
 
-A product variant can't be published while a value it needs is missing or incomplete:
+A product variant can't be published while:
 
-- an attribute marked **Required** [has no value](#required-attributes), or
-- an attribute that holds several items has [fewer than its **Minimum count**](#minimum-count).
+- an attribute marked **Required** [has no value](#required-attributes),
+- an attribute that holds several items has [fewer than its **Minimum count**](#minimum-count),
+- a value that must be unique is already in use, or
+- a file in a field didn't finish uploading.
 
-A value set on the product counts for each of its product variants. Neither stops you from saving: you can save an unfinished product, complete it later, and only publishing is refused.
+A value set on the product counts for each of its product variants. A missing value or too few items never stops you from saving: you can save an unfinished product, for example while you add its images one at a time, and complete it before you publish.
 
 The same check runs however the product is published: from the product editor, with **Publish** on the [product list](/en/products/product-list.html), by a bulk edit, and by an import that publishes.
 
-A publish is also refused when a value that must be unique is already in use, or when a file in a field didn't finish uploading.
-
 ### Required attributes
 
-| The **Required** attribute is | It needs, for the product variant to be published |
+| The **Required** attribute is | To be published, the product variant needs |
 | --- | --- |
 | Not translatable | A value. A text counts when it is not empty; a measurement set needs every one of its measurements. |
 | Translatable, and no language is a [required language](/en/concepts/languages.html#required-languages) | A value in at least one language. |
@@ -38,18 +38,18 @@ A publish is also refused when a value that must be unique is already in use, or
 
 `Couldn't publish Trail Runner. Short title isn't set in American English (United States) on Trail Runner. Set it there, then publish again. Nothing was published.`
 
-The product editor names the attribute by its label; the log file of a bulk edit names it by its code. With several languages missing, the message lists them: `… isn't set in American English (United States) or British English (United Kingdom) on …`. For an attribute that is not translatable it names no language. Choose the language the message names as your [working language](/en/concepts/languages.html#working-language), fill in the value, and publish again. An import's log names the missing languages too: *This field needs a value in American English (United States).*
+The product editor names the attribute by its label; the product list and the log file of a bulk edit can name it by its code. With several languages missing, the message lists them: `… isn't set in American English (United States) or British English (United Kingdom) on …`. For an attribute that is not translatable it names no language. Choose the language the message names as your [working language](/en/concepts/languages.html#working-language), fill in the value, and publish again. An import run's log files name the missing languages too: *This field needs a value in American English (United States).*
 
 ### Minimum count
 
-An **Assets**, **Object reference**, **Option list** or **Country list** attribute can have a **Minimum count** on its **Settings** tab: how many items a value holds at least. You can save a product with fewer, for example while you add its images one at a time. Add the missing items before you publish.
+An **Assets**, **Object reference**, **Option list** or **Country list** attribute can have a **Minimum count** on its **Settings** tab: how many items it holds at least, once it holds any.
 
 | The attribute holds | With a **Minimum count** of 2, publishing is |
 | --- | --- |
-| 2 items or more | Not refused for the minimum |
+| 2 items or more | Allowed |
 | 1 item | Refused |
-| No items | Refused only if the attribute is also **Required** |
+| No items | Refused if the attribute is also **Required**, otherwise allowed |
 
-The field isn't marked while items are missing. The refused publish tells you. In the product editor, for example:
+The field isn't marked while items are missing; only the refused publish tells you. In the product editor, for example:
 
 `Couldn't publish. Images holds 1 asset, but takes at least 2 assets. Add more, then publish again. Nothing was published.`
