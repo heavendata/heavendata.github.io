@@ -104,6 +104,48 @@ On a translatable text attribute, a feed's filter selects a product or a custom 
 
 **A translatable number, number range, money, date, yes/no or asset attribute is different.** In a product feed, the only condition that works on it is [**Last updated**](#only-the-images-that-changed) of a translatable asset attribute, which counts a change in any language. Any other condition makes the run fail. A custom entity feed reads the condition in the account's default language only, and the run fails when the account has no default language.
 
+### Only what changed recently
+
+**To export only the records that are new or changed, filter on a date with Within the last.** The condition keeps a record whose date lies in the last hours or days, counted back from the moment the channel runs. The feed stays current without anyone editing the date, so a receiving system can import a few changed products every hour instead of the whole catalog.
+
+The condition is offered in the filter of every product feed and custom entity feed, and of a template channel, on these fields:
+
+| Field | What the condition keeps |
+| --- | --- |
+| **Last updated** | Records changed within the period. For a product, [what counts as a change](#what-moves-a-products-last-updated) is below. |
+| **Created** | Records created within the period. In a product feed, that is when the product was first published. A product that was unpublished and published again counts from the new publish. |
+| A **Date** attribute of your own, such as a release date | Records whose date lies within the period, **or in the future**. |
+
+1. In the filter, choose **Add condition** and pick the field.
+2. Choose the operator **Within the last**.
+3. Enter a whole number and choose **hours** or **days**.
+
+**A day is 24 hours, not a calendar day.** `7 days` in a channel that runs at 15:00 starts at 15:00 a week earlier. A **Date** attribute that holds a day without a time counts from midnight at the start of that day, so `30 days` keeps today and the 29 days before it. Use days for such an attribute: `6 hours` leaves out today's date in a run after 06:00.
+
+**The condition works only in AND groups.** If its group, or any group around it, is set to OR, the row says so, and the filter can't be saved until you fix it.
+
+To export only the products whose images changed, use the asset attribute's own **Last updated** instead: see [Only the images that changed](#only-the-images-that-changed).
+
+#### What moves a product's Last updated
+
+A product feed contains published products, so the date is the published product's:
+
+| What happened | Does it count? |
+| --- | --- |
+| The product, or one of its product variants, was published | Yes, from the moment it is published, even if nothing changed. |
+| The product was edited but not published | No, not until it is published. |
+| An import with **Apply changes to published products** on contained the product | Yes, even if its values stayed the same. |
+| An image of the product was replaced, renamed or deleted | Yes, at once, without publishing the product again. |
+| A custom entity record the product links to was deleted | Yes, at once, without publishing the product again. |
+
+The date belongs to the whole product. If one product variant changed, the condition keeps every row of that product, unless another condition of your filter leaves a row out.
+
+#### Use the feed for updates
+
+**Choose a period longer than the gap between two runs plus the gap between two fetches.** For a channel that runs every hour and a system that fetches every hour, that is at least 2 hours. [Choose the period](#choose-the-period) has the details, a margin for failed runs, and what to do after a longer gap.
+
+**A product that is deleted or unpublished is missing from the feed, and nothing in the feed says so.** Check that the receiving system keeps products that a file doesn't contain. To have it remove products you no longer publish, also give it a feed of all products, for example once a day.
+
 ### Only the images that changed
 
 **To export only the products whose images changed recently, filter on the asset attribute's Last updated.** Some receiving systems download every image a feed lists, each time they import it, whether or not the file changed. With this condition it downloads only the images of those products. A system that sends `If-None-Match` or `If-Modified-Since` when it requests an image already skips unchanged files, and doesn't need this.
@@ -188,7 +230,7 @@ A feed can write a product's other **fields** as well as your own attributes. Ev
 | Kind | What it is | Examples |
 | --- | --- | --- |
 | **Custom attribute** | A field you define yourself, under **Settings → Attributes & sections**. Listed under **Attributes**. | Name, SKU, color |
-| **System field** | A field the platform records for its own bookkeeping. | Variant ID, Created on, Last updated |
+| **System field** | A field the platform records for its own bookkeeping. | Variant ID, Created, Last updated |
 
 The rest — the product type, prices, delivery windows — are neither: they are part of what a product is, so they are simply fields.
 
@@ -199,7 +241,7 @@ Besides **Attributes**, the source list offers these fields for a product feed. 
 | Identifiers | Variant ID | `id.entityid` |
 | Identifiers | Product ID | `meta.rootid` |
 | Identifiers | Parent variant ID | `meta.parentid` |
-| Dates | Created on | `meta.created` |
+| Dates | Created | `meta.created` |
 | Dates | Last updated | `meta.updated` |
 | Classification | Product type name | `meta.producttype.name` |
 | Classification | Product type key | `meta.producttype.key` |
@@ -211,7 +253,7 @@ Besides **Attributes**, the source list offers these fields for a product feed. 
 
 What each key holds is in [record keys](/en/reference/record-keys.html#product-keys).
 
-A custom entity feed offers **Record ID**, **Custom entity key**, **Created on** and **Last updated** besides its attributes. What each key holds, including the keys a record carries that the source list does not offer, is in [record keys](/en/reference/record-keys.html).
+A custom entity feed offers **Record ID**, **Custom entity key**, **Created** and **Last updated** besides its attributes. What each key holds, including the keys a record carries that the source list does not offer, is in [record keys](/en/reference/record-keys.html).
 
 **A product feed doesn't offer the product's categories as a source**; a template reads them as `_categories` — see [categories in a template](/en/channels/templates/data.html#categories). To send your category trees themselves, add a [**Categories** feed](/en/channels/settings-and-prices.html#categories).
 
@@ -229,7 +271,7 @@ When you import through a [data source](/en/import/data-sources.html), the mappi
 | Variant configuration ID | `variantspaceid` | Chooses the variant configuration a **new** product is created with — either its ID, or a product type key, in which case the best-matching variant configuration of that product type is used. |
 | Language code | `meta.languagecode` | Names the language the row's values are in, for translatable attributes. |
 
-The IDs, **Created on**, **Last updated** and the product type fields are read-only: the platform sets them, so they are never offered as import targets. A custom entity import can set its custom attributes only.
+The IDs, **Created**, **Last updated** and the product type fields are read-only: the platform sets them, so they are never offered as import targets. A custom entity import can set its custom attributes only.
 
 ## Output
 
