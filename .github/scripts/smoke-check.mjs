@@ -8,6 +8,7 @@
 // check-links.mjs's job, not this one's.
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { API_ERRORS_URL, API_ERROR_TYPES } from '../../src/api-error-types.mjs';
 
 const DIST = 'dist';
 const errors = [];
@@ -81,6 +82,16 @@ for (const [from, to] of [
   }
   if (to && !readFileSync(f, 'utf8').includes(to)) {
     fail(`/${from} no longer redirects to ${to}`);
+  }
+}
+
+// --- the addresses the heavendata API names its errors with --------------------
+// Every refused call links one. A listed type has a redirect page; 404.html sends any
+// other type to the same place, and is the one rule for types added later.
+for (const page of [...API_ERROR_TYPES.map((type) => `en/api/errors/${type}.html`), '404.html']) {
+  const f = join(DIST, page);
+  if (!existsSync(f) || !readFileSync(f, 'utf8').includes(API_ERRORS_URL)) {
+    fail(`/${page} does not lead to ${API_ERRORS_URL}`);
   }
 }
 

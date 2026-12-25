@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import lucode from 'lucode-starlight';
 import { scribanTryIt } from './src/plugins/scriban-try-it.mjs';
+import { API_ERRORS_URL, API_ERROR_TYPES } from './src/api-error-types.mjs';
 
 export default defineConfig({
   site: 'https://docs.heavendata.com',
@@ -63,6 +64,9 @@ export default defineConfig({
     '/en/administration': '/en/organization-settings.html',
     '/en/administration/overview': '/en/organization-settings/overview.html', // (product) admin app user dashboard
     '/en/administration/user-management': '/en/organization-settings/user-management.html',
+
+    // (product) The `type` address in every refusal of the heavendata API.
+    ...Object.fromEntries(API_ERROR_TYPES.map((type) => [`/en/api/errors/${type}`, API_ERRORS_URL])),
   },
 
   integrations: [
