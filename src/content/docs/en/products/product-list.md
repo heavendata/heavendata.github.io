@@ -129,7 +129,7 @@ Prices and delivery windows cannot be filtered on.
 
 Click the filter icon in a column header and define the filter in the menu that opens. A column header filter applies to that one column; to combine conditions, or to filter on a field that is not shown as a column, use **Filter** instead.
 
-**For Created, Last updated, Categories and Variant configuration, use [Filter](#filter) in the toolbar.** The filter in the header of these four columns can't filter them: the list then shows *Couldn't load the products.* until you click **Reset** in that filter.
+**For Created, Last updated, Categories and Variant configuration, use [Filter](#filter) in the toolbar.** The filter in the header of these four columns can't filter them. Applying it to **Created** or **Categories**, for example, shows *Couldn't load the products.* instead of the rows.
 
 ### When the list takes too long to load
 
@@ -179,7 +179,7 @@ Products | **All products**; **Filtered products (n)** — the products the list
 Data | **Published data** — only published products, with the values that are published; or **Latest saved data** — every product with its saved changes, including those that aren't published yet.
 Format | **Excel workbook** or **CSV file**.
 
-**With Visible product attributes, the columns Categories and Variant configuration are empty in the file.**
+**With Visible product attributes, the Categories column is exported without its values.**
 
 **Filtered products (n)** applies the list's filter in your working language, as the list does. The working language does not limit which languages the file contains.
 
