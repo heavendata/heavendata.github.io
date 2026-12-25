@@ -74,7 +74,8 @@ there are.
 
 1. For each of these customers, [bring in one of its own
    people](/en/organization-settings/work-for-customers.html#bring-in-the-customers-own-people)
-   as an organization administrator. An invited user counts only after accepting the invitation.
+   as an organization administrator. An invited user counts only once they have accepted the
+   invitation and **Organization administrator** is on for them.
 2. Delete your organization again.
 
 ## While it is pending deletion
