@@ -150,7 +150,7 @@ The options decide whether the import may create products, and what it publishes
 
 | Option | What it does |
 | --- | --- |
-| **Create new products** | Lets a row whose identifier matches no product create one. A row that lacks a value its variant configuration splits by, such as a size, gets another variant configuration of the same product type that fits it, such as **No product variants**. If none fits, the row is skipped. |
+| **Create new products** | Lets a row whose identifier matches no product create one. If a row that creates a product lacks a value its variant configuration splits by, such as a size, the product gets another variant configuration of the same product type that fits it, such as **No product variants**. If none fits, the row is skipped. |
 | **Default product type** | The [product type](/en/concepts/product-types.html) new products get. Required while **Create new products** is on — **Next** stays disabled until you choose one — unless you [give the values of a column their variant configurations](#several-product-types-in-one-file). |
 | **Publish new products** | New products are published, so channels get them. |
 | **Create drafts without publishing** | New products aren't published — channels get them only once you publish them. Selected by default. |
@@ -226,13 +226,15 @@ What a row that creates a new product gets:
 | Is left at **No variant configuration** | The default product type | The row is skipped |
 | Is empty — the list doesn't show empty cells | The default product type | The row is skipped |
 
-A row that lacks a value its variant configuration splits by gets another one of the same product type or is skipped, as [Import options](#3--import-options) explains.
+If such a row lacks a value its variant configuration splits by, the product gets another one of the same product type or the row is skipped, as [Import options](#3--import-options) explains.
+
+**A row with a new identifier joins an existing product** if its article number is that of a product with product variants, one created earlier in the same import included. It becomes a product variant of that product, so it needs a value for every attribute that splits it: a third `LINEN` row without a size isn't imported.
 
 To create no products of one kind, leave its value at **No variant configuration** and choose no **Default product type**. **Review** says whether those rows are skipped or get the default product type.
 
 **In a column with more than 50 different values**, you can't set variant configurations: the values aren't listed, and the import reads each one as an ID or key, as described next. If the column holds names, choose another one that names the kind of product.
 
-**If your file already names the product type**, by a product type's ID or key or by a variant configuration's ID, map that column to **Variant configuration** under **Columns of the file**, and leave its values under **Variant configuration from a column** as they are. The import then reads each value as that ID or key. To create new products this way, you have to choose a **Default product type**, but a row whose cell is empty or holds no such ID or key doesn't get it: the row is skipped.
+**If your file already names the product type**, by a product type's ID or key or by a variant configuration's ID, map that column to **Variant configuration** under **Columns of the file**, and leave its values under **Variant configuration from a column** as they are. The import then reads each value as that ID or key. To create new products this way, you have to choose a **Default product type**, but a row whose cell is empty or holds no such ID or key doesn't get it: the row is skipped. In an XML file, a record without the element gets the default; one with an empty element is skipped.
 
 ## Columns that hold file URLs
 
