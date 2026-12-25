@@ -205,24 +205,24 @@ It saves the settings, not the products: a product view always shows the product
 
 **To use a product view,** click **Views** and then the view's name. The view replaces the list's current settings, including changes you haven't saved. An icon with people marks each view that is visible to other users.
 
-**To rename one of your views, or to change who sees it,** click **Edit view**, the pencil icon beside its name. **Delete view**, the trash can icon, deletes it.
+**To rename one of your views, or to change who sees it,** point at the view in the menu and click **Edit view**, the pencil icon beside its name. **Delete view**, the trash can icon, deletes it after you confirm.
 
 ### Who can change a product view
 
 **Only the user who saved a product view can change or delete it.** Everyone else can use a view that is visible to other users, but **Edit view** and **Delete view** aren't shown beside it.
 
-If the user who saved a view is no longer in the account, every user can change and delete it. The view then has to stay visible to other users.
+If the user who saved a view that is visible to other users is no longer in the account, every user can change and delete it. It then has to stay visible to other users.
 
 ### When you change a view's settings
 
 When you change the list while it shows a product view, for example by adding a column or a filter, the saved view stays as it is. Open **Views** to choose what happens to your changes:
 
-| Whose view it is | What you can do with your changes |
+| View | What you can do with your changes |
 | --- | --- |
-| Yours | **Save** saves them to the view. If it is visible to other users, they get the changed settings the next time they select it. |
-| Another user's | **Save as new** saves them, with the view's other settings, as a view of your own. The other user's view doesn't change. |
+| One you can change | **Save** saves them to the view. If it is visible to other users, they get the changed settings when they select it; a user who already has the app open has to reload the page first. |
+| Another user's, which you can't change | **Save as new** saves them, with the view's other settings, as a view of your own. The other user's view doesn't change. |
 
-In both cases, **Restore** discards your changes and brings back the view's saved settings.
+In both cases, **Restore** discards your changes and brings back the view's saved settings. Clicking the name of the view you changed doesn't: your changes stay.
 
 ## Exporting products
 
