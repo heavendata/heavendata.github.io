@@ -82,7 +82,7 @@ The file has every field, whichever columns the list shows.
 | Code | `code` | The attribute's code |
 | Name | `name` | The attribute's name |
 | Label | `label` | The label, in each language |
-| Description | `description` | The attribute's description |
+| Description | `description` | The attribute's [help text](/en/concepts/attributes.html#help-text), as entered on its **General** tab |
 | Type | `type` | The type as a code, such as `system.plaintext` for text or `system.number` for a number |
 | Required | `required` | Whether the attribute is required |
 | Internal | `internal` | Whether it is an internal attribute, which the brand portal never shows |
