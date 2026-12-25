@@ -187,7 +187,7 @@ The options decide whether the import may create products, and what it publishes
 | Option | What it does |
 | --- | --- |
 | **Create new products** | Lets a row whose identifier matches no product create one. A row that lacks a value its variant configuration splits by, such as a size, gets another variant configuration of the same product type that fits it, such as **No product variants**. If none fits, the row is skipped. |
-| **Default product type** | The [product type](/en/concepts/product-types.html) a new product is created with when no column of the file is mapped to **Variant configuration**. Required while **Create new products** is on — **Next** stays disabled until you choose one. Optional once you give the values of a column their variant configurations — see [Several product types in one file](#several-product-types-in-one-file). |
+| **Default product type** | The [product type](/en/concepts/product-types.html) a new product is created with when no column of the file is mapped to **Variant configuration**. Required while **Create new products** is on — **Next** stays disabled until you choose one. Optional once you give the values of a column their variant configurations: it then applies to the values you leave without one — see [Several product types in one file](#several-product-types-in-one-file). |
 | **Publish new products** | New products are published, so channels get them. |
 | **Create drafts without publishing** | New products aren't published — channels get them only once you publish them. Selected by default. |
 
