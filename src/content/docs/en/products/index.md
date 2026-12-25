@@ -34,7 +34,7 @@ The same check runs however the product is published: from the product editor, w
 | Translatable, and no language is a [required language](/en/concepts/languages.html#required-languages) | A value in at least one language. |
 | Translatable, and one or more languages are required | A value of its own in each required language. A value in a language's [fallback language](/en/concepts/languages.html#fallback-languages) doesn't count. |
 
-**An attribute whose last item is gone has no value**, just like one that was never filled. If you remove every image from a published product and **Images** is **Required**, the product stays published as it was, and its next publish is refused until you add an image.
+**An attribute whose last item is gone has no value**, just like one that was never filled. If **Images** is **Required** and you remove every image from a published product in the product editor, channels keep getting the product with its images, and its next publish is refused until you add one.
 
 **The refusal names the attribute and each required language the value is missing in.** For a product without product variants, the product editor says for example:
 
