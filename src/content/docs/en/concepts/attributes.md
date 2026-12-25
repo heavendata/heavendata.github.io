@@ -13,7 +13,7 @@ A selling price can be kept in a [money attribute](./money-attributes.html) or a
 Stock is an attribute too: keep how many of a product variant can be sold in an **Integer number** attribute, optionally with the [role](./attribute-roles.html#other-roles) `40three.stock`.
 
 ## Attribute sections
-An attribute is always part of one attribute section, a named group that becomes a heading in the product editor. You can [move it to another section](#move-an-attribute) at any time.
+An attribute is always part of one attribute section, a named group that becomes a heading in the product editor. You can [move it to another section](#move-an-attribute).
 
 Example:
 
@@ -86,7 +86,7 @@ The usual place to create and change attributes is the page of a product type th
 
 1. In the sidebar, open **Settings → Attributes & sections**.
 2. Select the section that holds the attributes, or choose **New section** and give it a **Section name**.
-3. Add attributes with **New attribute**, change them, or change their order, as [A section's attributes](#a-sections-attributes) describes.
+3. Add attributes with **New attribute** or change them, as [A section's attributes](#a-sections-attributes) describes, or [change their order](#move-an-attribute).
 4. Choose **Save**, or **Create** for a new section.
 5. An attribute created here is in no product type yet. Open **Settings → Product types** and include it in each product type that needs it ([Requirement levels](./product-types.html#requirement-levels)).
 
@@ -116,16 +116,23 @@ On a product type's page, the rows of a section that holds a [common attribute](
 
 ### Move an attribute
 
-**Within its section:** on a product type's page, on **Common attributes** or on the section's own page, drag its row by the handle; a line shows where the row will land, and Escape puts it back where it was. Without a mouse, choose **Move up** or **Move down** under ⋯: each moves the row one place. The new order is saved with the page.
+An attribute keeps its values and its code when you move it, and every product type that includes it still does. Its new place applies in all of them.
 
-**To another section:** the attribute stays the same attribute. It keeps its values and its code, and every product type that includes it still does.
+| Where | Within its section | To another section | When it is saved |
+| --- | --- | --- | --- |
+| A product type's page, or **Common attributes** | Drag the row, or ⋯ **More actions → Move up** or **Move down** | Drag the row into the other section, or ⋯ **More actions → Move to section** | With the page's **Save** |
+| The section's own page | Drag the row, or ⋯ **More actions → Move up** or **Move down** | Not here: use the **Attributes list** | With the section's **Save** |
+| The **Attributes list** | Not here: use one of the pages above | ⋯ **More actions → Move to section** | As soon as you choose **Move** |
 
-- **On a product type's page or on Common attributes:** drag the row into the other section, or choose ⋯ **More actions → Move to section**. The move is saved with the page.
-- **On the Attributes list:** choose ⋯ **More actions → Move to section** on the attribute's row. The move is saved as soon as you choose **Move**. Use it, or **Common attributes**, for an attribute whose section also holds a common attribute: on a product type's page, that row can't be moved.
+**Dragging:** drag the row by its handle. A line shows where the row will land, and Escape puts it back where it was. **Move up** and **Move down** each move the row one place.
 
 **Move to section** asks for the **Section** and the **Position** in it: **At the start**, after an attribute you choose, or **At the end**, which is already chosen.
 
-Moving a [common attribute](./common-attributes.html) to another section, or moving any attribute into a section that holds one, works on **Common attributes** only. On the **Attributes list**, a common attribute's row therefore has no ⋯.
+[Common attributes](./common-attributes.html) limit what you can move where:
+
+- A common attribute moves on **Common attributes** only. Its row on the **Attributes list** has no ⋯.
+- An attribute can be moved into a section that holds a common attribute on **Common attributes** only.
+- On a product type's page, no attribute in a section that holds a common attribute can be moved. Move it on **Common attributes** instead or, if it isn't a common attribute itself, to another section on the **Attributes list**.
 
 ## Delete an attribute
 
