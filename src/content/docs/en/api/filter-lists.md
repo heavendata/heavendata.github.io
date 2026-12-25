@@ -168,9 +168,9 @@ Without **Indexed**, the search is refused with `400` and the error type `reques
 Only the API needs **Indexed**: the app and [an AI client](/en/ai-clients/find-products.html) filter by the attribute without it.
 
 If `indexed` is `true` and `filterable` is still `false`, the attribute is one that
-[can't be filtered](#what-cant-be-filtered), or its index wasn't built, for example because the account already has as many indexes as it can hold. For a
-custom entity's attribute, save the custom entity again. If that doesn't help, or for a product's
-attribute, contact support.
+[can't be filtered](#what-cant-be-filtered), or its index wasn't built, for example because the account
+already has as many indexes as it can hold. For a custom entity's attribute, save the custom entity again.
+If that doesn't help, or for a product's attribute, contact support.
 
 ## Operators
 
@@ -230,10 +230,16 @@ For **published products and records**, read what changed:
 1. Send `updatedSince` in the `GET` call, or `updatedAt` `gte` in the search.
 2. Next time, send the `updatedAt` of the newest item you have read, minus 90 seconds. The newest changes are listed only
    after 90 seconds.
-3. Now and then, read the whole list and remove the items it no longer has.
+3. Now and then, read the whole list. If it no longer has an item of your copy, get that item by its ID, and remove
+   it from your copy only if the answer is `404`. An item that changed in the last 90 seconds, or while you read the
+   list, can be missing from the list although it still exists.
 
 Step 3 also picks up changes that leave a published product's `updatedAt` as it was, such as a change of its tags. The
 API reference names them on the entry of `GET /catalog/v1/published-products`.
+
+**If your copy holds only the items that match a filter**, a range with that filter never lists an item that stopped
+matching it, such as a product that left the category. In step 3, read the list with the same filter. If you still get a
+missing item by its ID, remove it too when its `updatedAt` is more than 90 seconds before you started to read the list.
 
 For **products, as last saved**, read the whole list each time. A range can miss a product: the list is ordered by ID,
 so a product that changes after you have read its page isn't listed again, and the next range can start after that change.
