@@ -75,6 +75,12 @@ leads straight to where they do. Anyone else sees **Access denied**.
 
 You can cancel a deletion until the date and time shown, which is in UTC.
 
+The app doesn't open an account pending deletion, so its user menu can't take you to
+Organization settings from there. Open the account's address instead and select **Open
+Organization settings**, or select **Cancel deletion** in one of the first two
+[emails](#emails-about-the-deletion). For a deleted organization, the address of any of its
+accounts works.
+
 **An account:** in Organization settings, select **Accounts**, then the account, and select
 **Cancel deletion**. The page says **Deletion canceled**, and the account works again as
 before.
