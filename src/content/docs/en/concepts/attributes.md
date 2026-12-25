@@ -73,7 +73,7 @@ The text is shown as you wrote it, with its line breaks and without formatting.
 
 ## Required attributes
 
-A product variant can't be published while a required attribute has no value ([What refuses a publish](/en/products.html#what-refuses-a-publish)). For a translatable attribute, your account's [required languages](./languages.html#required-languages) decide which languages need one. There are three places to make an attribute required:
+A product variant can't be published while a required attribute has no value ([What refuses a publish](/en/products.html#what-refuses-a-publish)). For a translatable attribute, your account's [required languages](./languages.html#required-languages) decide which languages need one, and [what each language asks for](./languages.html#requirement-levels) depends on its own requirement level. There are three places to make an attribute required:
 
 | To require it in | Set |
 | --- | --- |
