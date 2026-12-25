@@ -149,3 +149,6 @@ organization and all its data. To work for it again, you need a new invitation f
 heavendata says this instead of asking you to confirm **Hand over control** or **End access** when
 nobody could manage the customer without you. [Bring in one of the customer's own people](#bring-in-the-customers-own-people) as an
 organization administrator, then try again.
+
+Deleting your own organization can be refused for the same reason: see
+[If your organization is a customer's only partner](/en/organization-settings/delete-account-or-organization.html#if-your-organization-is-a-customers-only-partner).

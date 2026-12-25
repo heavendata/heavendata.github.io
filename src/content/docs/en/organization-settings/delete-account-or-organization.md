@@ -54,6 +54,30 @@ deletion**, in the **Accounts** list and on its page.
 
 The page says **Organization pending deletion** and takes you to your profile.
 
+### If your organization is a customer's only partner
+
+If your organization works for customers
+[as their partner](/en/organization-settings/work-for-customers.html), you can't delete it while
+it is the only partner of a customer that has no organization administrator of its own. Nobody
+could manage that customer anymore.
+
+When you select **Delete organization**, nothing is deleted, and the message names the customer:
+
+> Couldn't delete the organization. This organization is the only partner of "‹customer›", which
+> has no organization administrator of its own. Invite one as a user of "‹customer›" first, so
+> someone can manage it.
+
+If this applies to several customers, the message names up to three of them and says how many more
+there are.
+
+1. For each of these customers, [bring in one of its own
+   people](/en/organization-settings/work-for-customers.html#bring-in-the-customers-own-people)
+   as an organization administrator. It counts once that person has accepted the invitation.
+2. Delete your organization again.
+
+A customer's other partner doesn't count while that partner's organization is pending deletion
+itself.
+
 ## While it is pending deletion
 
 From the moment you delete, until the deletion is canceled, this applies to the account, or
