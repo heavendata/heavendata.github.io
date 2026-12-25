@@ -15,7 +15,13 @@ A common attribute is in every product type of your account, including the ones 
 
 If your account does not have the attribute yet, choose **New attribute** in the section it belongs to, or **New section** first. A new attribute is included as **Optional**, or as **Required** if you turn on **Required** in its window, so it is common as soon as you save.
 
-To stop an attribute being common, set it to **Not included** and choose **Save**. A product type that already included the attribute before it became common keeps it, at the level it had there. The others no longer include it.
+To stop an attribute being common, set it to **Not included** and choose **Save**. A product type keeps the attribute if it
+
+- included it before it became common,
+- was created from a ready-made product type that brings it, or
+- splits products by it in a [variant configuration](./product-types.html#variant-configurations).
+
+It then has the level set on that product type's own page, or **Optional** where none was set. The other product types no longer include it. To take the attribute out of one that keeps it, set it to **Not included** on that product type's page. If a variant configuration there splits by it, change the variant configuration first.
 
 ## What a common attribute changes on a product type's page
 

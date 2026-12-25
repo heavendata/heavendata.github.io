@@ -16,7 +16,7 @@ Your account's languages are the languages a translatable attribute can hold a v
 | **Language code** | The language's code, such as `en-GB`. |
 | **Custom language codes** | The extra codes an import accepts for it — see [Language codes in an import](#language-codes-in-an-import). |
 | **Fallback language** | Its fallback language, if it has one. |
-| **Required** | A check mark when it is a [required language](#required-languages). |
+| **Requirement level** | **Required**, **Recommended** or **Optional**. A language that is **Required** is a [required language](#required-languages). |
 | **Created**, **Updated** | When the language was added and last changed. |
 
 **Export**, in the **More actions** menu (⋯), writes all, the filtered or the selected languages to an Excel or a CSV file. The same data is available as a feed: see [Export settings and prices](/en/channels/settings-and-prices.html#languages).
@@ -30,7 +30,7 @@ A language's page groups its settings in three sections.
 | **Language** | **Language** | The language itself, chosen from a list. It can't be changed after you save, because its translations are stored under it. To use another language, add a new language. |
 | **Language** | **Default language** | Values without a language are taken to be in this language, for example when an attribute is made translatable. One language at most is the default: turning it on for one language turns it off for the one that was the default before. Turning it off leaves your account with no default language. |
 | **Missing translations** | **Fallback language** | Optional. The language whose value is used for this one where a translatable attribute has no value in it — see [Fallback languages](#fallback-languages). It is chosen from your account's languages. |
-| **Missing translations** | **Required language** | A product variant can't be published while a **Required** translatable attribute has no value in this language. A value in the fallback language doesn't count — see [Required languages](#required-languages). |
+| **Missing translations** | **Requirement level** | **Required**: a product variant can't be published while a **Required** translatable attribute has no value in this language. A value in the fallback language doesn't count — see [Required languages](#required-languages). **Recommended**: a value in this language is asked for, but a missing one never blocks publishing. **Optional**: no value in this language is asked for. |
 | **Imports** | **Custom language codes** | Optional. Codes your import files use for this language, if the accepted codes don't include them. Enter one per line. |
 | **Imports** | **Accepted language codes** | Not a field you fill in: the codes an import accepts for this language, worked out from **Language** and **Custom language codes** as you edit them. |
 
@@ -61,7 +61,7 @@ An Excel export and a JSON export leave the value empty. The product editor and 
 
 A required language is one a product variant must have its own value in, for every **Required** translatable attribute, before it can be published. An attribute is **Required** when that is its [requirement level](/en/concepts/product-types.html#requirement-levels) in the product's product type.
 
-Turn on **Required language** on each language that must be filled in before a product goes out; several languages can be required at once. Languages that are not required are not checked, and while no language is required, a **Required** translatable attribute needs a value in at least one language, whichever.
+Set **Requirement level** to **Required** on each language that must be filled in before a product goes out; several languages can be required at once. Languages that are not required are not checked, and while no language is required, a **Required** translatable attribute needs a value in at least one language, whichever.
 
 **A value in the fallback language doesn't count.** In the [example above](#fallback-languages), mark British English (United Kingdom) required and leave American English (United States) not required: a product variant can't be published without a British English name, and a CSV export or a template still fills the American English name from the British one. If you mark American English (United States) required instead, or as well, every product variant needs an American English value of its own, even where it would be the same text.
 
