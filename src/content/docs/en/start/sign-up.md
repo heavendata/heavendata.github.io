@@ -94,12 +94,13 @@ you select **Create account**. For `anja.berger@example.com`, the page opens wit
 
 **Replace the company name and the company website when they aren't right**, for example when
 you sign up for a customer, or when your address ends in a two-part ending such as `.co.uk`:
-`example.co.uk` fills in *Co*. At a large personal email provider such as Gmail, the company
-name, web address and company website stay empty.
+`example.co.uk` fills in *Co*. With a Gmail address, for example, the company name,
+web address and company website stay empty.
 
 The **Web address** is required and needs at least 6 characters: the letters a–z, numbers and
 hyphens. As you type the company name, heavendata works the web address out from it, unless
-you've changed the web address yourself. When a short name gives fewer than 6 characters,
+you've changed the web address yourself. After a refused **Create account**, it stays as it
+is, so change it yourself if you correct the company name. When a short name gives fewer than 6 characters,
 `-pim` is added: *Acme* becomes `acme-pim`.
 
 ## When a sign-up is refused
@@ -116,8 +117,8 @@ you've changed the web address yourself. When a short name gives fewer than 6 ch
 | **Couldn't sign in with Google. You canceled the sign-in. Choose another way to sign in.** (or Microsoft), on the **Sign in** page | Select **Sign up** below the sign-in form and start again. |
 | **Couldn't finish the sign-up. The page was open for more than 60 minutes. Sign up again.** | Start again from **Sign up with Google** or **Sign up with Microsoft**. |
 | **Couldn't create the account. Another user already signs in with this Google account. Sign in with Google instead, or sign up with another email address.** (or Microsoft) | Your Google account was added to another heavendata user while the page was open. Sign in with Google, or sign up with another email address. |
-| **Couldn't create the account. Your sign-up is already finished. Open Organization settings to change the account.** | You're signed in as a user who has already signed up. To use the account you created, open its address. To sign up with another email address, sign out first. |
-| **Something went wrong...** after selecting **Confirm email address** in the email | The link is more than one day old, or you've already finished signing up. If you finished, sign in. If you didn't, [sign up with Google or Microsoft](#sign-up-with-google-or-microsoft) with the same address, or contact support: signing up again with the email address sends **Your Sign-Up**, not a new link. |
+| **Couldn't create the account. Your sign-up is already finished. Open Organization settings to change the account.** | You're signed in as a user who already belongs to an organization. To work in one of its accounts, open the account's address. To sign up with another email address, sign out first. |
+| **Something went wrong...** after selecting **Confirm email address** in the email | The link is more than one day old, or you've already finished signing up. If you finished, sign in. If you never confirmed your address, you can [continue with Google or Microsoft](#sign-up-with-google-or-microsoft). Otherwise contact support: signing up again with the same email address sends **Your Sign-Up**, not a new link. |
 
 ## Sign in
 
