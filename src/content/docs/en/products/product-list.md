@@ -196,7 +196,7 @@ A product view saves the product list's settings under a name, so you can bring 
 It saves the settings, not the products: a product view always shows the products that match its filters, category and search now. Two choices in the list toolbar aren't saved with it:
 
 * **Your [working language](/en/concepts/languages.html#working-language).** A filter on a translatable attribute is [tested in the working language](#what-a-condition-matches) of the user who opens the view, so the same view can show different products to users with different working languages.
-* **Latest saved data or Archived.** While the list shows **Archived**, a view finds only archived products.
+* **Latest saved data or Archived.** While the list shows **Archived**, a view finds only archived products and product variants.
 
 **To save the list's current settings as a new product view:**
 
