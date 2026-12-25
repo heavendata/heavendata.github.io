@@ -6,7 +6,7 @@ sidebar:
   label: "Overview"
 ---
 
-A **channel** takes a selection of your products, formats it, and delivers it
+A **channel** takes records, such as a selection of your products, formats them, and delivers them
 somewhere — a feed URL, a file server, or an inbox.
 
 ## What a feed can contain
@@ -18,7 +18,7 @@ A channel has one or more feeds, and each feed reads one kind of record. You cho
 |---|---|
 | **Product data** | Product variant, or product without product variants — see [Custom product feeds](/en/channels/setup-custom-product-feed.html) |
 | **Custom entity ‹name›** | [Record of the custom entity](/en/concepts/custom-entities.html) |
-| **Attributes**, **Attribute sections**, **Languages**, **Image variants**, **Categories**, **Price lists** or **Product variant prices** | Setting or price of your account, with every field listed in [Export settings and prices](/en/channels/settings-and-prices.html) |
+| **Attributes**, **Attribute sections**, **Languages**, **Image variants**, **Categories**, **Price lists** or **Product variant prices** | Attribute, attribute section, language, image variant, category, price list or published price. The fields are listed in [Export settings and prices](/en/channels/settings-and-prices.html) |
 
 ## Choosing the format
 

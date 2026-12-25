@@ -79,7 +79,7 @@ channel starts failing and when it is disabled.
 
 ## Feeds
 
-Under **Feeds**, choose **New feed** and what the feed reads: **Product data**, a custom entity, or one of your account's settings or its prices, such as **Attributes** or **Price lists**. This page describes product feeds. The seven feeds of settings and prices, with the steps to deliver one to an FTP server, are in [Export settings and prices](/en/channels/settings-and-prices.html).
+Under **Feeds**, choose **New feed**, then **Product data**. For a feed of your attributes, categories, price lists or other settings, with the steps to deliver it to an FTP server, see [Export settings and prices](/en/channels/settings-and-prices.html).
 
 ## Filter
 

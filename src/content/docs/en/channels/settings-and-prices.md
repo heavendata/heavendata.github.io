@@ -10,7 +10,7 @@ You can export your account's settings and prices as well as its products, in tw
 - **As a feed of a channel**, which delivers the file again and again, for example every night to an FTP server.
 - **As a one-time download**, with **Export** on the page where you manage them.
 
-Both ways write the same fields.
+A download always has every field. In a feed you choose the fields.
 
 ## What you can export
 
@@ -32,8 +32,8 @@ This example sends all your attributes to your own FTP or SFTP server every day.
 2. Under **General**, enter a **Name** and set **Frequency** to **Daily**.
 3. Under **Feeds**, choose **New feed**, then **Attributes**.
 4. Open the feed with **Edit** and choose its columns. A feed without any writes empty records.
-   - **For every field,** choose **Edit file settings**, turn on **Add attributes the mapping doesn't use**, and select **Done**. Each column is named by the field's code from the [tables below](#attributes), such as `section_name`.
-   - **For some fields,** choose them under **Add fields**. A column is named by the field's key at first, such as `data.section_name`; Excel leaves out the `data.`. Select the name to change it.
+   - **For every field,** choose **Edit file settings**, turn on **Add attributes the mapping doesn't use**, and select **Done**. Each column is named as in the **Code** column of the [tables below](#attributes), such as `section_name`.
+   - **For some fields,** choose them under **Add fields**. In CSV and JSON, a column's name then starts with `data.`, such as `data.section_name`, until you change it: select the name to do so.
 5. Under **Format**, choose **CSV**, **Excel** or **JSON**.
 6. Under **Publishing**, choose **File transfer**. Choose the **Protocol**, and enter the **Host name**, **Username** and **Password** of your server.
 7. Select **Create**.
@@ -46,8 +46,10 @@ A [template channel](/en/channels/templates.html) can't read settings or product
 
 ## Download once
 
+These steps are for the six exports under **Settings**. Product variant prices are downloaded from the product list instead: see [Exporting prices](/en/products/product-list.html#exporting-prices).
+
 1. Open the page from the [table above](#what-you-can-export). To export only some rows, set a filter or select them first.
-2. Choose **Export** in the **More actions** menu (⋯) at the top of the page. On the product list, **Export** is a button.
+2. Choose **Export** in the **More actions** menu (⋯) at the top of the page.
 3. Choose which rows to export:
 
    | Option | Exports |
@@ -56,12 +58,12 @@ A [template channel](/en/channels/templates.html) can't read settings or product
    | **‹n› filtered** | The rows the list shows with its filters and its search. Available once you set one |
    | **‹n› selected** | The rows you selected. Available once you select one |
 
+   For **Categories** you choose category trees, and the file has every category in each of them.
+
 4. Choose **Excel** or **CSV** under **Format**, and select **Export**.
 5. When the export is complete, select **Download ‹file name›**.
 
-The file always has every field, whichever columns the list shows. For **Categories** you choose category trees, and the file has every category in each of them.
-
-For product variant prices, choose **Product variant prices** under **What to export** on the product list: see [Exporting products](/en/products/product-list.html#exporting-products).
+The file has every field, whichever columns the list shows.
 
 ## How values are written
 
@@ -106,7 +108,7 @@ For product variant prices, choose **Product variant prices** under **What to ex
 | Custom language codes | `custom_language_codes` | The extra codes an import accepts for the language |
 | Fallback language | `fallback_language` | The code of its fallback language |
 | Required | `required` | Whether the language is required |
-| *(not offered under **Add fields**)* | `requirement_level` | `Required`, `Recommended` or `Optional`. Only in a file with every field |
+| — | `requirement_level` | `Required`, `Recommended` or `Optional`. Not offered under **Add fields**: it is in a download, and in a feed with **Add attributes the mapping doesn't use** turned on |
 | Default | `default` | Whether it is the default language |
 
 ## Image variants

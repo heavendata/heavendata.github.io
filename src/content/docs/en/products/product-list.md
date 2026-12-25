@@ -136,4 +136,4 @@ Click **Export** to start it. The export runs in the background.
 
 ### Exporting prices
 
-**Product variant prices** writes one row for each price instead of one row for each product variant: the product variant, the price list, the price, the sale price and the dates. Only published prices are exported. **Products** and **Format** are chosen as above; **Columns**, **Data** and the other tabs aren't shown, because the file always has the same columns. They are listed in [Export settings and prices](/en/channels/settings-and-prices.html#product-variant-prices), which also says how to send the prices as a feed.
+**Product variant prices** writes one row for each price instead of one row for each product variant. Only published prices are exported. **Products** and **Format** are chosen as above; **Columns**, **Data** and the other tabs aren't shown, because the file always has the same columns. They are listed in [Export settings and prices](/en/channels/settings-and-prices.html#product-variant-prices), which also says how to send the prices as a feed.
