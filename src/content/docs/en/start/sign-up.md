@@ -16,14 +16,10 @@ instead. Signing up creates a second, separate organization that your colleagues
 
 ## Use your work email address
 
-Sign up with your work email address. An address at a large personal email provider can be
-refused, for example one ending in `@gmail.com`, `@outlook.com`, `@hotmail.com`, `@yahoo.com`,
-`@aol.com`, `@icloud.com` or `@live.com`. The sign-up page then says **This address can't be
-used to sign up. Enter your work email address.**
-
-The rule is the same when you sign up with Google or Microsoft: a Google account with a
-`@gmail.com` address can be refused too, with the message **Couldn't sign up with ‹your
-address›. Sign up with your work email address instead.**
+An address at a large personal email provider can be refused, for example one ending in
+`@gmail.com`, `@outlook.com`, `@hotmail.com`, `@yahoo.com`, `@aol.com`, `@icloud.com` or
+`@live.com`. The rule is the same when you sign up with Google or Microsoft: a Google account
+with a `@gmail.com` address can be refused too.
 
 ## Sign up with your email address
 
@@ -39,11 +35,7 @@ address›. Sign up with your work email address instead.**
 6. Tick **I agree to the terms and conditions and have read the privacy policy.** and select
    **Create account**.
 
-Your new account opens with two short questions about how you'll use heavendata, which you
-can skip, and then asks how to set it up — see
-[Setup options](/en/start/setup-options.html).
-
-**No email arrived, or it says *Your Sign-Up*?** If the address already has a heavendata
+**No confirmation email, or one called Your Sign-Up?** If the address already has a heavendata
 user, the page still says **Check your inbox**, but the email you get is **Your
 Sign-Up**, telling you that a user with your address already exists. Sign in instead, or
 use [Forgot your password?](/en/organization-settings/sign-in-security.html#forgot-your-password).
@@ -53,7 +45,7 @@ yours.
 ## Sign up with Google or Microsoft
 
 1. Open `https://www.heavendata.app/sign-up` and select **Sign up with Google** or **Sign up
-   with Microsoft**. Microsoft accepts work or school accounts and personal accounts.
+   with Microsoft**. You can use a Microsoft work, school or personal account.
 2. Sign in at Google or Microsoft and agree to share your name and email address with
    heavendata. heavendata asks for nothing else, such as your files, mail or contacts.
 3. **Create your account** opens and says which Google or Microsoft account you're signing up
@@ -62,8 +54,8 @@ yours.
 5. Tick **I agree to the terms and conditions and have read the privacy policy.** and select
    **Create account** within 60 minutes of signing in at Google or Microsoft.
 
-Your user, organization and account are created only when you select **Create account**. You
-don't choose a password: you sign in with Google or Microsoft, and can
+With Google or Microsoft, nothing is created until you select **Create account**. You don't
+choose a password: you sign in with Google or Microsoft, and can
 [set a password](/en/organization-settings/sign-in-security.html#set-a-password) later.
 
 **The sign-up page opens again and shows your address?** Google or Microsoft didn't confirm
@@ -75,10 +67,6 @@ address, you're signed in instead, and no second user or organization is created
 hadn't signed in that way before, heavendata adds Google or Microsoft as a way to sign in to
 your user and sends you the email **Google added to your sign-in** or **Microsoft added to
 your sign-in**.
-
-**You started signing up with your email address but never confirmed it?** Sign up with the
-Google or Microsoft account that has the same address. When Google or Microsoft confirms the
-address, that sign-up continues at **Create your account**.
 
 ## Company name, web address and company website
 
@@ -92,16 +80,24 @@ you select **Create account**. For `anja.berger@example.com`, the page opens wit
 | **Web address** | `example` | Where you and your team open the account: `https://example.heavendata.app`. |
 | **Company website (optional)** | `example.com` | Kept with your account. You can [change it later](/en/organization-settings/overview.html#see-change-or-clear-an-accounts-company-website). |
 
+When your address is at a personal email provider such as Gmail, the company name, web address
+and company website start empty.
+
 **Replace the company name and the company website when they aren't right**, for example when
 you sign up for a customer, or when your address ends in a two-part ending such as `.co.uk`:
-`example.co.uk` fills in *Co*. With a Gmail address, for example, the company name,
-web address and company website stay empty.
+`example.co.uk` fills in *Co*.
 
 The **Web address** is required and needs at least 6 characters: the letters a–z, numbers and
-hyphens. As you type the company name, heavendata works the web address out from it, unless
-you've changed the web address yourself. After a refused **Create account**, it stays as it
-is, so change it yourself if you correct the company name. When a short name gives fewer than 6 characters,
-`-pim` is added: *Acme* becomes `acme-pim`.
+hyphens. heavendata works it out from the company name as you type, until you change the web
+address yourself. When a short name gives fewer than 6 characters, `-pim` is added: *Acme*
+becomes `acme-pim`. After a refused **Create account**, changing the company name no longer
+updates the web address.
+
+## After you sign up
+
+Your new account opens with two short questions about how you'll use heavendata, which you
+can skip, and then asks how to set it up — see
+[Setup options](/en/start/setup-options.html).
 
 ## When a sign-up is refused
 
@@ -118,7 +114,7 @@ is, so change it yourself if you correct the company name. When a short name giv
 | **Couldn't finish the sign-up. The page was open for more than 60 minutes. Sign up again.** | Start again from **Sign up with Google** or **Sign up with Microsoft**. |
 | **Couldn't create the account. Another user already signs in with this Google account. Sign in with Google instead, or sign up with another email address.** (or Microsoft) | Your Google account was added to another heavendata user while the page was open. Sign in with Google, or sign up with another email address. |
 | **Couldn't create the account. Your sign-up is already finished. Open Organization settings to change the account.** | You're signed in as a user who already belongs to an organization. To work in one of its accounts, open the account's address. To sign up with another email address, sign out first. |
-| **Something went wrong...** after selecting **Confirm email address** in the email | The link is more than one day old, or you've already finished signing up. If you finished, sign in. If you never confirmed your address, you can [continue with Google or Microsoft](#sign-up-with-google-or-microsoft). Otherwise contact support: signing up again with the same email address sends **Your Sign-Up**, not a new link. |
+| **Something went wrong...** after selecting **Confirm email address** in the email | The link is more than one day old, or you've already finished signing up. If you finished, sign in. If you never confirmed your address, [sign up with Google or Microsoft](#sign-up-with-google-or-microsoft) with the same address: once Google or Microsoft confirms it, your sign-up continues at **Create your account**. Otherwise contact support; signing up again with your email address doesn't send a new link. |
 
 ## Sign in
 
