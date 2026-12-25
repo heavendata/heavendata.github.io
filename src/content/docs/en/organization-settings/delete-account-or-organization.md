@@ -20,7 +20,11 @@ see [Exporting products](/en/products/product-list.html#exporting-products) — 
 
 ## Account or organization — what differs
 
-Whoever may delete an account or an organization may also cancel its deletion.
+A user of the organization who may delete an account or the organization may also cancel its
+deletion. A partner's users can delete them too, as far as the
+[partner's permissions](/en/organization-settings/give-a-partner-access.html) allow, but only the
+administrators of a partner that controls the organization
+[can cancel](/en/organization-settings/work-for-customers.html#cancel-a-customers-deletion).
 
 | | Delete an account | Delete an organization |
 | --- | --- | --- |
@@ -28,7 +32,7 @@ Whoever may delete an account or an organization may also cancel its deletion.
 | Who may | A user who may manage accounts and that account's settings | An administrator of the organization |
 | Where | **Accounts**, then the account | **Dashboard** |
 | You confirm by | Selecting **Delete account** again | Typing the organization's name |
-| Who still finds it in Organization settings while pending | Everyone who can open **Accounts** | The organization's administrators, and those of a partner that controls it |
+| Who can still open it in Organization settings while pending | Everyone who can open **Accounts** | The organization's administrators, and those of a partner that controls it |
 
 ## Delete an account
 
@@ -115,8 +119,7 @@ for the organization, selects **Dashboard** and, under **Administration**, **Can
 deletion**. This brings back every account that was deleted with the organization. An account that was deleted on its
 own before stays pending deletion, with its own date.
 
-If a partner controls the organization, the partner's organization administrators can cancel its
-deletion too: see
+An administrator of a partner that controls the organization finds it on their profile instead: see
 [Cancel a customer's deletion](/en/organization-settings/work-for-customers.html#cancel-a-customers-deletion).
 
 If an account was deleted together with its organization, you can't cancel its deletion on

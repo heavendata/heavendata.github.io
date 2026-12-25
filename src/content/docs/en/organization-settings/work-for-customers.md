@@ -158,10 +158,12 @@ deletion, and find the customer on their profile:
 3. The customer's **Dashboard** opens and says when its data is permanently deleted. Under
    **Administration**, select **Cancel deletion**.
 
-The page says **Deletion canceled**, and your users can work in the customer's accounts again.
+The page says **Deletion canceled**, and within 3 minutes your users can work in the customer's
+accounts again.
 
 If the customer is **Customer-controlled**, only an organization administrator of its own can cancel
-the deletion.
+the deletion. That includes a deletion by one of your users: with all permissions, they can delete
+the customer's organization, but nobody at your organization can cancel that.
 
 ## "… has no organization administrator of its own"
 
