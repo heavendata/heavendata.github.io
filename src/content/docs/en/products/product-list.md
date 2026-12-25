@@ -106,8 +106,6 @@ The search box also finds several values at once, such as several SKUs. To searc
 
 A group matches when **all** of its conditions match (AND) or when **at least one** does (OR); to switch, click the badge at the top of the group, which shows its level and its logic, such as **L0 · AND** or **L1 · OR**. The list updates as soon as every condition is complete, and the **Filter** button is highlighted while a filter is applied.
 
-**A condition on a translatable attribute is tested in your [working language](/en/concepts/languages.html#working-language).** With German selected, **Is empty** on the description finds the products with no German description, also when they have an English one.
-
 The field list is grouped. Besides **Attributes**, which holds your custom attributes, it offers these fields:
 
 | Group | Field | What it filters on |
@@ -125,9 +123,15 @@ A **Variant ID** or **Product ID** is entered in full, in the form `3f2b91c4-7a1
 
 Prices and delivery windows cannot be filtered on.
 
+### Column header filters
+
+Click the filter icon in a column header and define the filter in the menu that opens. A column header filter applies to that one column; to combine conditions, or to filter on a field that is not shown as a column, use **Filter** instead.
+
+**For Created, Last updated, Categories and Variant configuration, use [Filter](#filter) in the toolbar.** The filter in the header of these four columns doesn't work reliably. With **Contains**, the list shows *Couldn't load the products.* With **Equals** and a date, it shows *No products match your search or filter*, even if there are products from that day. Click **Reset** in that filter to see the rows again.
+
 ### What a condition matches
 
-These rules apply to **Filter** and to the column header filters.
+These rules apply to **Filter** and to the column header filters. The filter of a [feed](/en/channels/setup-custom-product-feed.html#filter) follows them too, except on a translatable attribute.
 
 **A condition that excludes something also finds the products that have no value.** **Not equal** `red` on the color finds the products in another color and the products with no color:
 
@@ -136,26 +140,22 @@ These rules apply to **Filter** and to the column header filters.
 | **Equals**, **Contains**, **Starts with**, **Ends with**, **In**, **Includes**, **Includes any of**, **Includes all of** | No |
 | **Not equal**, **Does not contain**, **Does not start with**, **Does not end with**, **Not in**, **Does not include**, **Includes none of** | Yes |
 | **Lower than**, **Lower or equal**, **Greater than**, **Greater or equal**, **Between** | No |
-| **Is empty**, **Is null** | Yes, only these products |
-| **Is not empty**, **Is not null** | No, every other product |
-| A yes/no attribute, switched on | No |
-| A yes/no attribute, switched off | Yes, together with the products set to no |
+| **Is empty**, **Is null** | Yes, and no others |
+| **Is not empty**, **Is not null** | No. It finds all products that have a value. |
+| A yes/no attribute with **Value** switched on | No |
+| A yes/no attribute with **Value** switched off | Yes, together with the products set to no |
 
 Which of these conditions you can choose depends on the field.
 
-**To leave out the products with no value,** add a second condition on the same field to the same AND group: **Is not empty** or **Is not null**, whichever the field offers. For a number, **Filter** offers neither. Use **Greater than**, **Lower than**, **Greater or equal** or **Lower or equal** there instead, which never find a product with no value.
+**To leave out the products with no value,** add a second condition on the same field to the same AND group: **Is not empty** or **Is not null**, whichever the field offers. For a number, **Filter** offers neither, so replace **Not equal** by two conditions in an OR group: **Greater than** `5` and **Lower than** `5` find every number other than 5, and no product without one.
 
 **An asset attribute is filtered by its number of assets, and a product without assets has 0.** So, unlike in the table, **Equals** `0` and **Lower than** `1` find the products without assets. In **Filter**, choose **Count** under **Property** first.
+
+**A condition on a translatable attribute is tested in your [working language](/en/concepts/languages.html#working-language).** With German selected, **Is empty** on the description finds the products with no German description, also when they have an English one.
 
 **Letter case makes no difference.** `red` also finds `Red` and `RED`.
 
 **Each product variant is tested on its own.** A product is listed when at least one of its product variants matches the whole filter. So **Not equal** `red` also lists a product that comes in red and blue, because its blue product variants match. Turn on **List product variants** to see only the product variants that match.
-
-### Column header filters
-
-Click the filter icon in a column header and define the filter in the menu that opens. A column header filter applies to that one column; to combine conditions, or to filter on a field that is not shown as a column, use **Filter** instead.
-
-**For Created, Last updated, Categories and Variant configuration, use [Filter](#filter) in the toolbar.** The filter in the header of these four columns doesn't work reliably. With **Contains**, the list shows *Couldn't load the products.* With **Equals** and a date, it shows *No products match your search or filter*, even if there are products from that day. Click **Reset** in that filter to see the rows again.
 
 ### When the list takes too long to load
 
