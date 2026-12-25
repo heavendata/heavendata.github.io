@@ -56,13 +56,13 @@ Bulk edit | Opens **Bulk edit products** — or **Bulk edit product variants** w
 
 ## Searching and filtering products
 
-Three tools narrow the list, and they work together: the search box finds products by a value you type, **Filter** in the toolbar combines conditions on many fields, and the filter in a column header filters on that one column.
+Besides **Categories** in the toolbar, three tools narrow the list, and they all work together: the search box finds products by a value you type, **Filter** in the toolbar combines conditions on many fields, and the filter in a column header filters on that one column.
 
 ### Search text box
 
 The search box finds products by their SKU, article number, GTIN or product name. By default it searches all of them that have an attribute assigned; to search only one, choose it in the dropdown to the left of the search box.
 
-Search needs to know which of your attributes holds each of these. Until at least one of them is assigned, the search box is replaced by *Search needs to know which attribute holds the SKU, article number, GTIN, or product name.* and an **Assign attribute roles** button.
+Search needs to know which of your attributes holds each of these; see [attribute roles](/en/concepts/attribute-roles.html). Until at least one of them is assigned, the search box is replaced by *Search needs to know which attribute holds the SKU, article number, GTIN, or product name.* and an **Assign attribute roles** button.
 
 The search box also finds several values at once, such as several SKUs. To search for several values:
 
@@ -84,7 +84,7 @@ A group matches when **all** of its conditions match (AND) or when **at least on
 
 **A condition on a translatable attribute is tested in your [working language](/en/concepts/languages.html#working-language).** With German selected, **Is empty** on the description finds the products with no German description, also when they have an English one.
 
-**A filter reaches a field whether or not its column is shown.** To find products created last week, filter on **Created**; there is no need to add a column for it first.
+To find products created last week, filter on **Created**; there is no need to add its column first.
 
 The field list is grouped. Besides **Attributes**, which holds your custom attributes, it offers these fields:
 
@@ -113,13 +113,13 @@ heavendata stops looking for products after 15 seconds and shows this message in
 
 *Couldn't load the products. Finding them took longer than the 15 seconds it may take, so it was stopped. Narrow the list to a product type or a category, or remove search terms and conditions that match part of a value, such as those with "Contains". Contact support if it still fails.*
 
-Your products are unchanged. There is no **Try again** button, because the same search would run into the limit again. Change what the list looks for instead:
+Your products are unchanged. There is no **Try again** button, because loading the same list would run into the limit again. Change what the list looks for instead; it loads again as soon as you change the category or a filter:
 
-- **Narrow the list to a category or a product type.** Select a category under **Categories**, or add a condition on **Product type** under **Filter**. The list loads again at once.
-- **Remove conditions that match part of a value,** such as those with **Contains**. Under **Filter**, the list loads again when you delete the condition; in a column header, click **Reset** in the filter menu.
-- **Remove search terms.** After you remove one of several values from the search box, press Enter to search again. Until you do, the list still shows the message for the old search.
+- **Narrow the list to a category or a product type.** Select a category under **Categories**, or add a condition on **Product type** under **Filter**.
+- **Remove conditions that match part of a value,** such as those with **Contains**: delete the condition under **Filter**, or click **Reset** in the column header's filter menu.
+- **Remove search terms.** If you remove only some of the values in the search box, press Enter afterwards to search again.
 
-If the message starts with *Couldn't load more products.* and is shown below the rows, the rows above it are loaded and only the ones after them are missing. It gives the same advice.
+If the message starts with *Couldn't load more products.* and is shown below the rows, the rows above it are loaded and only the ones after them are missing. This message asks for the same changes.
 
 ## Product views
 
