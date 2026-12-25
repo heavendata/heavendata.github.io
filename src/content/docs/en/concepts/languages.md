@@ -17,7 +17,7 @@ Your account's languages are the languages a translatable attribute can hold a v
 | **Custom language codes** | The extra codes an import accepts for it — see [Language codes in an import](#language-codes-in-an-import). |
 | **Fallback language** | Its fallback language, if it has one. |
 | **Requirement level** | **Required**, **Recommended** or **Optional** — see [Requirement levels](#requirement-levels). |
-| **Created**, **Updated** | When the language was added and last changed. |
+| **Created**, **Last updated** | When the language was added and last changed. |
 
 **Export**, in the **More actions** menu (⋯), writes all, the filtered or the selected languages to an Excel or a CSV file. The same data is available as a feed: see [Export settings and prices](/en/channels/settings-and-prices.html#languages).
 
@@ -34,7 +34,7 @@ A language's page groups its settings in three sections.
 | **Imports** | **Custom language codes** | Optional. Codes your import files use for this language, if the accepted codes don't include them. Enter one per line. |
 | **Imports** | **Accepted language codes** | Not a field you fill in: the codes an import accepts for this language, worked out from **Language** and **Custom language codes** as you edit them. |
 
-Click **Save** to keep your changes, or **Cancel** to leave without saving. A saved language also has **Delete**.
+Click **Save** — **Add language** on a new language — to keep your changes, or **Cancel** to leave without saving. A saved language also has **Delete**.
 
 ## Fallback languages
 
@@ -42,8 +42,8 @@ A fallback language lets one language reuse another's values, so you write only 
 
 | Language | Fallback language |
 | --- | --- |
-| British English (United Kingdom) | — |
-| American English (United States) | British English (United Kingdom) |
+| English (United Kingdom) | — |
+| English (United States) | English (United Kingdom) |
 
 With these settings, you write a product's text once in British English and add an American English value only where the two differ, for example *color* where British English has *colour*.
 
@@ -59,7 +59,7 @@ An Excel export and a JSON export leave the value empty. The product editor and 
 
 ## Requirement levels
 
-A language's requirement level says how strongly translatable attributes ask for a value in it. Attributes have a [requirement level](/en/concepts/product-types.html#requirement-levels) of their own in each product type. In each language, the weaker of the two levels counts:
+A language's requirement level says how strongly translatable attributes ask for a value in it. Attributes have a [requirement level](/en/concepts/product-types.html#requirement-levels) of their own in each product type. In each language, the weaker of the two levels counts, as long as at least one of your languages is [as strong as the attribute](#no-language-as-strong-as-the-attribute):
 
 | The attribute is | In a **Required** language | In a **Recommended** language | In an **Optional** language |
 | --- | --- | --- | --- |
@@ -70,21 +70,30 @@ A language's requirement level says how strongly translatable attributes ask for
 - **Required:** a product variant can't be published without a value in this language.
 - **Recommended:** the product editor marks the field `(recommended)` while this is your working language. A missing value never blocks publishing.
 
-Only a value in the language itself counts, never one in its fallback language.
+Only a value in the language itself counts, never one in its fallback language. A translatable **Option list** holds the same options in every language, so languages' levels don't apply to it. See [Which fields the product editor marks](/en/products.html#which-fields-the-product-editor-marks) for the marks in full.
 
-**While no language is as strong as the attribute, one value in any language is enough.** If no language is **Required**, a **Required** attribute needs a value in at least one language before the product variant can be published. If every language is **Optional**, a **Recommended** attribute asks for a value in any one language.
+### Which level to choose
 
-**Which level to choose.** Use **Required** only where a missing value breaks an integration or is hard to add later, or where the law asks for product information in that language. Use **Recommended** for a language whose texts can follow after the launch. For example, set German and English to **Required** and French to **Recommended**: products go out as soon as the German and English texts are there, and the product editor still marks the French fields.
+Use **Required** only where a missing value breaks an integration or is hard to add later, or where the law asks for product information in that language. Use **Recommended** for a language whose texts can follow after the launch. For example, set German and English to **Required** and French to **Recommended**: products go out as soon as the German and English texts are there, and the product editor marks the French fields as recommended.
 
-[Which fields the product editor marks](/en/products.html#which-fields-the-product-editor-marks) describes the marks in full, and the exception for an **Option list**.
+### No language as strong as the attribute
+
+While none of your languages is at the attribute's level or a stronger one, the attribute asks for one value, in any language:
+
+| The attribute is | While | What it asks for |
+| --- | --- | --- |
+| **Required** | No language is **Required** | A value in at least one language, or the product variant can't be published |
+| **Recommended** | Every language is **Optional** | A value in any one language; a missing one never blocks publishing |
+
+The product editor then marks the field with the attribute's own level in every language, also after one language has a value.
 
 ## Required languages
 
 A required language is a language with the requirement level **Required**: one a product variant must have its own value in, for every **Required** translatable attribute, before it can be published. An attribute is **Required** when that is its [requirement level](/en/concepts/product-types.html#requirement-levels) in the product's product type.
 
-Several languages can be required at once. A publish checks no other languages, unless [no language is required](#requirement-levels).
+Several languages can be required at once. A publish checks no other languages, unless [no language is required](#no-language-as-strong-as-the-attribute).
 
-**A value in the fallback language doesn't count.** In the [example above](#fallback-languages), set British English (United Kingdom) to **Required** and American English (United States) to **Optional**: a product variant can't be published without a British English name, and a CSV export or a template still fills the American English name from the British one. If you set American English (United States) to **Required** instead, or as well, every product variant needs an American English value of its own, even where it would be the same text.
+**A value in the fallback language doesn't count.** In the [example above](#fallback-languages), set English (United Kingdom) to **Required** and English (United States) to **Optional**: a product variant can't be published without a British English name, and a CSV export or a template still fills the American English name from the British one. If you set English (United States) to **Required** instead, or as well, every product variant needs an American English value of its own, even where it would be the same text.
 
 While your working language is a required language, the product editor marks an empty **Required** translatable text field with `Required.` A refused publish names each language the value is missing in — see [Products → What refuses a publish](/en/products.html#what-refuses-a-publish) for the message and what else refuses a publish.
 
@@ -92,7 +101,7 @@ A changed requirement level applies from the next publish on, and so does deleti
 
 ## Language codes in an import
 
-An import puts a row's values into a language when the column mapped to **Language code** holds one of that language's accepted codes. Upper and lower case don't matter. The accepted codes come from the language itself — for British English (United Kingdom) they are `eng`, `en`, `en-GB`, `en_GB`, `English (United Kingdom)`, `GB` and `English`. If your files use a code that isn't among them, add it to **Custom language codes**, one per line.
+An import puts a row's values into a language when the column mapped to **Language code** holds one of that language's accepted codes. Upper and lower case don't matter. The accepted codes come from the language itself — for English (United Kingdom) they are `eng`, `en`, `en-GB`, `en_GB`, `English (United Kingdom)`, `GB` and `English`. If your files use a code that isn't among them, add it to **Custom language codes**, one per line.
 
 ## Working language
 

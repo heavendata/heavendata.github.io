@@ -50,9 +50,9 @@ A text counts as a value when it is not empty, a measurement set when it has eve
 
 **The refusal names the attribute and each required language the value is missing in.** For a product without product variants, the product editor says for example:
 
-`Couldn't publish Trail Runner. Short title isn't set in American English (United States) on Trail Runner. Set it there, then publish again. Nothing was published.`
+`Couldn't publish Trail Runner. Short title isn't set in English (United States) on Trail Runner. Set it there, then publish again. Nothing was published.`
 
-The product editor names the attribute by its label; the product list, and the log file you get after publishing a selection, can name it by its code. With several languages missing, the message lists them: `… isn't set in American English (United States) or British English (United Kingdom) on …`. For an attribute that is not translatable, and for an **Option list**, it names no language. An import run's log files name the missing languages too: *This field needs a value in American English (United States).*
+The product editor names the attribute by its label; the product list, and the log file you get after publishing a selection, can name it by its code. With several languages missing, the message lists them: `… isn't set in English (United Kingdom) or English (United States) on …`. For an attribute that is not translatable, and for an **Option list**, it names no language. An import run's log files name the missing languages too: *This field needs a value in English (United States).*
 
 If the message names a language, choose it as your [working language](/en/concepts/languages.html#working-language) first. Then fill in the value, and publish again.
 
