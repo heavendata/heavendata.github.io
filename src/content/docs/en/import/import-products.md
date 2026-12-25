@@ -136,45 +136,9 @@ A custom format needs a pattern: until you enter one, **Next** stays disabled an
 | A date written another way, while the Date format is still the default | It is still read where it can be, month before day — so choose a format whenever your file writes the day first. |
 | An Excel cell formatted as a date | It is read as the date it is, whatever the Date format says. |
 
-#### Several product types in one file
-
-If a column of your file says what kind of product each row is, one import can create products of several [product types](/en/concepts/product-types.html). You choose a [variant configuration](/en/concepts/product-variants.html) for each value of that column, and with it the product type. This applies to new products only: a product the file updates keeps its product type and variant configuration.
-
-For example, the column `kind` of this file tells shirts from fishing rods:
-
-```csv
-sku;article;name;kind;color;size
-LINEN-RED-M;LINEN;Linen shirt;Shirts;red;M
-LINEN-BLUE-L;LINEN;Linen shirt;Shirts;blue;L
-ROD-1;ROD-1;Travel rod;Rods;;
-```
-
-It creates two products: a shirt with two product variants, and a fishing rod. The two shirt rows become one product because they have the same article number; without that column, each row would create a product of its own.
-
-1. On **Map columns**, map the columns as usual: `sku` to the identifier attribute, `article` to the attribute with the [base code](/en/concepts/attribute-roles.html) role, and `color` and `size` to the attributes that split the shirts into product variants.
-2. Under **Variant configuration from a column**, choose the column in **Column** — here `kind`. The rows above now show it mapped to **Variant configuration**.
-3. The values of the column are listed with the number of rows that hold each, counted over the whole file. For each value, choose the variant configuration its new products get, for example **Tops & shirts (Color, then size)** for `Shirts` and **Fishing rods (No product variants)** for `Rods`. The list names the product type first and, where the product type has more than one variant configuration, the variant configuration in parentheses.
-4. On [Import options](#3--import-options), turn on **Create new products**. You can leave **Default product type** empty.
-
-What a row that creates a new product gets:
-
-| The row's value in the column | With a **Default product type** | Without one |
-| --- | --- | --- |
-| Has a variant configuration | That variant configuration | That variant configuration |
-| Is left at **No variant configuration** | The default product type | The row is skipped |
-| Is empty — the list doesn't show empty cells | The default product type | The row is skipped |
-
-A row that lacks a value its variant configuration splits by gets another one of the same product type or is skipped, as [Import options](#3--import-options) explains.
-
-So you can leave a kind of product out of an import: set no variant configuration for its value, and no default product type. **Review** says which of the two happens to those rows before you start.
-
-**The values of a column with more than 50 different values aren't listed**, and you can't set variant configurations for them. Choose a column that names the kind of product, not one that differs from row to row.
-
-**If your file already names the product type**, by a product type's ID or key or by a variant configuration's ID, map that column to **Variant configuration** in the rows above and leave the values under **Variant configuration from a column** as they are. The import then reads each value as that ID or key, and does the same with a column of more than 50 values. In both cases **Default product type** is required to create new products, but a row whose cell is empty or holds no such ID or key is skipped all the same.
-
 #### What is remembered for the next file
 
-When the import starts, your account remembers each mapped column — its name, its attribute and its conversion, and the variant configurations you chose for [its values](#several-product-types-in-one-file). The next file with a column of the same name opens with it mapped, tagged **Earlier import**. Only an import that starts is remembered.
+When the import starts, your account remembers each mapped column — its name, its attribute and its conversion, and the variant configurations you chose for [its values](#several-product-types-in-one-file). The next file with a column of the same name opens with it mapped and those choices filled in, tagged **Earlier import**. Only an import that starts is remembered.
 
 The **Data format** and the **Import options** are not remembered; set them for each file.
 
@@ -187,7 +151,7 @@ The options decide whether the import may create products, and what it publishes
 | Option | What it does |
 | --- | --- |
 | **Create new products** | Lets a row whose identifier matches no product create one. A row that lacks a value its variant configuration splits by, such as a size, gets another variant configuration of the same product type that fits it, such as **No product variants**. If none fits, the row is skipped. |
-| **Default product type** | The [product type](/en/concepts/product-types.html) a new product is created with when no column of the file is mapped to **Variant configuration**. Required while **Create new products** is on — **Next** stays disabled until you choose one. Optional once you give the values of a column their variant configurations: it then applies to the values you leave without one — see [Several product types in one file](#several-product-types-in-one-file). |
+| **Default product type** | The [product type](/en/concepts/product-types.html) new products get. Required while **Create new products** is on — **Next** stays disabled until you choose one — unless you [give the values of a column their variant configurations](#several-product-types-in-one-file). |
 | **Publish new products** | New products are published, so channels get them. |
 | **Create drafts without publishing** | New products aren't published — channels get them only once you publish them. Selected by default. |
 
@@ -233,6 +197,42 @@ An import from the product list always names its file *default*, with your file'
 A count of none is left out. If some records could not be imported, the sentence counts them after the others, and if every record was refused, it says the file couldn't be imported. Every form the sentence takes, and what each means, is in [reading what a run did](/en/import/data-sources.html#reading-what-a-run-did).
 
 **Download** followed by your file's name — **Download products.csv** — under the sentence gives you back the file the import read, **View details** opens the run with its log file, which names each skipped record and the publish options the import ran with, as *chosen for this import*, and **Continue to product list** takes you back. To find the run again later, see [background jobs](/en/troubleshooting/background-jobs.html). **The run is listed as *Import default*** — for every import and deletion from this menu.
+
+## Several product types in one file
+
+If a column of your file says what kind of product each row is, one import can create products of several [product types](/en/concepts/product-types.html). You choose a [variant configuration](/en/concepts/product-variants.html) for each value of that column, and with it the product type. This applies to new products only: a product the file updates keeps its product type and variant configuration.
+
+For example, the column `kind` of this file tells shirts from fishing rods:
+
+```csv
+sku;article;name;kind;color;size
+LINEN-RED-M;LINEN;Linen shirt;Shirts;red;M
+LINEN-BLUE-L;LINEN;Linen shirt;Shirts;blue;L
+ROD-1;ROD-1;Travel rod;Rods;;
+```
+
+It creates two products: a shirt with two product variants, and a fishing rod. The two shirt rows become one product because they have the same article number; without that column, each row would create a product of its own.
+
+1. On **Map columns**, map the columns as usual: `sku` to the identifier attribute, `name` to the product name, `article` to the attribute with the [base code](/en/concepts/attribute-roles.html) role, and `color` and `size` to the attributes that split the shirts into product variants.
+2. Under **Variant configuration from a column**, choose the column in **Column** — here `kind`. Its row under **Columns of the file** now shows it mapped to **Variant configuration**.
+3. The values of the column are listed with the number of rows that hold each, counted over the whole file. For each value, choose the variant configuration its new products get, for example **Tops & shirts (Color, then size)** for `Shirts` and **Fishing rods (No product variants)** for `Rods`. The list names the product type first and, where the product type has more than one variant configuration, the variant configuration in parentheses.
+4. On [Import options](#3--import-options), turn on **Create new products**. You can leave **Default product type** empty.
+
+What a row that creates a new product gets:
+
+| The row's value in the column | With a **Default product type** | Without one |
+| --- | --- | --- |
+| Has a variant configuration | That variant configuration | That variant configuration |
+| Is left at **No variant configuration** | The default product type | The row is skipped |
+| Is empty — the list doesn't show empty cells | The default product type | The row is skipped |
+
+A row that lacks a value its variant configuration splits by gets another one of the same product type or is skipped, as [Import options](#3--import-options) explains.
+
+To create no products of one kind, leave its value at **No variant configuration** and choose no **Default product type**. **Review** says whether those rows are skipped or get the default product type.
+
+**In a column with more than 50 different values**, you can't set variant configurations: the values aren't listed, and the import reads each one as an ID or key, as described next. If the column holds names, choose another one that names the kind of product.
+
+**If your file already names the product type**, by a product type's ID or key or by a variant configuration's ID, map that column to **Variant configuration** under **Columns of the file**, and leave its values under **Variant configuration from a column** as they are. The import then reads each value as that ID or key. To create new products this way, you have to choose a **Default product type**, but a row whose cell is empty or holds no such ID or key doesn't get it: the row is skipped.
 
 ## Columns that hold file URLs
 
