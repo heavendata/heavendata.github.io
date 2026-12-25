@@ -130,9 +130,9 @@ An attribute keeps its values and its code when you move it, and every product t
 
 [Common attributes](./common-attributes.html) limit what you can move where:
 
-- A common attribute moves on **Common attributes** only. Its row on the **Attributes list** has no ⋯.
+- A common attribute can be moved to another section on **Common attributes** only: its row on the **Attributes list** has no ⋯. Within its section, you can also move it on the section's own page.
 - An attribute can be moved into a section that holds a common attribute on **Common attributes** only.
-- On a product type's page, no attribute in a section that holds a common attribute can be moved. Move it on **Common attributes** instead or, if it isn't a common attribute itself, to another section on the **Attributes list**.
+- On a product type's page, no attribute in a section that holds a common attribute can be moved. To move it within its section, use **Common attributes** or the section's own page. To move it to another section, use **Common attributes** or, if it isn't a common attribute itself, the **Attributes list**.
 
 ## Delete an attribute
 
