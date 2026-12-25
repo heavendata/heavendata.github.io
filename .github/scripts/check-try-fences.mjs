@@ -2,9 +2,9 @@
 // uses a heavendata template function. The Scriban playground the link opens has
 // none of them, so such a link errors in front of a customer.
 //
-// This lives here and not only in the plugin because Expressive Code LOGS a plugin
-// error and keeps building — `astro build` exits 0 with the offending page rendered
-// without the link. A check that only logs is not a check. This one exits 1.
+// The plugin throws on the same fence and `astro build` then exits 1. This
+// script runs before the build and reports every bad fence with its file and line,
+// so one run lists everything to fix.
 //
 // Also rejects a `try` fence whose `model` is not valid JSON, for the same reason.
 import { readFileSync, readdirSync, statSync } from 'node:fs';

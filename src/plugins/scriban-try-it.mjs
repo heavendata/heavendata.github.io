@@ -12,11 +12,11 @@
 //
 // The playground runs Scriban's current release with none of heavendata's
 // functions. A `try` fence that uses one of our namespaces would therefore open a
-// playground that errors in front of a customer. This plugin throws on that — but
-// Expressive Code only LOGS a plugin error and keeps building (exit 0, verified
-// 2026-09-04), so the check that actually fails `pnpm verify` is
-// .github/scripts/check-try-fences.mjs, which runs before the build. Keep both:
-// the throw makes the cause visible in the build log, the script makes it fatal.
+// playground that errors in front of a customer. This plugin throws on that, and
+// `astro build` then exits 1.
+// .github/scripts/check-try-fences.mjs runs before the build and reports every bad
+// fence with its file and line. Keep both: the throw is the backstop, the script
+// is the complete list.
 //
 // Local trap: after changing this plugin's `baseStyles`, delete `.astro/` and
 // `node_modules/.astro/` before building. Astro's content cache re-emits unchanged
