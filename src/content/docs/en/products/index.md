@@ -15,7 +15,7 @@ for what a field or a product type *means* rather than how to change it, see
 
 ## What refuses a publish
 
-A product variant can't be published while a value it needs is incomplete:
+A product variant can't be published while a value it needs is missing or incomplete:
 
 - an attribute marked **Required** [has no value](#required-attributes), or
 - an attribute that holds several items has [fewer than its **Minimum count**](#minimum-count).
@@ -34,11 +34,11 @@ A publish is also refused when a value that must be unique is already in use, or
 | Translatable, and no language is a [required language](/en/concepts/languages.html#required-languages) | A value in at least one language. |
 | Translatable, and one or more languages are required | A value of its own in each required language. A value in a language's [fallback language](/en/concepts/languages.html#fallback-languages) doesn't count. |
 
-**The refusal names the attribute and each required language the value is missing in.** In the product editor, it reads for example:
+**The refusal names the attribute and each required language the value is missing in.** For a product without product variants, the product editor says for example:
 
 `Couldn't publish Trail Runner. Short title isn't set in American English (United States) on Trail Runner. Set it there, then publish again. Nothing was published.`
 
-The attribute is named by its label. With several languages missing, the message lists them: `… isn't set in American English (United States) or British English (United Kingdom) on …`. For an attribute that is not translatable it names no language. Choose the language the message names as your [working language](/en/concepts/languages.html#working-language), fill in the value, and publish again. An import's log names the missing languages too: *This field needs a value in American English (United States).*
+The product editor names the attribute by its label; the log file of a bulk edit names it by its code. With several languages missing, the message lists them: `… isn't set in American English (United States) or British English (United Kingdom) on …`. For an attribute that is not translatable it names no language. Choose the language the message names as your [working language](/en/concepts/languages.html#working-language), fill in the value, and publish again. An import's log names the missing languages too: *This field needs a value in American English (United States).*
 
 ### Minimum count
 
@@ -50,6 +50,6 @@ An **Assets**, **Object reference**, **Option list** or **Country list** attribu
 | 1 item | Refused |
 | No items | Refused only if the attribute is also **Required** |
 
-The field isn't marked while items are missing. The refused publish tells you, in the product editor for example:
+The field isn't marked while items are missing. The refused publish tells you. In the product editor, for example:
 
 `Couldn't publish. Images holds 1 asset, but takes at least 2 assets. Add more, then publish again. Nothing was published.`
