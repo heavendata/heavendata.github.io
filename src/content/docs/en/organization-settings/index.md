@@ -20,7 +20,8 @@ To manage another organization, open the user menu and look under
 **Organization settings** beside the organization; it is there for each one you may
 manage. An organization with no accounts of its own isn't listed there: open
 Organization settings for any organization, select its name at the left of the menu
-bar, and choose the organization in **Select organization**.
+bar, and choose the organization in **Select organization**. For a customer you work for as a
+partner, see [Open a customer's account](/en/organization-settings/work-for-customers.html#open-a-customers-account).
 
 ## Find your way around
 
@@ -37,8 +38,9 @@ Organization settings is navigated from the menu bar across the top of every pag
 | **Settings** | **Billing** and **Email domains**, where you add [email domains](/en/organization-settings/user-management.html#email-domains). |
 
 What you see depends on your permissions: **Accounts** and **Customers** are there only for an
-administrator who is one of the organization's own users, and items under **Team** and
-**Settings** that you lack the permission for are left out.
+organization administrator, and items under **Team** and **Settings** that you lack the
+permission for are left out. **Customers** never shows in an organization you work for as a
+partner.
 
 Each user manages how they sign in, and the browsers they're signed in on, on their own
 [Security page](/en/organization-settings/sign-in-security.html), not in Organization

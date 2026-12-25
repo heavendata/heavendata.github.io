@@ -22,28 +22,26 @@ If you are the customer, see
 You need to be an organization administrator of your organization, and the invitation must have
 been sent to the email address you sign in with. No colleague can accept it for you.
 
+- **New to heavendata?** [Sign up](/en/start/sign-up.html) first, with the email address the
+  invitation was sent to. That creates your organization, with you as its administrator.
+- **You have a heavendata login but no organization of your own?** Open your profile, with the
+  logo at the top left of Organization settings, and create one with **New organization**.
+
 1. In the email **‹name› invites your organization to work in ‹customer›**, select **View
    invitation** and sign in.
 2. If you administer several organizations, choose the one that becomes the partner under
    **Organization**. All its users get access.
 3. Select **Accept**, or **Decline** if you don't want the access.
 
-The **Customers** page of your organization opens and lists the new customer. What your users
-may do there is up to the customer, who may still have to set your permissions. If an account
-doesn't open, ask the customer to allow it.
-
-**New to heavendata?** [Sign up](/en/start/sign-up.html) with the email address the invitation
-was sent to. That creates your organization, with you as its administrator. Then select
-**View invitation** in the email again. If you have a heavendata login but no organization of
-your own, create one with **New organization** on your profile first: select the logo at the top
-left of Organization settings to get there.
+The **Customers** page of your organization opens and lists the new customer. If an account
+doesn't open yet, ask the customer to set your permissions.
 
 If you can't accept, the page says why:
 
 | The page says | What to do |
 | --- | --- |
 | **This invitation was sent to another email address, so you can't accept it.** … | Select **Sign out**, select **View invitation** in the email again and sign in with the address the email was sent to. Or ask the customer to invite the address you use. |
-| **Only an organization administrator can accept a partner invitation for their organization.** … | Ask an administrator of your organization to ask the customer for an invitation of their own. If you are an administrator, your organization is this customer's partner already: look for the customer on the [**Customers** page](#see-your-organizations-customers). |
+| **Only an organization administrator can accept a partner invitation for their organization.** … | The customer has to invite an administrator of your organization: tell them whom. If you are an administrator and still see this, your organization is this customer's partner already: look for the customer on the [**Customers** page](#see-your-organizations-customers). |
 | **This invitation has expired.** … | An invitation can be accepted for 60 days. Ask the customer for a new one. |
 | **This invitation can no longer be used.** … | It was accepted, declined or withdrawn already, it expired, or the link is incomplete. If you accepted it, you find the customer in the [user menu](#open-a-customers-account). Otherwise ask the customer for a new one. |
 
@@ -101,8 +99,8 @@ administrator.
 
 1. On the **Customers** page, select **New customer**.
 2. Enter the **Organization name**, usually the customer's company name.
-3. Enter the **Account name** of its first account, or keep **Production**, and the **Web address** its users will open
-   it at.
+3. Enter the **Account name** of its first account, or keep **Production**, and the
+   **Web address** its users will open it at.
 4. Under **Control**, choose who controls your access:
    - **Customer-controlled**: you start with all permissions, but the customer's own
      administrators, once it has some, can change them or remove you.
@@ -119,10 +117,8 @@ you aren't one either: you work there as its partner.
 2. [Add a user](/en/organization-settings/user-management.html#adding-users) as you would in
    your own organization.
 3. Once they have accepted the invitation, select them under **Team** > **Users** and check that
-   **Organization administrator** is on for at least one of them.
-
-The customer needs an organization administrator of its own before you can hand over control or
-end your access.
+   **Organization administrator** is on for at least one of them. If it isn't, turn it on and
+   select **Save**.
 
 ## Hand over control
 
@@ -130,11 +126,17 @@ Handing over control makes a partner-controlled customer customer-controlled. Yo
 permissions at first, but from then on the customer can change them and remove you. **You can't
 take control back.**
 
+The customer needs an
+[organization administrator of its own](#bring-in-the-customers-own-people) first.
+
 1. On the **Customers** page, open the **⋯** menu of the customer and select **Hand over
    control**.
 2. Select **Hand over control** again to confirm.
 
 ## End your access
+
+The customer needs an
+[organization administrator of its own](#bring-in-the-customers-own-people) first.
 
 1. On the **Customers** page, open the **⋯** menu of the customer and select **End access**.
 2. Select **End access** again to confirm.
@@ -142,8 +144,8 @@ take control back.**
 Within 3 minutes your users can no longer open the customer's accounts. The customer keeps its
 organization and all its data. To work for it again, you need a new invitation from it.
 
-### "… has no organization administrator of its own"
+## "… has no organization administrator of its own"
 
-heavendata says this in place of the confirmation when nobody could manage the customer without
-you. [Bring in one of the customer's own people](#bring-in-the-customers-own-people) as an
+heavendata says this instead of asking you to confirm **Hand over control** or **End access** when
+nobody could manage the customer without you. [Bring in one of the customer's own people](#bring-in-the-customers-own-people) as an
 organization administrator, then try again.

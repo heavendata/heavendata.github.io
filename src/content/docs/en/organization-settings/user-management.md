@@ -193,6 +193,8 @@ What happens to your users:
 - While your organization requires it, a user can't turn it off.
 - A user who belongs to several organizations is asked as soon as any one of them
   requires it.
+- The users of your [partners](/en/organization-settings/give-a-partner-access.html) are asked
+  too.
 
 To check that the rule is met, select **Team** > **Users**: the
 **Two-factor authentication** column shows **On**, **Off** or **Passkey only** for each
@@ -226,6 +228,8 @@ What happens to your users:
   their Security page.
 - A user who belongs to several organizations can stay signed in only while all of them allow
   it.
+- The same applies to the users of your
+  [partners](/en/organization-settings/give-a-partner-access.html).
 
 To allow it again, tick **Allow users to stay signed in** on the same page and select
 **Save**.

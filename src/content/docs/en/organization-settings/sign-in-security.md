@@ -95,7 +95,8 @@ Your old recovery codes stop working.
    from the app or a recovery code**.
 3. Select **Turn off two-factor authentication**.
 
-Your recovery codes stop working. While an organization you belong to requires two-factor
+Your recovery codes stop working. While an organization you belong to, or a customer you
+[work for as a partner](/en/organization-settings/work-for-customers.html), requires two-factor
 authentication, **Turn off** can't be selected, and the page names that organization.
 
 ## Passkeys

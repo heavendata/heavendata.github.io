@@ -16,6 +16,11 @@ manage all of them in [Organization settings](/en/organization-settings.html).
 An organization receives the invoices for all its accounts, and its payment method and tax
 ID apply to all of them.
 
+An organization can let another one, such as its agency or reseller, work in its accounts: see
+[Give a partner access](/en/organization-settings/give-a-partner-access.html), or
+[Work for customers as a partner](/en/organization-settings/work-for-customers.html) if you are
+the agency or reseller.
+
 ## Accounts
 
 An account is one separate set of product data, with its own web address, such as

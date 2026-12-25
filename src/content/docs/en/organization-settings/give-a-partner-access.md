@@ -7,21 +7,35 @@ sidebar:
 
 To let another company, such as your agency or reseller, work in your accounts, invite it as
 a **partner**. A partner is an organization of its own on heavendata. Once it accepts, every
-user of that organization can work in your accounts, with the permissions you set for the
-partner.
-
-You set the permissions once, for the whole partner. When someone joins the partner's
-organization they get the same access, and when someone leaves it they lose it; you have
-nothing to do. To give access to a single person instead,
+user of that organization can work in your accounts, with the permissions you set once for the
+whole partner. When someone joins the partner's organization they get the same access, and when
+someone leaves it they lose it; you have nothing to do. To give access to a single person instead,
 [add them as a user](/en/organization-settings/user-management.html#adding-users).
 
 If you are the partner, see
 [Work for customers as a partner](/en/organization-settings/work-for-customers.html).
 
-## Invite a partner
+## What you need
 
-You need to be an organization administrator, or have the permissions **Use administration
-console**, **Browse users directory** and **Manage users**.
+To invite, change or remove a partner, you need to be an organization administrator, or have the
+permissions **Use administration console**, **Browse users directory** and **Manage users**.
+
+### If the partner's people are your users already
+
+A person who is also a user of your organization has only the permissions of that user, not the
+partner's. To have them work in your accounts through the partner instead, open each of them
+under **Team** > **Users** and select **Remove from organization**:
+
+- **The administrator you invite**: before you send the invitation, because one of your own users
+  can't be invited. They can't open your accounts again until the partner has accepted and you
+  have set its permissions.
+- **Everyone else**: once the partner is active and has its permissions.
+
+A user you added in one of your verified email domains has **Delete user** instead, which deletes
+their heavendata login everywhere. Leave such a user as they are, and invite another administrator
+of the partner.
+
+## Invite a partner
 
 1. [Open Organization settings](/en/organization-settings.html#open-organization-settings).
 2. In the menu bar, select **Team** > **Partners**, then **New partner**.
@@ -45,7 +59,7 @@ To take back an invitation nobody has accepted yet, open the **⋯** menu of its
 
 | The page says | What to do |
 | --- | --- |
-| **Couldn't invite the partner. You can't invite your own organization. Enter the email address of a user of another organization.** | The address belongs to one of your own users. Enter the address of an administrator of the partner who isn't a user of your organization. If they all are, [remove one as a user](#people-you-already-added-as-users) first, then invite them. |
+| **Couldn't invite the partner. You can't invite your own organization. Enter the email address of a user of another organization.** | The address belongs to one of your own users. Enter the address of an administrator of the partner who isn't a user of your organization. If they all are, [remove one as a user](#if-the-partners-people-are-your-users-already) first, then invite them. |
 | **Couldn't invite the partner. ‹email› already has an invitation from you. Withdraw it first to send a new one.** | Withdraw the earlier invitation on the **Partners** list, then invite again. |
 
 ## Set what the partner may do
@@ -65,8 +79,8 @@ A permission left at **Not set**, or set to **Deny**, isn't given. What the chan
 source permissions allow is listed in
 [Permissions for channels and data sources](/en/organization-settings/user-management.html#permissions-for-channels-and-data-sources).
 
-To give the partner's users every permission on every account, turn on **Organization
-administrator** on the same page and select **Save**. That deletes the permissions you set one
+To give the partner all permissions instead, turn on **Organization administrator** on the same
+page and select **Save**. That deletes the permissions you set one
 by one, so if you turn it off again later, set them anew.
 
 A permission you take away stops working for the partner's users within 3 minutes, even while
@@ -76,8 +90,8 @@ they are signed in.
 
 - **They aren't users of your organization.** They aren't listed under **Team** > **Users**,
   and you can't put them in a user group. In Organization settings you see the partner, not a
-  list of its people. Those who may view your channels or data sources can be chosen by name for
-  [failure notifications](/en/troubleshooting/failure-notifications.html).
+  list of its people. You do find by name those who may view your channels or data sources when
+  you choose who gets [failure notifications](/en/troubleshooting/failure-notifications.html).
 - **They can't manage your partners.** Only your own users can invite, change or remove one,
   whatever permissions the partner has.
 - **They can't pass the access on.** The partner's own partners get no access to your
@@ -86,19 +100,6 @@ they are signed in.
   [require two-factor authentication](/en/organization-settings/user-management.html#require-two-factor-authentication)
   or [don't allow users to stay signed in](/en/organization-settings/user-management.html#allow-users-to-stay-signed-in),
   that holds for the partner's users as for your own.
-
-### People you already added as users
-
-A person who is also a user of your organization has only the permissions of that user, not the
-partner's. To have them work in your accounts through the partner instead, remove them as users:
-open each of them under **Team** > **Users** and select **Remove from organization**.
-
-- **The administrator you invite**: remove this person before you send the invitation. They can't
-  open your accounts again until the partner has accepted and you have set its permissions.
-- **Everyone else**: remove them once the partner is active and has its permissions.
-
-A user you added in one of your verified email domains has **Delete user** instead, which deletes
-their heavendata login everywhere. Leave such a user as they are.
 
 ## Who controls the access
 
@@ -109,7 +110,7 @@ their heavendata login everywhere. Leave such a user as they are.
 | **Customer-controlled** | You set the partner's permissions and can remove it. Every partner you invite is customer-controlled. |
 | **Partner-controlled** | The partner always has all permissions, including deleting your organization. You can't change them or remove the partner. This can be the case when the partner created your organization for you. |
 
-Only a partner-controlled partner can change this: ask it to
+To set the permissions of a partner-controlled partner yourself, ask it to
 [hand over control](/en/organization-settings/work-for-customers.html#hand-over-control). It
 then keeps all permissions until you change them.
 
@@ -127,6 +128,6 @@ set are deleted. To work with the partner again, invite it again.
 
 **API clients keep working.** A partner that was an organization administrator, or was
 partner-controlled before, could create [API clients](/en/api/api-clients.html) and copy their
-secrets. As an organization administrator, open **Settings** > **API clients** in each account, delete the ones you no longer
-need and [regenerate the secret](/en/api/api-clients.html#regenerate-the-secret) of the others
-the partner knows.
+secrets. As an organization administrator, open **Settings** > **API clients** in each
+account, delete the ones you no longer need, and
+[regenerate the secret](/en/api/api-clients.html#regenerate-the-secret) of the others.
