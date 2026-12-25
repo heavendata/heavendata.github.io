@@ -15,7 +15,18 @@ for what a field or a product type *means* rather than how to change it, see
 
 ## What refuses a publish
 
-A product variant can't be published while an attribute marked **Required** has no value for it. A value set on the product counts for each of its product variants. Saving is never refused for this: you can save a product with a required value still empty, and only publishing is refused.
+A product variant can't be published while a value it needs is incomplete:
+
+- an attribute marked **Required** [has no value](#required-attributes), or
+- an attribute that holds several items has [fewer than its **Minimum count**](#minimum-count).
+
+A value set on the product counts for each of its product variants. Neither stops you from saving: you can save an unfinished product, complete it later, and only publishing is refused.
+
+The same check runs however the product is published: from the product editor, with **Publish** on the [product list](/en/products/product-list.html), by a bulk edit, and by an import that publishes.
+
+A publish is also refused when a value that must be unique is already in use, or when a file in a field didn't finish uploading.
+
+### Required attributes
 
 | The **Required** attribute is | It needs, for the product variant to be published |
 | --- | --- |
@@ -23,12 +34,22 @@ A product variant can't be published while an attribute marked **Required** has 
 | Translatable, and no language is a [required language](/en/concepts/languages.html#required-languages) | A value in at least one language. |
 | Translatable, and one or more languages are required | A value of its own in each required language. A value in a language's [fallback language](/en/concepts/languages.html#fallback-languages) doesn't count. |
 
-The same check runs however the product is published: from the product editor, with **Publish** on the [product list](/en/products/product-list.html), by a bulk edit, and by an import that publishes.
+**The refusal names the attribute and each required language the value is missing in.** In the product editor, it reads for example:
 
-**The refusal names the attribute and each required language the value is missing in.** Publishing from the product editor shows *Couldn't publish the product* — or *Couldn't publish the product variants* when you publish chosen product variants — with, for example:
+`Couldn't publish Trail Runner. Short title isn't set in American English (United States) on Trail Runner. Set it there, then publish again. Nothing was published.`
 
-`"short_title" needs a value in American English (United States). Add a value, and save again.`
+The attribute is named by its label. With several languages missing, the message lists them: `… isn't set in American English (United States) or British English (United Kingdom) on …`. For an attribute that is not translatable it names no language. Choose the language the message names as your [working language](/en/concepts/languages.html#working-language), fill in the value, and publish again. An import's log names the missing languages too: *This field needs a value in American English (United States).*
 
-The attribute is named by its code. With several languages missing, the message lists them — `… needs a value in American English (United States) and British English (United Kingdom).` — and asks you to add a value in each language. For an attribute that is not translatable it names no language. Choose the language the message names as your [working language](/en/concepts/languages.html#working-language), fill in the value, and publish again. An import's log names the missing languages the same way: *This field needs a value in American English (United States).*
+### Minimum count
 
-A publish is also refused when a value that must be unique is already in use, or when a file in a field didn't finish uploading.
+An **Assets**, **Object reference**, **Option list** or **Country list** attribute can have a **Minimum count** on its **Settings** tab: how many items a value holds at least. You can save a product with fewer, for example while you add its images one at a time. Add the missing items before you publish.
+
+| The attribute holds | With a **Minimum count** of 2, publishing is |
+| --- | --- |
+| 2 items or more | Not refused for the minimum |
+| 1 item | Refused |
+| No items | Refused only if the attribute is also **Required** |
+
+The field isn't marked while items are missing. The refused publish tells you, in the product editor for example:
+
+`Couldn't publish. Images holds 1 asset, but takes at least 2 assets. Add more, then publish again. Nothing was published.`
