@@ -31,9 +31,9 @@ This example sends all your attributes to your own FTP or SFTP server every day.
 1. Open **Channels**, choose **New channel**, then the **Feed** card, and select **Create**.
 2. Under **General**, enter a **Name** and set **Frequency** to **Daily**.
 3. Under **Feeds**, choose **New feed**, then **Attributes**.
-4. Open the feed with **Edit** and choose its columns:
-   - **For every field,** choose **Edit file settings** and turn on **Add attributes the mapping doesn't use**. Each column is named by the field's code from the [tables below](#attributes), such as `section_name`.
-   - **For some fields,** choose them under **Add fields**. A column is named by the field's key at first, such as `data.section_name`. Select the name to change it.
+4. Open the feed with **Edit** and choose its columns. A feed without any writes empty records.
+   - **For every field,** choose **Edit file settings**, turn on **Add attributes the mapping doesn't use**, and select **Done**. Each column is named by the field's code from the [tables below](#attributes), such as `section_name`.
+   - **For some fields,** choose them under **Add fields**. A column is named by the field's key at first, such as `data.section_name`; Excel leaves out the `data.`. Select the name to change it.
 5. Under **Format**, choose **CSV**, **Excel** or **JSON**.
 6. Under **Publishing**, choose **File transfer**. Choose the **Protocol**, and enter the **Host name**, **Username** and **Password** of your server.
 7. Select **Create**.
@@ -53,11 +53,11 @@ A [template channel](/en/channels/templates.html) can't read settings or product
    | Option | Exports |
    | --- | --- |
    | **All** | Every row |
-   | **‹n› filtered** | The rows the list shows with its filters and its search |
-   | **‹n› selected** | The rows you selected |
+   | **‹n› filtered** | The rows the list shows with its filters and its search. Available once you set one |
+   | **‹n› selected** | The rows you selected. Available once you select one |
 
 4. Choose **Excel** or **CSV** under **Format**, and select **Export**.
-5. When the export is complete, select **Download**.
+5. When the export is complete, select **Download ‹file name›**.
 
 The file always has every field, whichever columns the list shows. For **Categories** you choose category trees, and the file has every category in each of them.
 
@@ -65,12 +65,12 @@ For product variant prices, choose **Product variant prices** under **What to ex
 
 ## How values are written
 
-| Value | In CSV | In JSON |
-| --- | --- | --- |
-| Yes or no | `1` or `0` | `true` or `false` |
-| Several values, such as `roles` | Joined by the value separator, `\|` unless you change it | A list |
-| A text in several languages, such as `label` | One column for each language of your account, such as `label.en-US` and `label.de-DE` | An object with one entry for each language that has a text |
-| Date and time | In UTC, such as `2026-12-01T00:00:00+00:00` | The same |
+| Value | In CSV | In Excel | In JSON |
+| --- | --- | --- | --- |
+| Yes or no | `1` or `0` | `TRUE` or `FALSE` | `true` or `false` |
+| Several values, such as `roles` | Joined by the value separator, `\|` unless you change it | Joined by `\|` | A list |
+| A text in several languages, such as `label` | One column for each language of your account, such as `label.en-US` and `label.de-DE`. A missing text is filled from the [fallback language](/en/concepts/languages.html#fallback-languages) | One column for each language. A missing text stays empty | An object with one entry for each language that has a text, and `_type` with the value `i18nvalue`. `null` if no language has a text |
+| Date and time, in UTC | `2026-12-01T00:00:00+00:00`, unless you change the date format | A date cell | An object whose `value` is the date and time: `{"_type":"datetime","value":"2026-12-01T00:00:00.000+00:00"}` |
 
 ## Attributes
 
@@ -119,7 +119,7 @@ For product variant prices, choose **Product variant prices** under **What to ex
 | Height | `height` | The height in pixels, empty if none is set |
 | Resize mode | `resize_mode` | `Contain` or `Cover` |
 | Crop position | `crop_position` | The part of the image that is kept, such as `Center` or `TopLeft` |
-| File format | `file_format` | The format as a media type, such as `image/png` |
+| File format | `file_format` | The format as a media type, such as `image/png`, empty if none is set |
 
 ## Categories
 
@@ -152,15 +152,15 @@ The file has one row for each published price, so a product variant with prices 
 | --- | --- | --- |
 | Variant ID | `variant_id` | The ID of the product variant |
 | Product ID | `product_id` | The ID of the product |
-| *(your identifier attribute)* | Its attribute code, such as `product_sku` | The value that identifies the product variant, such as the SKU |
+| *(your identifier attribute)* | Its attribute code, such as `product_sku` | The value that identifies the product variant, such as the SKU. Left out if your account has no identifier attribute |
 | Price list | `price_list` | The price list's name |
 | Price list external IDs | `price_list_external_ids` | The price list's external IDs, written as in [Price lists](#price-lists) |
 | Currency code | `currency_code` | The price list's currency |
 | Price list type | `price_list_type` | The price list's type |
 | Price | `price` | The amount |
 | Sale price | `sale_price` | The sale price, empty if there is none |
-| Valid from | `valid_from` | The first day the price is valid, as the start of that day in UTC. Empty if it has no start |
-| Valid until | `valid_until` | The last day the price is valid, also as the start of that day, so count the whole day. Empty if it has no end |
+| Valid from | `valid_from` | The first day the price is valid, as a date and time in UTC. A day set in the product editor is the start of that day. Empty if it has no start |
+| Valid until | `valid_until` | The last day the price is valid, written the same way, so count the whole last day. Empty if it has no end |
 
 To export prices together with the other data of a product, map **Prices** in a [product feed](/en/channels/setup-custom-product-feed.html#which-fields-you-can-map).
 

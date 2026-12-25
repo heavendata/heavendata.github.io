@@ -17,7 +17,7 @@ A channel has one or more feeds, and each feed reads one kind of record. You cho
 | New feed | One record for each |
 |---|---|
 | **Product data** | Product variant, or product without product variants — see [Custom product feeds](/en/channels/setup-custom-product-feed.html) |
-| A custom entity, by its name | [Record of the custom entity](/en/concepts/custom-entities.html) |
+| **Custom entity ‹name›** | [Record of the custom entity](/en/concepts/custom-entities.html) |
 | **Attributes**, **Attribute sections**, **Languages**, **Image variants**, **Categories**, **Price lists** or **Product variant prices** | Setting or price of your account, with every field listed in [Export settings and prices](/en/channels/settings-and-prices.html) |
 
 ## Choosing the format
