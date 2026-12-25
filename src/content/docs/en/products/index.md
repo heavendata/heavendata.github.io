@@ -9,7 +9,7 @@ sidebar:
 The day-to-day work of maintaining a catalog: finding the products that need
 attention, editing them, and getting them into a publishable state.
 
-Most tasks start from the [product list](/en/products/product-list.html). To choose which product variants of a product your channels get, see [Publish or unpublish product variants](/en/products/publish-product-variants.html). To see or change a product variant's prices, see [Edit a product variant's prices](/en/products/product-variant-prices.html). If you are looking
+Most tasks start from the [product list](/en/products/product-list.html). To choose which product variants of a product your channels get, see [Publish or unpublish product variants](/en/products/publish-product-variants.html). To take products you no longer sell out of the list without losing their data, see [Archive products](/en/products/archive-products.html). To see or change a product variant's prices, see [Edit a product variant's prices](/en/products/product-variant-prices.html). If you are looking
 for what a field or a product type *means* rather than how to change it, see
 [Concepts](/en/concepts.html).
 

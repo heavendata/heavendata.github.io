@@ -155,6 +155,8 @@ The options decide whether the import may create products, and what it publishes
 | **Publish new products** | New products are published, so channels get them. |
 | **Create drafts without publishing** | New products aren't published — channels get them only once you publish them. Selected by default. |
 
+**An archived product counts as no product.** The import doesn't find or change [archived products](/en/products/archive-products.html). With **Create new products** on, a row with the identifier of an archived product creates a new product; off, the row is skipped.
+
 **Default product type**, **Publish new products** and **Create drafts without publishing** can be changed only while **Create new products** is on.
 
 Under **Existing products**, choose what channels get when a row updates a product that already exists:
@@ -312,7 +314,7 @@ Your file needs one column: the identifier of each product or product variant to
 | --- | --- |
 | A product | The product with all its product variants |
 | One product variant | That product variant, with any product variants below it. The rest of the product stays |
-| Nothing | Nothing — the row is skipped and the log says so |
+| Nothing, or only an [archived product](/en/products/archive-products.html#delete-archived-products) | Nothing — the row is skipped and the log says so |
 | A product or product variant that a published product or record still requires | Nothing — the row is skipped with a warning in the log, and the other rows go on |
 
 References to a deleted product from other products are removed.

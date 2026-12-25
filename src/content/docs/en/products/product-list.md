@@ -26,6 +26,7 @@ Views | Save and use product views; see [Product views](#product-views).
 Columns | Opens **Manage columns**, where you choose which attributes and other fields the list shows as columns; see [Choosing columns](#choosing-columns).
 Categories | Filter the list by category.
 Filter | Filter the list by your custom attributes and the product's other fields, whether or not they are shown as columns; see [Filter](#filter).
+Latest saved data | Chooses which products the list shows: **Latest saved data**, your current products, or **Archived**; see [Archived products in the list](#archived-products-in-the-list). The button shows the current choice.
 Language | The language picker: choose your [working language](/en/concepts/languages.html#working-language). It decides which value of a translatable attribute you see and which label each attribute is shown by. It does not change the [language of the app itself](/en/organization-settings/user-management.html#user-interface-language).
 
 ## Choosing columns
@@ -40,7 +41,7 @@ The columns for dates, the product ID, categories and variant configuration show
 
 | Column | What it shows | Sorts the list |
 | --- | --- | --- |
-| **Created** | The date and time the product was created. Archiving a whole product sets a new date, and so does unarchiving it. | Yes |
+| **Created** | The date and time the product was created. [Archiving](/en/products/archive-products.html) a whole product sets a new date, and so does unarchiving it. | Yes |
 | **Last updated** | The date and time the product last changed; see [What moves Last updated](#what-moves-last-updated). | Yes |
 | **Product ID** | The ID of the product. | Yes |
 | **Categories** | Every category the product is assigned to, each with its path from the top-level category, for example *Clothing › Jackets › Rain; Sale*. Hover over a cell that is cut off to see all of them. A product in no category has an empty cell. Categories assigned to a single product variant aren't shown. | No |
@@ -60,7 +61,7 @@ Select rows with the checkbox at the start of each row, then choose an action fr
 - **Select all:** tick the checkbox in the header of that column. This selects every row the list matches with its search, categories and filters applied, including rows not yet loaded on screen. To leave some out, untick them afterwards.
 - **To clear the selection,** click the header checkbox again while any row is selected.
 
-**With List product variants on, the rows are product variants, and so is the selection.** Select all then selects every product variant the list shows, and **Publish**, **Unpublish**, **Delete** and **Bulk edit** apply to those product variants rather than to the whole products they belong to.
+**With List product variants on, the rows are product variants, and so is the selection.** Select all then selects every product variant the list shows, and **Publish**, **Unpublish**, **Archive**, **Delete** and **Bulk edit** apply to those product variants rather than to the whole products they belong to.
 
 ### Acting on a selection
 
@@ -70,6 +71,7 @@ Action | What it does
 --- | ---
 Publish | Publishes the selected products or product variants. See [What refuses a publish](/en/products.html#what-refuses-a-publish).
 Unpublish | Unpublishes the selected products or product variants.
+Archive | Takes the selected products or product variants out of the list and unpublishes them, without deleting their data. See [Archive products](/en/products/archive-products.html).
 Delete | Deletes the selected products or product variants.
 Change product type | Gives the selected products another [product type](/en/concepts/product-types.html), with one of its variant configurations.
 Bulk edit | Opens **Bulk edit products** — or **Bulk edit product variants** while **List product variants** is on — to change attribute values on every selected row at once.
@@ -77,6 +79,19 @@ Bulk edit | Opens **Bulk edit products** — or **Bulk edit product variants** w
 **To publish or unpublish chosen product variants of one product,** select the product's status in the **Status** column; see [Publish or unpublish product variants](/en/products/publish-product-variants.html).
 
 **A product type applies to the whole product.** So after a select all with **List product variants** on, **Change product type** cannot be chosen, and the menu says: *Turn off List product variants and select products first. A product type applies to the whole product.* Turn **List product variants** off, select the products, and choose **Change product type** again. With product variant rows ticked one at a time, **Change product type** can be chosen, and it changes the whole products they belong to, including product variants you didn't select.
+
+## Archived products in the list
+
+The list opens on **Latest saved data**: all your products that aren't [archived](/en/products/archive-products.html), published or not. To see the archived ones, click **Latest saved data** in the list toolbar and choose **Archived**. The list keeps your choice in this browser, also after a reload; choose **Latest saved data** to go back.
+
+Under **Archived**, search, filters, columns, sorting and **List product variants** work as usual, but on the archived products only. What differs:
+
+- **The products can't be changed.** Clicking a product opens it to view.
+- **Actions offers Unarchive and Delete only.** Each needs its [permission](/en/products/archive-products.html).
+- **The page toolbar has Export only.** **Import** and **New product** are not shown.
+- **If a product is only partly archived,** the list shows its archived product variants here and the others under **Latest saved data**.
+
+If a search under **Latest saved data** doesn't find a product you know, look under **Archived** too.
 
 ## Searching and filtering products
 
@@ -230,7 +245,7 @@ When you change the list while it shows a product view, for example by adding a 
 
 Option | Choices
 --- | ---
-What to export | **Product data**, or [**Product variant prices**](#exporting-prices). Not shown while the list shows archived products.
+What to export | **Product data**, or [**Product variant prices**](#exporting-prices).
 Columns | **All product attributes**, or **Visible product attributes (n)** — only the attributes and fields shown as columns in the list.
 Products | **All products**; **Filtered products (n)** — the products the list matches with its search, categories and filters applied; or **Selected products (n)** — the rows you selected. While **List product variants** is on, the last option reads **Selected product variants (n)**, and the export holds the product variants you selected.
 Data | **Published data** — only published products, with the values that are published; or **Latest saved data** — every product with its saved changes, including those that aren't published yet.
@@ -243,6 +258,10 @@ Format | **Excel workbook** or **CSV file**.
 To export the asset files your products use, select **Include asset files** on the **Assets** tab. The export is then a ZIP file with every asset the exported products use; otherwise each asset is exported as a download URL.
 
 Click **Export** to start it. The export runs in the background.
+
+### Exporting archived products
+
+An export contains either your current products or your archived ones, whichever the list shows. To export archived products, choose [**Archived**](#archived-products-in-the-list) in the list toolbar first, then click **Export**. **All products** then means all archived products, and the file holds the data they were archived with. **What to export** and **Data** aren't shown, because archived products have no published data and no published prices.
 
 ### Exporting prices
 

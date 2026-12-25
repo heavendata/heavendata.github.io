@@ -423,6 +423,15 @@ If one file lists all your products, set the actions on that dataset's **Product
 file** tab instead. They then run when that file is imported with all its rows
 read, even if the run left out another file because it was unchanged.
 
+### Archived products
+
+An import doesn't see [archived products](/en/products/archive-products.html): no row matches
+one, and the actions for **Products not in the file** and **Products not in any file** leave
+them alone. A row with the identifier of an archived product creates a new product if the
+dataset's **Default operation**, on its **General** tab, is **Create new products and update
+existing ones**. If your file keeps listing products you archived,
+[choose another setting](/en/products/archive-products.html#imports-and-archived-products).
+
 ### Running only some datasets
 
 **Run selected datasets** lists the source's datasets so you can choose which to
