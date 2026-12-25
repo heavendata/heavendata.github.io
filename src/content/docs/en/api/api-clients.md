@@ -64,7 +64,9 @@ Attributes, product types, attribute roles, custom entities themselves (as oppos
 their records) and published products can only be viewed through the API. **View
 products** also covers product views and product exports. A program in which you sign in
 as yourself asks for the same scopes by their name in the API. For such a program,
-**Manage products** also covers creating, changing and deleting product views.
+**Manage products** also covers creating product views, and changing and deleting the ones
+you saved yourself. Once the user who saved a product view is no longer in the account,
+others can change or delete it only in the app.
 
 **An API client can read the
 [product views](/en/products/product-list.html#product-views) that have Visible to other
