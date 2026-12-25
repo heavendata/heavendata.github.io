@@ -90,7 +90,8 @@ Windows, run them in Git Bash or WSL.
    ```
 
 The call answers with the first page of the list: `items`, and `nextCursor` for the
-next page.
+next page. To get only some of the items, see
+[Filter lists in the heavendata API](/en/api/filter-lists.html).
 
 If the token URL answers `invalid_client` or `invalid_scope`, its `error_description`
 says what to do:
@@ -156,9 +157,6 @@ says how a program stays signed in for longer than an hour.
 
 Each API client, and each person, can make **600 calls a minute** in an account. Calls
 over that are refused with `429` and a `Retry-After` header.
-
-To get only some of the products, published products or records of a custom entity, see
-[Filter lists in the heavendata API](/en/api/filter-lists.html).
 
 | Question | Section of the API reference |
 | --- | --- |

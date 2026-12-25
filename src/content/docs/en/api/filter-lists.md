@@ -14,7 +14,7 @@ list's address with `/search` added. Three lists have a search:
 | Published products | `POST /catalog/v1/published-products/search` | `catalog:published-data:read` |
 | A custom entity's records | `POST /catalog/v1/custom-entities/{key}/records/search` | `catalog:published-data:read` |
 
-A search only reads, so it needs the same scope as the list, and it is safe to send again.
+A search is safe to send again.
 [Get started](/en/api.html) shows how to get an access token.
 
 ## Search a list
@@ -50,6 +50,10 @@ The body takes three fields, all optional:
 A **condition** has a `field`, an `operator` and a `value`. A **group** has `logic`, which is
 `and` or `or`, and `filters`, a list of conditions and other groups.
 
+**One product variant must match the whole filter**, groups included. "Red and size 42" doesn't find a product that
+has a red product variant in size 40 and a blue one in size 42. A product that is found comes with all its product
+variants.
+
 The answer is a page of the list: `items` and `nextCursor`. For the next page, send the same `filter`
 again, with `nextCursor` as `cursor` in the body:
 
@@ -76,7 +80,7 @@ Go on until `nextCursor` is `null`. A cursor works for 24 hours and only with th
 with another one, the call is refused with the error type `cursor-not-valid`. The error type is the last part of
 the address in the answer's `type`.
 
-## The list and its search are one list
+## GET parameters as search conditions
 
 Without a filter, a search answers the same items in the same order as the `GET` call. The
 parameters of the `GET` call are short forms of conditions:
@@ -106,9 +110,12 @@ These fields can be filtered without marking anything **Indexed**:
 | `identifier` | Yes | Yes | Those of the attribute that holds the identifier |
 | `articleNumber` | Yes | No | Those of the attribute that holds the article number |
 
-`identifier` and `articleNumber` exist only if an attribute holds them: for products, one with the
-[role](/en/concepts/attribute-roles.html) `system.identifier` or `system.basecode`; for records, the custom
-entity's identifier attribute.
+- For products, `identifier` is the value of the attribute with the
+  [role](/en/concepts/attribute-roles.html) `system.identifier`, and `articleNumber` that of the attribute with the
+  role `system.basecode`.
+- For records, `identifier` is the value of the custom entity's identifier attribute.
+
+If no attribute holds the field, the search is refused.
 
 `categoryIds` and `tags` compare IDs. A condition on a category doesn't include its subcategories:
 name them too.
@@ -127,14 +134,23 @@ Both need the scope `catalog:setup:read`. Each attribute has these three fields:
 | `operators` | The operators the attribute's type takes, whether or not it is filterable |
 | `indexed` | Whether the attribute is marked **Indexed** in the app |
 
+An attribute is filterable if it is marked **Indexed**. A product attribute with the role `system.identifier` or
+`system.basecode`, and a custom entity's label attribute and identifier attribute, don't need it.
+
 The search's entry in the API reference, and in the
-[OpenAPI document](https://api.heavendata.app/openapi/v1.json), lists the fields every item has.
+[OpenAPI document](https://api.heavendata.app/openapi/v1.json), lists the built-in fields and their operators.
+
+### What can't be filtered
+
+- Translatable attributes, except an Option list
+- Reference attributes
+- Measurement sets, and a single measurement in one
+- How many values an attribute holds, such as the number of images
+- Prices in a price list, delivery windows and the publish state of a product
 
 ## Make a custom attribute filterable
 
-Mark the attribute **Indexed** in the app. A product attribute with the role `system.identifier` or
-`system.basecode`, and a custom entity's label attribute and identifier attribute, are filterable
-without it.
+Mark the attribute **Indexed**:
 
 1. In the app, open **Settings** > **Attributes & sections** > **Attributes list** and select
    **Edit attribute** (✎) on the attribute's row. For a custom entity's attribute, open the custom
@@ -149,21 +165,12 @@ Without **Indexed**, the search is refused with `400` and the error type `reques
 
 > The attribute "color" isn't marked Indexed, so a filter doesn't take its value. Turn on Indexed for the attribute in the app, or leave "values.color" out of the filter.
 
-If `indexed` is `true` and `filterable` is still `false`, the attribute is one of those below, or its
-index wasn't built, for example because the account already has as many indexes as it can hold. For a
+Only the API needs **Indexed**: the app and [an AI client](/en/ai-clients/find-products.html) filter by the attribute without it.
+
+If `indexed` is `true` and `filterable` is still `false`, the attribute is one that
+[can't be filtered](#what-cant-be-filtered), or its index wasn't built, for example because the account already has as many indexes as it can hold. For a
 custom entity's attribute, save the custom entity again. If that doesn't help, or for a product's
 attribute, contact support.
-
-### What can't be filtered
-
-- Translatable attributes, except an Option list
-- Reference attributes
-- Measurement sets, and a single measurement in one
-- How many values an attribute holds, such as the number of images
-- Prices in a price list, delivery windows and the publish state of a product
-
-In the app and [with an AI client](/en/ai-clients/find-products.html), you can filter by more attributes
-than in the API, because they don't need **Indexed**.
 
 ## Operators
 
@@ -173,11 +180,12 @@ than in the API, because they don't need **Indexed**.
 | `lt`, `lte`, `gt`, `gte` | Is less than, at most, greater than, or at least the given value |
 | `in`, `notin` | Is, or isn't, one of a list of values, such as `["red", "blue"]` |
 | `contains`, `startswith`, `endswith` | Contains, starts with or ends with a text |
-| `doesnotcontain`, `doesnotstartwith`, `doesnotendwith` | Doesn't |
-| `isempty`, `isnotempty` | Is missing or empty, or is there. Send no `value` |
+| `doesnotcontain`, `doesnotstartwith`, `doesnotendwith` | Doesn't contain, start with or end with a text |
+| `isempty` | Is missing or empty. Send no `value` |
+| `isnotempty` | Is there. Send no `value` |
 
-Which of them a field takes depends on its type: see [Fields a filter takes](#fields-a-filter-takes). An
-Option list and a Country list take `eq` but not `neq`: use `notin` with a list, such as `["red"]`.
+A field takes only some of them, depending on its type. [Fields a filter takes](#fields-a-filter-takes) lists them
+for the built-in fields; for a custom attribute, read its `operators`.
 
 - **Letter case makes no difference:** `eq` `"red"` also finds "Red".
 - **Where a field holds several values**, such as `categoryIds`, `tags` or an Option list, `eq` finds the items that
@@ -185,15 +193,15 @@ Option list and a Country list take `eq` but not `neq`: use `notin` with a list,
 - **Negative operators also match items with no value:** `neq` `"red"` finds the products without a color
   too. To leave them out, add a condition with `isnotempty`. A Yes/no attribute is the exception: no value counts as
   `false`, so `eq` `false` finds the items with no value and `neq` `false` doesn't.
-- **One product variant must match the whole filter**, groups included. "Red and size 42" doesn't find a product that
-  has a red variant in size 40 and a blue one in size 42. In the same way, `neq` `"red"` finds a product with a red
-  and a green variant, because the green one matches. A product that is found comes with all its product variants.
+- **A negative operator is asked of each product variant:** `neq` `"red"` finds a product with a red and a green
+  product variant, because the green one matches.
 - **For `createdAt` and `updatedAt`, a time needs an offset**, such as `2026-12-01T08:00:00+01:00`, or `Z` for UTC. A
   date alone, such as `2026-12-01`, is the start of that day in UTC.
 - **For a Date attribute, send the date or time without an offset**, such as `2026-12-01` or `2026-12-01T08:00:00`,
-  because its values have no time zone.
-- **An Option list takes the option's code**, never its label, and a Country list takes the country's code, such as
-  `DE`.
+  because its values have no time zone. A date alone matches only midnight. To find a whole day, join `gte`
+  `2026-12-01` and `lt` `2026-12-02` with `and`.
+- **An Option list and a Country list take codes**, never labels: the option's code, or the country's code, such as `DE`.
+  They take `eq` but not `neq`: use `notin` with a list, such as `["red"]`.
 
 ## Limits
 
@@ -217,10 +225,15 @@ To make the query faster:
 
 **A range on `updatedAt` isn't enough to keep a copy in sync.** It never tells you what was deleted.
 
-| List | What to do |
-| --- | --- |
-| Published products, records | Read what changed: send `updatedSince` in the `GET` call, or the same time as `updatedAt` `gte` in the search. Use the `updatedAt` of the newest item you have read, minus 90 seconds, because the newest changes are listed only after 90 seconds. Then read the whole list now and then, and remove the items it no longer has |
-| Products, as last saved | Read the whole list each time. A range can miss a product: the list is ordered by ID, so a product that changes after you have read its page isn't listed again, and the next range can start after that change |
+For **published products and records**, read what changed:
 
-Some changes to a published product leave its `updatedAt` as it was, such as a change of its tags. Reading the
-whole list picks those up too. The API reference names them on the entry of `GET /catalog/v1/published-products`.
+1. Send `updatedSince` in the `GET` call, or `updatedAt` `gte` in the search.
+2. Next time, send the `updatedAt` of the newest item you have read, minus 90 seconds. The newest changes are listed only
+   after 90 seconds.
+3. Now and then, read the whole list and remove the items it no longer has.
+
+Step 3 also picks up changes that leave a published product's `updatedAt` as it was, such as a change of its tags. The
+API reference names them on the entry of `GET /catalog/v1/published-products`.
+
+For **products, as last saved**, read the whole list each time. A range can miss a product: the list is ordered by ID,
+so a product that changes after you have read its page isn't listed again, and the next range can start after that change.
