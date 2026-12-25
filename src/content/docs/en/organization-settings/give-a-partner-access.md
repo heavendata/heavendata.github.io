@@ -45,7 +45,7 @@ To take back an invitation nobody has accepted yet, open the **⋯** menu of its
 
 | The page says | What to do |
 | --- | --- |
-| **Couldn't invite the partner. You can't invite your own organization. Enter the email address of a user of another organization.** | The address belongs to one of your own users. Enter the address of someone who isn't a user of your organization. |
+| **Couldn't invite the partner. You can't invite your own organization. Enter the email address of a user of another organization.** | The address belongs to one of your own users. Enter the address of an administrator of the partner who isn't a user of your organization. If they all are, remove one under **Team** > **Users** with **Remove from organization** first, then invite them. |
 | **Couldn't invite the partner. ‹email› already has an invitation from you. Withdraw it first to send a new one.** | Withdraw the earlier invitation on the **Partners** list, then invite again. |
 
 ## Set what the partner may do
@@ -75,7 +75,9 @@ they are signed in.
 ## What the partner's people can and can't do
 
 - **They aren't users of your organization.** They aren't listed under **Team** > **Users**,
-  and you can't put them in a user group. You see the partner, not a list of its people.
+  and you can't put them in a user group. In Organization settings you see the partner, not a
+  list of its people. Those who may view your channels or data sources can be chosen by name for
+  [failure notifications](/en/troubleshooting/failure-notifications.html).
 - **They can't manage your partners.** Only your own users can invite, change or remove one,
   whatever permissions the partner has.
 - **They can't pass the access on.** The partner's own partners get no access to your
@@ -88,7 +90,9 @@ they are signed in.
 **Have you already added the partner's people as users?** A person who is also a user of your
 organization has only the permissions of that user, not the partner's. Once the partner is
 active and has its permissions, open each of them under **Team** > **Users** and select
-**Remove from organization**. They then work in your accounts through the partner.
+**Remove from organization**. They then work in your accounts through the partner. Only the
+administrator you invite can't be a user of your organization: remove that person before you
+send the invitation.
 
 ## Who controls the access
 
@@ -114,3 +118,9 @@ partner.
 
 Within 3 minutes the partner's users can no longer open your accounts. The permissions you
 set are deleted. To work with the partner again, invite it again.
+
+**API clients keep working.** A partner that was an organization administrator, or was
+partner-controlled before, could create [API clients](/en/api/api-clients.html) and copy their
+secrets. In each account, under **Settings** > **API clients**, delete the ones you no longer
+need and [regenerate the secret](/en/api/api-clients.html#regenerate-the-secret) of the others
+the partner knows.

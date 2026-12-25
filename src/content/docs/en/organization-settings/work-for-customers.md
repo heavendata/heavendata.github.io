@@ -71,7 +71,8 @@ your customers' accounts too, as far as the same permissions allow.
 **You may be asked for two-factor authentication.** A customer's sign-in rules apply to you as
 well. If one of your customers
 [requires two-factor authentication](/en/organization-settings/user-management.html#require-two-factor-authentication),
-you're asked to turn it on when you next sign in, unless you sign in with a
+and you don't have it on, you're signed out within the hour and asked to turn it on when you
+next sign in. This doesn't apply while you sign in with a
 [passkey](/en/organization-settings/sign-in-security.html#passkeys).
 
 ## See your organization's customers
