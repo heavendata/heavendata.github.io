@@ -116,14 +116,15 @@ On a product type's page, the rows of a section that holds a [common attribute](
 
 ### Required attributes
 
-There are two places to require a value before a product variant can be published:
+There are three places to require a value before a product variant can be published:
 
 | To require it in | Set |
 | --- | --- |
 | Every product type that includes the attribute, also ones you create later | **Required** on the **General** tab of the attribute's window |
+| Every product type, by making the attribute common | The requirement level **Required** on [Common attributes](./common-attributes.html) |
 | One product type | The [requirement level](./product-types.html#requirement-levels) **Required** on that product type's page |
 
-**Required on the attribute is a minimum.** While it is on, no product type can ask for less: a product type that includes the attribute has it as **Required**, and can otherwise only leave it out.
+**Required on the attribute is a minimum.** While it is on, no product type can ask for less: every product type that includes the attribute has it as **Required**.
 
 **When you turn it off, each product type goes back to its own level**: the one set on its page, or on [Common attributes](./common-attributes.html) for a common attribute. Where none was set, the attribute is **Optional**. The attribute with the role `system.identifier`, usually the SKU, always stays **Required**.
 

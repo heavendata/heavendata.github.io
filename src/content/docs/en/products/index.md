@@ -60,7 +60,7 @@ An **Assets**, **Object reference**, **Option list** or **Country list** attribu
 
 An **Assets** attribute that is **Translatable** is counted in each language on its own: with 2 images in English and 1 in German, publishing is refused. The minimum is not checked in a language that has no images. The refusal doesn't name the language, so check each one by choosing it as your [working language](/en/concepts/languages.html#working-language).
 
-The field isn't marked while items are missing; only the refused publish tells you. In the product editor, for example:
+No mark on the field says that items are missing; only the refused publish tells you. In the product editor, for example:
 
 `Couldn't publish. Images holds 1 asset, but takes at least 2 assets. Add more, then publish again. Nothing was published.`
 
@@ -68,10 +68,10 @@ The field isn't marked while items are missing; only the refused publish tells y
 
 The label of each attribute's field, on the product and on each product variant, shows the attribute's [requirement level](/en/concepts/product-types.html#requirement-levels) in the product's product type. Asset attributes show it too, beside their name.
 
-| After the label | Requirement level | Without a value |
+| After the label | Requirement level | What it means for publishing |
 | --- | --- | --- |
-| `*` | **Required** | The product variant can't be published. |
-| `(recommended)` | **Recommended** | It can be published. Your team wants a value here. |
-| Nothing | **Optional** | It can be published. |
+| `*` | **Required** | The product variant can't be published without a value. |
+| `(recommended)` | **Recommended** | Your team wants a value here, but a missing one doesn't refuse the publish. |
+| Nothing | **Optional** | No value is asked for. |
 
-**On a translatable attribute, the mark is for your [working language](/en/concepts/languages.html#working-language)** and can change when you switch it. A **Required** attribute can have no `*` in a language that isn't required, and its publish is still refused while a required language has no value. The message then names that language.
+**On an attribute with a value per language, the mark is only about your [working language](/en/concepts/languages.html#working-language)** and can change when you switch it. A **Required** attribute can show `(recommended)` or nothing in a language that isn't required, and the publish is still refused while a required language has no value. The message then names that language.

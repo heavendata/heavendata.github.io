@@ -140,7 +140,7 @@ Some rows offer fewer levels, and the line under the row or under the section's 
 
 #### Create an attribute or a section
 
-- **An attribute:** in the section it belongs to, choose **New attribute** and its type, fill in the window and choose **Done**. The attribute is added at the end of the section, marked **New** and included as **Optional**.
+- **An attribute:** in the section it belongs to, choose **New attribute** and its type, fill in the window and choose **Done**. The attribute is added at the end of the section, marked **New** and included as **Optional**, or as **Required** if you turned on **Required** in the window.
 - **A copy of an attribute:** on its row, choose ⋯ **More actions → Duplicate**.
 - **A section:** choose **New section** above the sections, enter its **Name** and choose **Done**. It is added after the last section on the page.
 
