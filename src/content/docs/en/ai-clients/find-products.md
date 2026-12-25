@@ -51,10 +51,10 @@ its product variants matches all conditions.
 A category includes its subcategories only when every product must be in it. In an *or*, such as "red
 or in the category Sale", name the subcategories too.
 
-Your AI client can't filter products by their **Status** itself. Save a
-[product view](/en/products/product-list.html#product-views) with that filter in the product list,
-then name it: "the products in my view Drafts". Products can't be filtered by their prices in a
-price list.
+Your AI client can't filter products by their **Status** itself. In the product list, filter by it in
+the header of the **Status** column and save a
+[product view](/en/products/product-list.html#product-views). Then name the view: "the products in my
+view Drafts". Products can't be filtered by their prices in a price list.
 
 To find out what your account offers, ask: "Which attributes can I filter shoes by, and how?"
 If a request names a field your products don't have, or a condition its type doesn't take, heavendata
@@ -79,7 +79,7 @@ client make two searches and compare the results.
 
 To sort by a translatable attribute, or to compare its values by order, name a language: "sort by
 the German name". Name one too for any condition on a translatable attribute that doesn't hold text,
-such as a number, a money amount or a date.
+such as a number, a money amount or a date. An Option list needs no language.
 
 ## Dates and times
 
@@ -112,5 +112,5 @@ of products.
 | A search that takes longer than 15 seconds is stopped | Name a product type or a category, or leave out conditions on part of a text |
 
 In an export, your AI client can't filter by tags itself, and a category doesn't include its
-subcategories unless you name them. Save a product view with the tags or the category, then ask for
-an export of the view: there, a category includes its subcategories.
+subcategories unless you name them. Instead, save a product view with the tags, or with the category
+selected under **Categories**, and ask for an export of the view. It includes the subcategories.
