@@ -39,8 +39,10 @@ jobs:
       # cross two breaking majors to fix a runtime deprecation. checkout and
       # action-setup went to latest because their majors are inert for this workflow.
       #
-      # node-version is the runtime the SITE builds with. It is unrelated to the Node
-      # the actions themselves run on, which the runner now forces to 24.
+      # node-version is the Node the check scripts run on (a bare `node`). The Node the
+      # SITE builds with is set by `use-node-version` in .npmrc, which pnpm installs. Both
+      # are unrelated to the Node the actions themselves run on, which the runner now
+      # forces to 24.
       - uses: actions/setup-node@v5
         with:
           node-version: 22

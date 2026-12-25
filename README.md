@@ -21,6 +21,9 @@ pnpm dev
 Then open <http://localhost:4321>. The dev server hot-reloads on save, so you can
 check a change before it goes anywhere.
 
+The `.npmrc` pins `use-node-version`, so `pnpm` installs and runs the Node the site
+builds with (Astro refuses an older 22.x) for every `pnpm` script and `pnpm exec`.
+
 ```bash
 pnpm build     # production build into dist/
 pnpm preview   # serve dist/ exactly as it will be published
@@ -68,7 +71,7 @@ from it and must not be hand-edited**:
 If the logo changes, replace the source file and regenerate both:
 
 ```bash
-node scripts/make-logo-assets.mjs
+pnpm exec node scripts/make-logo-assets.mjs
 ```
 
 The script refuses to emit a half-invisible logo if it meets a dark pixel it does
