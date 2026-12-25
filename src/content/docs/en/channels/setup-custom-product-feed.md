@@ -87,6 +87,8 @@ A feed contains every product unless you give it a filter. To set one, open the 
 
 A filter is built the same way as the product list's: conditions on fields, combined into groups by AND or OR — see [Filter](/en/products/product-list.html#filter).
 
+**A condition that excludes something keeps the products that have no value.** **Not equal**, **Does not contain** or **Not in** on an attribute also selects the products where that attribute is empty. To leave them out, add **Is not empty** on the same attribute to the same AND group. The rule for every condition, and what to do on a date or a number, is in [What a condition matches](/en/products/product-list.html#what-a-condition-matches).
+
 **A condition on a translatable text attribute looks at all of your account's languages.** A feed has no working language, so it can select other products than the product list does with the same filter; see [Conditions on a translatable attribute](#conditions-on-a-translatable-attribute).
 
 **A condition on an attribute that has since been deleted is ignored.** The feed then contains the products the rest of the filter matches, which can be more or fewer than before, and it keeps running. See [Filters and sorts that named the attribute](/en/concepts/attributes.html#filters-and-sorts-that-named-the-attribute).
