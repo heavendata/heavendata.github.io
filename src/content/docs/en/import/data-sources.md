@@ -192,8 +192,8 @@ password.*
 - To **keep** it, leave the field empty.
 - To **change** it, type the new password and save.
 
-You can't remove a saved password on its own. If a source should stop running on its own,
-disable or delete the data source instead.
+You can't clear a saved password to stop a source from running: an empty field keeps it.
+Disable or delete the data source instead.
 
 #### A new host name needs the password again
 
