@@ -42,7 +42,7 @@ email again. If it no longer works, see **Something went wrong...** under
 
 **No confirmation email, or one called Your Sign-Up?** If the address already has a heavendata
 user, the page still says **Check your inbox**, but the email you get is **Your
-Sign-Up**, telling you that a user with your address already exists. If you finished that sign-up, sign in instead, or
+Sign-Up**, telling you that a user with your address already exists. Sign in instead, or
 use [Forgot your password?](/en/organization-settings/sign-in-security.html#forgot-your-password).
 Otherwise check your spam folder, or select **Sign up with another address** if you mistyped
 yours.
