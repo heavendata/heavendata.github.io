@@ -13,10 +13,10 @@
 // The playground runs Scriban's current release with none of heavendata's
 // functions. A `try` fence that uses one of our namespaces would therefore open a
 // playground that errors in front of a customer. This plugin throws on that, and
-// `astro build` then exits 1.
-// .github/scripts/check-try-fences.mjs runs before the build and reports every bad
-// fence with its file and line. Keep both: the throw is the backstop, the script
-// is the complete list.
+// `astro build` then exits 1; that throw is what fails CI. `pnpm verify` also runs
+// .github/scripts/check-try-fences.mjs before the build, which reports every bad
+// fence that starts at the beginning of a line with its file and line. It does not
+// see an indented fence, such as one inside a list item; only this throw does.
 //
 // Local trap: after changing this plugin's `baseStyles`, delete `.astro/` and
 // `node_modules/.astro/` before building. Astro's content cache re-emits unchanged

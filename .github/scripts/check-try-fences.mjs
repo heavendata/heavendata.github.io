@@ -2,9 +2,11 @@
 // uses a heavendata template function. The Scriban playground the link opens has
 // none of them, so such a link errors in front of a customer.
 //
-// The plugin throws on the same fence and `astro build` then exits 1. This
-// script runs before the build and reports every bad fence with its file and line,
-// so one run lists everything to fix.
+// The plugin throws on the same fence and `astro build` then exits 1, which is what
+// fails CI. This script runs before the build in `pnpm verify` and reports every bad
+// fence that starts at the beginning of a line with its file and line, so one run
+// lists them. An indented fence, such as one inside a list item, is not matched
+// here; only the plugin's throw catches it.
 //
 // Also rejects a `try` fence whose `model` is not valid JSON, for the same reason.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
