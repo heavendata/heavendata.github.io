@@ -103,6 +103,6 @@ user group. For an organization, each email lists its accounts. The emails are i
 | **Account "‹name›" is permanently deleted on ‹date and time›** · **Organization "‹name›" is permanently deleted on ‹date and time›** | On the last working day, Monday to Friday, before that date, so there is always a working day to cancel. If the date is a Saturday, Sunday or Monday, that is the Friday before. Public holidays count as working days. It has the **Cancel deletion** button too. |
 | **Account "‹name›" permanently deleted** · **Organization "‹name›" permanently deleted** | Once the data is permanently deleted. |
 
-The emails give the time in UTC, for example `28 November 2026 at 23:00 UTC`.
+The first two emails give the time in UTC, for example `28 November 2026 at 23:00 UTC`.
 
 Canceling the deletion stops the emails still to come.
