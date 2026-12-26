@@ -6,18 +6,18 @@ sidebar:
 ---
 
 heavendata runs an FTP server at `ftp.eu.40three.net`. Other systems use it in three
-ways, and each has its own **FTP credentials** — a username and a password, which the
-app shows you or you set there:
+ways, and each has its own **FTP credentials** — a username and a password:
 
 | You want to | Use the FTP credentials of | Set them in | After you connect you see |
 | --- | --- | --- | --- |
 | **Download** a channel's files (export) | the channel | the channel's **Publishing** step, publishing method **FTP server** | the channel's folder — [download a channel's files](#download-a-channels-files) |
 | **Upload** files for a data source to import (import) | the data source | the data source's connection, **FTP push** | the data source's folder — [upload files for a data source](#upload-files-for-a-data-source) |
-| **Upload** asset files to an asset inbox | the asset inbox | **Settings → Assets → Inboxes**, the inbox's **FTP Access** | an empty folder — [upload files to an asset inbox](#upload-files-to-an-asset-inbox) |
+| **Upload** asset files to an asset inbox | the asset inbox | **Settings → Assets → Inboxes**, the inbox's **Allow uploads over HTTP and FTP** | an empty folder — [upload files to an asset inbox](#upload-files-to-an-asset-inbox) |
 
 One set of credentials reaches one channel, one data source or one inbox, and nothing
-else. To do two of these things, use two sets. An inbox's username is given to you; a
-channel's or a data source's you choose yourself.
+else. To do two of these things, use two sets. You choose the username and password of a
+channel or a data source. For an inbox you choose only the password; its username is given
+to you.
 
 ## Choosing a username
 
@@ -177,10 +177,24 @@ files again.
 
 ## Upload files to an asset inbox
 
-An asset inbox takes new asset files. Its **FTP Access** block, under **Settings →
-Assets → Inboxes**, shows the host, the port and the username to use. The password is
-the inbox's **Secret**: an inbox without one has no FTP access. The default inbox has no
-**FTP Access** block — create another inbox to upload over FTP.
+An asset inbox takes new asset files from other systems. Uploads are off until you turn
+them on and set a password:
+
+1. Open **Settings → Assets → Inboxes**. Choose **Edit** in the inbox's row menu, or select
+   **New inbox**. The default inbox does not take uploads over HTTP or FTP, so use another one.
+2. Turn on **Allow uploads over HTTP and FTP**.
+3. Enter a **Password** and note it down: it can't be shown again after you save.
+4. Under **FTP access**, copy the host, the port and the username. The password there is
+   only a placeholder, `YOUR-PASSWORD`; use the one you entered.
+5. Select **Save**, or **Create** for a new inbox. The FTP credentials work from then on.
+
+The same password is used for uploads over HTTP.
+
+| To | Do this, then save |
+| --- | --- |
+| Keep the password | Leave **Password** empty |
+| Change the password, for example because nobody knows it anymore | Enter a new **Password**. The old one stops working, so enter the new one in every system that uploads to the inbox |
+| Stop uploads over HTTP and FTP | Turn off **Allow uploads over HTTP and FTP**. This removes the password; to allow uploads again, set a new one |
 
 After you connect you see an empty folder. Upload files into it; you cannot list,
 download or delete them, or create folders.
