@@ -54,8 +54,9 @@ A file marked internal is left out of every download but one:
 
 ## Settings
 
-Before you share the portal's address, check that your attributes give the portal's
-product list [its columns](#columns-of-the-product-list).
+Before you share the portal's address, check that your attributes have the roles that give
+the portal's product list [its columns](#columns-of-the-product-list): without any of them,
+the list shows no products.
 
 When the brand portal is disabled, **Settings → Brand portal** offers **Enable brand
 portal**. It opens **General settings**, where **Web address**, **Public brand name**,
@@ -74,8 +75,8 @@ shown after the field. After you save, the settings page shows these sections:
 ### Columns of the product list
 
 The portal's product list has up to three columns, in this order. heavendata finds the
-attribute for each by its [role](/en/concepts/attribute-roles.html), and the column is
-headed by the attribute's name:
+attribute for each by its [role](/en/concepts/attribute-roles.html); an attribute marked
+**Internal** doesn't count. The column is headed by the attribute's name:
 
 | What the column shows | Role | Used if no attribute holds that role |
 |---|---|---|
@@ -83,19 +84,22 @@ headed by the attribute's name:
 | SKU | `product.sku` | `system.identifier` |
 | Product name | `product.name` | — |
 
+A list that is missing one or two of the columns shows the others. A list that has none of
+the three shows no products: visitors see a message that the products can't be shown, with
+your contact email.
+
 Attributes with the [required roles](/en/concepts/attribute-roles.html#required-roles) give
-the list all three. An attribute marked **Internal** doesn't count, and an attribute that
-gives two of the columns is shown once, in the first place. A product's page is headed by
-the same article number and product name.
+the list all three columns. An attribute that gives two of them is shown once, in the first
+place.
 
 While **Share product data** is on, the **Products** section tells you which columns the
-list is missing and which role to give to an attribute; for the article number and the SKU,
-the second role in the table works too. **Go to Attributes & sections** opens the place to
-do it, if you have the permission **Manage attribute settings**. If the section says that
-the columns can't be checked, open the page again.
+list is missing. For each it names the role in the table's second column; for the article
+number and the SKU, the role in the last column works too. To give an attribute the role,
+choose **Go to Attributes & sections**, which is shown if you have the permission **Manage
+attribute settings**. If the section says that the columns can't be checked, open the page
+again.
 
-If no attribute gives a column, the list shows no products. Visitors read there that the
-products can't be shown, with your contact email.
+A product's page is headed by the same article number and product name.
 
 ### Product data downloads
 
