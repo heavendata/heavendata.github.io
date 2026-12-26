@@ -36,9 +36,9 @@ Permissions are given per account. You set them where you set any of a user's pe
 select the user under **Team** > **Users**.
 
 - **To work in an account at all**, a user needs **Open the account**.
-- **Each permission stands on its own.** An **Edit** or **Delete** permission doesn't include the
-  **View** one: a user who should change channels needs both **View channels** and
-  **Edit channels**.
+- **Each permission stands on its own.** No other permission includes the **View** one: a user
+  who should change channels needs both **View channels** and **Edit channels**, and one who
+  should import products needs both **View products** and **Import products**.
 - **A user sees only the actions their permissions allow.** An action they may not take is
   left out, not shown grayed out. Two controls stay but can't be changed: the **Enabled** switch
   in the lists of channels and data sources, and **Apply changes to published products** when
@@ -49,8 +49,8 @@ select the user under **Team** > **Users**.
 
 ### Permissions for products
 
-These six permissions also cover the records of your
-[custom entities](/en/concepts/custom-entities.html).
+All of these except **Publish products** also cover the records of your
+[custom entities](/en/concepts/custom-entities.html): records aren't published.
 
 | Permission | Lets the user |
 | --- | --- |
@@ -90,19 +90,19 @@ record: adding and removing those takes **Edit products**.
 
 ### Permissions for settings
 
-Each of these permissions opens its pages under **Settings** and lets the user change
-what is there. Without it, the user doesn't see the page but can still work with what is
-set up: for example, choose a product's categories without **Manage category settings**.
+Each **Manage** permission opens its pages under **Settings** and lets the user change what is
+there. Without it, the user doesn't see the page but can still work with what is set up: for
+example, choose a product's categories without **Manage category settings**.
 
 | Permission | Pages under Settings |
 | --- | --- |
 | **Manage attribute settings** | **Attributes & sections** and the **Attributes list**. It also lets the user [assign attribute roles](/en/concepts/attribute-roles.html#assign-a-role-the-app-asks-for). |
-| **Manage product types** | **Product types**, **Common attributes** and **Custom entities** |
+| **Manage product types** | **Product types**, **Common attributes** and **Custom entities**. On **Custom entities**, the user can also [delete all records of a custom entity](/en/concepts/custom-entities.html#delete-records), even without **Delete products**. |
 | **Manage category settings** | **Categories** |
 | **Manage language settings** | **Languages** |
-| **Manage price lists** | **Price lists** |
+| **Manage price lists** | **Price lists**. Without it, a user with **Edit products** can still [create a price list while entering a price](/en/products/product-variant-prices.html). |
 | **Manage tags** | **Tags**; see [Permissions for tags](#permissions-for-tags) |
-| **Manage asset settings** | **Assets**, with [image variants](/en/assets/asset-variants.html) and asset inboxes. To see the files in an inbox, the user also needs **View files in Assets**. |
+| **Manage asset settings** | **Assets**, with [image variants](/en/assets/asset-variants.html), remote servers, assignment rulesets and inboxes. To see the files in an inbox, the user also needs **View files in Assets**. |
 | **Manage brand portal settings** | **Brand portal** |
 | **View background jobs** | [**Background jobs**](/en/troubleshooting/background-jobs.html), the list of everything the account has run. |
 
@@ -112,7 +112,7 @@ Two permissions decide what a user may do with [tags](/en/concepts/tags.html).
 
 | Permission | Lets the user |
 | --- | --- |
-| **Manage tags** | Open **Settings → Tags**, create, edit, merge and delete tags, and create a tag while adding tags to a product. |
+| **Manage tags** | Open **Settings → Tags**, create, edit, merge and delete tags. With **Edit products** as well, create a tag while adding tags to a product. |
 | **Edit products** | Add tags to products and remove them. |
 
 Merging or deleting a tag changes every product that has it, so give **Manage tags** only to the people who look after your tags.
