@@ -300,18 +300,24 @@ When you import through a [data source](/en/import/data-sources.html), the mappi
 | Variant configuration | `variantspaceid` | Chooses the [variant configuration](/en/concepts/product-variants.html) of a **new** product, and with it the product type. The value is a product type's [key](/en/concepts/product-types.html#a-product-types-key) or ID, or a variant configuration's ID; [how the import chooses](#how-an-import-chooses-the-variant-configuration) is below. |
 | Language code | `meta.languagecode` | Names the language the row's values are in, for translatable attributes. |
 
-The IDs, **Created**, **Last updated**, **Product type key** and **Product type name** are read-only, so they are never offered as import targets. To choose a new product's product type, map **Variant configuration**. A custom entity import can set its custom attributes only.
+The IDs, **Created**, **Last updated**, **Product type key** and **Product type name** are read-only, so they are never offered as import targets. To choose the product type of new products, set the dataset's **Default product type**, or map **Variant configuration** to choose it row by row. A custom entity import can set its custom attributes only.
 
 #### How an import chooses the variant configuration
 
-A variant configuration fits a row if the row has a value for every attribute it splits by. What a new product gets depends on the value in **Variant configuration**:
+A variant configuration fits a row if the row has a valid value for every attribute it splits by. What a new product gets depends on the value in **Variant configuration**:
 
 | The value | The new product gets |
 | --- | --- |
 | A product type's key or ID | The variant configuration of that product type that fits the row. If several fit, the one that splits by the most attributes. |
 | A variant configuration's ID | That variant configuration if it fits the row. Otherwise, another one of the same product type, chosen as above. |
 
-A row that would create a product is skipped if none fits, or if the value is not one of these keys or IDs. The ID of [Common attributes](/en/concepts/common-attributes.html) isn't accepted either. A row that updates an existing product ignores the value. The [heavendata API](/en/api.html) returns the IDs: each product type comes with its own ID and those of its variant configurations.
+A row that would create a product is skipped if no variant configuration fits, or if the value is empty or isn't one of these keys or IDs. The ID of [Common attributes](/en/concepts/common-attributes.html) isn't accepted either.
+
+**If the dataset doesn't map Variant configuration,** new products get its **Default product type**, or another variant configuration of that product type where the chosen one doesn't fit the row. Without a default, the row is skipped. An empty cell in a mapped column doesn't get the default.
+
+**Only a row that creates a product uses the value.** A row that updates a product, or adds a product variant to one, ignores it. If several rows of a file make up one new product, the row that creates it decides.
+
+**To look up the IDs,** use the [heavendata API](/en/api.html): it returns each product type with its ID and the IDs of the variant configurations that split its products. It returns no ID for **No product variants**.
 
 ## Output
 
