@@ -64,6 +64,7 @@ The run then ends in one of these ways:
 | --- | --- | --- |
 | **Completed** | The export started again and finished | Nothing |
 | **Skipped** | The channel's schedule had started this export, and a newer run of the channel, scheduled or started by hand, started while it waited. An export that you start yourself is never replaced. The step says *Nothing was exported because a newer run of the channel replaced this run.* | Nothing. Look at the newer run for the result |
+| **Skipped** | The channel was [deleted](/en/channels.html#deleting-and-restoring-a-channel) while the export waited. The step says so | Nothing, unless you still need the export: then restore the channel and run it again |
 | **Failed** | The export still couldn't finish after several hours, or something else stopped it | Read the step that failed: it says why. For the messages listed [in the next section](#a-run-that-failed-without-getting-started-or-without-finishing), follow the table there |
 
 ### A run that failed without getting started, or without finishing
