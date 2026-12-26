@@ -136,7 +136,8 @@ on the same line: **Connection works**, or the reason it did not.
 The reason names the cause the way a failed run does: no server found at the host, a
 connection that failed on a port, or a sign-in the server refused. An **HTTP pull** source
 with no sign-in whose server answers that it needs one is told so, and pointed at its
-authentication settings. The causes, and which end each points at, are in
+authentication settings, where you can choose [a token sign-in](#signing-in-with-a-token).
+The causes, and which end each points at, are in
 [when a run can't reach a server](/en/troubleshooting/background-jobs.html#when-a-run-cant-reach-a-server).
 
 It tests **what is on the screen**, not only what was saved — so you can change a host
@@ -145,6 +146,11 @@ name or a username and check the new value before saving it.
 On an **SFTP pull** source, an empty password field means the saved password, as long as the
 host name is the saved one. With a new host name, the test uses only the password you type —
 see [a new host name needs the password again](#a-new-host-name-needs-the-password-again).
+
+On an **HTTP pull** source that [signs in with a token](#signing-in-with-a-token), an empty
+**Request body** field means the saved request body in the same way, as long as the host name in
+**Authentication URL** is the saved one — see
+[keeping or replacing the saved request body](#keeping-or-replacing-the-saved-request-body).
 
 ### The SFTP port
 
@@ -190,6 +196,39 @@ later doesn't bring it back.
 
 Changing the port, the base path or the username keeps the saved password.
 
+### Signing in with a token
+
+An **HTTP pull** source can fetch files from a server that asks for a token. Under
+**Connection and format**, set **Authentication** to **Token from a JSON response** and fill in
+all four fields:
+
+| Field | What to enter |
+| --- | --- |
+| **Authentication URL** | The address that gives out the token, starting with `https://` or `http://` |
+| **Request body** | The JSON that the server expects for a sign-in, usually with a username and password or a key in it |
+| **JSON path to the token** | Where the token is in the server's JSON response, such as `access_token` or `data.token` |
+| **URL parameter for the token** | The name of the URL parameter in which the server expects the token |
+
+To fetch a file, heavendata sends the request body to the authentication URL in a POST request,
+reads the token from the response, and adds it to the file's URL as that parameter. The token
+is not sent in a header.
+
+#### Keeping or replacing the saved request body
+
+A saved request body is never shown, so the **Request body** field is empty when you open the
+source again. While one is saved, the line under the field says *Leave empty to keep the saved
+request body.* You can then change other settings and save without entering it again. To replace
+it, type the whole new request body and save.
+
+**A saved request body is kept only for the host it was entered for.** After you change the host
+name in **Authentication URL**, you can't save the source until you enter the request body for
+the new host. Until then, the line under the field says:
+
+> The saved request body isn't used with a new host name in the authentication URL, so enter the
+> request body for this host.
+
+Changing only the path or the port of the authentication URL keeps the saved request body.
+
 ### If the server's certificate is not trusted
 
 An **HTTP pull** source connects over HTTPS by verifying the server's certificate. If
@@ -205,7 +244,8 @@ anyway:
 
 Turn it on only for a server you already trust by other means, and treat it as
 temporary: it disables the check that would tell you the connection had been
-tampered with.
+tampered with. On a source that [signs in with a token](#signing-in-with-a-token), it also
+disables that check for the server in **Authentication URL**, which receives the request body.
 
 The option is specific to HTTP sources. An SFTP server proves its identity by host key
 rather than by certificate, so the setting does not apply to **SFTP pull**.
@@ -568,7 +608,7 @@ source's *connection settings* are under **Connection and format**. For example:
 | No server was found at ‹host› | The host |
 | The connection to ‹host› on port ‹port› failed | The host, port, and protocol, so that they match the server. With no port set, the step names the protocol's default port instead — *on the default SFTP port*, for example |
 | The server at ‹host› refused the username and password | The username and password of an **SFTP pull** source |
-| The server at ‹host› didn't accept this data source's sign-in | The authentication settings of an **HTTP pull** source |
+| The server at ‹host› didn't accept this data source's sign-in | The [authentication settings](#signing-in-with-a-token) of an **HTTP pull** source |
 | It isn't on the data source | The dataset's file name, and the source's **base path** (SFTP) or **base URL** (HTTP) |
 | No host name is set, or no username is set | The missing one, on an **SFTP pull** source |
 | This data source has no connection to fetch files from | The base URL of an **HTTP pull** source, written in full with `https://` or `http://` — or give the dataset's file name as a whole web address |
