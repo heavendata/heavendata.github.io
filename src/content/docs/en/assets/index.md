@@ -25,25 +25,25 @@ list has a file in it.
 
 | The icon shows | What it means |
 |--|--|
-| A number | So many files are still uploading. |
+| A number | That many files are still uploading. |
 | An error mark | At least one upload has failed since you last opened the list. Other files may still be uploading. |
-| Neither | Nothing is uploading. The list still has a failed file, or one that has just finished or was canceled. |
+| Only the cloud | Nothing is uploading, but the list still has a file in it. |
 
 A file that was uploaded or canceled leaves the list after a few seconds. A failed file
 stays until you choose **Remove from list** (×) or reload the page in your browser.
+
+A failed file isn't added to the cloud drive folder or the **Assets** field. If an empty
+file is left there anyway, a message asks you to delete it. Do that before you add the
+file again.
 
 To upload a failed file again:
 
 1. Select **Show uploads**. A failed file has an error icon, and the line under its name
    says what to do, or which files are accepted. For example: *Couldn't upload the file.
    Check your connection, then upload it again.*
-2. Add the file again where you added it before, unless the line says something else.
-   The list has no button to send it again. In the **Upload** step of an import, choose
-   **Remove file** (×) first.
-
-A failed file isn't kept in the cloud drive folder or the asset field you added it to. If
-an empty file is left there, a message asks you to delete it before you add the file
-again.
+2. Do what the line says. To upload the file again, add it where you added it before; the
+   list has no button to send it again. In the **Upload** step of an import, first choose
+   **Remove file** (×) in the step itself.
 
 ## Folders in the cloud drive
 
