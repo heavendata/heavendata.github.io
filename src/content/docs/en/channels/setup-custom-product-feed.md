@@ -297,10 +297,21 @@ When you import through a [data source](/en/import/data-sources.html), the mappi
 | Tags | `tags` | Replaces the product's [tags](/en/concepts/tags.html), given as [tag names](/en/import/import-products.html#columns-that-hold-tag-names). |
 | Prices | `prices` | Sets the product variant's prices, and finds or creates their [price lists](/en/concepts/price-lists.html#how-an-import-finds-a-price-list). |
 | Delivery windows | `deliverywindows` | Sets the product variant's delivery windows. |
-| Variant configuration | `variantspaceid` | Chooses the [variant configuration](/en/concepts/product-variants.html) a **new** product is created with, given as a variant configuration's ID, or as a product type's ID or [key](/en/concepts/product-types.html#a-product-types-key). With a product type, the product gets the variant configuration of that product type that fits the row: among those for which the row has a value in every attribute they split by, the one that splits by the most attributes. The ID of [Common attributes](/en/concepts/common-attributes.html) isn't accepted. |
+| Variant configuration | `variantspaceid` | Chooses the [variant configuration](/en/concepts/product-variants.html) of a **new** product, and with it the product type. The value is a product type's [key](/en/concepts/product-types.html#a-product-types-key) or ID, or a variant configuration's ID; [how the import chooses](#how-an-import-chooses-the-variant-configuration) is below. |
 | Language code | `meta.languagecode` | Names the language the row's values are in, for translatable attributes. |
 
-The IDs, **Created**, **Last updated** and the product type fields are read-only: the platform sets them, so they are never offered as import targets. A custom entity import can set its custom attributes only.
+The IDs, **Created**, **Last updated**, **Product type key** and **Product type name** are read-only, so they are never offered as import targets. To choose a new product's product type, map **Variant configuration**. A custom entity import can set its custom attributes only.
+
+#### How an import chooses the variant configuration
+
+A variant configuration fits a row if the row has a value for every attribute it splits by. What a new product gets depends on the value in **Variant configuration**:
+
+| The value | The new product gets |
+| --- | --- |
+| A product type's key or ID | The variant configuration of that product type that fits the row. If several fit, the one that splits by the most attributes. |
+| A variant configuration's ID | That variant configuration if it fits the row. Otherwise, another one of the same product type, chosen as above. |
+
+A row that would create a product is skipped if none fits, or if the value is not one of these keys or IDs. The ID of [Common attributes](/en/concepts/common-attributes.html) isn't accepted either. A row that updates an existing product ignores the value. The [heavendata API](/en/api.html) returns the IDs: each product type comes with its own ID and those of its variant configurations.
 
 ## Output
 
