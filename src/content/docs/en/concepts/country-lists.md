@@ -40,13 +40,15 @@ A Country list has no **Translatable** setting, because its value is the same in
 
 With a **Maximum count** of 1, the field is a drop-down list. Otherwise it takes several countries.
 
-**To add countries quickly, type a code and press Enter**, then type the next one. The country whose code you typed comes first in the list, so `de` and Enter add Germany. You can also type a part of the name.
+**To add several countries quickly, type a code and press Enter**, then type the next one. The country whose code you typed comes first in the list, so `de` and Enter add Germany. You can also type a part of the name.
+
+The drop-down list has the same search if the attribute offers more than 20 countries. In a shorter list, typing jumps to a name instead: `de` can choose Denmark. Pick the country from the list there.
 
 To change many products at once, select them in the [product list](/en/products/product-list.html) and open **Bulk edit**. It offers **Add countries**, **Remove countries** and **Replace countries**, or only the last two if **Maximum count** is 1.
 
 ## Offer fewer countries
 
-**Removing a country from Countries to choose from changes no product or record.** Those that hold the country keep it, and can still be saved and published. Their field marks it **Not offered**. Once you remove it there and save, it can't be added again.
+**Removing a country from Countries to choose from changes no product or record.** Those that hold the country keep it, and can still be saved and published. Their field marks it **Not offered**. Once you remove it from the field, you can't add it again.
 
 If products should no longer hold the country, take it off them first, because filters and **Bulk edit** offer only the countries to choose from:
 
@@ -123,9 +125,11 @@ A Country list offers several fields under **Fields to import into**. For the at
 | --- | --- | --- |
 | **Markets** | Codes, separated by `\|` | `markets` |
 | **Markets (name, de-DE)**, one per language | Names in that language, separated by `\|` | `markets._name.de-DE` |
-| **Markets (country DE)**, one per country to choose from | Yes adds the country to the product, no removes it. The product's other countries stay. An empty cell changes nothing. | `markets.DE` |
+| **Markets (country DE)**, one per country to choose from | `yes` or `1` adds the country to the product, `no` or `0` removes it. The product's other countries stay. An empty cell changes nothing. | `markets.DE` |
 
 Letter case makes no difference: `de` is stored as `DE`, and `deutschland` finds Germany.
+
+**In a yes/no column, only `no`, `n`, `0`, `false` and `-` count as no.** Every other text adds the country, even `nein`. Replace such words in the file before you import it.
 
 **A file with country names needs the field of their language.** Map a column that holds *Deutschland* to **Markets (name, de-DE)**, not to **Markets**, which takes only codes. The app shows names as your browser spells them, which can differ from the names in files. If an import doesn't find a name, use the country's code, or the name an export writes.
 
@@ -138,7 +142,7 @@ Letter case makes no difference: `de` is stored as `DE`, and `deutschland` finds
 
 An empty codes cell removes all countries from the product. So do name cells that are all empty.
 
-### A cell that names no country
+### Countries an import refuses
 
 If one country in a row can't be imported, none of the row's countries are, and the run's log file says why:
 
@@ -150,15 +154,19 @@ If one country in a row can't be imported, none of the row's countries are, and 
 | Another value in the codes column, such as `DEU` or `D` | `This value isn't a two-letter ISO country code.` | Use the two-letter code. |
 | A name that isn't a country's name in the column's language | `No country has the name "Deutschlnd" in German (Germany).` | Correct the name, or use the code. |
 | Name columns that give different countries | `This field's name columns give different countries.` | Make each language's name give the same country. |
+| More countries than **Maximum count** | `This field has 2 entries, and allows at most 1.` | Remove countries from the cell, or raise the **Maximum count**. |
 
 A country that the product or record already holds is always accepted, also if the attribute no longer offers it.
 
 What happens to the rest of the row depends on what you import:
 
-| Import | A name, or a value that isn't two letters long, in the codes column | Every other problem |
-| --- | --- | --- |
-| Products | The product keeps its countries, and the row's other values are imported. | The same |
-| Custom entity records | **The row isn't imported.** | The record keeps its countries, and the row's other values are imported. A new record isn't imported if the attribute is **Required**. |
+- **Products:** the product keeps its countries, and the row's other values are imported.
+- **Custom entity records:** the same, except in these cases, where **the whole row isn't imported**:
+  - The codes column holds a name, such as `Germany`, or a value that isn't two letters long.
+  - The row gives more countries than **Maximum count**, or fewer than **Minimum count**.
+  - The record is new, and the attribute is **Required**.
+
+A product with fewer countries than **Minimum count** is imported, but can't be published.
 
 ## Related articles
 

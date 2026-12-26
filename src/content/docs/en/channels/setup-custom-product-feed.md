@@ -281,9 +281,9 @@ A custom entity feed offers **Record ID**, **Custom entity key**, **Created** an
 
 1. Open the feed under **Feeds** and choose **Edit file settings** in its header.
 2. On the **Option lists** tab, choose a setting under **Options in this feed**: **Each attribute's own setting**, **Code**, **Code and label**, **Label** or **One yes/no column per option**. [What an export writes](/en/concepts/option-lists.html#what-an-export-writes) shows an example of each.
-3. Save the channel.
+3. Choose **Done**, and save the channel.
 
-The setting applies to every Option list attribute that the mapping picks by its own name, such as **Color**. A feed that uses **Transpose** ignores it.
+The setting applies to every Option list attribute that the mapping picks by its own name, such as **Color**, or that **Add attributes the mapping doesn't use** adds. A feed that uses **Transpose** ignores it.
 
 To write only one column of an attribute, whatever the setting says, pick the column itself in the mapping. For an attribute *Color*, the source list offers **Color (code)** and **Color (label, en-US)** for each language, or **Color (label)** if the attribute isn't translatable.
 
@@ -293,9 +293,9 @@ To write only one column of an attribute, whatever the setting says, pick the co
 
 1. Open the feed under **Feeds** and choose **Edit file settings** in its header.
 2. On the **Country lists** tab, choose a setting under **Countries in this feed**: **Each attribute's own setting**, **Code**, **Code and name**, **Name** or **One yes/no column per country**. [What an export writes](/en/concepts/country-lists.html#what-an-export-writes) shows an example of each.
-3. Save the channel.
+3. Choose **Done**, and save the channel.
 
-The setting applies to every Country list attribute that the mapping picks by its own name, such as **Markets**. A feed that uses **Transpose** ignores it.
+The setting applies to every Country list attribute that the mapping picks by its own name, such as **Markets**, or that **Add attributes the mapping doesn't use** adds. A feed that uses **Transpose** ignores it.
 
 To write only one column of an attribute, whatever the setting says, pick the column itself in the mapping: **Markets (code)**, or **Markets (name, en-US)** for the names in a language.
 
