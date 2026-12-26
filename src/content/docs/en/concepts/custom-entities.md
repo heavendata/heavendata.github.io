@@ -66,7 +66,7 @@ To add files to a record, drop them onto the field of an **Assets** attribute on
 | Remove several files | Tick them, open **Actions**, the last icon at the top right of the field, and choose **Remove selected (‹n›)**. |
 
 - **You can save while a file is still uploading.** The page waits for the upload, then saves the record. If the upload fails, the record is saved without that file, or not saved if the field then holds too few files.
-- **A file that couldn't be uploaded disappears from the field.** **Show uploads**, the cloud icon in the page header, then shows an error mark. Select it to [see why](/en/assets.html#check-your-uploads), and drop the file again.
+- **A file that couldn't be uploaded disappears from the field.** **Show uploads**, the cloud icon in the page header, then shows an error mark. Select it to [see what to do](/en/assets.html#check-your-uploads), and drop the file again.
 - **If the attribute is Translatable, each language has its own files.** The field shows those of your [working language](/en/concepts/languages.html#working-language). A file in any one language is enough for **Required**. If the record isn't saved because of too few or too many files and no line shows under the field, check the other languages.
 - **To discard your changes,** choose **Cancel**, then **Discard and leave**. On a new record, choose **Discard record** instead, and no record is created.
 
