@@ -254,7 +254,7 @@ In a CSV file, put a cell with several keys in quotation marks, for the same rea
 
 **The keys in a cell replace the categories the product has, and an empty cell takes the product out of all its categories.** The categories are set on the product, not on its product variants, so give all rows of one product the same keys.
 
-**Clear the mapping to Categories if the column is empty.** Such a column is still suggested by its name, and no warning shows, because empty cells aren't checked. The import would then take every product in the file out of its categories. A file from a [product export](/en/products/product-list.html#exporting-products) can hold an empty Categories column.
+**Clear the mapping to Categories if the column is empty.** Such a column is still suggested by its name, and no warning shows, because empty cells aren't checked. The import would then take every product in the file out of its categories. A file exported from the product list before the end of December 2026 can hold such a column.
 
 **A row with a key that none of your categories has is not imported**, and the import's log names the key. The import doesn't create the category.
 
