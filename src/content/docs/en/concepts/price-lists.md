@@ -96,8 +96,8 @@ On a list that already exists, the page warns that changing the currency, the ty
 | *Enter a system.* · *Enter an external ID.* | A row of **External IDs** is missing one of the two |
 | *This price list already has an external ID for this system. Use another system, or remove the other row.* | Two rows have the same system. A list holds one external ID per system |
 | *Remove the tabs, line breaks, and other invisible characters from this value.* | A system or an external ID contains an invisible character |
-| *The external ID ‹ID› is already in use by "‹name›" with the same currency and type. Change the external ID, the currency, or the type.* | Another list has this external ID under this system, with the same currency and type — an import couldn't tell the two apart |
-| *The name "‹name›" is already in use by another price list with no external ID, the same currency and the same type. Change the name, add an external ID, or change the currency or the type.* | The list has no external IDs, and another list without any has the same name, currency and type |
+| *This external ID is already in use by the price list "‹name›" with the same currency and type. Choose another external ID, or change the currency or the type.* | Another list has this external ID under this system, with the same currency and type — an import couldn't tell the two apart |
+| *This name is already in use by another price list with no external ID, the same currency and the same type. Choose another name, add an external ID, or change the currency or the type.* | The list has no external IDs, and another list without any has the same name, currency and type |
 
 Spaces at the start and end of a value are removed; capital and small letters are kept as typed.
 

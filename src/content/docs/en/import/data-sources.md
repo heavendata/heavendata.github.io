@@ -101,8 +101,8 @@ Set the data source's settings for the variant file, then give the price file it
 1. In the data source's **Datasets**, edit the dataset with the pencil button.
 2. On its **General** tab, under **Publish settings**, turn off **Use the data
    source's publish settings**. The three options start from the data source's values.
-3. Set the three options for this dataset, close the window, and choose **Save** — **Create**
-   for a new data source.
+3. Set the three options for this dataset and close the window with the ✕ at its top right.
+4. Choose **Save**, or **Create** for a new data source.
 
 While **Use the data source's publish settings** is on, the three options are grayed out
 and show the data source's current settings, saved or not. Turning it back on and saving
@@ -252,7 +252,8 @@ controls sit beside that field.
 **Create the data source first.** All three read the file using the saved source's
 credentials, so on a new source they are inactive, and the hint beside them says *Create
 the data source first.* Choose **Create**, which takes you back to the list of data
-sources, then open the source and its dataset again.
+sources, then open the source and its dataset again. Which of the three you can use then
+depends on the [connection](#connections).
 
 | Control | What it does |
 | --- | --- |
