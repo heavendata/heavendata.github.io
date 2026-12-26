@@ -34,22 +34,13 @@ A **Text** attribute can have a **Value format**, which says what kind of text i
 | --- | --- | --- |
 | **GTIN (EAN, UPC)** | A GTIN of one of the [chosen lengths](#gtin-lengths) whose check digit, its last digit, matches the others | Without spaces and hyphens |
 | **Email address** | One email address without a name beside it, of at most 254 characters, 64 of them before the `@` | Without spaces before and after it |
-| **URL** | A whole URL that starts with `https://` or `http://`, so not `www.example.com` | Without spaces before and after it |
-| **Country code (ISO 3166-1 alpha-2)** | A two-letter code that ISO 3166-1 assigns to a country, such as `DE` or `GB`. `UK` and `EU` are refused. | In capitals, without spaces |
-| **Currency code (ISO 4217)** | A three-letter code of an active ISO 4217 currency, such as `EUR`. `DEM` is refused. | In capitals, without spaces |
-
-Country codes are checked against ISO 3166-1 as of December 8, 2026, and currency codes against the ISO 4217 list published on September 17, 2026.
+| **URL** | A whole URL that starts with `https://` or `http://`. `www.example.com` without it is refused. | Without spaces before and after it |
+| **Country code (ISO 3166-1 alpha-2)** | A two-letter code that ISO 3166-1 assigns to a country, such as `DE` or `GB`. `UK` and `EU` are refused. Checked against the codes assigned as of December 8, 2026. | In capitals, without spaces |
+| **Currency code (ISO 4217)** | A three-letter code of an active ISO 4217 currency, such as `EUR`. `DEM` is refused. Checked against the ISO 4217 list published on September 17, 2026. | In capitals, without spaces |
 
 An empty value is always accepted; to demand one, make the attribute [required](#required-attributes). If the attribute is **Translatable**, the value in each language is checked.
 
-### Choose a value format
-
-1. Open the attribute's window from [any place that lists the attribute](#create-and-change-attributes), or from the settings of its [custom entity](./custom-entities.html#attributes), and go to its **Settings** tab.
-2. Under **Value format**, choose the format.
-3. For **GTIN (EAN, UPC)**, clear the [GTIN lengths](#gtin-lengths) the attribute shouldn't accept.
-4. Choose **Done** and save the page, or choose **Save** in the window if you opened it from the **Attributes list**.
-
-**A value format replaces the attribute's other rules.** **Editor**, **Minimum text length**, **Maximum text length**, **Regex** and the **Values** tab are hidden while a format is chosen, and saving clears them. The field is then a single line. A **Default value** stays, and has to match the format too.
+If your [identifier attribute](./attribute-roles.html) has a value format, an import file can spell the value in any way the format accepts: `4 006381 333931` finds the product with `4006381333931`.
 
 ### GTIN lengths
 
@@ -57,28 +48,35 @@ With **GTIN (EAN, UPC)**, **GTIN lengths** sets which GTINs the attribute accept
 
 A GTIN keeps the length it was entered with, with one exception: spreadsheets often drop the leading `0` of a UPC. If **GTIN-12 (UPC-A)** is selected and an 11-digit value has a matching check digit with a `0` in front, it is stored with that `0`.
 
+### Choose a value format
+
+**Saving a value format clears the attribute's Editor, Minimum text length, Maximum text length and Regex settings, and the allowed values on its Values tab.** The format's check replaces them, and the field becomes a single line. Going back to **No format** later doesn't bring them back. A **Default value** stays, and has to match the format too.
+
+1. Open the attribute's window from [any place that lists the attribute](#create-and-change-attributes), or from the settings of its [custom entity](./custom-entities.html#attributes), and go to its **Settings** tab.
+2. Under **Value format**, choose the format.
+3. For **GTIN (EAN, UPC)**, clear the [GTIN lengths](#gtin-lengths) the attribute shouldn't accept.
+4. Choose **Done** and save the page, or choose **Save** in the window if you opened it from the **Attributes list**.
+
 ### Where a value is refused
 
 | Where the value comes from | What happens to a value the format refuses |
 | --- | --- |
 | The product editor | The value isn't saved, and a line under the field says what to enter. |
 | A custom entity record's page | The record isn't saved until the value is corrected or removed. |
-| A bulk edit of products | The job ends without changing any product, and its log file says why. With **Transform value**, only the values the format refuses stay as they were, and everything else is changed. |
+| A bulk edit of products | The job ends without changing any product, and its log file says why. With **Transform value**, the other values are changed, and each refused one stays as it was. |
 | A bulk edit of custom entity records | The bulk edit doesn't start. |
-| A product import | The value is left out, the rest of the row is imported, and the import's log names the row and the attribute. |
-| A custom entity import | The row isn't imported, and the import's log names the row and the attribute. See [Value formats in an import file](./custom-entities.html#value-formats-in-an-import-file). |
+| A product import | The value is left out, the rest of the row is imported, and the run's log file names the row and the attribute. |
+| A custom entity import | The row isn't imported, and the run's log file names the row and the attribute. See [Value formats in an import file](./custom-entities.html#value-formats-in-an-import-file). |
 | The [heavendata API](/en/api.html) | The call is refused, and nothing it sent is saved. |
-
-An import can find products by an attribute with a value format, such as a GTIN that is your identifier. The file can then spell the value in any way the format accepts: `4 006381 333931` finds the product with `4006381333931`.
 
 ### Values stored before you chose the format
 
-You can choose, change or remove a value format at any time. **Doing so changes no stored value.** A value stored earlier meets the format later:
+You can choose, change or remove a value format at any time. **Doing so changes no stored value.** What happens to a value stored earlier:
 
 | The stored value | On a product | On a custom entity record |
 | --- | --- | --- |
 | Is accepted, but written differently, such as `4006381-333931` | The next publish sends it to your channels as `4006381333931`. The product editor keeps showing the stored spelling until someone changes the value. | The next save or import of the record stores it as `4006381333931`. |
-| Is refused | The product can't be published until you correct the value or remove it. | The record can't be saved until the value is corrected or removed. An import can update it only if the file brings a value the format accepts. |
+| Is refused | The product can't be published until you correct the value or remove it. | The record can't be saved until the value is corrected or removed, and [an import of the record can be refused](./custom-entities.html#value-formats-in-an-import-file). |
 
 What is already published stays published, with its values as they were.
 
