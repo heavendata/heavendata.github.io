@@ -77,7 +77,9 @@ All of these except **Publish products** also cover the records of your
 
 **What an import does to products needs no other permission.** A user who can import can create,
 change, publish and delete products with a file, even without **Edit products**, **Publish
-products** or **Delete products**. Give **Import products** only to people who may do all of that.
+products** or **Delete products**. The same is true of **Edit data sources**: a
+[data source](/en/import/data-sources.html) changes products with the files it imports. Give either
+permission only to people who may do all of that.
 
 Without **Publish products**, the option **Apply changes to published products** in **Bulk edit**
 and **Copy values between attributes** is shown but can't be selected.

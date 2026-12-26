@@ -76,7 +76,7 @@ shows **No permissions yet** under its name. Set its permissions once it has acc
 4. Select **Save**.
 
 A permission left at **Not set**, or set to **Deny**, isn't given. What each permission
-allows is listed in
+on an account allows is listed in
 [User management](/en/organization-settings/user-management.html#what-each-permission-allows).
 
 To give the partner all permissions instead, turn on **Organization administrator** on the same
