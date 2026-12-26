@@ -61,7 +61,7 @@ A product, or a record of a custom entity, points to a custom entity's records t
 |Editor |What people see |Suits |
 --- | --- | ---
 |**Search box** | The names of the chosen records. Clicking the field lists the records to pick from, and typing the start of a name or an identifier narrows the list. | Many records, such as manufacturers. A new attribute has this editor.
-|**Checkbox list** | Every record, always in view, with a checkbox to tick. | A short list that people know by sight, such as care instructions or collections.
+|**Checkbox list** | A list of every record on the page itself, each with a checkbox to tick. | A short list that people know by sight, such as care instructions or collections.
 
 Both lists show each record's picture and subtitle if the custom entity has a **Picture attribute** and a **Subtitle attribute**, set under [General](#general). You can change the editor at any time: products and records keep the records they refer to, and imports and exports work the same.
 
@@ -72,12 +72,12 @@ Both lists show each record's picture and subtitle if the custom entity has a **
 3. In **Rows before scrolling**, enter how many records the list shows before it scrolls, from 3 to 20. It starts at 7 and doesn't limit how many records can be ticked.
 4. Choose **Done** and save the page, or choose **Save** in the window if you opened it from the **Attributes list**.
 
-The checkbox list shows in the product editor and on a custom entity record's page. Bulk edit and the dialog that creates a product variant keep the search box.
+The checkbox list shows in the product editor and on a custom entity record's page. Bulk edit keeps the search box.
 
-- **The records are sorted by name,** and ticked ones keep their place. While there are more records than rows, a line under the list says how many are selected.
+- **The records are sorted by name,** and ticked ones keep their place.
 - **With more than 20 records, a search box stands above the list.** It finds the records whose name or identifier starts with what you type. Records it hides stay ticked.
 - **With a Maximum count of 1, the list has radio buttons instead of checkboxes.** Unless the **Minimum count** is 1, the first one is **No record**.
-- **With a higher Maximum count, you can tick more records than it allows, but they aren't saved.** In the product editor, a message under the list says so: clear a checkbox to save the rest. On a custom entity record's page, **Save** is refused until you do.
+- **With a higher Maximum count, you can tick more records than it allows, but they aren't saved.** A message under the list says so. In the product editor, clear a checkbox and the rest is saved. On a custom entity record's page, clear one, then choose **Save** again.
 
 ## Work with records
 

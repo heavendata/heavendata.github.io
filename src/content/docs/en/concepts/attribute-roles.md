@@ -66,7 +66,7 @@ Every attribute a ready-made product type creates carries a role of its own, suc
 
 ## Other roles
 
-On a product attribute, the **Roles** field offers 20 more roles. None of them is required. Each option shows the role's name and its id, such as *product price (offer.price)*; type the id to find it in the list. Any of them can be given to a product attribute of any type. On a custom entity's attributes, the field also offers `system.customEntityPicture` and `system.customEntitySubtitle`, each only on the type of attribute the table names. The field also shows, by its id, any other role an attribute already holds, such as a ready-made product type's own role.
+On a product attribute, the **Roles** field offers 20 more roles. None of them is required. Each option shows the role's name and its id, such as *product price (offer.price)*; type the id to find it in the list. Any of them can be given to a product attribute of any type. Two more, `system.customEntityPicture` and `system.customEntitySubtitle`, are offered only on a custom entity's attributes, each on the attribute type the table names. The field also shows, by its id, any other role an attribute already holds, such as a ready-made product type's own role.
 
 Where the app reads a role, the last column says what for. A dash means the role only says what the attribute holds. *Reused by ready-made product types*: a ready-made product type that brings an attribute with this role uses yours — see [A ready-made product type assigns the required roles](#a-ready-made-product-type-assigns-the-required-roles).
 
