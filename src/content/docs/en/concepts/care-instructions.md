@@ -30,7 +30,7 @@ What you can change before you choose **Create**, and what happens if a record c
 | 6 | Professional textile care (dry cleaning) | Professional dry clean A, P and F · P and F, mild · Do not dry clean |
 | 7 | Professional textile care (wet cleaning) | Professional wet clean, also mild and very mild · Do not wet clean |
 
-**Care label position** is a number on each record. Sort a product's records by it to get the order in which the symbols stand on a care label.
+**Care label position** is a number on each record. Sort a product's records by it to get the order in which the symbols stand on a care label. Give each record you add a position too.
 
 ## What a record holds
 
@@ -108,9 +108,12 @@ A [template channel](/en/channels/templates.html) can write the texts of a produ
 
 ```plaintext frame="none"
 {{ care = export.load_custom_entities(record, 'product_care') | array.sort 'care_label_position' }}
-{{ text = care | array.map 'us_text' | array.join '. ' }}
-{{ if text != '' }}
-  <care>{{ text | export.xmlize }}</care>
+{{ texts = [] }}
+{{ for c in care }}
+  {{ if c.us_text && c.us_text != '' }}{{ texts = texts | array.add c.us_text }}{{ end }}
+{{ end }}
+{{ if texts.size > 0 }}
+  <care>{{ texts | array.join '. ' | export.xmlize }}</care>
 {{ end }}
 ```
 
@@ -120,7 +123,7 @@ For a product with *Do not wring*, *Do not bleach* and *Machine wash, 30 °C, mi
 <care>Machine wash cold, permanent press. No bleach. Do not wring</care>
 ```
 
-For another market, replace `us_text` with the code of that market's text. How the example works, and how to write the symbols, is on [Custom entities in a template](/en/channels/templates/custom-entities.html#example-care-label-texts-and-symbols).
+For another market, replace each `us_text` with the code of that market's text. How the example works, and how to write the symbols, is on [Custom entities in a template](/en/channels/templates/custom-entities.html#example-care-label-texts-and-symbols).
 
 ## Related articles
 

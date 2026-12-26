@@ -80,9 +80,12 @@ A product's reference attribute `product_care` links to records of the ready-mad
 
 ```plaintext frame="none"
 {{ care = export.load_custom_entities(record, 'product_care') | array.sort 'care_label_position' }}
-{{ text = care | array.map 'us_text' | array.join '. ' }}
-{{ if text != '' }}
-  <care>{{ text | export.xmlize }}</care>
+{{ texts = [] }}
+{{ for c in care }}
+  {{ if c.us_text && c.us_text != '' }}{{ texts = texts | array.add c.us_text }}{{ end }}
+{{ end }}
+{{ if texts.size > 0 }}
+  <care>{{ texts | array.join '. ' | export.xmlize }}</care>
 {{ end }}
 ```
 
@@ -92,22 +95,22 @@ For a product linked to *Do not wring*, *Do not bleach* and *Machine wash, 30 °
 <care>Machine wash cold, permanent press. No bleach. Do not wring</care>
 ```
 
-- **`array.sort`** orders the records by their number in `care_label_position`. Without it, they come in the order they were linked. A record of your own without a position comes first.
-- **`array.map`** takes one attribute from each record and leaves out the records that have no value for it. For another market, use its attribute, such as `australia_text`. Most of the texts in `japan_text` end with a full stop of their own, so join them with another separator, such as `' / '`.
-- **The `if`** writes no `<care>` element for a product without care instructions, or whose care instructions have no text for that market.
+- **`array.sort`** orders the records by their number in `care_label_position`. Without it, they come in the order they were linked. Give every record of your own a position: one without it comes first at best, and can stop the run, for example when its position was deleted or its cell was empty in an import file.
+- **The loop** collects one attribute's text from each record. Its `if` leaves out the records that have no text there: the first check covers a text that was never filled in, the second one that was deleted. For another market, replace each `us_text` with its attribute, such as `australia_text`. Most of the texts in `japan_text` end with a full stop of their own, so join them with another separator, such as `' / '`.
+- **The last `if`** writes no `<care>` element for a product without care instructions, or whose care instructions have no text for that market.
 
 To write the care symbols you uploaded, loop over the same sorted records. A symbol attribute is an [asset attribute](/en/channels/templates/assets.html), so take its first file:
 
 ```plaintext frame="none"
 {{ care = export.load_custom_entities(record, 'product_care') | array.sort 'care_label_position' }}
 {{ for c in care }}
-  {{ if c.us_symbol }}
+  {{ if c.us_symbol && c.us_symbol != '' }}
     <symbol>{{ c.us_symbol[0] | asset.url 'original' | export.xmlize }}</symbol>
   {{ end }}
 {{ end }}
 ```
 
-The inner `if` skips a record whose symbol you haven't uploaded.
+The inner `if` skips a record whose symbol you haven't uploaded, or have removed.
 
 ## Reading one linked record you already have a reference for
 
