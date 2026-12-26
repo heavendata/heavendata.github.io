@@ -32,7 +32,7 @@ The attribute that holds `system.identifier` or `system.basecode` must not be **
 | **Settings → Common attributes**, when you choose **Save** | `Couldn't save the changes.` |
 | The **Assign attribute roles** dialog | `Couldn't assign the role` |
 
-The **Assign attribute roles** button shows while a role the app needs is not assigned: in the product imports while no attribute holds `system.identifier`, in the product editor while no attribute holds `system.identifier` or `product.name`, and in the product list's search while no attribute holds any of `product.sku`, `system.basecode`, `product.gtin` and `product.name`.
+The **Assign attribute roles** button shows while a role the app needs is not assigned: in the product imports while no attribute holds `system.identifier`, in the product editor while no attribute holds `system.identifier` or `product.name`, and in the product list's search while no attribute holds any of `product.sku`, `system.basecode`, `product.gtin` and `product.name`. The product list can also open the dialog by itself, to find its [default columns](/en/products/product-list.html#default-columns).
 
 ## Roles that give the product list its default columns
 
@@ -47,7 +47,7 @@ The [product list](/en/products/product-list.html#default-columns) has default c
 | Price | `offer.price` | — |
 | Suggested retail price | `40three.msrp` | — |
 
-A column whose role no attribute holds is left out. An attribute that holds two of these roles is shown once. Assigning a role later doesn't change the saved view.
+An attribute that holds two of these roles is shown once.
 
 ## A ready-made product type assigns the required roles
 
@@ -73,7 +73,7 @@ Where the app reads a role, the last column says what for. A dash means the role
 | Role | What it marks | What the app does with it |
 | --- | --- | --- |
 | `system.customEntityName` | The attribute whose value is shown as a custom entity record's name | Set for you when you choose the custom entity's **Label attribute** — see [Custom entities](./custom-entities.html#general) |
-| `articleNumber` | An article number that groups the variants of an article | One of the product list's [default columns](#roles-that-give-the-product-list-its-default-columns). Reused by ready-made product types |
+| `articleNumber` | The article number, the code a product's product variants share | One of the product list's [default columns](#roles-that-give-the-product-list-its-default-columns). Reused by ready-made product types |
 | `product.gtin` | The GTIN (Global Trade Item Number) | The product list's search looks in it. A product import suggests a column of GTINs for this attribute. Reused by ready-made product types |
 | `product.ean` | The EAN (European Article Number), the 13-digit GTIN | — |
 | `product.upc` | The UPC (Universal Product Code), the 12-digit GTIN | — |
@@ -87,8 +87,8 @@ Where the app reads a role, the last column says what for. A dash means the role
 | `offer.availability` | The product's availability | — |
 | `offer.availabilityStarts` | The date the product becomes available | — |
 | `offer.availabilityEnds` | The date the product stops being available | — |
-| `offer.price` | The selling price, kept in a money attribute — see [Money attributes and prices](./money-attributes.html#money-attributes-and-prices) | One of the product list's default columns |
-| `40three.msrp` | The suggested retail price (MSRP), kept in a money attribute | One of the product list's default columns |
+| `offer.price` | The selling price, kept in a money attribute — see [Money attributes and prices](./money-attributes.html#money-attributes-and-prices) | One of the product list's [default columns](#roles-that-give-the-product-list-its-default-columns) |
+| `40three.msrp` | The suggested retail price (MSRP), kept in a money attribute | One of the product list's [default columns](#roles-that-give-the-product-list-its-default-columns) |
 | `40three.stock` | Stock: how many of the product variant can be sold | — |
 | `offer.itemCondition` | The product's condition | — |
 | `40three.energyEfficiencyClass` | The energy efficiency class | — |

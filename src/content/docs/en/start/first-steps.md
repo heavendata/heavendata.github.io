@@ -74,10 +74,4 @@ To give your channels the changes of a modified product, open it and choose **Pu
 
 ### Show product data in the product list
 
-The product list starts with [default columns](/en/products/product-list.html#default-columns): with a ready-made product type, these are the images, the SKU, the article number and the name. To choose other columns:
-
-1. Open **Products**.
-2. Choose **Columns**.
-3. Select the columns you want to see and close the dialog.
-
-The list remembers your columns in your browser, so this is a one-time step. More on the list is on [Product list](/en/products/product-list.html).
+The product list shows [default columns](/en/products/product-list.html#default-columns) from the start. With a ready-made product type, these are the main image, the SKU, the article number and the product name. To show other attributes, such as the brand, see [Choosing columns](/en/products/product-list.html#choosing-columns).
