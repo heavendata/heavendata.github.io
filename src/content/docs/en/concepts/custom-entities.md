@@ -53,7 +53,7 @@ Until you choose **Create**, every attribute that the ready-made records hold a 
 - **Label attribute**, **Identifier attribute**, **Picture attribute** and **Subtitle attribute** can't be changed while a locked attribute holds that role.
 - The other attributes aren't locked, and you can add your own. They can't be **Required** yet, because the ready-made records have no value for them.
 
-This lock ends when the custom entity is created. The code of a saved attribute can't be changed in any custom entity, so change a code before you choose **Create**.
+This lock ends when the custom entity is created. The code of a saved attribute can't be changed in any custom entity, so if you want another code for an attribute that isn't locked, change it before you choose **Create**.
 
 ## Custom entity settings
 
