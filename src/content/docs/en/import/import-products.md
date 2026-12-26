@@ -20,7 +20,7 @@ Every step has the same footer: **Cancel** at the left, and the step's own butto
 
 ## Before you start: the identifier attribute
 
-An import finds each product by its **identifier attribute** — the attribute that holds a unique code for every product, in most catalogs the SKU. Every row of your file needs a value for it, or for the article number — see [Rows without a SKU](#rows-without-a-sku).
+An import finds each product by its **identifier attribute** — the attribute that holds a unique code for every product, in most catalogs the SKU. Every row of a file you import needs a value for it, or for the article number — see [Rows without a SKU](#rows-without-a-sku). Every row of a file that deletes products needs the identifier.
 
 If your account has no identifier attribute yet, the **Upload** step says so instead of offering the upload:
 
@@ -92,7 +92,7 @@ A column you do not map is not imported, so **leave a column unmapped to leave t
 
 **A file with several kinds of product**, such as shirts and shoes, can give each kind its own product type — see [Several product types in one file](#several-product-types-in-one-file).
 
-**Next** stays disabled until a column is mapped to the identifier attribute — or, if your account has one, to the article number attribute, the one with the [base code](/en/concepts/attribute-roles.html) role, by which the import then finds each product; what such a file can change is under [Rows without a SKU](#rows-without-a-sku). Until then the step names the identifier attribute — for an identifier attribute called *SKU*: *Map a column to "SKU", the identifier attribute, before you continue.*
+**Next** stays disabled until a column is mapped to the identifier attribute — or, if your account has one, to the article number attribute, the one with the [base code](/en/concepts/attribute-roles.html) role. The import finds a row without an identifier by it — see [Rows without a SKU](#rows-without-a-sku). Until then the step names the identifier attribute — for an identifier attribute called *SKU*: *Map a column to "SKU", the identifier attribute, before you continue.*
 
 **Data format**, under the rows, sets how numbers, lists and dates in the file are read:
 
@@ -246,43 +246,45 @@ To create no products of one kind, leave its value at **No variant configuration
 
 ## Rows without a SKU
 
-A row without a value for the [identifier attribute](#before-you-start-the-identifier-attribute), usually the SKU, finds its product by the **article number**: the value of the attribute with the [base code](/en/concepts/attribute-roles.html) role. How much of the product it can change depends on **Create new products**:
+A row without a SKU finds its product by the **article number**. Here, *SKU* means the value of the [identifier attribute](#before-you-start-the-identifier-attribute), and *article number* the value of the attribute with the [base code](/en/concepts/attribute-roles.html) role.
+
+How much of the product the row can change depends on **Create new products**. On a [data source](/en/import/data-sources.html), the dataset's **Default operation** decides instead: **Create new products and update existing ones** is the same as on, **Update existing products only** the same as off.
 
 | **Create new products** | What the row changes | What the row creates |
 | --- | --- | --- |
 | Off | The values the product variants share, such as the name | Nothing. If no product has the article number, the row is skipped. |
 | On | Also the values of one color, or of one product variant, if the row names it | The product variant it names, if the product doesn't have it. If no product has the article number, a new product, as under [Import options](#3--import-options). |
 
-A row names a product variant by its values for the attributes that split the product, such as its color and its size. If the product has no product variants, the row changes all its values, whichever way the option is set.
+A row names a product variant by its values for the attributes that split the product, such as its color and its size. If the color is a text attribute, a misspelled color together with a size creates a product variant, so check these values before you turn the option on.
 
-On a [data source](/en/import/data-sources.html), the dataset's **Default operation** decides instead: **Update existing products only** is the same as off.
+If the product has no product variants, the row changes all its values, whichever way the option is set. **If several products without product variants have the same article number, the row changes only one of them**, and the log has no warning. If they have SKUs, put the SKU in each row; if not, [add the SKUs](#adding-the-skus-later) first.
+
+**For a new product, put the complete rows first.** If the first row of a new article number has no color or no size, the import can create a product without product variants, as [Import options](#3--import-options) explains. The rows after it then overwrite each other's values on that product, and the log has no warning.
 
 For example, the shirt `LINEN` is split by color, then size. It exists in red in M and L, and in blue in M. The season is stored for each color and the weight for each size. `article` is mapped to the attribute with the base code role, and `color` and `size` to the attributes that split the shirt:
 
 ```csv
 article;name;color;size;season;weight
-LINEN;Linen shirt;;;;
-LINEN;Linen shirt;red;;Summer;
-LINEN;Linen shirt;red;M;Summer;180
 LINEN;Linen shirt;blue;L;Winter;200
+LINEN;Linen shirt;red;M;Summer;180
+LINEN;Linen shirt;red;;Summer;
 LINEN;Linen shirt;green;;Winter;190
+LINEN;Linen shirt;;;;
 ```
 
 With **Create new products** off, every row changes only the name. With it on, every row changes the name too, and:
 
 | Row | What else it does |
 | --- | --- |
-| No color, no size | Nothing |
+| `blue`, `L` | Creates blue in L, without a SKU, and sets the season of blue, for M and L alike, and the weight of the new product variant |
+| `red`, `M` | Sets the season of red, for M and L alike, and the weight of red in M |
 | `red` | Sets the season of red, for M and L alike |
-| `red`, `M` | Sets the season of red and the weight of red in M |
-| `blue`, `L` | Creates blue in L, without a SKU, and sets the season of blue and the weight of the new product variant |
 | `green` | Nothing. The shirt has no green, and without a size the row can't create it. |
+| No color, no size | Nothing |
 
-The `red`, `M` row repeats the season because **an empty cell clears the value** wherever the row reaches: without `Summer` there, red would lose its season. To leave an attribute alone, don't map its column.
+The `red`, `M` row holds the season because **an empty cell clears the value** wherever the row reaches: without `Summer` there, it would clear the season of red. To leave an attribute alone, don't map its column.
 
-Importing the same file again creates nothing a second time: the row for blue in L then finds the product variant it created. If the color is a text attribute, a misspelled color together with a size creates a product variant, so check these values before you turn the option on.
-
-**For a new product, put the complete rows first.** If the first row of a new article number has no color or no size, the import can create a product without product variants, as [Import options](#3--import-options) explains. The rows after it then overwrite each other's values on that product, and the log has no warning.
+Importing the same file again creates nothing a second time: the row for blue in L then finds the product variant it created.
 
 ### Values the import leaves out
 
@@ -299,13 +301,15 @@ A value that belongs to a color or a product variant the row didn't reach is lef
 | --- | --- |
 | **Publish new products** | Nothing. The identifier attribute is always **Required**, so what the row creates can't be published until it has a SKU. The log has a warning. |
 | **Apply changes to published products** | Its changes, on the product variants that are already published. A row that creates a product variant publishes nothing, not even a changed name. |
-| **Publish modified products** | The product variant it names by all the attributes that split the product, if **Create new products** is on and the product variant has a SKU. A row that names only the product or a color publishes nothing, and neither does a row for a product without product variants. |
+| **Publish modified products** | The product variant it names, if that has a SKU and the import may create products. A row that names only the product or a color publishes nothing, and neither does a row for a product without product variants. |
+
+On a data source, you can tick the last two together. A row that names an existing product variant without a SKU then publishes nothing, and the log has a warning.
 
 ### Adding the SKUs later
 
 To give a product variant its SKU with a later import, put the SKU, the article number and every value that splits the product in the row, and turn on **Create new products**. The import finds the product variant by those values and adds the SKU. With the option off, the row is skipped, because no product has that SKU yet.
 
-**For a product without product variants, add the SKU on the product's page instead.** An import row with a new SKU creates a second product there, even if the article number is the same.
+**For a product without product variants, add the SKU on the product's page instead.** An import row with a new SKU doesn't find it by the article number and creates a second product.
 
 ## Columns that hold category keys
 

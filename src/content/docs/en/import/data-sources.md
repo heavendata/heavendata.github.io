@@ -79,7 +79,10 @@ imports with them — unless the dataset sets its own.
 | --- | --- |
 | **Publish new products** | Publishes the products and product variants the import created. |
 | **Apply changes to published products** | Updates product variants that are already published. Nothing new becomes visible. |
-| **Publish modified products** | Publishes each product variant a record in the file matches, including one that was never published before. For a record without a SKU, see [what a row without a SKU publishes](/en/import/import-products.html#what-a-row-without-a-sku-publishes). |
+| **Publish modified products** | Publishes each product variant the import finds by a row's identifier attribute value, including one that was never published before. |
+
+A row without a SKU publishes less: see
+[what a row without a SKU publishes](/en/import/import-products.html#what-a-row-without-a-sku-publishes).
 
 A product variant the import doesn't publish never stops the others from being published,
 even when it lacks a required value.
