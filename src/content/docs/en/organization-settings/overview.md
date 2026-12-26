@@ -8,7 +8,7 @@ sidebar:
 
 An **organization** is a heavendata customer: the company or person that is billed. It has
 **accounts**, which hold its product data, and **users**, who work in those accounts as far
-as their [permissions](/en/organization-settings/user-management.html#users) allow. You
+as their [permissions](/en/organization-settings/user-management.html#what-each-permission-allows) allow. You
 manage all of them in [Organization settings](/en/organization-settings.html).
 
 ## Organizations

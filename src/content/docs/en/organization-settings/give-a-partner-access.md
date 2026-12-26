@@ -75,9 +75,9 @@ shows **No permissions yet** under its name. Set its permissions once it has acc
    **Allow** under **Organization**, and the other permissions they need there.
 4. Select **Save**.
 
-A permission left at **Not set**, or set to **Deny**, isn't given. What the channel and data
-source permissions allow is listed in
-[Permissions for channels and data sources](/en/organization-settings/user-management.html#permissions-for-channels-and-data-sources).
+A permission left at **Not set**, or set to **Deny**, isn't given. What each permission
+allows is listed in
+[User management](/en/organization-settings/user-management.html#what-each-permission-allows).
 
 To give the partner all permissions instead, turn on **Organization administrator** on the same
 page and select **Save**. That deletes the permissions you set one

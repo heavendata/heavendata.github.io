@@ -30,93 +30,6 @@ What else you can do with a user depends on how they joined:
 | Joined by invitation, or already had a heavendata login | Change their permissions, and remove them from your organization with **Remove from organization**. You can't edit their profile or delete them, even after you verify their email domain. |
 | Was added in one of your verified email domains | Change their permissions, edit their profile with **Edit user profile**, and delete them with **Delete user**. Their email address can't be changed. The **Managed** column of the users list marks them. |
 
-## What each permission allows
-
-Permissions are given per account. You set them where you set any of a user's permissions:
-select the user under **Team** > **Users**.
-
-- **To work in an account at all**, a user needs **Open the account**.
-- **Each permission stands on its own.** No other permission includes the **View** one: a user
-  who should change channels needs both **View channels** and **Edit channels**, and one who
-  should import products needs both **View products** and **Import products**.
-- **A user sees only the actions their permissions allow.** An action they may not take is
-  left out, not shown grayed out. Two controls stay but can't be changed: the **Enabled** switch
-  in the lists of channels and data sources, and **Apply changes to published products** when
-  a user without **Publish products** changes many products at once.
-- **heavendata also checks the permission when a change reaches our servers**, not only in the app.
-- **An organization administrator** may do everything below without any of these permissions.
-  **Settings → API clients** and **Reset account** are for organization administrators only.
-
-### Permissions for products
-
-All of these except **Publish products** also cover the records of your
-[custom entities](/en/concepts/custom-entities.html): records aren't published.
-
-| Permission | Lets the user |
-| --- | --- |
-| **View products** | See **Products** in the sidebar and the [product list](/en/products/product-list.html), and open the list of a custom entity's records. To open a single product or record, the user also needs **Edit products**. |
-| **Edit products** | Open products and records, create them with **New product** or **New ‹name›**, change their values, files and prices, duplicate products, change their product type, add and remove tags, and use **Bulk edit** and **Copy values between attributes**. |
-| **Publish products** | [Publish and unpublish](/en/products/publish-product-variants.html) products and product variants, and [archive and unarchive](/en/products/archive-products.html) them. |
-| **Delete products** | Delete products, product variants, archived products and records. |
-| **Import products** | [Import products](/en/import/import-products.html) or records from a file with **Import**, and delete products with **Import** > **Products to delete**. |
-| **Export products** | Export products or records to a file with **Export**. |
-
-**Import products is enough for everything an import does.** Such a user can create, change,
-publish and delete products with a file, even without **Edit products**, **Publish products** or
-**Delete products**. Give it only to people who may do all of that.
-
-### Permissions for channels and data sources
-
-| Permission | Lets the user |
-| --- | --- |
-| **View channels** | See **Channels** in the sidebar, the list of channels, and each channel's page with its run history. |
-| **Edit channels** | Create a channel with **New channel** or from a file with **Import**, duplicate and edit one, turn it on or off with **Enabled**, run it with **Run now**, [restore a deleted channel](/en/channels.html#restore-a-deleted-channel), open its [**Versions**](/en/channels.html#versions), and choose who gets [failure notifications](/en/troubleshooting/failure-notifications.html). |
-| **Delete channels** | Delete a channel, which [keeps it so that it can be restored](/en/channels.html#deleting-and-restoring-a-channel). |
-| **View data sources** | See **Data sources** in the sidebar, the list of data sources and their run history. |
-| **Edit data sources** | Create a data source with **New data source** or from a file with **Import**, edit one, including **Test connection** in its editor, turn it on or off with **Enabled**, run it with **Run now**, **Run selected datasets** or **Upload and import**, and choose who gets [failure notifications](/en/troubleshooting/failure-notifications.html). |
-| **Delete data sources** | Delete a data source. |
-
-### Permissions for the cloud drive
-
-The permissions for the files in the [cloud drive](/en/assets.html#folders-in-the-cloud-drive)
-are named after **Assets**. They don't cover the files on a product or a custom entity
-record: adding and removing those takes **Edit products**.
-
-| Permission | Lets the user |
-| --- | --- |
-| **View files in Assets** | See **Cloud drive** in the sidebar, open its folders, and see and download its files. |
-| **Edit files in Assets** | Upload with **Add files**, **Add folders** or by dropping files on the page, create folders with **New folder**, rename folders, move and reorder files and folders, and choose **Make internal** or **Make public**. |
-| **Delete files in Assets** | Delete files and folders. |
-
-### Permissions for settings
-
-Each **Manage** permission opens its pages under **Settings** and lets the user change what is
-there. Without it, the user doesn't see the page but can still work with what is set up: for
-example, choose a product's categories without **Manage category settings**.
-
-| Permission | Pages under Settings |
-| --- | --- |
-| **Manage attribute settings** | **Attributes & sections** and the **Attributes list**. It also lets the user [assign attribute roles](/en/concepts/attribute-roles.html#assign-a-role-the-app-asks-for). |
-| **Manage product types** | **Product types**, **Common attributes** and **Custom entities**. On **Custom entities**, the user can also [delete all records of a custom entity](/en/concepts/custom-entities.html#delete-records), even without **Delete products**. |
-| **Manage category settings** | **Categories** |
-| **Manage language settings** | **Languages** |
-| **Manage price lists** | **Price lists**. Without it, a user with **Edit products** can still [create a price list while entering a price](/en/products/product-variant-prices.html). |
-| **Manage tags** | **Tags**; see [Permissions for tags](#permissions-for-tags) |
-| **Manage asset settings** | **Assets**, with [image variants](/en/assets/asset-variants.html), remote servers, assignment rulesets and inboxes. To see the files in an inbox, the user also needs **View files in Assets**. |
-| **Manage brand portal settings** | **Brand portal** |
-| **View background jobs** | [**Background jobs**](/en/troubleshooting/background-jobs.html), the list of everything the account has run. |
-
-### Permissions for tags
-
-Two permissions decide what a user may do with [tags](/en/concepts/tags.html).
-
-| Permission | Lets the user |
-| --- | --- |
-| **Manage tags** | Open **Settings → Tags**, create, edit, merge and delete tags. With **Edit products** as well, create a tag while adding tags to a product. |
-| **Edit products** | Add tags to products and remove them. |
-
-Merging or deleting a tag changes every product that has it, so give **Manage tags** only to the people who look after your tags.
-
 ## Adding users
 
 1. [Open Organization settings](/en/organization-settings.html#open-organization-settings).
@@ -133,6 +46,96 @@ Merging or deleting a tag changes every product that has it, so give **Manage ta
 
 **Cancel**, or the Back button at the top of the page, asks before it discards what
 you typed.
+
+## What each permission allows
+
+Permissions are given per account, to a user or to a [user group](#users).
+
+- **To work in an account at all**, a user needs **Open the account**.
+- **Each permission stands on its own.** Editing, publishing, deleting, importing or exporting
+  doesn't include viewing. A user who should change channels needs both **View channels** and
+  **Edit channels**, and one who should import products needs **View products** too, to reach the
+  **Import** button.
+- **A user sees only the actions their permissions allow.** An action they may not take is
+  left out, not shown grayed out; the few exceptions are named below. heavendata also refuses
+  the change itself, so leaving out the button isn't the only protection.
+- **An organization administrator** may do everything below without any of these permissions.
+
+### Permissions for products
+
+All of these except **Publish products** also cover the records of your
+[custom entities](/en/concepts/custom-entities.html): records aren't published.
+
+| Permission | Lets the user |
+| --- | --- |
+| **View products** | See **Products** in the sidebar and the [product list](/en/products/product-list.html), and open the list of a custom entity's records. To open a single product or record, the user also needs **Edit products**. |
+| **Edit products** | Open products and records, create them with **New product** or **New ‹name›**, change their values, files and prices, duplicate products, change their product type, add and remove tags, and use **Bulk edit** and **Copy values between attributes**. |
+| **Publish products** | [Publish and unpublish](/en/products/publish-product-variants.html) products and product variants, and [archive and unarchive](/en/products/archive-products.html) them. |
+| **Delete products** | Delete products, product variants, archived products and records. A user with **Manage product types** can delete all records of a custom entity without it. |
+| **Import products** | [Import products](/en/import/import-products.html) or records from a file with **Import**, and delete products with **Import** > **Products to delete**. |
+| **Export products** | Export products or records to a file with **Export**. |
+
+**What an import does to products needs no other permission.** A user who can import can create,
+change, publish and delete products with a file, even without **Edit products**, **Publish
+products** or **Delete products**. Give **Import products** only to people who may do all of that.
+
+Without **Publish products**, the option **Apply changes to published products** in **Bulk edit**
+and **Copy values between attributes** is shown but can't be selected.
+
+### Permissions for channels and data sources
+
+| Permission | Lets the user |
+| --- | --- |
+| **View channels** | See **Channels** in the sidebar, the list of channels, and each channel's page with its run history. |
+| **Edit channels** | Create a channel with **New channel** or from a file with **Import**, duplicate and edit one, turn it on or off with **Enabled**, run it with **Run now**, [restore a deleted channel](/en/channels.html#restore-a-deleted-channel), open its [**Versions**](/en/channels.html#versions), and choose who gets [failure notifications](/en/troubleshooting/failure-notifications.html). |
+| **Delete channels** | Delete a channel, which [keeps it so that it can be restored](/en/channels.html#deleting-and-restoring-a-channel). |
+| **View data sources** | See **Data sources** in the sidebar, the list of data sources and their run history. |
+| **Edit data sources** | Create a data source with **New data source** or from a file with **Import**, edit one, including **Test connection** in its editor, turn it on or off with **Enabled**, run it with **Run now**, **Run selected datasets** or **Upload and import**, and choose who gets [failure notifications](/en/troubleshooting/failure-notifications.html). |
+| **Delete data sources** | Delete a data source. |
+
+Without the **Edit** permission, the **Enabled** switch in the lists shows whether the channel or
+data source is on, but can't be changed.
+
+### Permissions for the cloud drive
+
+The permissions for the files in the [cloud drive](/en/assets.html#folders-in-the-cloud-drive)
+say **Assets** in their names. They don't cover the files on a product or a custom entity
+record: adding and removing those takes **Edit products**.
+
+| Permission | Lets the user |
+| --- | --- |
+| **View files in Assets** | See **Cloud drive** in the sidebar, open its folders, and see and download its files. |
+| **Edit files in Assets** | Upload with **Add files**, **Add folders** or by dropping files on the page, create folders with **New folder**, rename folders, move and reorder files and folders, and choose **Make internal** or **Make public**. |
+| **Delete files in Assets** | Delete files and folders. |
+
+### Permissions for settings
+
+Each permission below opens its pages under **Settings** in the app's sidebar. The **Manage**
+permissions also let the user change what is there. Without it, the user doesn't see the page but can still work with what is set up: for
+example, choose a product's categories without **Manage category settings**.
+
+| Permission | Pages under Settings |
+| --- | --- |
+| **Manage attribute settings** | **Attributes & sections** and the **Attributes list**. It also lets the user [assign attribute roles](/en/concepts/attribute-roles.html#assign-a-role-the-app-asks-for). |
+| **Manage product types** | **Product types**, **Common attributes** and **Custom entities**. On **Custom entities**, the user can also [delete all records of a custom entity](/en/concepts/custom-entities.html#delete-records), even without **Delete products**. |
+| **Manage category settings** | **Categories** |
+| **Manage language settings** | **Languages** |
+| **Manage price lists** | **Price lists**. Without it, a user with **Edit products** can still [create a price list while entering a price](/en/products/product-variant-prices.html). |
+| **Manage tags** | **Tags**; see [Permissions for tags](#permissions-for-tags) |
+| **Manage asset settings** | **Assets**, with [image variants](/en/assets/asset-variants.html), remote servers, assignment rulesets and inboxes. To see the files in an inbox, the user also needs **View files in Assets**. |
+| **Manage brand portal settings** | **Brand portal** |
+| **View background jobs** | [**Background jobs**](/en/troubleshooting/background-jobs.html), the list of everything the account has run. |
+
+Two pages are for organization administrators only: **Settings** > **API clients**, and **Reset
+account**, which you open from **Settings** > **Overview**.
+
+### Permissions for tags
+
+Adding [tags](/en/concepts/tags.html) to products and removing them takes **Edit products**.
+**Manage tags** opens **Settings** > **Tags**, where the user creates, edits, merges and deletes
+tags. A user with both permissions can also create a tag while adding tags to a product.
+
+Merging or deleting a tag changes every product that has it, so give **Manage tags** only to the people who look after your tags.
 
 ## User interface language
 
