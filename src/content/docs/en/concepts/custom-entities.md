@@ -28,7 +28,7 @@ A ready-made custom entity comes with its attributes, and some come with records
 
 | Ready-made custom entity | What it holds | Comes with records |
 | --- | --- | --- |
-| **Care instructions** | Textile care texts and codes for several markets, one record per care symbol. See [Care instructions](./care-instructions.html). | Yes, 46 |
+| **Care instructions** | Textile care texts and codes for several markets, one record per care instruction. See [Care instructions](./care-instructions.html). | Yes, 46 |
 | **Collections** | The season, description, main image and lookbook of each collection | No |
 
 1. Go to **Settings → Custom entities** and choose **New custom entity**.
@@ -42,7 +42,7 @@ A ready-made custom entity comes with its attributes, and some come with records
 
 **If some records can't be created,** the page stays open, names them and says why. The records that were created leave the list, so you can choose **Create ‹n› records** again for the rest without creating any twice.
 
-What you create is your own: change or delete it like any other custom entity. heavendata doesn't update it later. Names are created in German when your account's languages include German and not English, and in English in every other case.
+What you create is your own: change or delete it like any other custom entity. heavendata doesn't update it later. The names of the custom entity, its attributes and its records are created in German when your account's languages include German and not English, and in English in every other case.
 
 ### Locked attributes
 
@@ -53,7 +53,7 @@ Until you choose **Create**, every attribute that the ready-made records hold a 
 - **Label attribute**, **Identifier attribute**, **Picture attribute** and **Subtitle attribute** can't be changed while a locked attribute holds that role.
 - The other attributes aren't locked, and you can add your own. They can't be **Required** yet, because the ready-made records have no value for them.
 
-This lock ends when the custom entity is created. From then on its attributes follow the same rules as those of any custom entity: for example, the code of a saved attribute can't be changed.
+This lock ends when the custom entity is created. The code of a saved attribute can't be changed in any custom entity, so change a code before you choose **Create**.
 
 ## Custom entity settings
 

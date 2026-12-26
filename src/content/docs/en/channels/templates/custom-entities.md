@@ -74,7 +74,7 @@ Every key a custom entity record carries, and why a template writes `_meta.` whe
 
 A wrong attribute code, an attribute that is not a reference attribute, or a reference to something other than a custom entity (a product reference, for example) is reported in the run's log files — see [background jobs](/en/troubleshooting/background-jobs.html).
 
-### Example: a care label text
+### Example: care label texts and symbols
 
 A product's reference attribute `product_care` links to records of the ready-made custom entity [Care instructions](/en/concepts/care-instructions.html). This record template sorts the linked records into care label order and joins their US texts:
 

@@ -1,11 +1,11 @@
 ---
 title: "Care instructions"
-description: "Keep textile care labelling data as records: 46 ready-made care instructions with texts and codes for the US, Australia, China and Japan, how to link products to them, and how to add the care symbols."
+description: "Keep textile care labeling data as records: 46 ready-made care instructions with texts and codes for the US, Australia, China and Japan, how to link products to them, and how to add the care symbols."
 sidebar:
   order: 7.5
 ---
 
-**Care instructions** is a ready-made [custom entity](./custom-entities.html) for textile care labelling. It brings 46 records, each for one care instruction, such as *Machine wash, 30 °C, mild* or *Do not tumble dry*. You link each product to the records that apply to it, and a channel writes the text or symbol its market needs.
+**Care instructions** is a ready-made [custom entity](./custom-entities.html) for textile care labeling. It brings 46 records, each for one care instruction, such as *Machine wash, 30 °C, mild* or *Do not tumble dry*. You link each product to the records that apply to it, and a channel writes the text or symbol its market needs.
 
 The care texts and codes come filled in. The care symbols don't: you [upload the ones your company may use](#add-the-care-symbols).
 
@@ -13,7 +13,7 @@ The care texts and codes come filled in. The care symbols don't: you [upload the
 
 1. Go to **Settings → Custom entities**, choose **New custom entity**, then **Care instructions**.
 2. Change the name or key if you like, and choose **Create**.
-3. On the **Records** page, clear the records you don't need and choose **Create ‹n› records**. The records are offered only here.
+3. On the **Records** page, clear the records you don't need and choose **Create ‹n› records**. heavendata offers the ready-made records only on this page, right after **Create**.
 4. [Link your products to the records](#link-products-to-care-instructions).
 
 What you can change before you choose **Create**, and what happens if a record can't be created, is on [Custom entities](./custom-entities.html#start-from-a-ready-made-custom-entity).
@@ -34,7 +34,7 @@ What you can change before you choose **Create**, and what happens if a record c
 
 ## What a record holds
 
-Each record carries the data for every market at once. This is *Machine wash, 30 °C, mild*:
+Each record has attributes for every market. This is *Machine wash, 30 °C, mild*:
 
 | Attribute | Code | Value |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ Each record carries the data for every market at once. This is *Machine wash, 30
 | Treatment | `treatment` | `Washing` |
 | Care label position | `care_label_position` | `1` |
 | Description | `description` | `Machine wash at up to 30 °C, mild process.` This is the only **Translatable** attribute. |
-| List picture | `list_picture` | A box with the words *wash 30°*, which shows the record in lists. |
+| List picture | `list_picture` | A box with the words *wash 30°*, which shows the record in lists. It is the custom entity's **Picture attribute**. |
 | US text | `us_text` | `Machine wash cold, permanent press` |
 | Australia text | `australia_text` | `Cold wash, gentle cycle` |
 | China text | `china_text` | `最高洗涤温度30℃，缓和程序` |
@@ -58,7 +58,7 @@ It only helps people find a record in heavendata. Never use it on a care label o
 
 **The language of the records.** Names and treatments are created in German when your account's languages include German and not English, and in English in every other case. The description is filled in for every English and German language of your account; write the others yourself. Each market's text is in that market's language, whatever your account's languages are.
 
-**Some values are empty.** The care instruction then has no text or code for that market or system:
+**Some values are empty:**
 
 | Attribute | Empty on |
 | --- | --- |
@@ -67,7 +67,7 @@ It only helps people find a record in heavendata. Never use it on a care label o
 | Japan text, Japan symbol number | Tumble dry, no heat · Do not wring · Professional dry clean, A |
 | Shopify care instruction | Every *Do not …* record, and all records for bleaching, natural drying and wet cleaning |
 
-The records are your own. Edit them, delete them or add more, as in any custom entity. heavendata doesn't update them when a standard changes.
+The records are your own to edit, delete and add to. heavendata doesn't update them when a standard changes.
 
 ## Which attributes a market needs
 
@@ -84,7 +84,7 @@ This table is a summary, not legal advice. heavendata doesn't check that a produ
 
 ## Link products to care instructions
 
-Products point to the records through an **Object reference** attribute.
+Products point to the records through an **Object reference** attribute. A ready-made product type can bring an attribute that is also called *Care instructions*, but that one doesn't point to these records, so create this one as well.
 
 1. Go to **Settings → Attributes & sections** and open a section.
 2. Choose **New attribute → Object reference (custom entity records)**. Name it, for example, *Product care* with the code `product_care`.
@@ -93,11 +93,9 @@ Products point to the records through an **Object reference** attribute.
 5. Include the attribute in the [product types](./product-types.html#attribute-sections) that need it.
 6. On each product, tick the care instructions that apply, usually one per treatment.
 
-A ready-made product type can bring an attribute that is also called *Care instructions*. That one doesn't point to these records.
-
 ## Add the care symbols
 
-The six symbol attributes are created empty:
+Upload the symbols yourself:
 
 - **ISO symbol, GINETEX symbol and Australia symbol:** the ISO 3758 symbols are trademarks of GINETEX in most countries. Upload them only if your company is licensed to use them ([GINETEX](https://www.ginetex.net/article/GB/care-labelling)).
 - **US symbol, China symbol and Japan symbol:** upload the symbols your care labels use.
@@ -122,7 +120,7 @@ For a product with *Do not wring*, *Do not bleach* and *Machine wash, 30 °C, mi
 <care>Machine wash cold, permanent press. No bleach. Do not wring</care>
 ```
 
-For another market, replace `us_text` with the code of that market's text. Most of the Japanese texts end with a full stop of their own, so join them with another separator, such as `' / '`. More on the example, and how to write the symbols, is on [Custom entities in a template](/en/channels/templates/custom-entities.html#example-a-care-label-text).
+For another market, replace `us_text` with the code of that market's text. How the example works, and how to write the symbols, is on [Custom entities in a template](/en/channels/templates/custom-entities.html#example-care-label-texts-and-symbols).
 
 ## Related articles
 
