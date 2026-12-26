@@ -39,7 +39,7 @@ While an attribute is the label attribute or the identifier attribute, its **Req
 
 ### Attributes
 
-Here you define which data a record of the custom entity holds. **New attribute** adds an attribute, with the same choices as in an attribute section. For images and other files, add an **Assets** attribute: you [add its files on a record's page](#add-files-to-a-record) or [import them from file URLs](#asset-attribute-columns-in-an-import-file). Its **Minimum count** and **Maximum count**, on the **Settings** tab of the attribute's window, limit how many files a record holds. To change an attribute, select its name or ✎ **Edit attribute** on its row.
+Here you define which data a record of the custom entity holds. **New attribute** adds an attribute, with the same choices as in an attribute section. For images and other files, add an **Assets** attribute: you [add its files on a record's page](#add-files-to-a-record) or [import them from file URLs](#asset-attribute-columns-in-an-import-file). Its **Minimum count** and **Maximum count**, on the **Settings** tab of the attribute's window, limit how many files a record holds. The minimum counts only once the record has a file there: turn on **Required** too if every record needs one. If the attribute is **Translatable**, both apply to each language on its own. To change an attribute, select its name or ✎ **Edit attribute** on its row.
 
 The attributes are listed in their order, and each row has the same parts as in an attribute section — see [A section's attributes](./attributes.html#a-sections-attributes). Two things differ here:
 
@@ -67,13 +67,14 @@ To add files to a record, drop them onto the field of an **Assets** attribute on
 
 - **You can save while a file is still uploading.** The page waits for the upload, then saves the record. If the upload fails, the record is saved without that file, or not saved if the field then holds too few files.
 - **A file that couldn't be uploaded disappears from the field.** **Show uploads**, the cloud icon in the page header, then shows an error mark. Select it to see why, and drop the file again.
+- **If the attribute is Translatable, each language has its own files.** The field shows those of your [working language](/en/concepts/languages.html#working-language). A file in any one language is enough for **Required**. If the record isn't saved because of too few or too many files and no line shows under the field, check the other languages.
 - **To discard your changes,** choose **Cancel**, then **Discard and leave**. On a new record, choose **Discard record** instead, and no record is created.
 
 A record isn't saved while the field holds too few or too many files, and a line under the field says what to do. The line for too many files shows as soon as you add them. The line for too few may show only when you choose **Save** or **Create**.
 
 | The line under the field, for example | Why it shows |
 | --- | --- |
-| `Required.` | The attribute is **Required** and holds no file. |
+| `Required.` | The attribute is **Required** and holds no file, in any language. |
 | `Add assets until there are at least 2.` | The field holds files, but fewer than the attribute's **Minimum count**. |
 | `Remove assets until there are no more than 5.` | The field holds more files than the attribute's **Maximum count**. |
 
