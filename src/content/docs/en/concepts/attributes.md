@@ -64,7 +64,7 @@ A GTIN keeps the length it was entered with, with one exception: spreadsheets of
 | The product editor | The value isn't saved, and a line under the field says what to enter. |
 | A custom entity record's page | The record isn't saved until the value is corrected or removed. |
 | A bulk edit of products | The job ends without changing any product, and its log file says why. With **Transform value**, the other values are changed, and each refused one stays as it was. |
-| A bulk edit of custom entity records | The bulk edit doesn't start. |
+| A bulk edit of custom entity records | The bulk edit doesn't start. With **Transform value**, it runs: the other values are changed, and each refused one stays as it was. |
 | A product import | The value is left out, the rest of the row is imported, and the run's log file names the row and the attribute. |
 | A custom entity import | The row isn't imported, and the run's log file names the row and the attribute. See [Value formats in an import file](./custom-entities.html#value-formats-in-an-import-file). |
 | The [heavendata API](/en/api.html) | The call is refused, and nothing it sent is saved. |
@@ -77,6 +77,8 @@ You can choose, change or remove a value format at any time. **Doing so changes 
 | --- | --- | --- |
 | Is accepted, but written differently, such as `4006381-333931` | The next publish sends it to your channels as `4006381333931`. The product editor keeps showing the stored spelling until someone changes the value. | The next save or import of the record stores it as `4006381333931`. |
 | Is refused | The product can't be published until you correct the value or remove it. | The record can't be saved until the value is corrected or removed, and [an import of the record can be refused](./custom-entities.html#value-formats-in-an-import-file). |
+
+**If imports match products or records by the attribute, tidy the stored values first.** An import finds a value stored as `4006381-333931` only by that exact spelling. A row with `4006381333931` doesn't find it, and creates a second product or record if the import creates missing ones. To tidy the values, import a file with the stored spellings once: each product or record it finds then holds `4006381333931`.
 
 What is already published stays published, with its values as they were.
 
