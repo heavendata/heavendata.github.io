@@ -19,7 +19,7 @@ We could create product attributes for those data, but then we'd have to type it
 
 1. Create custom entity "Manufacturers"
 2. Add the "name", "url", "phone number", "repair contact" attributes in custom entity settings
-3. Go to **Settings > Attributes & sections** and, in a section, add an attribute "manufacturer" with **New attribute → Object reference (custom entity records)**, which creates an **Object reference** attribute. Select "Manufacturers" as its **Target**.
+3. Go to **Settings > Attributes & sections** and, in a section, add an attribute "manufacturer" with **New attribute → Object reference (custom entity records)**, which creates an **Object reference** attribute. Select "Manufacturers" as its **Target**. Its **Editor** sets [how people pick the records](#how-people-pick-records).
 4. Enable the "manufacturer" attribute in relevant [product types](./product-types.html#attribute-sections).
 
 ## Custom entity settings
@@ -34,6 +34,8 @@ Open **Settings → Custom entities** and select a custom entity. To create one,
 |Key  | The key used in URLs and technical export formats.
 |Label attribute | The attribute whose value is shown as the record's name in lists, links and references. Every record needs a value for it, so its **Required** setting is always on.
 |Identifier attribute | The attribute an import matches existing records on, unless a data source's **Match by** names another. Optional for the custom entity: without one, **Import** on the list creates a new record from every row. When it has one, every record needs a value for it, so its **Required** setting is always on.
+|Picture attribute | Optional. The **Assets** attribute whose first file is shown as the record's picture [where people pick records](#how-people-pick-records).
+|Subtitle attribute | Optional. The **Text** attribute whose value is shown under the record's name where people pick records. It can be **Translatable**: each person sees the value in their [working language](./languages.html#working-language), or in its [fallback language](./languages.html#fallback-languages).
 
 While an attribute is the label attribute or the identifier attribute, its **Required** toggle can't be turned off, and a hint under it says why. Choose a different attribute for the role and the toggle returns to the setting you gave it.
 
@@ -49,6 +51,35 @@ The attributes are listed in their order, and each row has the same parts as in 
 | ⋯ **More actions** | **Delete**, **Move up** and **Move down**. |
 
 Move an attribute by dragging its row by the handle, or with **Move up** and **Move down**. Every change to the attributes, a move included, is saved only when you choose **Save**, and lost if you leave the page without saving.
+
+## How people pick records
+
+A product, or a record of a custom entity, points to a custom entity's records through an **Object reference** attribute. **Editor**, on the **Settings** tab of that attribute's window, sets how people pick the records:
+
+|Editor |What people see |Suits |
+--- | --- | ---
+|**Search box** | The names of the chosen records. Clicking the field lists the records to pick from, and typing the start of a name or an identifier narrows the list. | Many records, such as manufacturers. A new attribute has this editor.
+|**Checkbox list** | A list of every record on the page itself, each with a checkbox to tick. | A short list that people know by sight, such as care instructions or collections.
+
+The checkbox list, and the list that opens under the search box, show each record's picture and subtitle if the custom entity has a **Picture attribute** and a **Subtitle attribute**, set under [General](#general). A record without a file there shows a placeholder, and one without a text only its name.
+
+You can change the editor at any time: products and records keep the records they refer to, and imports and exports work the same.
+
+### Show the records as a checkbox list
+
+Only an attribute that refers to custom entity records offers the checkbox list.
+
+1. Open the attribute's window from [any place that lists the attribute](./attributes.html#create-and-change-attributes), or, for a custom entity's own attribute, from that custom entity's settings, and go to its **Settings** tab.
+2. Under **Editor**, choose **Checkbox list**.
+3. In **Rows before scrolling**, enter how many records the list shows before it scrolls, from 3 to 20. It starts at 7 and doesn't limit how many records can be ticked.
+4. Choose **Done** and save the page, or choose **Save** in the window if you opened it from the **Attributes list**.
+
+The checkbox list shows in the product editor and on a custom entity record's page. Bulk edit keeps the search box.
+
+- **The records are sorted by name,** and ticked ones keep their place.
+- **With more than 20 records, a search box stands above the list.** It finds the records whose name or identifier starts with what you type. Records it hides stay ticked.
+- **With a Maximum count of 1, the list has radio buttons instead of checkboxes.** The first button is **No record**, except when the **Minimum count** is 1.
+- **While more records are ticked than a higher Maximum count allows, your change to the list isn't saved,** and a message under the list says so. Clear checkboxes until no more than the maximum are ticked. The product editor then saves the list by itself; on a custom entity record's page, choose **Save** again.
 
 ## Work with records
 

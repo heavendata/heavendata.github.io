@@ -89,7 +89,7 @@ On an attribute of a [custom entity](./custom-entities.html), **Required** means
 
 ## Create and change attributes
 
-The usual place to create and change attributes is the page of a product type that needs them: you create the attribute and include it in one step. You can also work on a section or a single attribute without opening a product type. Wherever you change an attribute, the change reaches every product type that includes it.
+The usual place to create and change attributes is the page of a product type that needs them: you create the attribute and include it in one step. You can also work on a section or a single attribute without opening a product type. Wherever you change an attribute, the change reaches every product type that includes it. For an attribute that refers to custom entity records, you can also choose [how people pick the records](./custom-entities.html#how-people-pick-records).
 
 | Where | What you can do there | When it is saved |
 | --- | --- | --- |
