@@ -196,5 +196,8 @@ The same password is used for uploads over HTTP.
 | Change the password, for example because nobody knows it anymore | Enter a new **Password**. The old one stops working, so enter the new one in every system that uploads to the inbox |
 | Stop uploads over HTTP and FTP | Turn off **Allow uploads over HTTP and FTP**. This removes the password; to allow uploads again, set a new one |
 
+A new or removed password counts from the next login. A system that is already connected
+over FTP can go on uploading until it disconnects.
+
 After you connect you see an empty folder. Upload files into it; you cannot list,
 download or delete them, or create folders.
