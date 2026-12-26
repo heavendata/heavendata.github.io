@@ -168,7 +168,7 @@ What happens to the rest of the row depends on what you import:
 - **Products:** the product keeps its countries, and the row's other values are imported.
 - **Custom entity records:** the same, except in these cases, where **the whole row isn't imported**:
   - The codes column holds a name, such as `Germany`, or a value that isn't two letters long.
-  - The row gives more countries than **Maximum count**, or fewer than **Minimum count**.
+  - The codes or names give more countries than **Maximum count**, or fewer than **Minimum count**. If yes/no columns do, the record keeps its countries, and the row's other values are imported.
   - The record is new, and the attribute is **Required**.
 
 A product with fewer countries than **Minimum count** is imported, but can't be published.
