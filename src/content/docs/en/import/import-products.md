@@ -50,16 +50,16 @@ To start over with another file, remove this one with the **×** beside its name
 
 ### 2 · Map columns
 
-Each row of this step is one column of your file, under **Columns of the file**. Choose the product attribute it fills under **Fields to import into**.
+Each row of this step is one column of your file, under **Columns of the file**. Under **Fields to import into**, choose the field it fills: one of your attributes, or another field of the product such as **Categories**.
 
-**The step opens already filled in.** Most columns get a suggested attribute, and where its values need it, a conversion; a column nothing fits is left for you to map. Each suggestion carries a tag that says where it came from:
+**The step opens already filled in.** Most columns get a suggested field, and where its values need it, a conversion; a column nothing fits is left for you to map. Each suggestion carries a tag that says where it came from:
 
 | Tag | Where the suggestion comes from |
 | --- | --- |
 | **Earlier import** | The last import your account started with a column of this name — see [what is remembered](#what-is-remembered-for-the-next-file). |
-| **Name match** | The column's name matches an attribute's code or name. |
+| **Name match** | The column's name matches an attribute's code or name, or the name of another field, such as **Categories**. |
 | **Value match** | The column's values fit one attribute — every value is a GTIN, for example, or every value is one of an attribute's allowed values. It does not mean the values already exist in your catalog. |
-| **AI suggestion** | A language model, for the columns the other three leave open. It sees the column names, up to 10 sample values of each, and your attributes — none of your stored products. If any of your categories has a category key, it can also suggest a column for [**Categories**](#categories); it isn't sent the categories themselves. |
+| **AI suggestion** | A language model, for the columns the other three leave open. It sees the column names, up to 10 sample values of each, and your attributes — none of your stored products. It can also suggest [**Categories**](#columns-that-hold-category-keys), and isn't sent your categories for that. |
 
 The icon at the start of each tag shows how sure the suggestion is — a green check for **high**, a yellow exclamation mark for **medium**, a red triangle for **low** — as a line above the rows repeats. **Check the low rows first.** A row you mapped or changed yourself has no tag.
 
@@ -67,7 +67,7 @@ If the values of a column do not fit the field it is suggested for, the row says
 
 > The import misreads or rejects the value in 3 of the 10 rows checked for this field. Select Edit pipeline to change the conversion, or map the column to another field.
 
-The warning does not stop the import. Change the conversion with the button at the left of the row, or map the column elsewhere. A row for **Categories** has [a warning of its own](#categories). Every node a conversion can use is listed in [Field processing pipeline nodes](/en/reference/pipeline-nodes.html).
+The warning does not stop the import. Change the conversion with the button at the left of the row, or map the column elsewhere. A row for **Categories** has [a warning of its own](#columns-that-hold-category-keys). Every node a conversion can use is listed in [Field processing pipeline nodes](/en/reference/pipeline-nodes.html).
 
 Suggestions take a moment on a large file. The step shows *Getting mapping suggestions…* while it waits, and **Next** waits too. If the language model failed or could not answer in time, a note above the rows says how many columns it could not suggest for — map those yourself, or select **Auto map** to ask again.
 
@@ -82,7 +82,7 @@ A column you do not map is not imported, so **leave a column unmapped to leave t
 
 **Images and other files** come from a column of file URLs, mapped to an attribute of the type **Assets** — see [Columns that hold file URLs](#columns-that-hold-file-urls).
 
-**Categories** come from a column of category keys, not of category names — see [Categories](#categories).
+**Categories** come from a column of category keys, not of category names — see [Columns that hold category keys](#columns-that-hold-category-keys).
 
 **Translations** have one target per language: a translatable attribute *Name* is offered as **Name** and as **Name (en)**, **Name (de)** and so on, for each language of your account.
 
@@ -137,24 +137,6 @@ A custom format needs a pattern: until you enter one, **Next** stays disabled an
 | A date that does not match the format you chose | It is not read: the product is imported without that value, and the import's log names the value as not recognized as a date. |
 | A date written another way, while the Date format is still the default | It is still read where it can be, month before day — so choose a format whenever your file writes the day first. |
 | An Excel cell formatted as a date | It is read as the date it is, whatever the Date format says. |
-
-#### Categories
-
-To file products into categories, map a column of [category keys](/en/concepts/categories.html#setting-a-category-key) to **Categories**. The import finds each category by its key, and capital and small letters count as different. Separate several keys in one cell with the **Value separator**, `|` by default:
-
-```csv
-sku;categories
-SHIRT-1;shirts|summer-sale
-SHIRT-2;shirts
-```
-
-The keys in a cell replace the categories the product has, and an empty cell takes the product out of all its categories. The import doesn't create categories: a row with a key that none of your categories has is not imported, and the import's log names the key.
-
-A column named *Categories* is suggested by its name. For a column with another name, such as *Product group*, the language model can suggest **Categories**, but only if every value checked is the key of one of your categories. If it leaves the column open, map it yourself. It never suggests a column of category names.
-
-If a suggested row holds values that are not category keys of your account, it is marked **low** and says how many:
-
-> The import finds no category for the value in 3 of the 10 rows checked. It matches a category by its category key, not by its name. Give your categories the file's values as their category keys under Settings › Categories, or map a column of category keys to Categories instead.
 
 #### What is remembered for the next file
 
@@ -257,6 +239,32 @@ To create no products of one kind, leave its value at **No variant configuration
 **In a column with more than 50 different values**, you can't set variant configurations: the values aren't listed, and the import reads each one as an ID or key, as described next. If the column holds names, choose another one that names the kind of product.
 
 **If your file already names the product type**, by a product type's ID or key or by a variant configuration's ID, map that column to **Variant configuration** under **Columns of the file**, and leave its values under **Variant configuration from a column** as they are. The import then reads each value as that ID or key. To create new products this way, you have to choose a **Default product type**, but a row whose cell is empty or holds no such ID or key doesn't get it: the row is skipped. In an XML file, a record without the element gets the default; one with an empty element is skipped.
+
+## Columns that hold category keys
+
+To file products into categories, map a column of [category keys](/en/concepts/categories.html#setting-a-category-key) to **Categories**. The import finds each category by its key, not by its name, and capital and small letters count as different. Separate several keys in one cell with the **Value separator**, `|` by default:
+
+```csv
+sku;categories
+SHIRT-1;"shirts|summer-sale"
+SHIRT-2;shirts
+```
+
+In a CSV file, put a cell with several keys in quotation marks, for the same reason as [a cell with several URLs](#columns-that-hold-file-urls).
+
+**The keys in a cell replace the categories the product has, and an empty cell takes the product out of all its categories.** The categories are set on the product, not on its product variants, so give all rows of one product the same keys.
+
+**A row with a key that none of your categories has is not imported**, and the import's log names the key. The import doesn't create the category.
+
+This works the same in an import from a [data source](/en/import/data-sources.html).
+
+On **Map columns**, a column named *Categories* is suggested by its name. For a column with another name, such as *Product group*, the language model can suggest **Categories** if every value checked is the key of one of your categories. If it leaves the column open, map it yourself.
+
+A column suggested by its name or from an earlier import can hold values that are not keys of your categories. The suggestion is then marked **low** and says so:
+
+> The import finds no category for the value in 3 of the 10 rows checked. It matches a category by its category key, not by its name. Give your categories the file's values as their category keys under Settings › Categories, or map a column of category keys to Categories instead.
+
+You can start the import all the same, but it leaves those rows out. Before you change a key a category already has, check that no import maintains the category: a changed key [disconnects it from that import](/en/concepts/categories.html#categories-an-import-maintains).
 
 ## Columns that hold file URLs
 

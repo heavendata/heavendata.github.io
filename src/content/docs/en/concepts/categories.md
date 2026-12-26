@@ -71,6 +71,8 @@ Three things to know when you do:
 - **A product and each of its variants have categories of their own.** The Categories section shows the categories of the level you opened, not the ones it inherits. If you open a variant of a product filed under *Shirts*, its Categories section can be empty.
 - **In an export, a variant inherits.** A variant's categories are its own plus those of the product and of every level in between. See [the data in a template → Categories](/en/channels/templates/data.html#categories).
 
+To set the categories of many products at once, import a file with a column of category keys; see [Columns that hold category keys](/en/import/import-products.html#columns-that-hold-category-keys).
+
 To find products by category, use **Categories** in the [product list](/en/products/product-list.html) toolbar. It lists every category tree, primary or not, and shows the products in the category you pick or in any of its subcategories.
 
 A product's categories reach an export through a template channel, which reads them as `_categories` — the name, the category key, the sort index and the path of each. See [the data in a template → Categories](/en/channels/templates/data.html#categories). The field list of a product feed in CSV, Excel or JSON doesn't offer them.
@@ -79,7 +81,7 @@ To export the category trees themselves, choose **Export** in the **More actions
 
 ## Categories an import maintains
 
-If an import maintains your categories, each of its runs sets them back to what the source system says. A rename or a drag you make in the app lasts only until the next run: then the category gets its old name back, or moves back.
+If an import maintains your categories, each of its runs sets them back to what the source system says. A rename or a drag you make in the app lasts only until the next run: then the category gets its old name back, or moves back. An import of a product file doesn't maintain categories: it only files products into the ones you have, by their [category keys](/en/import/import-products.html#columns-that-hold-category-keys).
 
 **Which categories.** An import finds its categories by their **Category key**: it maintains the categories whose key the source system sends. A key alone doesn't mean an import maintains a category, because you can [set keys yourself](#setting-a-category-key).
 
