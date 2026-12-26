@@ -7,7 +7,8 @@ sidebar:
 ---
 
 Assets are the files you keep in heavendata: images, PDFs and any other file. They
-are either assigned to products or kept in the cloud drive.
+are assigned to products, [added to custom entity records](/en/concepts/custom-entities.html#add-files-to-a-record)
+or kept in the cloud drive.
 
 | Topic | What it covers |
 |--|--|
@@ -16,8 +17,9 @@ are either assigned to products or kept in the cloud drive.
 
 ## Folders in the cloud drive
 
-The cloud drive keeps the files that are not assigned to products, at its top
-level or in folders you create. Open it from the sidebar: **Catalog** > **Cloud drive**.
+The cloud drive keeps the files you upload to it, at its top level or in folders
+you create. Files you upload on a product or on a custom entity record aren't
+listed there. Open it from the sidebar: **Catalog** > **Cloud drive**.
 
 **A folder name is used once in each folder.** Two folders in the same folder, or
 both at the top level of the cloud drive, can't have the same name. Case matters:

@@ -39,7 +39,7 @@ While an attribute is the label attribute or the identifier attribute, its **Req
 
 ### Attributes
 
-Here you define which data a record of the custom entity holds. **New attribute** adds an attribute, with the same choices as in an attribute section, including **Assets** for images and other files, which you [add on a record's page](#add-files-to-a-record) or [import from file URLs](#asset-attribute-columns-in-an-import-file). To change an attribute, select its name or ✎ **Edit attribute** on its row.
+Here you define which data a record of the custom entity holds. **New attribute** adds an attribute, with the same choices as in an attribute section. For images and other files, add an **Assets** attribute: you [add its files on a record's page](#add-files-to-a-record) or [import them from file URLs](#asset-attribute-columns-in-an-import-file). Its **Minimum count** and **Maximum count**, on the **Settings** tab of the attribute's window, limit how many files a record holds. To change an attribute, select its name or ✎ **Edit attribute** on its row.
 
 The attributes are listed in their order, and each row has the same parts as in an attribute section — see [A section's attributes](./attributes.html#a-sections-attributes). Two things differ here:
 
@@ -52,11 +52,11 @@ Move an attribute by dragging its row by the handle, or with **Move up** and **M
 
 ## Work with records
 
-In the sidebar, every custom entity is listed by its name under **Catalog**, below **Products**. Select one to open its records, and select **New ‹name›** — for example **New Manufacturers** — to add a record by hand. A record can also hold images and other files — see [Add files to a record](#add-files-to-a-record). **Import** in the page header reads records from a file, and **Export** beside it writes them to an Excel or a CSV file — see [Import records](#import-records) and [Export records](#export-records). To delete records, see [Delete records](#delete-records).
+In the sidebar, every custom entity is listed by its name under **Catalog**, below **Products**. Select one to open its records, and select **New ‹name›** — for example **New Manufacturers** — to add a record by hand. **Import** in the page header reads records from a file, and **Export** beside it writes them to an Excel or a CSV file — see [Import records](#import-records) and [Export records](#export-records). To delete records, see [Delete records](#delete-records).
 
 ### Add files to a record
 
-Each **Assets** attribute has a field on the record's page, such as **Logo** on a manufacturer. Drop files onto it to add them. A file uploads as soon as you drop it, but the record gets it only when you choose **Save**, or **Create** on a new record. The same goes for every other change in the field.
+To add files to a record, drop them onto the field of an **Assets** attribute on the record's page. The custom entity needs such an [attribute](#attributes), for example one named **Logo** on Manufacturers. A file uploads as soon as you drop it, but adding, reordering and removing files take effect only when you choose **Save**, or **Create** on a new record. The files are kept with the record and aren't listed in the cloud drive.
 
 | To | Do this |
 | --- | --- |
@@ -65,12 +65,11 @@ Each **Assets** attribute has a field on the record's page, such as **Logo** on 
 | Remove one file | Choose ⋯ on the file, then **Remove**. |
 | Remove several files | Tick them, open **Actions**, the last icon at the top right of the field, and choose **Remove selected (‹n›)**. |
 
-- **You can save while a file is still uploading.** The page waits for the upload, then saves the record.
-- **To drop your changes,** choose **Cancel**, then **Discard and leave**. The record keeps the files it had when it was last saved. On a new record, the second button is **Discard record**, and no record is created.
-- **A file that couldn't be uploaded disappears from the field.** The uploads icon in the page header then shows an error mark: select the icon to see why, and drop the file again. If you chose **Save** while that file was uploading, the record is saved without it, unless the field then holds too few files.
-- **Files you add here aren't listed in the cloud drive.** You find them on the record.
+- **You can save while a file is still uploading.** The page waits for the upload, then saves the record. If the upload fails, the record is saved without that file, or not saved if the field then holds too few files.
+- **A file that couldn't be uploaded disappears from the field.** **Show uploads**, the cloud icon in the page header, then shows an error mark. Select it to see why, and drop the file again.
+- **To discard your changes,** choose **Cancel**, then **Discard and leave**. On a new record, choose **Discard record** instead, and no record is created.
 
-A record isn't saved while the field holds too few or too many files. A line under the field then says what to do: for too many files as soon as you add them, for too few at the latest when you choose **Save** or **Create**. You set **Minimum count** and **Maximum count** on the **Settings** tab of the attribute's window.
+A record isn't saved while the field holds too few or too many files, and a line under the field says what to do. The line for too many files shows as soon as you add them. The line for too few may show only when you choose **Save** or **Create**.
 
 | The line under the field, for example | Why it shows |
 | --- | --- |
