@@ -16,7 +16,7 @@ To create one, go to **Settings** > **Assets** > **Image variants** and select *
 
 You specify which image variant to use by providing the key as part of the asset URL: the public address of an asset is made of your account, the key and the asset ID. A file name can follow the asset ID, but it is ignored. Open an asset in the cloud drive and select **Details** > **URLs** to see its URL for each image variant.
 
-A key can contain letters, numbers and the characters `_`, `-` and `.`, and each key is used once. The URL does not change when you change the settings of an image variant.
+A key can contain only the letters a to z and A to Z, digits and the characters `_`, `-` and `.`, and each key is used once. If you enter any other character, such as a percent sign (%) or `ö`, the app says so under **Key** and nothing is saved. The URL does not change when you change the settings of an image variant.
 
 Don't change the key of an image variant, or delete it, while a channel uses it. The stored images under the old key are removed in the background, and once that is done, every address that holds the old key stops returning an image.
 
