@@ -64,23 +64,29 @@ With a **Maximum count** of 1, the product editor shows a drop-down list. Otherw
 
 ## Delete an option or change its code
 
-**An option can be deleted only when no product or custom entity record holds it.** The same applies to changing its code. If the option is still held, the attribute isn't saved, and the app says how many products or records hold it, for example *2 products hold this option, so it wasn't deleted*.
+**An option can be deleted only when no current product or custom entity record holds it.** The same applies to changing its code. If the option is still held, the attribute isn't saved, and the app says how many products or records hold it, for example *2 products hold this option, so it wasn't deleted*.
 
 | Where you change the attribute | What happens to your change |
 | --- | --- |
 | The **Attributes list** | The option is put back as it was. Your other changes stay in the window. |
 | A page with its own **Save**, such as a product type's | Nothing on the page is saved. Put the option back as it was, then choose **Save** again. |
 
+**[Archived products](/en/products/archive-products.html) aren't counted.** They don't prevent the change, and they keep the old code. If you unarchive such a product later, replace the code with one of the options before you publish the product.
+
 Take the option off everything that holds it, then delete it or change its code. For an option that products hold:
 
-1. In the [product list](/en/products/product-list.html#filter-by-an-option-list), filter the attribute with **Includes any of** and the option. Select all products found.
-2. Optional: to give them another option instead, open **Bulk edit** and use **Add options** with the new option first. **Replace options** would also remove every other option a product holds.
+1. In the [product list](/en/products/product-list.html#filter-by-an-option-list), turn on **List product variants**, so that you change only the product variants that hold the option. Then filter the attribute with **Includes any of** and the option, and select all product variants found.
+2. Optional: to give them another option instead, open **Bulk edit** and use **Add options** with the new option first. **Replace options** would also remove every other option a product variant holds.
 3. Open **Bulk edit** and use **Remove options** with the option. Select **Apply changes to published products**, because a published product that holds the option also prevents the deletion.
 4. Open the attribute, delete the option or change its code, and save.
 
-If **Maximum count** is 1, use **Replace options** in place of steps 2 and 3, also with **Apply changes to published products**.
+If **Maximum count** is 1, use **Replace options** in place of steps 2 and 3, also with **Apply changes to published products**. Keep **List product variants** on: with product rows selected, **Replace options** gives every product variant of a product the new option, also those that held another one.
 
-For an attribute of a custom entity, do the same in the list of its records. Records aren't published, so there is nothing to apply.
+**If the attribute splits products into [product variants](./product-variants.html),** don't use **Remove options**: the product variants would lose the option that tells them apart. Use **Replace options** with an option that no other product variant of the same product has, or delete these product variants.
+
+**If the list finds nothing, but the app still says that products hold the option,** only their published version holds it. Filter **Status** by **Modified** and publish the products whose saved changes no longer have the option.
+
+For an attribute of a custom entity, do the same in the list of its records. Records have no product variants and aren't published, so there is nothing to turn on or apply.
 
 ## What an export writes
 
@@ -161,7 +167,7 @@ Letter case makes no difference: `RED` finds the option `red`.
 - **If the codes are mapped, they decide.** The label columns are then ignored. In a file with codes and labels, change the codes, or leave the codes column unmapped to import the labels.
 - **Without codes, all label columns have to name the same options.** A cell that is empty in one language and filled in another counts as a difference.
 - **Yes and no are applied last,** to the options the codes or labels set, or to those the product already has.
-- **In a [data source](/en/import/data-sources.html), map either the codes, or the labels and yes/no columns.** Its mapping doesn't accept the codes together with label or yes/no columns. An import you start yourself accepts them together.
+- **When you map columns yourself, map either the codes, or the labels and yes/no columns.** The mapping refuses a label or yes/no column while the codes are mapped, and the other way round, also in a [data source](/en/import/data-sources.html). Only the mapping that an import you start yourself suggests can hold them together.
 
 An empty codes cell removes all options from the product. So do label cells that are all empty.
 
@@ -181,7 +187,7 @@ What happens to the rest of the row depends on what you import:
 | Import | An unknown code | One of the label problems |
 | --- | --- | --- |
 | Products | The product keeps its options, and the row's other values are imported. | The same |
-| Custom entity records | **The row isn't imported.** | The record keeps its options, and the row's other values are imported. |
+| Custom entity records | **The row isn't imported.** | The record keeps its options, and the row's other values are imported. A new record isn't imported if the attribute is **Required**. |
 
 If the attribute splits products into [product variants](./product-variants.html), a row with an unknown option isn't imported when the import needs that option to find or create the product variant.
 

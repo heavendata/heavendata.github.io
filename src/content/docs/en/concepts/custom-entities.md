@@ -217,7 +217,7 @@ If the attribute is **Required**, a record can't be left without a file: the row
 
 #### Option list columns in an import file
 
-An [Option list](./option-lists.html) attribute is imported from option codes, from labels, or from one yes/no column per option, so an exported file can be imported again. A row with a code that isn't in the list is **not imported**. A problem with a label leaves only this attribute out. See [Import values into an Option list](./option-lists.html#import-values-into-an-option-list).
+An [Option list](./option-lists.html) attribute is imported from option codes, from labels, or from one yes/no column per option, so an exported file can be imported again. A row with a code that isn't in the list is **not imported**. A problem with a label leaves only this attribute out, so a new record is **not imported** either if the attribute is **Required**. See [Import values into an Option list](./option-lists.html#import-values-into-an-option-list).
 
 #### Value formats in an import file
 
