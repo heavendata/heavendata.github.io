@@ -56,7 +56,7 @@ When you create a [ready-made product type](/en/start/ready-made-product-types.h
 | Attribute | Roles it gets |
 | --- | --- |
 | SKU | `product.sku`, its own role, and `system.identifier` |
-| Article number | `system.basecode` |
+| Article number | `articleNumber`, its own role, and `system.basecode` |
 | Name | `product.name` |
 | Images | `product.images`, its own role, and `product.image` |
 

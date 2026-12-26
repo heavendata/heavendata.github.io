@@ -31,7 +31,7 @@ Language | The language picker: choose your [working language](/en/concepts/lang
 
 ## Default columns
 
-Until you choose columns or a product view in this browser, the list shows **Status** and the default columns: main image, SKU, article number, product name, price and suggested retail price, in this order. heavendata finds the attribute for each by its [role](/en/concepts/attribute-roles.html#roles-that-give-the-product-list-its-default-columns) and leaves out a column whose role no attribute holds.
+Until you choose columns or a product view in this browser, the list shows **Status** and the default columns: main image, SKU, article number, product name, price and suggested retail price, in this order. heavendata finds the attribute for each by its [role](/en/concepts/attribute-roles.html#roles-that-give-the-product-list-its-default-columns) and leaves out a column whose role no attribute holds. A list that shows only **Status** counts as one without chosen columns.
 
 The default columns are kept in a [product view](#product-views) named "Default". heavendata saves it, visible to other users, the first time someone who has chosen neither columns nor a view opens the list. From then on, the list selects it for everyone in that position. If you can already see a view named "Default", the list uses that one, with the columns it has.
 
@@ -42,9 +42,9 @@ The default columns are kept in a [product view](#product-views) named "Default"
 **If the SKU, the product name or the main image can't be found by role** and you see no view named "Default", the list shows the default columns it did find. If your account has attributes and you have the permission **Manage attribute settings**, it also opens **Assign attribute roles**, once in each browser, and asks for the missing roles:
 
 - **To add the missing columns,** choose the attributes and click **Save**. The list then saves "Default" with their columns.
-- **To go on without them,** click **Cancel**. No view is saved.
+- **To go on without them,** click **Cancel**. No view is saved, nor if you click **Save** without choosing an attribute.
 
-While no "Default" is saved, the list keeps any default columns it found in this browser, as if you had chosen them. If another user's visit saves "Default" later, a list that has kept columns doesn't switch to it: click **Views** and choose "Default".
+While no "Default" is saved, the list keeps any default columns it found, in this browser only, as if you had chosen them. If another user's visit saves "Default" later, a list that has kept columns doesn't switch to it: click **Views** and choose "Default".
 
 ## Choosing columns
 
