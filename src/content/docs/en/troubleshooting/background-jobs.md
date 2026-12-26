@@ -31,7 +31,12 @@ Hover over the **Last run** cell and a play button appears beside the status. It
 
 Not everything can be run on demand, and the control is simply absent where it cannot: a data source that **receives** pushed files has nothing to fetch, so neither the play button nor **Run now** appears on its row. The same is true of a channel whose connector does not support being run manually.
 
-Starting a run does not cancel one that is already going. If a run is already queued or running, the confirmation says so, and starting another adds a second run rather than replacing the first. The exception is a scheduled export that [an outage on our side delayed](#an-export-that-an-outage-on-our-side-delayed): a newer run replaces it.
+Starting a run does not stop one that is already running. If a run is already queued or running, the confirmation says so, and starting another adds a second run. The new run replaces the first one only if that one is still **Queued** and is one of these:
+
+- an import that is waiting for another run of the same data source;
+- a scheduled export that [an outage on our side delayed](#an-export-that-an-outage-on-our-side-delayed).
+
+A replaced run ends **Skipped**.
 
 ## What a status means
 
@@ -41,17 +46,17 @@ Starting a run does not cancel one that is already going. If a run is already qu
 | **Running** | In progress now |
 | **Completed** | Ended without an error |
 | **Failed** | Stopped because of an error. The details will say what went wrong |
-| **Skipped** | The run did nothing. A newer run of the same thing replaced it, every file it would import was [unchanged](/en/import/data-sources.html#unchanged-files), its channel was [deleted](/en/channels.html#deleting-and-restoring-a-channel), or an import had no file for any dataset. The run's steps say which, except when a newer run replaced an import: no step says so then |
+| **Skipped** | The run did nothing. A newer run of the same thing replaced it, every file it would import was [unchanged](/en/import/data-sources.html#unchanged-files), its channel was [deleted](/en/channels.html#deleting-and-restoring-a-channel), or an import had no file for any dataset. The run's steps say which, except when a newer run replaced an import or an asset sync: no step says so then |
 
 **Completed does not mean every record was updated.** A run can complete having skipped records it could not match, having left out an [unchanged file](/en/import/data-sources.html#unchanged-files), or having written warnings. To see what actually happened, open the run and read its steps.
 
 ### An export that an outage on our side delayed
 
-An export that meets an outage in heavendata doesn't have to fail. As long as it hasn't begun to deliver its files, it can go back to **Queued** and start again by itself later. Each time that happens, the run gets a step that says so:
+An export that meets an outage in heavendata doesn't have to fail. As long as it hasn't begun to deliver its files, it can go back to **Queued** and start again by itself later, more than once if the outage lasts. The run then has a step that says so:
 
 > An outage on our side delayed this run, so it was queued to start again automatically. Any changes already made are kept, and you don't need to do anything.
 
-**You don't need to start the export again or change anything in the channel.** The export starts from the beginning each time and delivers its files only once every feed is written, so nothing is delivered while it waits. The step stays in the run after it has ended, and a feed's step can appear more than once, because each start writes the feeds again.
+**You don't need to start the export again or change anything in the channel.** The export starts from the beginning each time and delivers its files only once every feed is written, so nothing is delivered while it waits. The step stays in the run after it has ended, and the same feed can have more than one step, from different starts.
 
 The run then ends in one of these ways:
 
