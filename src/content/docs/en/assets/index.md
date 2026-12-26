@@ -31,11 +31,11 @@ in the **Upload** step of an import. It doesn't show files you give a data sourc
 
 A file that was uploaded or canceled leaves the list after a few seconds. A failed file
 stays, so you can still find it later; to take it off, choose **Remove from list** (×).
-Reloading the page in your browser empties the list.
+Reloading the page in your browser empties the list and stops the files still uploading.
 
-A failed file isn't added to the cloud drive folder or the **Assets** field. If an empty
-file is left there anyway, a message asks you to delete it. Do that before you add the
-file again.
+A failed file isn't added to the cloud drive folder, or to the field of the **Assets**
+attribute. If an empty file is left there anyway, a message asks you to delete it. Do that
+before you add the file again.
 
 To upload a failed file again:
 
