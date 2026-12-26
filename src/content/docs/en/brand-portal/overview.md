@@ -55,8 +55,8 @@ A file marked internal is left out of every download but one:
 ## Settings
 
 Before you share the portal's address, check that your attributes have the roles that give
-the portal's product list [its columns](#columns-of-the-product-list): without any of them,
-the list shows no products.
+the portal's product list [its columns](#columns-of-the-product-list). A list with no
+column at all shows no products.
 
 When the brand portal is disabled, **Settings → Brand portal** offers **Enable brand
 portal**. It opens **General settings**, where **Web address**, **Public brand name**,
@@ -94,9 +94,10 @@ place.
 
 While **Share product data** is on, the **Products** section tells you which columns the
 list is missing. For each it names the role in the table's second column; for the article
-number and the SKU, the role in the last column works too. To give an attribute the role,
-choose **Go to Attributes & sections**, which is shown if you have the permission **Manage
-attribute settings**. If the section says that the columns can't be checked, open the page
+number and the SKU, the role in the last column works too. Give the role to an attribute
+that isn't marked **Internal**, or turn **Internal** off on the attribute that holds it. **Go
+to Attributes & sections** takes you there, if you have the permission **Manage attribute
+settings**. If the section says that the columns can't be checked, open the page
 again.
 
 A product's page is headed by the same article number and product name.
