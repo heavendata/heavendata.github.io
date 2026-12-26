@@ -18,10 +18,10 @@ or kept in the cloud drive.
 
 ## Check your uploads
 
-**Show uploads**, the cloud icon in the page header, opens the **Uploads** list: the
-files you upload in heavendata, for example to the cloud drive, on a product or a custom
-entity record, or in the **Upload** step of an import. The icon is there only while the
-list has a file in it.
+**Show uploads**, the cloud icon in the page header, opens the **Uploads** list. It
+shows the files you upload to the cloud drive, on a product or a custom entity record, or
+in the **Upload** step of an import. It doesn't show files you give a data source with
+**Upload and import**. The icon is there only while the list has a file in it.
 
 | The icon shows | What it means |
 |--|--|
@@ -30,7 +30,8 @@ list has a file in it.
 | Only the cloud | Nothing is uploading, but the list still has a file in it. |
 
 A file that was uploaded or canceled leaves the list after a few seconds. A failed file
-stays until you choose **Remove from list** (×) or reload the page in your browser.
+stays, so you can still find it later; to take it off, choose **Remove from list** (×).
+Reloading the page in your browser empties the list.
 
 A failed file isn't added to the cloud drive folder or the **Assets** field. If an empty
 file is left there anyway, a message asks you to delete it. Do that before you add the
