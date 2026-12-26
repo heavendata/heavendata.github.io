@@ -22,9 +22,42 @@ We could create product attributes for those data, but then we'd have to type it
 3. Go to **Settings > Attributes & sections** and, in a section, add an attribute "manufacturer" with **New attribute → Object reference (custom entity records)**, which creates an **Object reference** attribute. Select "Manufacturers" as its **Target**. Its **Editor** sets [how people pick the records](#how-people-pick-records).
 4. Enable the "manufacturer" attribute in relevant [product types](./product-types.html#attribute-sections).
 
+## Start from a ready-made custom entity
+
+A ready-made custom entity comes with its attributes, and some come with records, so you don't build them by hand. heavendata offers two:
+
+| Ready-made custom entity | What it holds | Comes with records |
+| --- | --- | --- |
+| **Care instructions** | Textile care texts and codes for several markets, one record per care symbol. See [Care instructions](./care-instructions.html). | Yes, 46 |
+| **Collections** | The season, description, main image and lookbook of each collection | No |
+
+1. Go to **Settings → Custom entities** and choose **New custom entity**.
+2. Choose the ready-made custom entity. Its settings page opens filled in, and nothing is saved yet.
+3. Change what you like. [Some attributes are locked](#locked-attributes) if it comes with records.
+4. Choose **Create**. A custom entity without records is now finished.
+5. If it comes with records, the **Records** page opens with every record ticked. Clear the ones you don't need, or choose ⋯ **More actions → Clear all** and tick the ones you do.
+6. Choose **Create ‹n› records**. The list of the new custom entity's records opens.
+
+**The records are offered only once,** right after **Create**. If you choose **Skip** or leave the page, the custom entity stays without them, and you add records by hand or [from a file](#import-records).
+
+**If some records can't be created,** the page stays open, names them and says why. The records that were created leave the list, so you can choose **Create ‹n› records** again for the rest without creating any twice.
+
+What you create is your own: change or delete it like any other custom entity. heavendata doesn't update it later. Names are created in German when your account's languages include German and not English, and in English in every other case.
+
+### Locked attributes
+
+Until you choose **Create**, every attribute that the ready-made records hold a value for is locked, and a line under it says so:
+
+- You can rename a locked attribute, change its help text and move it.
+- You can't delete it or change its code, roles or settings.
+- **Label attribute**, **Identifier attribute**, **Picture attribute** and **Subtitle attribute** can't be changed while a locked attribute holds that role.
+- You can add attributes of your own, but can make them **Required** only after the records are created, because the ready-made records have no value for them.
+
+Once the custom entity is created, no attribute is locked any more.
+
 ## Custom entity settings
 
-Open **Settings → Custom entities** and select a custom entity. To create one, select **New custom entity**, then **Blank custom entity** or a ready-made one.
+Open **Settings → Custom entities** and select a custom entity. To create one, select **New custom entity**, then **Blank custom entity** or a [ready-made one](#start-from-a-ready-made-custom-entity).
 
 ### General
 

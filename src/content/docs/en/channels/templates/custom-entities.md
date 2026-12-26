@@ -53,7 +53,7 @@ The variant form works the same way, for a reference attribute defined on varian
 
 ```plaintext frame="none"
 {{ for v in variants }}
-  {{ for c in export.load_custom_entities(v, 'care_instructions') }}<care>{{ c.text }}</care>{{ end }}
+  {{ for c in export.load_custom_entities(v, 'product_care') }}<care>{{ c.us_text }}</care>{{ end }}
 {{ end }}
 ```
 
@@ -71,6 +71,40 @@ On a loaded record:
 Every key a custom entity record carries, and why a template writes `_meta.` where the Mapping step shows `meta.`, is listed in [record keys](/en/reference/record-keys.html).
 
 A wrong attribute code, an attribute that is not a reference attribute, or a reference to something other than a custom entity (a product reference, for example) is reported in the run's log files — see [background jobs](/en/troubleshooting/background-jobs.html).
+
+### Example: a care label text
+
+A product's reference attribute `product_care` links to records of the ready-made custom entity [Care instructions](/en/concepts/care-instructions.html). This record template sorts the linked records into care label order and joins their US texts:
+
+```plaintext frame="none"
+{{ care = export.load_custom_entities(record, 'product_care') | array.sort 'care_label_position' }}
+{{ if care.size > 0 }}
+  <care>{{ care | array.map 'us_text' | array.join '. ' | export.xmlize }}</care>
+{{ end }}
+```
+
+For a product linked to *Do not wring*, *Do not bleach* and *Machine wash, 30 °C, mild*, in that order, it writes:
+
+```xml frame="none"
+<care>Machine wash cold, permanent press. No bleach. Do not wring</care>
+```
+
+- **`array.sort`** orders the records by their number in `care_label_position`. Without it, they come in the order they were linked.
+- **`array.map`** takes one attribute from each record and leaves out the records that have no value for it. For another market, use its attribute, such as `australia_text`. Some of the texts in `japan_text` end with a full stop of their own, so join them with another separator, such as `' / '`.
+- **The `if`** writes no `<care>` element for a product without care instructions.
+
+To write the care symbols you uploaded, loop over the same sorted records. A symbol attribute is an [asset attribute](/en/channels/templates/assets.html), so take its first file:
+
+```plaintext frame="none"
+{{ care = export.load_custom_entities(record, 'product_care') | array.sort 'care_label_position' }}
+{{ for c in care }}
+  {{ if c.us_symbol }}
+    <symbol>{{ c.us_symbol[0] | asset.url 'original' | export.xmlize }}</symbol>
+  {{ end }}
+{{ end }}
+```
+
+The inner `if` skips a record whose symbol you haven't uploaded.
 
 ## Reading one linked record you already have a reference for
 
