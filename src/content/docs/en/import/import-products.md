@@ -280,7 +280,7 @@ SHIRT-1;Summer campaign
 SHIRT-2;Photo missing
 ```
 
-**The tag in a cell replaces the tags the product has, and an empty cell removes them all.** That includes tags added by hand. To leave the tags alone, don't map a column to **Tags**. Tags belong to the whole product: if several rows of one product name different tags, the last row's tag stays.
+**The tag in a cell replaces the tags the product has, and an empty cell removes them all.** That includes tags added by hand. To leave the tags alone, don't map a column to **Tags**. Tags belong to the whole product: if a product has several rows in the file, the last row decides, even with an empty cell.
 
 **Clear the mapping to Tags if the column is empty.** Such a column is still suggested by its name, and no warning shows, because empty cells aren't checked. A file exported from the product list with the **Tags** column [holds such a column](/en/products/product-list.html#exporting-products).
 
@@ -288,26 +288,18 @@ SHIRT-2;Photo missing
 
 The tags change at once, on a published product too, whichever publish option you choose.
 
-This works the same in an import from a [data source](/en/import/data-sources.html), where each run replaces the tags again.
+This works the same in an import from a [data source](/en/import/data-sources.html): each run replaces the tags of the products in its file. A run on a schedule leaves out a [file that hasn't changed](/en/import/data-sources.html#unchanged-files), so tags changed by hand stay until the file changes.
 
 ### Several tags in one cell
 
-The import doesn't split a cell for **Tags** at the **Value separator**: it reads `Summer campaign|Photo missing` as the name of one tag, and doesn't import the row. To import several tags per product, split the cell with a [JavaScript node](/en/reference/javascript-node.html):
+**For Tags, the import doesn't split a cell at the Value separator** as it does for **Categories**. It reads `Summer campaign|Photo missing` as the name of one tag, and doesn't import the row. To give products several tags, add a node that splits the cell:
 
 1. On **Map columns**, select **Edit pipeline** at the left of the row for **Tags**.
-2. Point at the **Source field** node, select the **+** after it and choose **JavaScript**.
-3. Replace the script with this one and close the window:
+2. Point at the **Source field** node, select the **+** after it and choose **Split text into list**.
+3. In **Value separator**, enter the character your file puts between the names, such as `|`. It starts as a comma.
+4. Close the window.
 
-   ```js
-   function convert(input, record) {
-     if (input === undefined) {
-       return null;
-     }
-     return String(input).split('|');
-   }
-   ```
-
-The script returns one name for each part of the cell. For an empty cell it returns `null`, which removes the product's tags, as an empty cell does without the script. To keep them instead, return `undefined`.
+Spaces around each name are ignored, and an empty cell still removes all tags.
 
 ## Columns that hold file URLs
 

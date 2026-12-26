@@ -33,7 +33,7 @@ A channel can use tags all the same: to [choose the products of a feed](#where-y
 | Many products | Select them in the product list and choose [**Add tags** or **Remove tags**](/en/products/product-list.html#add-or-remove-tags) |
 | Products from a file | Import a [column of tag names](/en/import/import-products.html#columns-that-hold-tag-names) |
 
-You need the permission **Edit products**. To create a new tag on the way, you also need **Manage tags**.
+In the app, you need the permission **Edit products** to add or remove tags. With **Manage tags** as well, you can create a new tag on the way. An import needs the permission to import products instead, and never creates a tag.
 
 ## Where you can use tags
 
@@ -79,7 +79,7 @@ The kept tag keeps its name and color. Every product that had one of the other t
 
 Choose **Delete** in the tag's **More actions** menu (⋯), or tick several tags and click **Delete**. The tag is removed from every product, archived ones included. **You can't undo it.**
 
-**Check your channels first.** The confirmation says how many products have the tag and names channels that filter by it. Their filters keep the deleted tag, which no product has any more:
+**Check your channels first.** The confirmation says how many products have the tag, and names up to three channels that filter by it. Their filters keep the deleted tag, which no product has any more:
 
 | The filter's condition | What it finds after the tag is deleted |
 | --- | --- |
