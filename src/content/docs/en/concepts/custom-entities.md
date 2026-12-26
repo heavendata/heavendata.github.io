@@ -169,7 +169,7 @@ Every attribute of the entity, one column each, whether or not the list shows it
 |Attribute type |Columns |
 --- | ---
 |Plain | One column, named after the attribute's code.
-|Translatable | One column per language, named `code.culture` — for example `description.de-DE`.
+|Translatable, other than an Option list | One column per language, named `code.culture` — for example `description.de-DE`.
 |Assets | One column holding each file's public URL, several joined into one cell. An import reads them back — see [Asset attribute columns in an import file](#asset-attribute-columns-in-an-import-file).
 |Option list | The columns that **Options in exports** on the attribute's **Export** tab sets: codes, labels, both, or one yes/no column per option. See [What an export writes](./option-lists.html#what-an-export-writes).
 |Object reference | One column holding the **identifier** of the referenced record — its internal id when the referenced entity has no identifier attribute. Several references are joined into one cell.
@@ -178,7 +178,7 @@ Every attribute of the entity, one column each, whether or not the list shows it
 
 Column headers are the attribute **codes**, not the attribute names, so a file exports and imports again without renaming anything.
 
-The two formats differ on a translatable attribute that has no value in one language. **CSV** writes the value of that language's fallback language, so the cell is filled — unless the language has no fallback configured, in which case CSV leaves it empty too. **Excel** always leaves the cell empty. If you need to see which languages are genuinely untranslated, export to Excel.
+The two formats differ on a translatable attribute, other than an Option list, that has no value in one language. **CSV** writes the value of that language's fallback language, so the cell is filled — unless the language has no fallback configured, in which case CSV leaves it empty too. **Excel** always leaves the cell empty. If you need to see which languages are genuinely untranslated, export to Excel.
 
 Reference attribute columns hold the same identifiers the import reads, so an exported file can be corrected and imported again as it is — see [Reference attribute columns in an import file](#reference-attribute-columns-in-an-import-file) for how those values are matched, and what happens when one of them matches nothing.
 
@@ -217,7 +217,7 @@ If the attribute is **Required**, a record can't be left without a file: the row
 
 #### Option list columns in an import file
 
-An [Option list](./option-lists.html) attribute is imported from option codes, from labels, or from one yes/no column per option, so an exported file can be imported again. A row with a code that isn't in the list is **not imported**. A label that isn't in the list leaves the record's options as they are, and the row's other values are imported. The log file names the row and the attribute in both cases. See [Import options](./option-lists.html#import-options).
+An [Option list](./option-lists.html) attribute is imported from option codes, from labels, or from one yes/no column per option, so an exported file can be imported again. A row with a code that isn't in the list is **not imported**. A problem with a label leaves only this attribute out. See [Import values into an Option list](./option-lists.html#import-values-into-an-option-list).
 
 #### Value formats in an import file
 

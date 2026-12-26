@@ -64,16 +64,23 @@ With a **Maximum count** of 1, the product editor shows a drop-down list. Otherw
 
 ## Delete an option or change its code
 
-**An option can be deleted only when no product and no custom entity record holds it.** The same applies to changing its code. If something holds the option, saving puts the option back as it was and says how many products and records hold it, for example:
+**An option can be deleted only when no product or custom entity record holds it.** The same applies to changing its code. If the option is still held, the attribute isn't saved, and the app says how many products or records hold it, for example *2 products hold this option, so it wasn't deleted*.
 
-> 34 products and 2 Suppliers records hold this option, so it wasn't deleted. Remove the option from them first.
+| Where you change the attribute | What happens to your change |
+| --- | --- |
+| The **Attributes list** | The option is put back as it was. Your other changes stay in the window. |
+| A page with its own **Save**, such as a product type's | Nothing on the page is saved. Put the option back as it was, then choose **Save** again. |
 
-To delete such an option:
+Take the option off everything that holds it, then delete it or change its code. For an option that products hold:
 
-1. Find the products that hold it: in the [product list](/en/products/product-list.html#filter-by-an-option-list), filter the attribute with **Includes any of** and the option.
-2. Select them and use **Bulk edit** with **Remove options**, or with **Replace options** to give them another option instead.
-3. Do the same in the list of each custom entity whose records hold the option.
-4. Open the attribute again, delete the option, and save.
+1. In the [product list](/en/products/product-list.html#filter-by-an-option-list), filter the attribute with **Includes any of** and the option. Select all products found.
+2. Optional: to give them another option instead, open **Bulk edit** and use **Add options** with the new option first. **Replace options** would also remove every other option a product holds.
+3. Open **Bulk edit** and use **Remove options** with the option. Select **Apply changes to published products**, because a published product that holds the option also prevents the deletion.
+4. Open the attribute, delete the option or change its code, and save.
+
+If **Maximum count** is 1, use **Replace options** in place of steps 2 and 3, also with **Apply changes to published products**.
+
+For an attribute of a custom entity, do the same in the list of its records. Records aren't published, so there is nothing to apply.
 
 ## What an export writes
 
@@ -119,7 +126,7 @@ sku;color.red;color.navy;color.sand
 
 - If the attribute isn't translatable, its labels are in one column, `color._label`.
 - An option without a label in a column's language is written as its code: *Sand* has no German label, so `color._label.de-DE` holds `sand`.
-- Several options in one cell are separated by `|`, or by the **Value separator** a channel's CSV format sets. JSON writes a list instead: `"color": ["red", "navy"]`.
+- Several options in one cell are in the order the product holds them, separated by `|`, or by the **Value separator** a channel's CSV format sets. JSON writes a list instead: `"color": ["red", "navy"]`.
 - A CSV file writes yes as `1` and no as `0`, an Excel file `TRUE` and `FALSE`, and JSON `true` and `false`.
 - A product that holds no option has empty cells in all these columns.
 
@@ -132,7 +139,7 @@ sku;color.red;color.navy;color.sand
 
 The choice applies to every Option list attribute in that export or feed.
 
-## Import options
+## Import values into an Option list
 
 Every column an export writes can be imported again, whichever setting wrote it. **An import never creates an option:** add new options on the attribute's **Options** tab first.
 
@@ -140,7 +147,7 @@ Every column an export writes can be imported again, whichever setting wrote it.
 
 An Option list offers several fields under **Fields to import into**. For the attribute *Color*:
 
-| Field | What a cell holds | Column that is mapped by itself |
+| Field | What a cell holds | Column mapped automatically |
 | --- | --- | --- |
 | **Color** | Codes, separated by `\|` | `color` |
 | **Color (label, en-US)**, one per language | Labels in that language, separated by `\|` | `color._label.en-US` |
@@ -154,6 +161,7 @@ Letter case makes no difference: `RED` finds the option `red`.
 - **If the codes are mapped, they decide.** The label columns are then ignored. In a file with codes and labels, change the codes, or leave the codes column unmapped to import the labels.
 - **Without codes, all label columns have to name the same options.** A cell that is empty in one language and filled in another counts as a difference.
 - **Yes and no are applied last,** to the options the codes or labels set, or to those the product already has.
+- **In a [data source](/en/import/data-sources.html), map either the codes, or the labels and yes/no columns.** Its mapping doesn't accept the codes together with label or yes/no columns. An import you start yourself accepts them together.
 
 An empty codes cell removes all options from the product. So do label cells that are all empty.
 
@@ -175,7 +183,7 @@ What happens to the rest of the row depends on what you import:
 | Products | The product keeps its options, and the row's other values are imported. | The same |
 | Custom entity records | **The row isn't imported.** | The record keeps its options, and the row's other values are imported. |
 
-If the attribute splits products into [product variants](./product-variants.html), a product row with an unknown option is skipped, because the import can't tell which product variant it means.
+If the attribute splits products into [product variants](./product-variants.html), a row with an unknown option isn't imported when the import needs that option to find or create the product variant.
 
 ## Related articles
 

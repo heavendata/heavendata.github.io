@@ -204,7 +204,7 @@ An **Integer number** or **Number with decimals** attribute with a unit is still
 
 ## Option lists
 
-An [**Option list**](/en/concepts/option-lists.html) attribute is a list of the chosen options' **codes**, also when a product can hold only one. The labels are not available in a template. Write a loop to print each code:
+An [**Option list**](/en/concepts/option-lists.html) attribute is a list of the chosen options' **codes**, also when a product can hold only one. The value holds no labels: to write labels, use a [feed in a standard format](/en/channels/setup-custom-product-feed.html#option-lists-in-a-feed). Write a loop to print each code:
 
 ```plaintext frame="none" try model='{"record":{"color":["red","navy"]}}'
 {{ for code in record.color }}
@@ -218,7 +218,17 @@ For one text, join the codes:
 <colors>{{ record.color | array.join ", " }}</colors>
 ```
 
-This gives `<colors>red, navy</colors>`. The **Options in exports** setting on the attribute has no effect on a template.
+This gives `<colors>red, navy</colors>`. A product that holds no option gives `<colors></colors>`, and the loop above writes nothing for it.
+
+To write something only for products that hold a certain option, test whether the list contains its code. A comparison such as `record.color == "red"` never matches, because the value is a list:
+
+```plaintext frame="none" try model='{"record":{"color":["red","navy"]}}'
+{{ if record.color | array.contains "red" }}
+  <red>true</red>
+{{ end }}
+```
+
+The **Options in exports** setting on the attribute has no effect on a template.
 
 ## The other value types
 

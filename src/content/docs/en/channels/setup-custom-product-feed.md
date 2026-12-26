@@ -283,7 +283,7 @@ A custom entity feed offers **Record ID**, **Custom entity key**, **Created** an
 2. On the **Option lists** tab, choose a setting under **Options in this feed**: **Each attribute's own setting**, **Code**, **Code and label**, **Label** or **One yes/no column per option**. [What an export writes](/en/concepts/option-lists.html#what-an-export-writes) shows an example of each.
 3. Save the channel.
 
-The setting applies to every Option list attribute the feed writes. A feed that uses **Transpose** ignores it.
+The setting applies to every Option list attribute that the mapping picks by its own name, such as **Color**. A feed that uses **Transpose** ignores it.
 
 To write only one column of an attribute, whatever the setting says, pick the column itself in the mapping. For an attribute *Color*, the source list offers **Color (code)** and **Color (label, en-US)** for each language, or **Color (label)** if the attribute isn't translatable.
 

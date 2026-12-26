@@ -75,7 +75,7 @@ Suggestions take a moment on a large file. The step shows *Getting mapping sugge
 | --- | --- |
 | **Auto map** | Suggests again, for the rows that are empty. It never changes a row you set yourself. |
 | **Clear all mappings** | Empties every row. If that would empty a row you set or changed, it asks first. |
-| **+** beside a row | Maps the same column to one more attribute. |
+| **+** beside a row | Maps the same column to one more field. |
 | *Show only unmapped values* | Hides the rows that are already mapped. |
 
 A column you do not map is not imported, so **leave a column unmapped to leave that attribute unchanged** on your products. Each field can be filled from one column only; choosing one that another row already fills is refused, and the row says which one is taken.
@@ -86,9 +86,9 @@ A column you do not map is not imported, so **leave a column unmapped to leave t
 
 **Tags** come from a column of tag names — see [Columns that hold tag names](#columns-that-hold-tag-names).
 
-**Option lists** can be filled from option codes, from labels in each language, or from one yes/no column per option. An import adds no options to the list: a cell that names an unknown option leaves the product's options as they are, and the run's log file says why. See [Import options](/en/concepts/option-lists.html#import-options).
+**Option lists** can be filled from option codes, from labels in each language, or from one yes/no column per option. An import adds no options to the list, so add new ones to the attribute first. See [Import values into an Option list](/en/concepts/option-lists.html#import-values-into-an-option-list).
 
-**Translations** have one target per language: a translatable attribute *Name* is offered as **Name** and as **Name (en)**, **Name (de)** and so on, for each language of your account.
+**Translations** have one target per language: a translatable attribute *Name* is offered as **Name** and as **Name (en)**, **Name (de)** and so on, for each language of your account. A translatable Option list is offered as **Color** for the codes and **Color (label, en)** for the labels in a language instead.
 
 **A file with several kinds of product**, such as shirts and shoes, can give each kind its own product type — see [Several product types in one file](#several-product-types-in-one-file).
 

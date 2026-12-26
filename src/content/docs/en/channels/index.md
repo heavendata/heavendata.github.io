@@ -28,7 +28,7 @@ each field with the field processing pipeline. Use a
 [**custom template**](/en/channels/templates.html) when the output has to match an exact
 document structure the other side specified.
 
-**An [Option list](/en/concepts/option-lists.html) attribute is written differently by the two.** A feed in a standard format writes codes, labels, both, or one yes/no column per option: you choose it [for the feed](/en/channels/setup-custom-product-feed.html#option-lists-in-a-feed). A custom template reads the [codes](/en/channels/templates/data.html#option-lists).
+For an [Option list](/en/concepts/option-lists.html) attribute, a feed in a standard format writes codes, labels, both, or one yes/no column per option: you choose it [for the feed](/en/channels/setup-custom-product-feed.html#option-lists-in-a-feed). A custom template reads the [codes](/en/channels/templates/data.html#option-lists).
 
 ## Saving a channel before Publishing is complete
 

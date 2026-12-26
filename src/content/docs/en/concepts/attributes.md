@@ -100,7 +100,7 @@ Labels do not use [fallback languages](./languages.html#fallback-languages). An 
 | **Help text translations** | The attribute's **Help text translations** tab, one field per language | The help text in each language. Optional. |
 | **Code** | The attribute's **General** tab, when you create it | Identifies the attribute in imports, exports and templates. The same in every language, and locked once the attribute is saved. To match attributes in a file you exported, use the code: a label changes with the working language. |
 
-Labels are separate from **Translatable**: every attribute can have labels, while **Translatable** decides whether the attribute's *values* differ per language. On an [Option list](./option-lists.html#labels-in-several-languages), **Translatable** gives each option a label per language instead; the chosen options are the same in every language.
+Labels are separate from **Translatable**: every attribute can have labels, while **Translatable** decides whether the attribute's *values* differ per language. On an [Option list](./option-lists.html#labels-in-several-languages), **Translatable** gives each option a label per language instead.
 
 ### Finding an attribute
 
@@ -287,7 +287,7 @@ The **Assign attribute roles** dialog shows the same words: it saves the whole s
 
 ## Change attribute type or translatable settings later
 
-An attribute's type and **Translatable** can't be changed once the attribute is saved. The exception is an **Option list**: you can [turn its **Translatable** on or off](./option-lists.html#labels-in-several-languages) at any time. To change any other attribute, replace it:
+An attribute's type and **Translatable** can't be changed once the attribute is saved. The exception is the **Translatable** of an **Option list**, which you can [turn on or off](./option-lists.html#labels-in-several-languages) at any time. For every other change, replace the attribute:
 
 1. Open **Products**, choose **Export**, and select the attribute that identifies the product and the attribute you need to change
 2. Verify your export and ensure it contains the proper data
