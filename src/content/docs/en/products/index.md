@@ -66,9 +66,9 @@ A text counts as a value when it is not empty, a measurement set when it has eve
 
 The product list says it in a shorter form: `"Short title" needs a value in English (United States).`
 
-Both name the attribute by its label in your working language, or by its name if it has no label in that language. The log file you get after publishing a selection names it by its code. If the attribute was added after you loaded the page, the product editor says *A field that isn't on this page* instead. Reload the page to see the field, then fill it in.
+Both messages name the attribute by its label in your working language, or by its name if it has no label in that language. The log file you get after publishing a selection names it by its code. If the attribute was added after you loaded the page, the product editor says *A field that isn't on this page* instead. Reload the page to see the field, then fill it in.
 
-With several languages missing, the message lists them: `… isn't set in English (United Kingdom) or English (United States) on …`. For an attribute that is not translatable, and for an **Option list**, it names no language. An import run's log files name the missing languages too: *This field needs a value in English (United States).*
+With several languages missing, the message lists them, in the product editor for example: `… isn't set in English (United Kingdom) or English (United States) on …`. For an attribute that is not translatable, and for an **Option list**, it names no language. An import run's log files name the missing languages too: *This field needs a value in English (United States).*
 
 If the message names a language, choose it as your [working language](/en/concepts/languages.html#working-language) first. Then fill in the value, and publish again.
 
