@@ -122,7 +122,7 @@ A product's reference attribute `product_collections` links to records of the re
     <name>{{ c._meta.name | export.xmlize }}</name>
     {{ if c.description && c.description != '' }}
       {{ text = c.description | i18n.t 'en-US' }}
-      {{ if text && text != '' }}<text>{{ text | export.xmlize }}</text>{{ end }}
+      {{ if text != '' }}<text>{{ text | export.xmlize }}</text>{{ end }}
     {{ end }}
     {{ if c.main_image && c.main_image != '' }}
       <image>{{ c.main_image[0] | asset.url 'original' | export.xmlize }}</image>
@@ -149,9 +149,9 @@ For a product in the collection *Riviera*, which has two lookbook images, it wri
 ```
 
 - **A product in several collections** gets one `<collection>` element for each, in the order they were linked. A product in none gets no element.
-- **`i18n.t`** reads the description in one language, because the attribute is [translatable](/en/channels/templates/translations.html). Replace `en-US` with your language's code.
+- **`i18n.t`** reads the description in one language, because the attribute is translatable. Replace `en-US` with a language of your channel: a code that [finds nothing](/en/channels/templates/translations.html#which-code-finds-what) writes no `<text>`, and no error.
 - **`c.main_image[0]`** is the only file of **Main image**. **Lookbook** holds any number of files, so the template loops over it.
-- **Keep both checks in each outer `if`.** The first covers a value that was never filled in, the second one that was removed later. Without the second, a collection whose description or images were removed can stop the run.
+- **Keep both checks in each outer `if`.** The first covers a value that was never filled in, the second one that was removed later. Without them, such a collection can stop the run or write an empty element.
 
 ## Reading one linked record you already have a reference for
 

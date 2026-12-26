@@ -70,7 +70,7 @@ It comes with these attributes:
 | Main image | `main_image` | One file. It is the **Picture attribute**. |
 | Lookbook | `lookbook` | Any number of files, such as the collection's looks and campaign images |
 
-No records come with it, so no attribute is locked: change or delete any of them before you choose **Create**. If you use one channel template in several accounts, keep the codes as they are in each of them.
+No records come with it, so no attribute is locked: change or delete any of them before you choose **Create**. Only a **Label attribute** must be chosen. If you use one channel template in several accounts, keep the codes as they are in each of them.
 
 To put products in collections:
 
