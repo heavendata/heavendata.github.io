@@ -93,6 +93,14 @@ A filter is built the same way as the product list's: conditions on fields, comb
 
 **A condition on an attribute that has since been deleted is ignored.** The feed then contains the products the rest of the filter matches, which can be more or fewer than before, and it keeps running. See [Filters and sorts that named the attribute](/en/concepts/attributes.html#filters-and-sorts-that-named-the-attribute).
 
+### Choose products by tag
+
+**To export exactly the products your team has tagged,** add a condition on the field **Tags**. The [conditions](/en/products/product-list.html#filter-by-tags) are those of the product list: **Includes any of**, **Includes all of**, **Includes none of** and **Is empty**.
+
+A tag you add to a published product, or remove from it, counts from the channel's next run. You don't have to publish the product again. If the filter also has a **Within the last** condition, that condition still applies: tagging a product [doesn't move its Last updated](#what-moves-a-products-last-updated).
+
+**Before you delete a tag, check the filters that use it:** the feed can end up with no products, or with all of them. See [Delete a tag](/en/concepts/tags.html#delete-a-tag).
+
 ### Conditions on a translatable attribute
 
 On a translatable text attribute, a feed's filter selects a product or a custom entity record like this:
@@ -262,7 +270,7 @@ What each key holds is in [record keys](/en/reference/record-keys.html#product-k
 
 A custom entity feed offers **Record ID**, **Custom entity key**, **Created** and **Last updated** besides its attributes. What each key holds, including the keys a record carries that the source list does not offer, is in [record keys](/en/reference/record-keys.html).
 
-**A product feed doesn't offer the product's categories as a source**; a template reads them as `_categories` — see [categories in a template](/en/channels/templates/data.html#categories). To send your category trees themselves, add a [**Categories** feed](/en/channels/settings-and-prices.html#categories).
+**A product feed doesn't offer the product's categories or tags as a source**; a template reads them as `_categories` and `_tags` — see [categories](/en/channels/templates/data.html#categories) and [tags](/en/channels/templates/data.html#tags) in a template. To send your category trees themselves, add a [**Categories** feed](/en/channels/settings-and-prices.html#categories).
 
 **Variant configuration** and **Language code** are not offered as sources. No exported record contains them, so a column mapped from either was always empty. A feed that still maps one keeps the column, and its mapping row shows *This field is no longer available, so this column stays empty. Remove the row or map another field.*
 
@@ -273,6 +281,7 @@ When you import through a [data source](/en/import/data-sources.html), the mappi
 | Field | Key | What the import does with it |
 | --- | --- | --- |
 | Categories | `categories` | Sets the categories the product is in, given as [category keys](/en/concepts/categories.html). |
+| Tags | `tags` | Replaces the product's [tags](/en/concepts/tags.html), given as [tag names](/en/import/import-products.html#columns-that-hold-tag-names). |
 | Prices | `prices` | Sets the product variant's prices, and finds or creates their [price lists](/en/concepts/price-lists.html#how-an-import-finds-a-price-list). |
 | Delivery windows | `deliverywindows` | Sets the product variant's delivery windows. |
 | Variant configuration | `variantspaceid` | Chooses the variant configuration a **new** product is created with — either its ID, or a product type key, in which case the best-matching variant configuration of that product type is used. |

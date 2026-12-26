@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-Every record a channel exports carries keys of its own next to your custom attributes: up to **fourteen on a product row** and **six on a custom entity record**. A few product keys are only on some rows; the table says which. The tables below list each key, the field name the Mapping step shows for it, and what it holds.
+Every record a channel exports carries keys of its own next to your custom attributes: up to **fifteen on a product row** and **six on a custom entity record**. A few product keys are only on some rows; the table says which. The tables below list each key, the field name the Mapping step shows for it, and what it holds.
 
 Three words are used on this page:
 
@@ -15,7 +15,7 @@ Three words are used on this page:
 | **Custom attribute** | A field you define yourself. Its key is `data.` followed by the attribute code, for example `data.color`. |
 | **System field** | A field the platform records for its own bookkeeping: the ID, the created date and the updated date. |
 
-Categories, prices, delivery windows and the product type are neither a custom attribute nor a system field. They are part of what a product is, so they are simply fields.
+Categories, tags, prices, delivery windows and the product type are neither a custom attribute nor a system field. They are part of what a product is, so they are simply fields.
 
 ## One key, two spellings
 
@@ -29,17 +29,18 @@ The Mapping step and a template read the same record, but they spell its keys di
 | `prices` | `_prices` |
 | `deliverywindows` | `_deliverywindows` |
 | `categories` | `_categories` |
+| `tags` | `_tags` |
 | `data.color` | `color` — a custom attribute loses its `data.` prefix instead |
 
-The rule: a key that starts with `id.` or `meta.`, and the three keys `prices`, `deliverywindows` and `categories`, get an underscore in a template. For categories the underscore also keeps the product's categories apart from a custom attribute you may have coded `categories`: the attribute stays `record.categories`, and the product's categories are `record._categories`. Don't give a custom attribute the code `prices` or `deliverywindows` — in a template it takes the place of the product's own list.
+The rule: a key that starts with `id.` or `meta.`, and the four keys `prices`, `deliverywindows`, `categories` and `tags`, get an underscore in a template. For categories and tags the underscore also keeps them apart from a custom attribute you may have coded `categories` or `tags`: the attribute stays `record.categories`, and the product's categories are `record._categories`. Don't give a custom attribute the code `prices` or `deliverywindows` — in a template it takes the place of the product's own list.
 
 The dots in a key are levels in a template: `_meta.producttype.key` is read as `record._meta.producttype.key`.
 
-In a *Text template* node of a field processing pipeline, `record._categories` is not available — see [the data in a template](/en/channels/templates/data.html).
+In a *Text template* node of a field processing pipeline, `record._categories` is not available, but `record._tags` is — see [the data in a template](/en/channels/templates/data.html).
 
 ## Product keys
 
-A product feed writes one row per product variant, and one row for a product that has no product variants. A template channel also sees the levels above the product variants. These fourteen keys can be on the row as well as your custom attributes. **Two of them are in the record but not offered as a source field on the Mapping step**; a template can still read both.
+A product feed writes one row per product variant, and one row for a product that has no product variants. A template channel also sees the levels above the product variants. These fifteen keys can be on the row as well as your custom attributes. **Three of them are in the record but not offered as a source field on the Mapping step**; a template can still read all three.
 
 | Key | Field on the Mapping step | Group | What it holds |
 | --- | --- | --- | --- |
@@ -51,6 +52,7 @@ A product feed writes one row per product variant, and one row for a product tha
 | `meta.producttype.key` | Product type key | Classification | The key of the product's product type, for example `shirt`. |
 | `meta.producttype.name` | Product type name | Classification | The display name of the product's product type, for example `Shirt`. |
 | `categories` | *Not offered* | — | The categories the row is in, as a list of objects with `key`, `name`, `sort_index`, `parent_key` and `path`. Always present, and an empty list when there are none. How to read it in a template: [Categories](/en/channels/templates/data.html#categories). |
+| `tags` | *Not offered* | — | The product's [tags](/en/concepts/tags.html), as a list of objects with `name` and `color`, in alphabetical order. The same on every row of one product. Always present, and an empty list when there are none. How to read it in a template: [Tags](/en/channels/templates/data.html#tags). |
 | `meta.variantdimensions` | Variant dimensions | Product variants | The attribute codes that split the product into product variants, one list per level from the top, for example `[["color"], ["size"]]`. Taken from the product's variant configuration, so the same on every row of one product. |
 | `meta.dimensionpath` | Variant path | Product variants | This row's values for those attributes, one entry per level from the top, for example `["red", "M"]`. Where one level splits on several attributes, its values are joined by commas. Not on the product's top level. |
 | `meta.isvirtual` | Has product variants | Product variants | `true` on a row that has product variants below it, `false` on the lowest level. A feed mapped on the Mapping step writes the lowest level only, so there it is always `false`. |

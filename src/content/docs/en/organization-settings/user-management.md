@@ -1,6 +1,6 @@
 ---
 title: "User management"
-description: "Invite or add users to your organization, give them permissions for channels and data sources, choose your user interface language, verify an email domain, require two-factor authentication, and decide whether users may stay signed in."
+description: "Invite or add users to your organization, give them permissions for channels, data sources and tags, choose your user interface language, verify an email domain, require two-factor authentication, and decide whether users may stay signed in."
 sidebar:
   order: 2
 ---
@@ -55,6 +55,19 @@ without the **Edit** permission it shows whether the channel or data source is o
 can't be switched.
 
 An organization administrator may do all of this without any of the six permissions.
+
+## Permissions for tags
+
+Two permissions decide what a user may do with [tags](/en/concepts/tags.html). Set them where you set the ones above: select the user under **Team** > **Users**.
+
+| Permission | Lets the user |
+| --- | --- |
+| **Manage tags** | Open **Settings → Tags**, create, edit, merge and delete tags, and create a tag while adding tags to a product. |
+| **Edit products** | Add tags to products and remove them. |
+
+An organization administrator may do all of this without either permission.
+
+Merging or deleting a tag changes every product that has it, so give **Manage tags** only to the people who look after your tags.
 
 ## Adding users
 

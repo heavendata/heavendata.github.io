@@ -5,7 +5,7 @@ sidebar:
   order: 6
 ---
 
-Categories are how you file products: category trees you build once, with subcategories in the order you drag them into. A product can be in any number of categories, in any of your category trees. Attributes describe what a product is; categories say where it belongs.
+Categories are how you file products: category trees you build once, with subcategories in the order you drag them into. A product can be in any number of categories, in any of your category trees. Attributes describe what a product is; categories say where it belongs. To mark products for your team's own work, use [tags](/en/concepts/tags.html).
 
 ## The parts of a category tree
 
