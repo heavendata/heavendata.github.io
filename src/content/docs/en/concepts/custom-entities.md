@@ -29,7 +29,7 @@ A ready-made custom entity comes with its attributes, and some come with records
 | Ready-made custom entity | What it holds | Comes with records |
 | --- | --- | --- |
 | **Care instructions** | Textile care texts and codes for several markets, one record per care instruction. See [Care instructions](./care-instructions.html). | Yes, 46 |
-| **Collections** | The season, description, main image and lookbook of each collection | No |
+| **Collections** | The season, description, main image and lookbook of each collection, one record per collection. See [Collections](#collections). | No |
 
 1. Go to **Settings → Custom entities** and choose **New custom entity**.
 2. Choose the ready-made custom entity. Its settings page opens filled in, and nothing is saved yet.
@@ -54,6 +54,36 @@ Until you choose **Create**, every attribute that the ready-made records hold a 
 - The other attributes aren't locked, and you can add your own. They can't be **Required** yet, because the ready-made records have no value for them.
 
 This lock ends when the custom entity is created. The code of a saved attribute can't be changed in any custom entity, so if you want another code for an attribute that isn't locked, change it before you choose **Create**.
+
+### Collections
+
+**Collections** is for fashion and similar brands. One record is one collection, such as *Riviera* for the season SS27. You write its text and add its images once, on the record, and every product in the collection points to it.
+
+It comes with these attributes:
+
+| Attribute | Code | What it holds |
+| --- | --- | --- |
+| Name | `name` | The collection's name. It is the **Label attribute**. |
+| Code | `code` | Your own code for the collection, such as `riviera-ss27`. It is the **Identifier attribute**, which an import matches records on. |
+| Season | `season` | The season as text, such as `SS27`. It is the **Subtitle attribute**, so it tells *Essentials* for SS27 from *Essentials* for FW27 where people pick records. |
+| Description | `description` | The text that presents the collection to customers. **Translatable**. |
+| Main image | `main_image` | One file. It is the **Picture attribute**. |
+| Lookbook | `lookbook` | Any number of files, such as the collection's looks and campaign images |
+
+No records come with it, so no attribute is locked: change or delete any of them before you choose **Create**. If you use one channel template in several accounts, keep the codes as they are in each of them.
+
+To put products in collections:
+
+1. [Create the custom entity](#start-from-a-ready-made-custom-entity) from **Collections**.
+2. Select **Collections** in the sidebar and choose **New Collections**. Enter the collection's name, code, season and description, [drop its images](#add-files-to-a-record) onto **Main image** and **Lookbook**, and choose **Create**. Repeat this for each collection.
+3. Go to **Settings → Attributes & sections**, open a section and choose **New attribute → Object reference (custom entity records)**. Name it, for example, *Product collections* with the code `product_collections`.
+4. On the **Settings** tab, select *Collections* as its **Target** and choose **Checkbox list** under **Editor**. Choose **Done**, then **Save** the section.
+5. Include the attribute in the [product types](./product-types.html#attribute-sections) that need it.
+6. On each product, tick the collections it belongs to. A product can be in several, such as a shirt in both *Riviera* and *Essentials*.
+
+A channel can then write each product's collection text and images: see [the template example](/en/channels/templates/custom-entities.html#example-a-products-collections).
+
+**A brand portal collection is something else.** It is a [product filter that visitors choose](/en/brand-portal/overview.html#product-data-downloads) when they download product data. The two aren't linked.
 
 ## Custom entity settings
 

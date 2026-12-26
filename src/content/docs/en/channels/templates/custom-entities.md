@@ -112,6 +112,47 @@ To write the care symbols you uploaded, loop over the same sorted records. A sym
 
 The inner `if` skips a record whose symbol you haven't uploaded, or have removed.
 
+### Example: a product's collections
+
+A product's reference attribute `product_collections` links to records of the ready-made custom entity [Collections](/en/concepts/custom-entities.html#collections). This record template writes the name, text, main image and lookbook images of each collection the product is in:
+
+```plaintext frame="none"
+{{ for c in export.load_custom_entities(record, 'product_collections') }}
+  <collection>
+    <name>{{ c._meta.name | export.xmlize }}</name>
+    {{ if c.description && c.description != '' }}
+      {{ text = c.description | i18n.t 'en-US' }}
+      {{ if text && text != '' }}<text>{{ text | export.xmlize }}</text>{{ end }}
+    {{ end }}
+    {{ if c.main_image && c.main_image != '' }}
+      <image>{{ c.main_image[0] | asset.url 'original' | export.xmlize }}</image>
+    {{ end }}
+    {{ if c.lookbook && c.lookbook != '' }}
+      {{ for look in c.lookbook }}
+        <look>{{ look | asset.url 'original' | export.xmlize }}</look>
+      {{ end }}
+    {{ end }}
+  </collection>
+{{ end }}
+```
+
+For a product in the collection *Riviera*, which has two lookbook images, it writes this, apart from blank lines and with shortened URLs:
+
+```xml frame="none"
+<collection>
+  <name>Riviera</name>
+  <text>Light linen &amp; soft blues for long days by the sea.</text>
+  <image>https://…/riviera-main.png</image>
+  <look>https://…/riviera-look-1.png</look>
+  <look>https://…/riviera-look-2.png</look>
+</collection>
+```
+
+- **A product in several collections** gets one `<collection>` element for each, in the order they were linked. A product in none gets no element.
+- **`i18n.t`** reads the description in one language, because the attribute is [translatable](/en/channels/templates/translations.html). Replace `en-US` with your language's code.
+- **`c.main_image[0]`** is the only file of **Main image**. **Lookbook** holds any number of files, so the template loops over it.
+- **Keep both checks in each outer `if`.** The first covers a value that was never filled in, the second one that was removed later. Without the second, a collection whose description or images were removed can stop the run.
+
 ## Reading one linked record you already have a reference for
 
 If a template loops `record.<attribute>` itself — to read `target_name`, or to keep the link order alongside other work — `export.custom_entity(key).get` accepts the reference directly, instead of picking `target_id` and the lookup field apart by hand:
