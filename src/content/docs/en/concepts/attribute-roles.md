@@ -66,15 +66,15 @@ Every attribute a ready-made product type creates carries a role of its own, suc
 
 ## Other roles
 
-On a product attribute, the **Roles** field offers 20 more roles. None of them is required. Each option shows the role's name and its id, such as *product price (offer.price)*; type the id to find it in the list. Any of them can be given to a product attribute of any type. Two more, `system.customEntityPicture` and `system.customEntitySubtitle`, are offered only on a custom entity's attributes, each on the attribute type the table names. The field also shows, by its id, any other role an attribute already holds, such as a ready-made product type's own role.
+On a product attribute, the **Roles** field offers 20 more roles. None of them is required. Each option shows the role's name and its id, such as *product price (offer.price)*; type the id to find it in the list. Any of them can be given to a product attribute of any type. Two more, `system.customEntityPicture` and `system.customEntitySubtitle`, are offered only on a custom entity's attributes: the first on **Assets** attributes, the second on **Text** attributes. The field also shows, by its id, any other role an attribute already holds, such as a ready-made product type's own role.
 
 Where the app reads a role, the last column says what for. A dash means the role only says what the attribute holds. *Reused by ready-made product types*: a ready-made product type that brings an attribute with this role uses yours — see [A ready-made product type assigns the required roles](#a-ready-made-product-type-assigns-the-required-roles).
 
 | Role | What it marks | What the app does with it |
 | --- | --- | --- |
 | `system.customEntityName` | The attribute whose value is shown as a custom entity record's name | Set for you when you choose the custom entity's **Label attribute** — see [Custom entities](./custom-entities.html#general) |
-| `system.customEntityPicture` | The **Assets** attribute whose first file is shown as a custom entity record's picture [where people pick records](./custom-entities.html#how-people-pick-records) | Set for you when you choose the custom entity's **Picture attribute** |
-| `system.customEntitySubtitle` | The **Text** attribute whose value is shown under a custom entity record's name where people pick records | Set for you when you choose the custom entity's **Subtitle attribute** |
+| `system.customEntityPicture` | The **Assets** attribute whose first file is shown as a custom entity record's picture [where people pick records](./custom-entities.html#how-people-pick-records) | Set for you when you choose the custom entity's **Picture attribute** — see [Custom entities](./custom-entities.html#general) |
+| `system.customEntitySubtitle` | The **Text** attribute whose value is shown under a custom entity record's name where people pick records | Set for you when you choose the custom entity's **Subtitle attribute** — see [Custom entities](./custom-entities.html#general) |
 | `articleNumber` | The article number shown to users. It doesn't group product variants into products: the role `system.basecode` does | One of the product list's [default columns](#roles-that-give-the-product-list-its-default-columns). For the article number, the product list's search looks in the attribute that holds `system.basecode`, and a product import merges rows by it. Reused by ready-made product types |
 | `product.gtin` | The GTIN (Global Trade Item Number) | The product list's search looks in it. A product import suggests a column of GTINs for this attribute. Reused by ready-made product types |
 | `product.ean` | The EAN (European Article Number), the 13-digit GTIN | — |
