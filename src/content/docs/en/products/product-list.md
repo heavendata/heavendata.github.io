@@ -42,7 +42,9 @@ The default columns are kept in a [product view](#product-views) named "Default"
 **If the SKU, the product name or the main image can't be found by role** and you see no view named "Default", the list shows the default columns it did find. If your account has attributes and you have the permission **Manage attribute settings**, it also opens **Assign attribute roles**, once in each browser, and asks for the missing roles:
 
 - **To add the missing columns,** choose the attributes and click **Save**. The list then saves "Default" with their columns.
-- **To go on without them,** click **Cancel**. No view is saved, and the list keeps the columns it found in this browser.
+- **To go on without them,** click **Cancel**. No view is saved.
+
+While no "Default" is saved, the list keeps any default columns it found in this browser, as if you had chosen them. If another user's visit saves "Default" later, a list that has kept columns doesn't switch to it: click **Views** and choose "Default".
 
 ## Choosing columns
 

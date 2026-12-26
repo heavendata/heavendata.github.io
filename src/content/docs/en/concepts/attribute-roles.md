@@ -73,7 +73,7 @@ Where the app reads a role, the last column says what for. A dash means the role
 | Role | What it marks | What the app does with it |
 | --- | --- | --- |
 | `system.customEntityName` | The attribute whose value is shown as a custom entity record's name | Set for you when you choose the custom entity's **Label attribute** — see [Custom entities](./custom-entities.html#general) |
-| `articleNumber` | The article number, the code a product's product variants share | One of the product list's [default columns](#roles-that-give-the-product-list-its-default-columns). Reused by ready-made product types |
+| `articleNumber` | The article number shown to users. It doesn't group product variants into products: the role `system.basecode` does | One of the product list's [default columns](#roles-that-give-the-product-list-its-default-columns). For the article number, the product list's search looks in the attribute that holds `system.basecode`, and a product import merges rows by it. Reused by ready-made product types |
 | `product.gtin` | The GTIN (Global Trade Item Number) | The product list's search looks in it. A product import suggests a column of GTINs for this attribute. Reused by ready-made product types |
 | `product.ean` | The EAN (European Article Number), the 13-digit GTIN | — |
 | `product.upc` | The UPC (Universal Product Code), the 12-digit GTIN | — |
