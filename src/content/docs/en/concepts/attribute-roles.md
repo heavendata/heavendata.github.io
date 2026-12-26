@@ -1,25 +1,27 @@
 ---
 title: "Attribute roles"
-description: "Roles tell heavendata which attribute holds the SKU, the base code, the name and the images. The five required roles, and how a ready-made product type assigns them for you."
+description: "Roles tell heavendata which attribute holds the SKU, the base code, the name and the images. The five required roles, every other role by name and id, and how to read them through the heavendata API."
 sidebar:
   order: 2
 ---
 
 A role tells heavendata what an attribute holds. Your catalog structure is yours to define, so the app has to learn which of your attributes holds the product name, which one holds the SKU it should match imports on, and which one holds the images. You tell it by giving the attribute a role: the attribute that holds the name gets the role `product.name`.
 
-Roles are set in the attribute's window, in the field **Roles** on the **General** tab. Open it from [any place that lists the attribute](./attributes.html#create-and-change-attributes), such as a product type's page. A [ready-made product type](#a-ready-made-product-type-assigns-the-required-roles) assigns the required roles for you.
+Roles are set in the attribute's window, in the field **Roles** on the **General** tab. Open it from [any place that lists the attribute](./attributes.html#create-and-change-attributes), such as a product type's page. The field shows a role as its name with its id in parentheses, such as *selling price (offer.price)*; type the id to find a role in the list. A [ready-made product type](#a-ready-made-product-type-assigns-the-required-roles) assigns the required roles for you.
 
 ## Required roles
 
 The app relies on these five roles. Assign each to one attribute.
 
-| Role | What it marks |
-| --- | --- |
-| `system.identifier` | The attribute that identifies a product variant, in most cases the SKU. An import uses it to decide whether a row updates an existing product or creates a new one. |
-| `system.basecode` | The code a product's variants share. Imported rows with the same base code are merged into one product with product variants. |
-| `product.name` | The product's name. The app shows it wherever it names a product. |
-| `product.sku` | The stock keeping unit, the code that is unique for each product variant. |
-| `product.image` | The asset attribute that holds the product's images. |
+| Role | Name | What the attribute holds |
+| --- | --- | --- |
+| `system.identifier` | identifier | The value that identifies a product variant, in most cases the SKU. An import uses it to decide whether a row updates an existing product or creates a new one. The app shows it in place of a missing product name. |
+| `system.basecode` | base code | The code a product's product variants share. Imported rows with the same base code are merged into one product with product variants, and an export groups product variants by it. |
+| `product.name` | product name | The product's name. The app shows it wherever it names a product. |
+| `product.sku` | SKU | The stock keeping unit, the code that identifies a product variant for sale. heavendata doesn't check that it is unique: two product variants can have the same SKU. |
+| `product.image` | main image | An asset attribute's files. The first one is the product variant's main image. |
+
+Only one product attribute in the account can hold `system.identifier`, and only one can hold `system.basecode`. The attribute that holds `system.identifier` is always **Required**.
 
 ## The identifier and base code roles need an attribute that isn't translatable
 
@@ -32,7 +34,7 @@ The attribute that holds `system.identifier` or `system.basecode` must not be **
 | **Settings → Common attributes**, when you choose **Save** | `Couldn't save the changes.` |
 | The **Assign attribute roles** dialog | `Couldn't assign the role` |
 
-The **Assign attribute roles** button shows while a role the app needs is not assigned: in the product imports while no attribute holds `system.identifier`, in the product editor while no attribute holds `system.identifier` or `product.name`, and in the product list's search while no attribute holds any of `product.sku`, `system.basecode`, `product.gtin` and `product.name`. The product list can also open the dialog by itself, to find its [default columns](/en/products/product-list.html#default-columns).
+The **Assign attribute roles** dialog lists each role it asks for with its id, its name and a description of what the attribute holds, and you choose the attribute below it. Its button shows while a role the app needs is not assigned: in the product imports while no attribute holds `system.identifier`, in the product editor while no attribute holds `system.identifier` or `product.name`, and in the product list's search while no attribute holds any of `product.sku`, `system.basecode`, `product.gtin` and `product.name`. The product list can also open the dialog by itself, to find its [default columns](/en/products/product-list.html#default-columns).
 
 ## Roles that give the product list its default columns
 
@@ -66,31 +68,45 @@ Every attribute a ready-made product type creates carries a role of its own, suc
 
 ## Other roles
 
-On a product attribute, the **Roles** field offers 20 more roles. None of them is required. Each option shows the role's name and its id, such as *product price (offer.price)*; type the id to find it in the list. Any of them can be given to a product attribute of any type. Two more, `system.customEntityPicture` and `system.customEntitySubtitle`, are offered only on a custom entity's attributes: the first on **Assets** attributes, the second on **Text** attributes. The field also shows, by its id, any other role an attribute already holds, such as a ready-made product type's own role.
+On a product attribute, the **Roles** field offers 20 more roles. None of them is required. Any of them can be given to a product attribute of any type. Two more, `system.customEntityPicture` and `system.customEntitySubtitle`, are offered only on a custom entity's attributes: the first on **Assets** attributes, the second on **Text** attributes. The field also shows, by its id, any other role an attribute already holds, such as a ready-made product type's own role.
 
-Where the app reads a role, the last column says what for. A dash means the role only says what the attribute holds. *Reused by ready-made product types*: a ready-made product type that brings an attribute with this role uses yours — see [A ready-made product type assigns the required roles](#a-ready-made-product-type-assigns-the-required-roles).
+Where heavendata reads a role, the last column says what for. A dash means the role only says what the attribute holds. *Text search of an AI client*: a connected AI client such as Claude or ChatGPT finds products by the attribute when you [search for a text](/en/ai-clients/find-products.html#search-for-a-text), if it is a text attribute. *Reused by ready-made product types*: a ready-made product type that brings an attribute with this role uses yours — see [A ready-made product type assigns the required roles](#a-ready-made-product-type-assigns-the-required-roles).
 
-| Role | What it marks | What the app does with it |
-| --- | --- | --- |
-| `system.customEntityName` | The attribute whose value is shown as a custom entity record's name | Set for you when you choose the custom entity's **Label attribute** — see [Custom entities](./custom-entities.html#general) |
-| `system.customEntityPicture` | The **Assets** attribute whose first file is shown as a custom entity record's picture [where people pick records](./custom-entities.html#how-people-pick-records) | Set for you when you choose the custom entity's **Picture attribute** — see [Custom entities](./custom-entities.html#general) |
-| `system.customEntitySubtitle` | The **Text** attribute whose value is shown under a custom entity record's name where people pick records | Set for you when you choose the custom entity's **Subtitle attribute** — see [Custom entities](./custom-entities.html#general) |
-| `articleNumber` | The article number shown to users. It doesn't group product variants into products: the role `system.basecode` does | One of the product list's [default columns](#roles-that-give-the-product-list-its-default-columns). For the article number, the product list's search looks in the attribute that holds `system.basecode`, and a product import merges rows by it. Reused by ready-made product types |
-| `product.gtin` | The GTIN (Global Trade Item Number) | The product list's search looks in it. A product import suggests a column of GTINs for this attribute. Reused by ready-made product types |
-| `product.ean` | The EAN (European Article Number), the 13-digit GTIN | — |
-| `product.upc` | The UPC (Universal Product Code), the 12-digit GTIN | — |
-| `product.isbn` | The ISBN (International Standard Book Number) | — |
-| `product.asin` | The ASIN (Amazon Standard Identification Number) | — |
-| `product.mpn` | The manufacturer part number | Reused by ready-made product types |
-| `product.description` | The product description | Reused by ready-made product types |
-| `product.brand` | The brand name | Reused by ready-made product types |
-| `offer.url` | The product's landing page | Reused by ready-made product types |
-| `offer.mobileUrl` | The product's landing page for mobile devices | — |
-| `offer.availability` | The product's availability | — |
-| `offer.availabilityStarts` | The date the product becomes available | — |
-| `offer.availabilityEnds` | The date the product stops being available | — |
-| `offer.price` | The selling price, kept in a money attribute — see [Money attributes and prices](./money-attributes.html#money-attributes-and-prices) | One of the product list's [default columns](#roles-that-give-the-product-list-its-default-columns) |
-| `40three.msrp` | The suggested retail price (MSRP), kept in a money attribute | One of the product list's [default columns](#roles-that-give-the-product-list-its-default-columns) |
-| `40three.stock` | Stock: how many of the product variant can be sold | — |
-| `offer.itemCondition` | The product's condition | — |
-| `40three.energyEfficiencyClass` | The energy efficiency class | — |
+| Role | Name | What the attribute holds | What heavendata does with it |
+| --- | --- | --- | --- |
+| `system.customEntityName` | custom entity name | The name a custom entity's record is shown under | Set for you when you choose the custom entity's **Label attribute** — see [Custom entities](./custom-entities.html#general) |
+| `system.customEntityPicture` | custom entity picture | An **Assets** attribute's files. The first one is shown as a custom entity record's picture [where people pick records](./custom-entities.html#how-people-pick-records) | Set for you when you choose the custom entity's **Picture attribute** — see [Custom entities](./custom-entities.html#general) |
+| `system.customEntitySubtitle` | custom entity subtitle | A **Text** attribute's value, shown under a custom entity record's name where people pick records | Set for you when you choose the custom entity's **Subtitle attribute** — see [Custom entities](./custom-entities.html#general) |
+| `articleNumber` | article number | The article number shown to users. It doesn't group product variants into products: the role `system.basecode` does | One of the product list's [default columns](#roles-that-give-the-product-list-its-default-columns). The product list's search and product imports read the attribute that holds `system.basecode` instead. Text search of an AI client. Reused by ready-made product types |
+| `product.gtin` | GTIN | The GTIN (Global Trade Item Number), the number of 8, 12, 13 or 14 digits a barcode carries | The product list's search looks in it. A product import suggests this attribute for a column of GTINs, EANs included. Text search of an AI client. Reused by ready-made product types |
+| `product.ean` | EAN | The EAN (European Article Number), a GTIN of 13 or 8 digits | Text search of an AI client. A product import suggests the attribute that holds `product.gtin` for a column of EANs, not this one |
+| `product.upc` | UPC | The UPC (Universal Product Code), a GTIN of 12 digits | — |
+| `product.isbn` | ISBN | The ISBN (International Standard Book Number) of a book, 10 or 13 digits | — |
+| `product.asin` | ASIN | The ASIN (Amazon Standard Identification Number), the code of 10 characters that identifies a product in Amazon's catalog | — |
+| `product.mpn` | MPN | The MPN (Manufacturer Part Number), the code the manufacturer gives the product variant | Text search of an AI client. Reused by ready-made product types |
+| `product.description` | product description | The text that describes the product to a buyer | Reused by ready-made product types |
+| `product.brand` | brand name | The name of the product's brand | Reused by ready-made product types |
+| `offer.url` | product landing page | The web address of the product variant's page in a shop | Reused by ready-made product types |
+| `offer.mobileUrl` | product landing page for mobile devices | The web address of that page for mobile devices, where it is a different one | — |
+| `offer.availability` | product availability | Whether the product variant can be ordered, such as in stock, out of stock or on preorder | — |
+| `offer.availabilityStarts` | availability start date | The date the product variant becomes available | — |
+| `offer.availabilityEnds` | availability end date | The date the product variant stops being available | — |
+| `offer.price` | selling price | The selling price, kept in a money attribute — see [Money attributes and prices](./money-attributes.html#money-attributes-and-prices) | One of the product list's [default columns](#roles-that-give-the-product-list-its-default-columns). A connected AI client reads the selling price from it |
+| `40three.msrp` | suggested retail price | The manufacturer's suggested retail price (MSRP), kept in a money attribute | One of the product list's [default columns](#roles-that-give-the-product-list-its-default-columns). A connected AI client reads the suggested retail price from it |
+| `40three.stock` | stock | Stock: how many of the product variant can be sold | A connected AI client reads the stock from it |
+| `offer.itemCondition` | item condition | Whether the product variant is new, used or refurbished | — |
+| `40three.energyEfficiencyClass` | energy efficiency class | The product variant's class on the EU energy label, such as A or D | — |
+
+## Attribute roles in the heavendata API
+
+The [heavendata API](/en/api.html) lists the roles and finds attributes by them, so a program can find the attribute that holds the GTIN, for example, whatever its code is in your account. These calls need the [scope](/en/api/api-clients.html#scopes) `catalog:setup:read`:
+
+| Call | What it answers |
+| --- | --- |
+| `GET /catalog/v1/attribute-roles` | The 27 roles on this page that heavendata knows by name, each with its `id`, `name` and `description`. They are the same in every account. |
+| `GET /catalog/v1/attribute-roles/{id}` | One of these roles, such as `/catalog/v1/attribute-roles/product.gtin`. |
+| `GET /catalog/v1/attributes?role=product.gtin` | The attributes that hold the role. Repeat `role` to get the attributes that hold any of several roles. |
+
+Upper and lower case matter in a role's id. In a program, use the id and not the name: a name can change, an id doesn't.
+
+Each attribute the API answers names all its roles in `roles`. These can include a role the list doesn't have, such as a ready-made product type's own role; `?role=` finds the attribute by that one too.
