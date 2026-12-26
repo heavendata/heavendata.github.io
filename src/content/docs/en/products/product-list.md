@@ -31,6 +31,8 @@ Language | The language picker: choose your [working language](/en/concepts/lang
 
 ## Choosing columns
 
+Until you choose columns, the list shows your account's [default columns](#default-columns). To choose others:
+
 1. Click **Columns** in the list toolbar. **Manage columns** opens.
 2. Tick the checkbox of each attribute or field you want as a column, and untick the ones you don't. Click the checkbox, not the name: clicking a name selects that row and unticks all the others. **Search attributes** finds a row by its name.
 3. Click **Done**.
@@ -52,6 +54,18 @@ The columns for dates, the product ID, categories and variant configuration show
 **Created, Last updated and Product ID belong to the whole product.** With **List product variants** on, every product variant of a product shows the same dates and the same product ID, even if only one of them changed.
 
 The filter in the column header doesn't work reliably for **Created**, **Last updated**, **Categories** and **Variant configuration**; see [Column header filters](#column-header-filters).
+
+### Default columns
+
+If you haven't chosen columns or a product view in this browser, the list shows these columns, in this order: main image, SKU, article number, product name, price and suggested retail price. heavendata finds the attribute for each by its [role](/en/concepts/attribute-roles.html#roles-that-give-the-product-list-its-default-columns) and leaves out a column whose role no attribute holds.
+
+The columns come from a [product view](#product-views) named "Default". The first user who opens the list without columns of their own saves this view automatically. It is visible to other users, and the list selects it for everyone who hasn't chosen columns.
+
+- **To bring the default columns back,** click **Views** and choose "Default". Like any view, it replaces the list's current settings, including the filters and the search.
+- **"Default" can be changed like any other product view.** It belongs to the user whose visit saved it; see [Who can change or delete a view](#who-can-change-or-delete-a-view).
+- **"Default" keeps the columns it was saved with.** If you give an attribute one of the roles later, its column isn't added. Add it under **Columns** and save the view.
+
+**If no attribute holds the role for the SKU, the product name or the main image,** and there is no "Default" view yet, the list opens **Assign attribute roles** and asks for the missing ones. It does so once in each browser, and only if you have the permission **Manage attribute settings**. Choose the attribute for each role and click **Save**: the list then saves "Default" with these columns too. If you click **Cancel**, or save without choosing an attribute, no view is saved, and the list keeps the columns it found in this browser.
 
 ## Selecting products
 

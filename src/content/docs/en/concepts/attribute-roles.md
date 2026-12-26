@@ -34,6 +34,21 @@ The attribute that holds `system.identifier` or `system.basecode` must not be **
 
 The **Assign attribute roles** button shows while a role the app needs is not assigned: in the product imports while no attribute holds `system.identifier`, in the product editor while no attribute holds `system.identifier` or `product.name`, and in the product list's search while no attribute holds any of `product.sku`, `system.basecode`, `product.gtin` and `product.name`.
 
+## Roles that give the product list its default columns
+
+Until a user chooses columns, the [product list](/en/products/product-list.html#default-columns) shows the attributes that hold these roles, in this order:
+
+| Column | Role | Used if no attribute holds that role |
+| --- | --- | --- |
+| Main image | `product.image` | `product.images`, the role of the Images attribute of a ready-made product type |
+| SKU | `product.sku` | `system.identifier` |
+| Article number | `articleNumber` | `system.basecode` |
+| Product name | `product.name` | — |
+| Price | `offer.price` | — |
+| Suggested retail price | `40three.msrp` | — |
+
+A column whose role no attribute holds is left out. An attribute that holds two of these roles is shown once.
+
 ## A ready-made product type assigns the required roles
 
 When you create a [ready-made product type](/en/start/ready-made-product-types.html), its attributes get the required roles without you doing anything:
@@ -58,7 +73,7 @@ Where the app reads a role, the last column says what for. A dash means the role
 | Role | What it marks | What the app does with it |
 | --- | --- | --- |
 | `system.customEntityName` | The attribute whose value is shown as a custom entity record's name | Set for you when you choose the custom entity's **Label attribute** — see [Custom entities](./custom-entities.html#general) |
-| `articleNumber` | An article number that groups the variants of an article | Reused by ready-made product types |
+| `articleNumber` | An article number that groups the variants of an article | One of the product list's [default columns](#roles-that-give-the-product-list-its-default-columns). Reused by ready-made product types |
 | `product.gtin` | The GTIN (Global Trade Item Number) | The product list's search looks in it. A product import suggests a column of GTINs for this attribute. Reused by ready-made product types |
 | `product.ean` | The EAN (European Article Number), the 13-digit GTIN | — |
 | `product.upc` | The UPC (Universal Product Code), the 12-digit GTIN | — |
@@ -72,8 +87,8 @@ Where the app reads a role, the last column says what for. A dash means the role
 | `offer.availability` | The product's availability | — |
 | `offer.availabilityStarts` | The date the product becomes available | — |
 | `offer.availabilityEnds` | The date the product stops being available | — |
-| `offer.price` | The selling price, kept in a money attribute — see [Money attributes and prices](./money-attributes.html#money-attributes-and-prices) | — |
-| `40three.msrp` | The suggested retail price (MSRP), kept in a money attribute | — |
+| `offer.price` | The selling price, kept in a money attribute — see [Money attributes and prices](./money-attributes.html#money-attributes-and-prices) | One of the product list's default columns |
+| `40three.msrp` | The suggested retail price (MSRP), kept in a money attribute | One of the product list's default columns |
 | `40three.stock` | Stock: how many of the product variant can be sold | — |
 | `offer.itemCondition` | The product's condition | — |
 | `40three.energyEfficiencyClass` | The energy efficiency class | — |
