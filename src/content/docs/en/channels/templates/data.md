@@ -238,11 +238,19 @@ A [**Country list**](/en/concepts/country-lists.html) attribute is a list of the
 <countries>{{ record.markets | array.join ", " }}</countries>
 ```
 
-This gives `<countries>DE, CH</countries>`. Use a loop to write an element per country:
+This gives `<countries>DE, CH</countries>`. A product that holds no country gives `<countries></countries>`, and the loop below writes nothing for it. Use a loop to write an element per country:
 
 ```plaintext frame="none" try model='{"record":{"markets":["DE","CH"]}}'
 {{ for code in record.markets }}
   <country>{{ code }}</country>
+{{ end }}
+```
+
+To write something only for products that hold a certain country, test whether the list contains its code, in capitals. A comparison such as `record.markets == "DE"` never matches, because the value is a list:
+
+```plaintext frame="none" try model='{"record":{"markets":["DE","CH"]}}'
+{{ if record.markets | array.contains "DE" }}
+  <germany>true</germany>
 {{ end }}
 ```
 

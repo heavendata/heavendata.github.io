@@ -252,7 +252,7 @@ An [Option list](./option-lists.html) attribute is imported from option codes, f
 
 #### Country list columns in an import file
 
-A [Country list](./country-lists.html) attribute is imported from ISO codes, from names in a language, or from one yes/no column per country. If a code or a name is refused, the record usually keeps its countries and the row's other values are imported. If the codes column holds a name, such as `Germany`, or the row gives too many or too few countries, the row is **not imported**. See [Countries an import refuses](./country-lists.html#countries-an-import-refuses).
+A [Country list](./country-lists.html) attribute is imported from ISO codes, from names in a language, or from one yes/no column per country. Some values, such as `Germany` in the codes column, stop the **whole row** from being imported. See [Countries an import refuses](./country-lists.html#countries-an-import-refuses).
 
 #### Value formats in an import file
 

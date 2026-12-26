@@ -4,9 +4,9 @@ description: "Use a Country list attribute for a product's country of origin or 
 sidebar:
   order: 1.9
 ---
-A **Country list** is an attribute type whose value is one or several countries, such as a country of origin or the countries a product may be sold in. Products store each country's **code**, such as `DE`. People read its **name** in their [working language](./languages.html#working-language): *Germany (DE)* in English, *Deutschland (DE)* in German. heavendata knows the names, so you don't enter or translate them.
+A **Country list** is an attribute type whose value is one or several countries, such as a country of origin or the countries a product may be sold in. Products store each country's **code**, such as `DE`. People read its **name** in their [working language](./languages.html#working-language): *Germany (DE)* in English, *Deutschland (DE)* in German. heavendata knows the names, so you don't enter or translate them. The [brand portal](/en/brand-portal/overview.html#product-data-in-the-portals-language) shows the codes.
 
-A new Country list offers every country and lets a product hold one. You can offer fewer countries, and let a product hold several.
+A new Country list offers every country and lets a product hold one.
 
 ## Create a Country list
 
@@ -25,8 +25,6 @@ An attribute's type can't be changed later. If a **Text** attribute already hold
 
 **You can't change a country's name.** If you need your own wording, use an [Option list](./option-lists.html) instead. If a language has no country names of its own, the names of its base language are used (German for `de-CH`), otherwise the English ones.
 
-A Country list has no **Translatable** setting, because its value is the same in every language. It can't split products into [product variants](./product-variants.html).
-
 ## Settings
 
 | Setting | Tab | What it does |
@@ -36,13 +34,18 @@ A Country list has no **Translatable** setting, because its value is the same in
 | **Countries to choose from (optional)** | **Countries** | The countries that can be added to a product or record, in the app, by an import and through the [heavendata API](/en/api.html). Empty means every country. |
 | **Countries in exports** | **Export** | Which columns an export writes. See [What an export writes](#what-an-export-writes). |
 
+A Country list has no **Translatable** setting, because its value is the same in every language. It can't split products into [product variants](./product-variants.html).
+
 ## Choose countries
 
 With a **Maximum count** of 1, the field is a drop-down list. Otherwise it takes several countries.
 
 **To add several countries quickly, type a code and press Enter**, then type the next one. The country whose code you typed comes first in the list, so `de` and Enter add Germany. You can also type a part of the name.
 
-The drop-down list has the same search if the attribute offers more than 20 countries. In a shorter list, typing jumps to a name instead: `de` can choose Denmark. Pick the country from the list there.
+In a drop-down list, what typing does depends on how many countries the attribute offers:
+
+- **More than 20:** the list has a search field, which finds codes and names in the same way.
+- **20 or fewer:** typing jumps to a country by its name, so `de` can choose Denmark. Pick the country from the list instead.
 
 To change many products at once, select them in the [product list](/en/products/product-list.html) and open **Bulk edit**. It offers **Add countries**, **Remove countries** and **Replace countries**, or only the last two if **Maximum count** is 1.
 
@@ -55,6 +58,8 @@ If products should no longer hold the country, take it off them first, because f
 1. In the product list, [filter](/en/products/product-list.html#filter-by-a-country-list) the attribute with **Includes any of** and the country, and select all products found.
 2. Open **Bulk edit** and use **Remove countries** with the country. To change what channels get too, select **Apply changes to published products**.
 3. Open the attribute, remove the country on the **Countries** tab, and save.
+
+For an attribute of a custom entity, do the same in the list of its records. Records aren't published, so there is nothing to apply.
 
 ## What an export writes
 
@@ -115,7 +120,9 @@ The choice applies to every Country list attribute in that export or feed.
 
 ## Import countries
 
-Every column an export writes can be imported again, whichever setting wrote it. **An import never adds a country to the countries to choose from.**
+Every column an export writes can be imported again, whichever setting wrote it. To copy the exact values, export the codes: yes/no columns can't empty the attribute, because a product without countries has empty cells there, and those change nothing.
+
+**An import never adds a country to the countries to choose from.**
 
 ### Which columns you can map
 
@@ -125,20 +132,18 @@ A Country list offers several fields under **Fields to import into**. For the at
 | --- | --- | --- |
 | **Markets** | Codes, separated by `\|` | `markets` |
 | **Markets (name, de-DE)**, one per language | Names in that language, separated by `\|` | `markets._name.de-DE` |
-| **Markets (country DE)**, one per country to choose from | `yes` or `1` adds the country to the product, `no` or `0` removes it. The product's other countries stay. An empty cell changes nothing. | `markets.DE` |
+| **Markets (country DE)**, one per country to choose from | `no`, `n`, `0`, `false` or `-` removes the country from the product. Other words add it, **even `nein`**. The product's other countries stay. An empty cell changes nothing. | `markets.DE` |
 
-Letter case makes no difference: `de` is stored as `DE`, and `deutschland` finds Germany.
+If the file separates countries by another character than `|`, set it as the **Value separator** under **Data format** in the import's [Map columns step](/en/import/import-products.html#2--map-columns). Letter case makes no difference: `de` is stored as `DE`, and `deutschland` finds Germany.
 
-**In a yes/no column, only `no`, `n`, `0`, `false` and `-` count as no.** Every other text adds the country, even `nein`. Replace such words in the file before you import it.
-
-**A file with country names needs the field of their language.** Map a column that holds *Deutschland* to **Markets (name, de-DE)**, not to **Markets**, which takes only codes. The app shows names as your browser spells them, which can differ from the names in files. If an import doesn't find a name, use the country's code, or the name an export writes.
+**A file with country names needs the field of their language.** Map a column that holds *Deutschland* to **Markets (name, de-DE)**, not to **Markets**, which takes only codes. A name copied from the app can differ from the one an import knows, because the app uses your browser's spelling. If an import doesn't find a name, use the country's code, or the name an export writes.
 
 ### When a file has several of these columns
 
 - **If the codes are mapped, they decide.** The name columns are then ignored.
 - **Without codes, all name columns have to name the same countries.** A cell that is empty in one language and filled in another counts as a difference.
 - **Yes and no are applied last,** to the countries the codes or names set, or to those the product already has.
-- **When you map columns yourself, map either the codes, or the names and yes/no columns.** Only the mapping that an import suggests can hold them together.
+- **When you map columns yourself, map either the codes, or the names and yes/no columns.** The mapping refuses a name or yes/no column while the codes are mapped, and the other way round, also in a [data source](/en/import/data-sources.html). Only the mapping that an import you start yourself suggests can hold them together.
 
 An empty codes cell removes all countries from the product. So do name cells that are all empty.
 
@@ -154,7 +159,7 @@ If one country in a row can't be imported, none of the row's countries are, and 
 | Another value in the codes column, such as `DEU` or `D` | `This value isn't a two-letter ISO country code.` | Use the two-letter code. |
 | A name that isn't a country's name in the column's language | `No country has the name "Deutschlnd" in German (Germany).` | Correct the name, or use the code. |
 | Name columns that give different countries | `This field's name columns give different countries.` | Make each language's name give the same country. |
-| More countries than **Maximum count** | `This field has 2 entries, and allows at most 1.` | Remove countries from the cell, or raise the **Maximum count**. |
+| More countries than **Maximum count**, or for a record fewer than **Minimum count** | `This field has 2 entries, and allows at most 1.` | Correct the number of countries, or change the attribute's setting. |
 
 A country that the product or record already holds is always accepted, also if the attribute no longer offers it.
 

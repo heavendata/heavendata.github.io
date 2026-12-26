@@ -150,10 +150,11 @@ The portal opens in the first of these that applies:
 
 The portal shows the value a translatable attribute has in the portal's language. It looks
 for the value under the language's code, such as `fr-BE`, then under the code without the
-region, `fr`. An Option list's or a Country list's field shows codes instead, in every
-language.
+region, `fr`.
 
 Here the region matters: a product name you have only in French (France), `fr-FR`, isn't
 shown in **Français, Belgique (French, Belgium)**. The product's page then leaves the
 attribute out, and the product list leaves its cell empty. The portal doesn't use your
 [fallback languages](/en/concepts/languages.html#fallback-languages).
+
+The field of an Option list or a Country list shows codes, in every language.

@@ -46,6 +46,8 @@ A **Text** attribute can have a **Value format**, which says what kind of text i
 | **Country code (ISO 3166-1 alpha-2)** | A two-letter code that ISO 3166-1 assigns to a country, such as `DE` or `GB`. `UK` and `EU` are refused. Checked against the codes assigned as of December 8, 2026. | In capitals, without spaces |
 | **Currency code (ISO 4217)** | A three-letter code of an active ISO 4217 currency, such as `EUR`. `DEM` is refused. Checked against the ISO 4217 list published on September 17, 2026. | In capitals, without spaces |
 
+To choose countries from a list and show their names, create a [Country list](./country-lists.html) instead of a **Text** attribute with **Country code**.
+
 An empty value is always accepted; to demand one, make the attribute [required](#required-attributes). If the attribute is **Translatable**, the value in each language is checked.
 
 If your [identifier attribute](./attribute-roles.html) has a value format, an import file can spell the value in any way the format accepts: `4 006381 333931` finds the product with `4006381333931`.
