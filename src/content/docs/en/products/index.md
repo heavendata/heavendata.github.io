@@ -14,12 +14,24 @@ Most tasks start from the [product list](/en/products/product-list.html).
 | To | See |
 | --- | --- |
 | Choose which product variants of a product your channels get | [Publish or unpublish product variants](/en/products/publish-product-variants.html) |
+| Mark products for your own work, and find them again | [Tags](#a-products-tags) |
 | See or change a product variant's prices | [Edit a product variant's prices](/en/products/product-variant-prices.html) |
 | Take products you no longer sell out of your current products without losing their data, bring them back or delete them | [Archive products](/en/products/archive-products.html) |
 
 If you are looking
 for what a field or a product type *means* rather than how to change it, see
 [Concepts](/en/concepts.html).
+
+## A product's tags
+
+The **Tags** section of the product editor shows the [tags](/en/concepts/tags.html) your team has put on the product. To add one, click the field and pick it; to remove one, click the **×** on it.
+
+- **Each change is saved at once.** There is nothing to save or publish, also on a published product.
+- **Tags aren't product data.** Changing them doesn't make the product show as modified and doesn't move its **Last updated** date.
+- **To create a tag,** type a name that no tag has and choose **Create tag**. You need the permission **Manage tags**.
+- **Tags belong to the whole product.** On a product variant, the section shows the product's tags with a link to edit them there.
+
+The tags of an [archived product](/en/products/archive-products.html) can be read but not changed. Unarchived, the product has them again, except tags deleted in the meantime. A duplicate of a product starts without tags.
 
 ## What refuses a publish
 

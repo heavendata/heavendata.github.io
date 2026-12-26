@@ -54,7 +54,7 @@ While no "Default" is saved, the list keeps any default columns it found, in thi
 
 Besides your custom attributes, **Manage columns** offers the fields you can [filter](#filter) on. The list always shows **Status**, so **Manage columns** doesn't offer it. The list keeps your columns in this browser; to use them elsewhere, save them in a [product view](#product-views).
 
-The columns for dates, the product ID, categories and variant configuration show:
+The columns for dates, the product ID, categories, tags and variant configuration show:
 
 | Column | What it shows | Sorts the list |
 | --- | --- | --- |
@@ -62,11 +62,12 @@ The columns for dates, the product ID, categories and variant configuration show
 | **Last updated** | The date and time the product last changed; see [What moves Last updated](#what-moves-last-updated). | Yes |
 | **Product ID** | The ID of the product. | Yes |
 | **Categories** | Every category the product is assigned to, each with its path from the top-level category, for example *Clothing › Jackets › Rain; Sale*. Hover over a cell that is cut off to see all of them. A product in no category has an empty cell. Categories assigned to a single product variant aren't shown. | No |
+| **Tags** | The product's [tags](/en/concepts/tags.html), in alphabetical order. Hover over a cell that is cut off to see all of them. | No |
 | **Variant configuration** | The name of the product's [variant configuration](/en/concepts/product-variants.html). | No |
 
 **To see the products changed last at the top,** add the **Last updated** column and click its header until the arrow points down.
 
-**Created, Last updated and Product ID belong to the whole product.** With **List product variants** on, every product variant of a product shows the same dates and the same product ID, even if only one of them changed.
+**Created, Last updated, Product ID and Tags belong to the whole product.** With **List product variants** on, every product variant of a product shows the same dates, product ID and tags, even if only one of them changed.
 
 The filter in the column header doesn't work reliably for **Created**, **Last updated**, **Categories** and **Variant configuration**; see [Column header filters](#column-header-filters).
 
@@ -88,6 +89,7 @@ Action | What it does
 --- | ---
 Publish | Publishes the selected products or product variants. See [What refuses a publish](/en/products.html#what-refuses-a-publish).
 Unpublish | Unpublishes the selected products or product variants.
+Add tags, Remove tags | Adds [tags](/en/concepts/tags.html) to the selected products, or removes them; see [Add or remove tags](#add-or-remove-tags).
 Archive | Moves the selected products or product variants from **Latest saved data** to **Archived** and unpublishes them, without deleting their data. See [Archive products](/en/products/archive-products.html).
 Delete | Deletes the selected products or product variants.
 Change product type | Gives the selected products another [product type](/en/concepts/product-types.html), with one of its variant configurations.
@@ -96,6 +98,16 @@ Bulk edit | Opens **Bulk edit products** — or **Bulk edit product variants** w
 **To publish or unpublish chosen product variants of one product,** select the product's status in the **Status** column; see [Publish or unpublish product variants](/en/products/publish-product-variants.html).
 
 **A product type applies to the whole product.** So after a select all with **List product variants** on, **Change product type** cannot be chosen, and the menu says: *Turn off List product variants and select products first. A product type applies to the whole product.* Turn **List product variants** off, select the products, and choose **Change product type** again. With product variant rows ticked one at a time, **Change product type** can be chosen, and it changes the whole products they belong to, including product variants you didn't select. If some product variants of a product are archived, [unarchive them first](/en/products/archive-products.html#what-archiving-does).
+
+### Add or remove tags
+
+1. Select the products and choose **Add tags** or **Remove tags** from the **Actions** button.
+2. Pick one or more tags. With the permission **Manage tags**, you can also type a new name in **Add tags** and create the tag there.
+3. Click **Add tags** or **Remove tags**.
+
+The change runs in the background, so you can close the window. It applies at once, also to published products: there is nothing to publish. Products keep their other tags.
+
+**Tags apply to the whole product.** With **List product variants** on, the products of the selected product variants get the tags, so their other product variants show them too.
 
 ## Archived products in the list
 
@@ -149,12 +161,26 @@ The field list is grouped. Besides **Attributes**, which holds your custom attri
 | Dates | Last updated | When the product last changed; see [What moves Last updated](#what-moves-last-updated). |
 | Classification | Product type | The product's [product type](/en/concepts/product-types.html), picked from a list. |
 | Classification | Categories | One [category](/en/concepts/categories.html), picked from a list. **Linked directly to** finds products assigned to that category itself; **Linked to, including subcategories** also finds products in any category below it. |
+| Classification | Tags | The product's [tags](/en/concepts/tags.html); see [Filter by tags](#filter-by-tags). |
 | Classification | Status | **Draft**, **Published**, **Modified** or **Partially published** — the same four values as the filter in the **Status** column header. |
 | Product variants | Variant configuration | The product's variant configuration: which attributes split it into product variants, level by level (for example color, then size), picked from a list. Every product uses exactly one of its product type's variant configurations; see [product variants](/en/concepts/product-variants.html). |
 
 A **Variant ID** or **Product ID** is entered in full, in the form `3f2b91c4-7a10-4d8e-9c55-0b1e6a2d8f77`.
 
 Prices and delivery windows cannot be filtered on.
+
+### Filter by tags
+
+Choose the field **Tags** in **Filter**, or the filter icon in the header of the **Tags** column. Both offer the same conditions:
+
+| Condition | Finds the products that have |
+| --- | --- |
+| **Includes any of** | At least one of the tags you pick |
+| **Includes all of** | Every tag you pick |
+| **Includes none of** | None of the tags you pick, including products without any tag |
+| **Is empty** | No tags |
+
+To find every product that has a tag, whichever it is, pick all your tags with **Includes any of**.
 
 ### Column header filters
 
@@ -216,7 +242,8 @@ In the product list, **Last updated** is the date of the latest saved data. For 
 | The file of an asset the product uses was replaced, or the asset's name or file name was changed | Yes |
 | A custom entity record the product links to was deleted | Yes |
 | The product, or some of its product variants, was archived or unarchived | Yes |
-| A linked record or a category was renamed | No |
+| A tag was added to the product or removed from it | No |
+| A linked record, a category or a tag was renamed | No |
 
 ## Product views
 
@@ -270,7 +297,7 @@ Products | **All products**; **Filtered products (n)** — the products the list
 Data | **Published data** — only published products, with the values that are published; or **Latest saved data** — every product that isn't archived, with its saved changes, including those that aren't published yet.
 Format | **Excel workbook** or **CSV file**.
 
-**With Visible product attributes, the Categories column is exported without its values.**
+**With Visible product attributes, the Categories column isn't exported, and the Tags column is exported empty.** Remove the Tags column from the file before you import it again: an empty cell [removes all of a product's tags](/en/import/import-products.html#columns-that-hold-tag-names).
 
 **Filtered products (n)** applies the list's filter in your working language, as the list does. The working language does not limit which languages the file contains.
 

@@ -1,6 +1,6 @@
 ---
 title: "The data in a template"
-description: "What record and variants contain, how to read an attribute by its code, a measurement set and its unit, a product's categories, and which page covers each of the other value types."
+description: "What record and variants contain, how to read an attribute by its code, a measurement set and its unit, a product's categories and tags, and which page covers each of the other value types."
 ---
 
 What a template can read, and how to read a plain attribute. For the syntax see [template language basics](/en/channels/templates/language.html); for the functions, the [function reference](/en/channels/templates/functions.html).
@@ -22,7 +22,7 @@ Not sure what is available in your account? [`debug.dump`](/en/channels/template
 
 | Page | In a *Text template* node |
 | --- | --- |
-| This page | `record` and the Scriban built-ins work. `export.attribute` is empty, and `record._categories` is not available. |
+| This page | `record` and the Scriban built-ins work. `export.attribute` is empty, and `record._categories` is not available; `record._tags` is. |
 | [Assets](/en/channels/templates/assets.html) | Works |
 | [Translatable attributes](/en/channels/templates/translations.html) | `i18n.t` always returns its fallback; `export.culture_codes` and `export.language_codes` are empty; `export.attr_label` and `export.xml_attr_labels` return an empty string |
 | [Custom entities](/en/channels/templates/custom-entities.html) | `export.custom_entity` and `export.load_custom_entities` **throw** — *"custom entity data is not available in mapper field templates"* |
@@ -138,6 +138,33 @@ The entries already come in the order the app shows: a category before its subca
 ```
 
 This tests the categories the product is **assigned** to. To match a category anywhere above it as well, test the `path` of each entry instead.
+
+## Tags
+
+The [tags](/en/concepts/tags.html) of the product are in a list on **`record._tags`**, in alphabetical order. A product without tags has an empty list. Tags belong to the whole product, so `variant._tags` holds the same list.
+
+```plaintext frame="none" try model='{"record":{"_tags":[{"name":"New season"},{"name":"Sale","color":"cranberry"}]}}'
+{{ for t in record._tags }}
+  <tag>{{ t.name }}</tag>
+{{ end }}
+```
+
+| Property | Description |
+| --- | --- |
+| `name` | The tag's name, as it is now |
+| `color` | The tag's color, by its English name in small letters, such as `cranberry`. **Missing** when the tag has no color. |
+
+The underscore keeps the product's tags apart from an attribute with the code `tags`, which is `record.tags`. As with categories, pass every name through [`export.xmlize`](/en/channels/templates/functions.html#exportxmlize) in a real template.
+
+To write something only for products with a certain tag, test the names. Capital and small letters count as different here:
+
+```plaintext frame="none" try model='{"record":{"_tags":[{"name":"New season"},{"name":"Sale","color":"cranberry"}]}}'
+{{ if record._tags | array.map "name" | array.contains "Sale" }}
+  <sale>true</sale>
+{{ end }}
+```
+
+If someone renames the tag, this test no longer finds it: change the name in the template too. To leave products out of the output altogether, [filter the channel by tag](/en/channels/setup-custom-product-feed.html#choose-products-by-tag) instead; a filter keeps working after a rename.
 
 ## Measurement sets
 

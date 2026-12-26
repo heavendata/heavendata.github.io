@@ -50,7 +50,7 @@ To start over with another file, remove this one with the **×** beside its name
 
 ### 2 · Map columns
 
-Each row of this step is one column of your file, under **Columns of the file**. Under **Fields to import into**, choose the field it fills: one of your attributes, or another field of the product such as **Categories**.
+Each row of this step is one column of your file, under **Columns of the file**. Under **Fields to import into**, choose the field it fills: one of your attributes, or another field of the product such as **Categories** or **Tags**.
 
 **The step opens already filled in.** Most columns get a suggested field, and where its values need it, a conversion; a column nothing fits is left for you to map. Each suggestion carries a tag that says where it came from:
 
@@ -67,7 +67,7 @@ If the values of a column do not fit the field it is suggested for, the row says
 
 > The import misreads or rejects the value in 3 of the 10 rows checked for this field. Select Edit pipeline to change the conversion, or map the column to another field.
 
-The warning does not stop the import. Change the conversion with the button at the left of the row, or map the column elsewhere. A row for **Categories** has [a warning of its own](#columns-that-hold-category-keys). Every node a conversion can use is listed in [Field processing pipeline nodes](/en/reference/pipeline-nodes.html).
+The warning does not stop the import. Change the conversion with the button at the left of the row, or map the column elsewhere. A row for **Categories** or **Tags** has a warning of its own: see [category keys](#columns-that-hold-category-keys) and [tag names](#columns-that-hold-tag-names). Every node a conversion can use is listed in [Field processing pipeline nodes](/en/reference/pipeline-nodes.html).
 
 Suggestions take a moment on a large file. The step shows *Getting mapping suggestions…* while it waits, and **Next** waits too. If the language model failed or could not answer in time, a note above the rows says how many columns it could not suggest for — map those yourself, or select **Auto map** to ask again.
 
@@ -83,6 +83,8 @@ A column you do not map is not imported, so **leave a column unmapped to leave t
 **Images and other files** come from a column of file URLs, mapped to an attribute of the type **Assets** — see [Columns that hold file URLs](#columns-that-hold-file-urls).
 
 **Categories** come from a column of category keys, not of category names — see [Columns that hold category keys](#columns-that-hold-category-keys).
+
+**Tags** come from a column of tag names — see [Columns that hold tag names](#columns-that-hold-tag-names).
 
 **Translations** have one target per language: a translatable attribute *Name* is offered as **Name** and as **Name (en)**, **Name (de)** and so on, for each language of your account.
 
@@ -267,6 +269,45 @@ A column suggested by its name or from an earlier import can hold values that ar
 > The import finds no category for the value in 3 of the 10 rows checked. It matches a category by its category key, not by its name. Give your categories the file's values as their category keys under Settings › Categories, or map a column of category keys to Categories instead.
 
 You can start the import all the same, but it leaves those rows out. Before you change a key a category already has, check that no import maintains the category: a changed key [disconnects it from that import](/en/concepts/categories.html#categories-an-import-maintains). Check too that no file you import regularly still holds the old key: its rows with that key would no longer be imported.
+
+## Columns that hold tag names
+
+To tag products from a file, map a column of tag names to **Tags**. The import finds each [tag](/en/concepts/tags.html) by its name; capital and small letters count as the same, and spaces around the name are ignored:
+
+```csv
+sku;tags
+SHIRT-1;Summer campaign
+SHIRT-2;Photo missing
+```
+
+**The tag in a cell replaces the tags the product has, and an empty cell removes them all.** That includes tags added by hand. To leave the tags alone, don't map a column to **Tags**. Tags belong to the whole product: if several rows of one product name different tags, the last row's tag stays.
+
+**Clear the mapping to Tags if the column is empty.** Such a column is still suggested by its name, and no warning shows, because empty cells aren't checked. A file exported from the product list with the **Tags** column [holds such a column](/en/products/product-list.html#exporting-products).
+
+**The import doesn't create tags.** A row with a name that none of your tags has is not imported, and the import's log says so: *The tag "Sumer campaign" doesn't exist.* Create the tag under **Settings → Tags**, or correct the file, and import again. **Map columns** already warns you when it finds such names in the rows it checks.
+
+The tags change at once, on a published product too, whichever publish option you choose.
+
+This works the same in an import from a [data source](/en/import/data-sources.html), where each run replaces the tags again.
+
+### Several tags in one cell
+
+The import doesn't split a cell for **Tags** at the **Value separator**: it reads `Summer campaign|Photo missing` as the name of one tag, and doesn't import the row. To import several tags per product, split the cell with a [JavaScript node](/en/reference/javascript-node.html):
+
+1. On **Map columns**, select **Edit pipeline** at the left of the row for **Tags**.
+2. Point at the **Source field** node, select the **+** after it and choose **JavaScript**.
+3. Replace the script with this one and close the window:
+
+   ```js
+   function convert(input, record) {
+     if (input === undefined) {
+       return null;
+     }
+     return String(input).split('|');
+   }
+   ```
+
+The script returns one name for each part of the cell. For an empty cell it returns `null`, which removes the product's tags, as an empty cell does without the script. To keep them instead, return `undefined`.
 
 ## Columns that hold file URLs
 

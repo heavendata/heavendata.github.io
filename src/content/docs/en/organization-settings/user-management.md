@@ -56,6 +56,17 @@ can't be switched.
 
 An organization administrator may do all of this without any of the six permissions.
 
+## Permissions for tags
+
+Two permissions decide what a user may do with [tags](/en/concepts/tags.html). You set them in the same place:
+
+| Permission | Lets the user |
+| --- | --- |
+| **Manage tags** | Open **Settings → Tags**, create, edit, merge and delete tags, and create a tag while adding tags to a product. |
+| **Edit products** | Add tags to products and remove them. |
+
+Merging or deleting a tag changes every product that has it, so give **Manage tags** only to the people who look after your tags.
+
 ## Adding users
 
 1. [Open Organization settings](/en/organization-settings.html#open-organization-settings).
