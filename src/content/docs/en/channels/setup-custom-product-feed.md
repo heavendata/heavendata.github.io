@@ -15,8 +15,9 @@ We'll read all product data from our product database. If you can see the produc
 
 * Click "Channels" in the sidebar
 * Click "New channel" on the right
+* Click "Create" on the "Feed" card
 * Configure the channel as described below
-* Click "Save" to save your channel
+* Click "Create" to create your channel. Once it exists, this button reads "Save"
 
 ## General
 

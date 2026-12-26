@@ -83,11 +83,11 @@ The page needs the permission **Manage price lists**. Organization administrator
    - **Currency** — choose from the list. *Changing the currency doesn't convert any amount.*
    - **Type** — optional, such as `retail` or `wholesale`.
 3. Under **External IDs**, select **Add external ID** for each system that knows the list, and fill in **System** and **External ID**. Remove a row with its trash button.
-4. Select **Save**. A new list says *Price list created*; a changed one *Price list saved*. **Cancel** goes back to **Price lists** and asks first if you have unsaved changes.
+4. Select **Create** for a new list, or **Save** for one you edit. The app then says *Price list created* or *Price list saved*. **Cancel** goes back to **Price lists** and asks first if you have unsaved changes.
 
 On a list that already exists, the page warns that changing the currency, the type or an external ID makes the next import create another price list — [the table above](#what-makes-the-next-import-create-another-list) has every case.
 
-**Save** shows every problem at once, under its field:
+**Create** and **Save** show every problem at once, under its field:
 
 | Message | Why |
 | --- | --- |

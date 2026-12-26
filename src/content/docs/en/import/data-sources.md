@@ -43,10 +43,13 @@ The controls a source offers depend on its connection:
 You can save an **SFTP pull** source before you know its server details. Until it has
 a host name and a username, it is saved disabled: its schedule does not run it, and
 **Run now** and **Run selected datasets** say what is missing instead of running.
-Saving it says so:
+A message says so when you choose **Create** on a new source:
 
-> Data source saved as disabled. Enter a host name and a username under Connection and
+> Data source created as disabled. Enter a host name and a username under Connection and
 > format to enable this data source.
+
+When you choose **Save** on an existing source, it starts with *Data source saved as
+disabled.*
 
 **Enabled** stays locked, with a sentence beside it saying what is still missing, until
 both are entered under **Connection and format**. Then tick **Enabled** and save.
@@ -98,7 +101,8 @@ Set the data source's settings for the variant file, then give the price file it
 1. In the data source's **Datasets**, edit the dataset with the pencil button.
 2. On its **General** tab, under **Publish settings**, turn off **Use the data
    source's publish settings**. The three options start from the data source's values.
-3. Set the three options for this dataset, then save the data source.
+3. Set the three options for this dataset, close the window, and choose **Save** — **Create**
+   for a new data source.
 
 While **Use the data source's publish settings** is on, the three options are grayed out
 and show the data source's current settings, saved or not. Turning it back on and saving
@@ -234,18 +238,21 @@ be saved. The field turns red and says:
 
 > Couldn't save. Fix the fields marked in red and try again.
 
+On a new source, **Create** is refused the same way, and the message starts with *Couldn't
+create the data source.*
+
 Enter the pattern the files use — `dd.MM.yyyy` for dates such as `03.04.2026` — or choose
-one of the other formats, then save again.
+one of the other formats, then choose **Save** or **Create** again.
 
 ## Choosing the file for a dataset
 
 Each dataset names the file it imports, relative to the source's base path. Three
 controls sit beside that field.
 
-**Save the data source first.** All three read the file using the saved source's
-credentials, so on a source you have not saved yet they are inactive. The hint beside
-them says *"Save the data source before loading its fields."* — it names loading fields,
-but the rule is the same for all three.
+**Create the data source first.** All three read the file using the saved source's
+credentials, so on a new source they are inactive, and the hint beside them says *Create
+the data source first.* Choose **Create**, which takes you back to the list of data
+sources, then open the source and its dataset again.
 
 | Control | What it does |
 | --- | --- |

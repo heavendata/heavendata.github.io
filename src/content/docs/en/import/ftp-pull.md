@@ -36,6 +36,8 @@ and says which. A username already in use, for example, reads:
 > Couldn't save the data source. The username "supplier-a" is already in use. Choose
 > another username. (E03-109)
 
+For a new data source or channel, the message starts with *Couldn't create* instead.
+
 ## Connect with encryption (FTPS)
 
 The server accepts plain FTP and encrypted FTP (FTPS). Use FTPS: over plain FTP, your
