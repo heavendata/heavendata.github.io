@@ -31,19 +31,37 @@ Hover over the **Last run** cell and a play button appears beside the status. It
 
 Not everything can be run on demand, and the control is simply absent where it cannot: a data source that **receives** pushed files has nothing to fetch, so neither the play button nor **Run now** appears on its row. The same is true of a channel whose connector does not support being run manually.
 
-Starting a run does not cancel one that is already going. If a run is already queued or running, the confirmation says so, and starting another adds a second run rather than replacing the first.
+Starting a run does not cancel one that is already going. If a run is already queued or running, the confirmation says so, and starting another adds a second run rather than replacing the first. The exception is a scheduled export that [an outage on our side delayed](#an-export-that-an-outage-on-our-side-delayed): a newer run replaces it.
 
 ## What a status means
 
 | Status | What it means |
 | --- | --- |
-| **Queued** | Created, but not started yet — it is waiting for a free worker, or, for an import, for another import into the account to finish |
+| **Queued** | Created, but not started yet — it is waiting for a free worker, or, for an import, for another import into the account to finish. An export that [an outage on our side delayed](#an-export-that-an-outage-on-our-side-delayed) is **Queued** again until it starts again by itself |
 | **Running** | In progress now |
 | **Completed** | Ended without an error |
 | **Failed** | Stopped because of an error. The details will say what went wrong |
-| **Skipped** | The run did nothing. A newer run of the same thing replaced it, every file it would import was [unchanged](/en/import/data-sources.html#unchanged-files), its channel was [deleted](/en/channels.html#deleting-and-restoring-a-channel), or an import had no file for any dataset. In the last three cases, the run's steps say so |
+| **Skipped** | The run did nothing. A newer run of the same thing replaced it, every file it would import was [unchanged](/en/import/data-sources.html#unchanged-files), its channel was [deleted](/en/channels.html#deleting-and-restoring-a-channel), or an import had no file for any dataset. The run's steps say which, except when a newer run replaced an import: no step says so then |
 
 **Completed does not mean every record was updated.** A run can complete having skipped records it could not match, having left out an [unchanged file](/en/import/data-sources.html#unchanged-files), or having written warnings. To see what actually happened, open the run and read its steps.
+
+### An export that an outage on our side delayed
+
+An export that meets an outage in heavendata doesn't have to fail. As long as it hasn't begun to deliver its files, it can go back to **Queued** and start again by itself later. Each time that happens, the run gets a step that says so:
+
+> An outage on our side delayed this run, so it was queued to start again automatically. Any changes already made are kept, and you don't need to do anything.
+
+**You don't need to start the export again or change anything in the channel.** The export starts from the beginning each time and delivers its files only once every feed is written, so nothing is delivered while it waits. The step stays in the run after it has ended, and a feed's step can appear more than once, because each start writes the feeds again.
+
+The run then ends in one of these ways:
+
+| Status | What happened | What to do |
+| --- | --- | --- |
+| **Completed** | The outage was over when the export started again, and it finished | Nothing |
+| **Skipped** — only an export that the channel's schedule started | A newer run of the channel, scheduled or started by hand, started while this one waited. The step says *Nothing was exported because a newer run of the channel replaced this run.* | Nothing. Look at the newer run for the result |
+| **Failed** | The export still couldn't finish after several hours, or something else stopped it | Read the step that failed. If it is one of those [in the next section](#a-run-that-failed-without-getting-started-or-without-finishing), do what the table there says |
+
+An export that you started yourself is never replaced this way: it runs even if a newer run has started.
 
 ### A run that failed without getting started, or without finishing
 
