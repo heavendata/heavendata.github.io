@@ -38,6 +38,7 @@ A product variant can't be published while:
 
 - a **Required** attribute [has no value](#required-attributes),
 - an attribute that holds several items has [fewer than its **Minimum count**](#minimum-count),
+- a value doesn't match its attribute's [value format](/en/concepts/attributes.html#value-formats),
 - a value that must be unique is already in use, or
 - a file in a field didn't finish uploading.
 
