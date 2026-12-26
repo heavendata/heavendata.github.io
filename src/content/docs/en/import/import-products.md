@@ -99,7 +99,7 @@ A column you do not map is not imported, so **leave a column unmapped to leave t
 | **Date format** | How dates written as text in the file are read — see [Date format](#date-format) | **Date and time with offset** |
 | **Decimal separator**, **Thousands separator** | How numbers in the file are written: the decimal point, and what groups thousands | `.` and `,` |
 | **Currency decimal separator**, **Currency thousands separator** | The same, for prices | `.` and `,` |
-| **Value separator** | What separates several values in one cell | `\|` |
+| **Value separator** | What separates several values in one cell; for **Tags**, [split the cell with a node](#several-tags-in-one-cell) instead | `\|` |
 
 When the step opens, both decimal separators are set to the one your file uses, and the thousands separators to the other character — a file that writes `12,50` opens with `,` and `.`.
 
@@ -280,9 +280,11 @@ SHIRT-1;Summer campaign
 SHIRT-2;Photo missing
 ```
 
-**The tag in a cell replaces the tags the product has, and an empty cell removes them all.** That includes tags added by hand. To leave the tags alone, don't map a column to **Tags**. Tags belong to the whole product: if a product has several rows in the file, the last row decides, even with an empty cell.
+If your file has more than one name in a cell, [split the cell](#several-tags-in-one-cell).
 
-**Clear the mapping to Tags if the column is empty.** Such a column is still suggested by its name, and no warning shows, because empty cells aren't checked. A file exported from the product list with the **Tags** column [holds such a column](/en/products/product-list.html#exporting-products).
+**A cell replaces the tags the product has, and an empty cell removes them all.** That includes tags added by hand. To leave the tags alone, don't map a column to **Tags**. Tags belong to the whole product: if a product has several rows in the file, the last row decides, even with an empty cell.
+
+**Clear the mapping to Tags if the column is empty.** Such a column is still suggested by its name, and no warning shows, because empty cells aren't checked. A file exported from the product list with **Visible product attributes** can [hold such a column](/en/products/product-list.html#exporting-products).
 
 **The import doesn't create tags.** A row with a name that none of your tags has is not imported, and the import's log says so: *The tag "Sumer campaign" doesn't exist.* Create the tag under **Settings → Tags**, or correct the file, and import again. **Map columns** already warns you when it finds such names in the rows it checks.
 
@@ -292,14 +294,20 @@ This works the same in an import from a [data source](/en/import/data-sources.ht
 
 ### Several tags in one cell
 
-**For Tags, the import doesn't split a cell at the Value separator** as it does for **Categories**. It reads `Summer campaign|Photo missing` as the name of one tag, and doesn't import the row. To give products several tags, add a node that splits the cell:
+```csv
+sku;tags
+SHIRT-1;"Summer campaign|Photo missing"
+SHIRT-2;Photo missing
+```
+
+**For Tags, the import doesn't split a cell at the Value separator** as it does for **Categories**. It reads `Summer campaign|Photo missing` as the name of one tag, and doesn't import the row. To import a file like this one, add a node that splits the cell:
 
 1. On **Map columns**, select **Edit pipeline** at the left of the row for **Tags**.
 2. Point at the **Source field** node, select the **+** after it and choose **Split text into list**.
-3. In **Value separator**, enter the character your file puts between the names, such as `|`. It starts as a comma.
+3. In **Value separator**, enter the character your file puts between the names, here `|`. It starts as a comma. Use a character that none of your tag names contains.
 4. Close the window.
 
-Spaces around each name are ignored, and an empty cell still removes all tags.
+Spaces around each name are ignored, and an empty cell still removes all tags. In a CSV file, put a cell with several names in quotation marks, for the same reason as [a cell with several URLs](#columns-that-hold-file-urls).
 
 ## Columns that hold file URLs
 

@@ -97,9 +97,9 @@ A filter is built the same way as the product list's: conditions on fields, comb
 
 **To export exactly the products your team has tagged,** add a condition on the field **Tags**. The [conditions](/en/products/product-list.html#filter-by-tags) are those of the product list: **Includes any of**, **Includes all of**, **Includes none of** and **Is empty**.
 
-Adding a tag to a published product puts it in the feed at the channel's next run, and removing the tag takes it out. You don't have to publish the product again.
+A tag you add to a published product, or remove from it, counts from the channel's next run. You don't have to publish the product again. If the filter also has a **Within the last** condition, that condition still applies: tagging a product [doesn't move its Last updated](#what-moves-a-products-last-updated).
 
-**Before you delete a tag, check the filters that use it.** After the tag is deleted, a feed that includes any of it contains no products, and a feed that includes none of it contains all of them; see [Delete a tag](/en/concepts/tags.html#delete-a-tag).
+**Before you delete a tag, check the filters that use it:** the feed can end up with no products, or with all of them. See [Delete a tag](/en/concepts/tags.html#delete-a-tag).
 
 ### Conditions on a translatable attribute
 
@@ -247,7 +247,7 @@ A feed can write a product's other **fields** as well as your own attributes. Ev
 | **Custom attribute** | A field you define yourself, under **Settings → Attributes & sections**. Listed under **Attributes**. | Name, SKU, color |
 | **System field** | A field the platform records for its own bookkeeping. | Variant ID, Created, Last updated |
 
-The rest — the product type, prices, delivery windows — are neither: they are part of what a product is, so they are simply fields.
+The rest — the product type, categories, tags, prices, delivery windows — are neither: they are part of what a product is, so they are simply fields.
 
 Besides **Attributes**, the source list offers these fields for a product feed. The list's search finds a field by its name or by its key.
 

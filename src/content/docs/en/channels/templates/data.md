@@ -154,7 +154,7 @@ The [tags](/en/concepts/tags.html) of the product are in a list on **`record._ta
 | `name` | The tag's name, as it is now |
 | `color` | The tag's color, by its English name in small letters, such as `cranberry`. **Missing** when the tag has no color. |
 
-The underscore keeps the product's tags apart from an attribute with the code `tags`, which is `record.tags`. As with categories, pass every name through [`export.xmlize`](/en/channels/templates/functions.html#exportxmlize) in a real template.
+The underscore keeps the product's tags apart from an attribute with the code `tags`, which is `record.tags`. To write something only when the product has tags, test `{{ if record._tags.size > 0 }}`. As with categories, pass every name through [`export.xmlize`](/en/channels/templates/functions.html#exportxmlize) in a real template.
 
 To write something only for products with a certain tag, test the names. Capital and small letters count as different here:
 
