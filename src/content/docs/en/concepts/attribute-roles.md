@@ -36,7 +36,7 @@ The **Assign attribute roles** button shows while a role the app needs is not as
 
 ## Roles that give the product list its default columns
 
-Until a user chooses columns, the [product list](/en/products/product-list.html#default-columns) shows the attributes that hold these roles, in this order:
+The [product list](/en/products/product-list.html#default-columns) has default columns for users who haven't chosen their own. When it saves them, as a product view named "Default", it takes the attributes that hold these roles, in this order:
 
 | Column | Role | Used if no attribute holds that role |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Until a user chooses columns, the [product list](/en/products/product-list.html#
 | Price | `offer.price` | — |
 | Suggested retail price | `40three.msrp` | — |
 
-A column whose role no attribute holds is left out. An attribute that holds two of these roles is shown once.
+A column whose role no attribute holds is left out. An attribute that holds two of these roles is shown once. Assigning a role later doesn't change the saved view.
 
 ## A ready-made product type assigns the required roles
 

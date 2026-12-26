@@ -57,15 +57,15 @@ The filter in the column header doesn't work reliably for **Created**, **Last up
 
 ### Default columns
 
-If you haven't chosen columns or a product view in this browser, the list shows these columns, in this order: main image, SKU, article number, product name, price and suggested retail price. heavendata finds the attribute for each by its [role](/en/concepts/attribute-roles.html#roles-that-give-the-product-list-its-default-columns) and leaves out a column whose role no attribute holds.
+A user who hasn't chosen columns or a product view in this browser sees the default columns: main image, SKU, article number, product name, price and suggested retail price, in this order. heavendata finds the attribute for each by its [role](/en/concepts/attribute-roles.html#roles-that-give-the-product-list-its-default-columns) and leaves out a column whose role no attribute holds.
 
-The columns come from a [product view](#product-views) named "Default". The first user who opens the list without columns of their own saves this view automatically. It is visible to other users, and the list selects it for everyone who hasn't chosen columns.
+The default columns are kept in a [product view](#product-views) named "Default". The first time a user without columns opens the list, heavendata saves this view, visible to other users. From then on, the list selects it for every user who hasn't chosen columns. If you can already see a view named "Default", the list uses that one, with the columns it has.
 
-- **To bring the default columns back,** click **Views** and choose "Default". Like any view, it replaces the list's current settings, including the filters and the search.
-- **"Default" can be changed like any other product view.** It belongs to the user whose visit saved it; see [Who can change or delete a view](#who-can-change-or-delete-a-view).
-- **"Default" keeps the columns it was saved with.** If you give an attribute one of the roles later, its column isn't added. Add it under **Columns** and save the view.
+- **To bring the default columns back,** click **Views**. If "Default" is the selected view and you have changed the list since, click **Restore**; otherwise choose "Default". Both also replace the list's other settings, including the filters and the search.
+- **"Default" belongs to the user whose visit saved it.** Only that user can change it, as with any product view; see [Who can change or delete a view](#who-can-change-or-delete-a-view).
+- **"Default" keeps the columns it was saved with.** If you give an attribute one of the roles later, its column isn't added. The user "Default" belongs to can add it under **Columns** and save the view; other users can save the columns as a view of their own.
 
-**If no attribute holds the role for the SKU, the product name or the main image,** and there is no "Default" view yet, the list opens **Assign attribute roles** and asks for the missing ones. It does so once in each browser, and only if you have the permission **Manage attribute settings**. Choose the attribute for each role and click **Save**: the list then saves "Default" with these columns too. If you click **Cancel**, or save without choosing an attribute, no view is saved, and the list keeps the columns it found in this browser.
+**If the SKU, the product name or the main image can't be found by role** and you see no view named "Default", the list shows the default columns it did find and saves no view yet. If you have the permission **Manage attribute settings**, it also opens **Assign attribute roles**, once in each browser, and asks for the missing roles. Choose the attributes and click **Save**: their columns are added, and the list saves "Default". If you click **Cancel**, or **Save** without choosing an attribute, no view is saved and the list keeps the columns it found in this browser.
 
 ## Selecting products
 
