@@ -33,7 +33,7 @@ Not everything can be run on demand, and the control is simply absent where it c
 
 Starting a run does not stop one that is already running. If a run is already queued or running, the confirmation says so, and starting another adds a second run. For a channel or data source, the new run replaces the first one only if that one is still **Queued** and is one of these:
 
-- an import that is waiting for another run of the same data source;
+- an import that is waiting for another run of the same data source, or that an outage on our side delayed;
 - an export that the channel's schedule started and that [an outage on our side delayed](#an-export-that-an-outage-on-our-side-delayed).
 
 A replaced run ends **Skipped**.
@@ -42,7 +42,7 @@ A replaced run ends **Skipped**.
 
 | Status | What it means |
 | --- | --- |
-| **Queued** | Waiting to start: for a free worker, or, for an import, for another import into the account to finish. An export that [an outage on our side delayed](#an-export-that-an-outage-on-our-side-delayed) also waits here until it starts again by itself |
+| **Queued** | Waiting to start: for a free worker, or, for an import, for another import into the account to finish. An import, or [an export](#an-export-that-an-outage-on-our-side-delayed), that an outage on our side delayed also waits here until it starts again by itself |
 | **Running** | In progress now |
 | **Completed** | Ended without an error |
 | **Failed** | Stopped because of an error. The details will say what went wrong |
