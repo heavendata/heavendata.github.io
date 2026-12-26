@@ -91,9 +91,9 @@ check the [run](/en/troubleshooting/background-jobs.html) or the inbox instead.
 
 ### The Windows `ftp` command
 
-The Windows `ftp` command does not work with this server. It supports only active FTP, in which the server
-opens the data connection to your computer — and your firewall or router blocks that.
-Use WinSCP or curl.
+The Windows `ftp` command does not work with this server. It supports only active FTP, in
+which the server opens the data connection to your computer — and your firewall or router
+blocks that. Use WinSCP or curl.
 
 ## Download a channel's files
 
