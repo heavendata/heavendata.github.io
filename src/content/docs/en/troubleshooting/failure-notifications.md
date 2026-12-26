@@ -32,7 +32,7 @@ address needs no change here.
 
 ### Who can be chosen
 
-The list offers the users who can view channels or data sources in the account: those with **Start application** and
+The list offers the users who can view channels or data sources in the account: those with **Open the account** and
 the **View channels** or **View data sources** permission, and organization administrators. An email about a channel
 goes only to recipients who can view channels, and one about a data source only to those who can view data sources.
 
