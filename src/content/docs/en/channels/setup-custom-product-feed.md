@@ -247,7 +247,7 @@ A feed can write a product's other **fields** as well as your own attributes. Ev
 | **Custom attribute** | A field you define yourself, under **Settings → Attributes & sections**. Listed under **Attributes**. | Name, SKU, color |
 | **System field** | A field the platform records for its own bookkeeping. | Variant ID, Created, Last updated |
 
-The rest — the product type, categories, tags, prices, delivery windows — are neither: they are part of what a product is, so they are simply fields.
+The rest — the product type, prices, delivery windows — are neither: they are part of what a product is, so they are simply fields.
 
 Besides **Attributes**, the source list offers these fields for a product feed. The list's search finds a field by its name or by its key.
 

@@ -12,7 +12,7 @@ A **tag** is a named mark your team puts on products to find, group and filter t
 - You don't save or publish anything, and the product doesn't show as modified.
 - The product's **Last updated** date doesn't move.
 
-The brand portal never shows tags, and a channel sends them only if its template writes them.
+The brand portal never shows tags, and a channel sends them only if you set it up to, for example in a [template](/en/channels/templates/data.html#tags).
 
 ## A tag, an attribute or a category?
 
@@ -32,7 +32,7 @@ The brand portal never shows tags, and a channel sends them only if its template
 | Many products | Select them in the product list and choose [**Add tags** or **Remove tags**](/en/products/product-list.html#add-or-remove-tags) |
 | Products from a file | Import a [column of tag names](/en/import/import-products.html#columns-that-hold-tag-names) |
 
-In the app, you need the permission **Edit products** to add or remove tags. With **Manage tags** as well, you can create a new tag on the way; see [Permissions for tags](/en/organization-settings/user-management.html#permissions-for-tags). An import needs the permission to import products instead, and never creates a tag.
+In the app, you need the permission **Edit products** to add or remove tags. With **Manage tags** as well, you can create a new tag on the way; see [Permissions for tags](/en/organization-settings/user-management.html#permissions-for-tags). An import never creates a tag. It needs its own permission: **Import products** for a file you import from the product list, **Edit data sources** for a [data source](/en/import/data-sources.html).
 
 ## Where you can use tags
 
@@ -62,7 +62,7 @@ You need the permission **Manage tags** to see this page.
 
 3. Click **Create**, or **Save** for a tag you edit.
 
-A new name or color shows on every product at once. Filters that use the tag keep working. Two places find a tag by its name, so change the name there too: a [template that tests for the tag](/en/channels/templates/data.html#tags), and the files you [import tags](/en/import/import-products.html#columns-that-hold-tag-names) from. The same goes for a tag you merge into another or delete.
+A new name or color shows on every product at once. Filters that use the tag keep working. Templates, scripts and import files find a tag by its name, so change the name there too: in a [template that tests for the tag](/en/channels/templates/data.html#tags), and in the files you [import tags](/en/import/import-products.html#columns-that-hold-tag-names) from. The same goes for a tag you merge into another or delete.
 
 ### Merge tags
 
@@ -83,6 +83,7 @@ Choose **Delete** in the tag's **More actions** menu (⋯), or tick several tags
 | The filter's condition | What it finds after the tag is deleted |
 | --- | --- |
 | **Includes any of**, with only this tag | No products |
+| **Includes all of**, with this tag, alone or among others | No products |
 | **Includes none of**, with only this tag | Every product |
 
 Change those filters before you delete the tag, or [merge it](#merge-tags) into another one instead.

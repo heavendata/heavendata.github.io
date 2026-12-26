@@ -286,11 +286,11 @@ If your file has more than one name in a cell, [split the cell](#several-tags-in
 
 **Clear the mapping to Tags if the column is empty.** Such a column is still suggested by its name, and no warning shows, because empty cells aren't checked. A file exported from the product list with **Visible product attributes** can [hold such a column](/en/products/product-list.html#exporting-products).
 
-**The import doesn't create tags.** A row with a name that none of your tags has is not imported, and the import's log says so: *The tag "Sumer campaign" doesn't exist.* Create the tag under **Settings → Tags**, or correct the file, and import again. **Map columns** already warns you when it finds such names in the rows it checks.
+**The import doesn't create tags.** A row with a name that none of your tags has is not imported, and the import's log says so: *The tag "Sumer campaign" doesn't exist.* Create the tag under **Settings → Tags**, or correct the file, and import again. If the mapping to **Tags** was suggested, **Map columns** already warns you when it finds such names in the rows it checks. A mapping you made or changed yourself gets no warning.
 
 The tags change at once, on a published product too, whichever publish option you choose.
 
-This works the same in an import from a [data source](/en/import/data-sources.html): each run replaces the tags of the products in its file. A run on a schedule leaves out a [file that hasn't changed](/en/import/data-sources.html#unchanged-files), so tags changed by hand stay until the file changes.
+This works the same in an import from a [data source](/en/import/data-sources.html): each run replaces the tags of the products in its file. A run on a schedule leaves out a [file that hasn't changed](/en/import/data-sources.html#unchanged-files), so tags changed by hand stay until the file is imported again.
 
 ### Several tags in one cell
 
