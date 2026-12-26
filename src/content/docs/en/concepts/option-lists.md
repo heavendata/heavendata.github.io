@@ -194,6 +194,7 @@ If the attribute splits products into [product variants](./product-variants.html
 ## Related articles
 
 - [Attributes & sections](./attributes.html)
+- [Country lists](./country-lists.html), for attributes that hold countries
 - [Filter the product list by an Option list](/en/products/product-list.html#filter-by-an-option-list)
 - [Import products](/en/import/import-products.html)
 - [Option lists in a template](/en/channels/templates/data.html#option-lists)

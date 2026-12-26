@@ -30,6 +30,10 @@ An attribute with a unit can't be **Translatable**, and a measurement set is nev
 
 An **Option list** attribute takes its value from a fixed set of options, such as colors or materials. Each option has a code, which products store and files use, and a label, which can be translated. An attribute can allow one option per product or several. See [Option lists](./option-lists.html).
 
+## Country lists
+
+A **Country list** attribute holds one or several countries, such as a country of origin. Products store the ISO codes, such as `DE`, and people read the countries' names in their language. You can limit which countries it offers. See [Country lists](./country-lists.html).
+
 ## Value formats
 
 A **Text** attribute can have a **Value format**, which says what kind of text it holds, such as a GTIN or a country code. heavendata then refuses a value that isn't of that kind, and stores every accepted value written the same way: a GTIN entered as `4 006381 333931` is stored as `4006381333931`. A new Text attribute has **No format**, which checks and changes nothing by itself.
@@ -303,5 +307,6 @@ An attribute's type and **Translatable** can't be changed once the attribute is 
 * [Custom entities](./custom-entities.html) - the attributes of a custom entity, listed the same way
 * [Money attributes](./money-attributes.html) - amounts with a currency
 * [Option lists](./option-lists.html) - values chosen from a fixed set of options
+* [Country lists](./country-lists.html) - countries, stored as ISO codes
 * [Measurements and units](./measurements.html) - numbers with a unit, and measurement sets for dimensions
 * [Optimize catalog structure](../start/optimize-catalog-structure.html)

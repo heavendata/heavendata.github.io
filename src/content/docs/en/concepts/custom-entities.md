@@ -202,9 +202,10 @@ Every attribute of the entity, one column each, whether or not the list shows it
 |Translatable, other than an Option list | One column per language, named `code.culture` — for example `description.de-DE`.
 |Assets | One column holding each file's public URL, several joined into one cell. An import reads them back — see [Asset attribute columns in an import file](#asset-attribute-columns-in-an-import-file).
 |Option list | The columns that **Options in exports** on the attribute's **Export** tab sets: codes, labels, both, or one yes/no column per option. See [What an export writes](./option-lists.html#what-an-export-writes).
+|Country list | The columns that **Countries in exports** on the attribute's **Export** tab sets: codes, names, both, or one yes/no column per country. See [What an export writes](./country-lists.html#what-an-export-writes).
 |Object reference | One column holding the **identifier** of the referenced record — its internal id when the referenced entity has no identifier attribute. Several references are joined into one cell.
 
-**To write every Option list attribute the same way in one export,** open the **Option lists** tab of the export window and choose a setting under **Options in this export**. The tab is shown if the custom entity has an Option list attribute.
+**To write every Option list attribute the same way in one export,** open the **Option lists** tab of the export window and choose a setting under **Options in this export**. The tab is shown if the custom entity has an Option list attribute. For Country list attributes, use **Countries in this export** on the **Country lists** tab in the same way.
 
 Column headers are the attribute **codes**, not the attribute names, so a file exports and imports again without renaming anything.
 
@@ -248,6 +249,10 @@ If the attribute is **Required**, a record can't be left without a file: the row
 #### Option list columns in an import file
 
 An [Option list](./option-lists.html) attribute is imported from option codes, from labels, or from one yes/no column per option, so an exported file can be imported again. A row with a code that isn't in the list is **not imported**. A problem with a label leaves only this attribute out, so a new record is **not imported** either if the attribute is **Required**. See [Import values into an Option list](./option-lists.html#import-values-into-an-option-list).
+
+#### Country list columns in an import file
+
+A [Country list](./country-lists.html) attribute is imported from ISO codes, from names in a language, or from one yes/no column per country. If a code or a name is refused, the record usually keeps its countries and the row's other values are imported. If the codes column holds a name, such as `Germany`, or a value that isn't two letters long, the row is **not imported**. See [A cell that names no country](./country-lists.html#a-cell-that-names-no-country).
 
 #### Value formats in an import file
 

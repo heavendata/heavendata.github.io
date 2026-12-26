@@ -287,6 +287,18 @@ The setting applies to every Option list attribute that the mapping picks by its
 
 To write only one column of an attribute, whatever the setting says, pick the column itself in the mapping. For an attribute *Color*, the source list offers **Color (code)** and **Color (label, en-US)** for each language, or **Color (label)** if the attribute isn't translatable.
 
+### Country lists in a feed
+
+**A new feed writes the ISO codes of a [Country list](/en/concepts/country-lists.html) attribute,** such as `DE`. To write names or yes/no columns instead:
+
+1. Open the feed under **Feeds** and choose **Edit file settings** in its header.
+2. On the **Country lists** tab, choose a setting under **Countries in this feed**: **Each attribute's own setting**, **Code**, **Code and name**, **Name** or **One yes/no column per country**. [What an export writes](/en/concepts/country-lists.html#what-an-export-writes) shows an example of each.
+3. Save the channel.
+
+The setting applies to every Country list attribute that the mapping picks by its own name, such as **Markets**. A feed that uses **Transpose** ignores it.
+
+To write only one column of an attribute, whatever the setting says, pick the column itself in the mapping: **Markets (code)**, or **Markets (name, en-US)** for the names in a language.
+
 ### Which fields an import can set
 
 When you import through a [data source](/en/import/data-sources.html), the mapping works the other way round: the fields are targets rather than sources. **An import can set your custom attributes and the fields below; everything else is read-only.**

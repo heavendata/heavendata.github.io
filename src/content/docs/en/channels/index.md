@@ -30,6 +30,8 @@ document structure the other side specified.
 
 For an [Option list](/en/concepts/option-lists.html) attribute, a feed in a standard format writes codes, labels, both, or one yes/no column per option: you choose it [for the feed](/en/channels/setup-custom-product-feed.html#option-lists-in-a-feed). A custom template reads the [codes](/en/channels/templates/data.html#option-lists).
 
+A [Country list](/en/concepts/country-lists.html) attribute works the same way, with countries' names in place of labels: see [Country lists in a feed](/en/channels/setup-custom-product-feed.html#country-lists-in-a-feed), and [Country lists](/en/channels/templates/data.html#country-lists) for templates.
+
 ## Saving a channel before Publishing is complete
 
 A channel that publishes by **File transfer** or **Email** can be saved before its

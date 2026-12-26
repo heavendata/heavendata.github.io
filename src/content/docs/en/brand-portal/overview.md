@@ -150,7 +150,7 @@ The portal opens in the first of these that applies:
 
 The portal shows the value a translatable attribute has in the portal's language. It looks
 for the value under the language's code, such as `fr-BE`, then under the code without the
-region, `fr`. An Option list's field shows the codes of its options instead, in every
+region, `fr`. An Option list's or a Country list's field shows codes instead, in every
 language.
 
 Here the region matters: a product name you have only in French (France), `fr-FR`, isn't

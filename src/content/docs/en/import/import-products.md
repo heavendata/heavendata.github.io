@@ -88,6 +88,8 @@ A column you do not map is not imported, so **leave a column unmapped to leave t
 
 **Option lists** can be filled from option codes, from labels in each language, or from one yes/no column per option. An import adds no options to the list, so add new ones to the attribute first. See [Import values into an Option list](/en/concepts/option-lists.html#import-values-into-an-option-list).
 
+**Country lists** can be filled from ISO codes such as `DE`, from names in each language, or from one yes/no column per country. Map a column of names, such as *Deutschland*, to the field for names in that language, **Markets (name, de-DE)**. A cell that names no country, or one the attribute doesn't offer, leaves the product's countries as they are. See [Import countries](/en/concepts/country-lists.html#import-countries).
+
 **Translations** have one target per language: a translatable attribute *Name* is offered as **Name** and as **Name (en)**, **Name (de)** and so on, for each language of your account. A translatable Option list is offered as **Color** for the codes and **Color (label, en)** for the labels in a language instead.
 
 **A file with several kinds of product**, such as shirts and shoes, can give each kind its own product type — see [Several product types in one file](#several-product-types-in-one-file).

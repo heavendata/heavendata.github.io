@@ -1,6 +1,6 @@
 ---
 title: "The data in a template"
-description: "What record and variants contain, how to read an attribute by its code, a measurement set and its unit, the codes of an Option list, a product's categories and tags, and which page covers each of the other value types."
+description: "What record and variants contain, how to read an attribute by its code, a measurement set and its unit, the codes of an Option list or a Country list, a product's categories and tags, and which page covers each of the other value types."
 ---
 
 What a template can read, and how to read a plain attribute. For the syntax see [template language basics](/en/channels/templates/language.html); for the functions, the [function reference](/en/channels/templates/functions.html).
@@ -229,6 +229,24 @@ To write something only for products that hold a certain option, test whether th
 ```
 
 The **Options in exports** setting on the attribute has no effect on a template.
+
+## Country lists
+
+A [**Country list**](/en/concepts/country-lists.html) attribute is a list of the countries' **ISO codes**, also when a product can hold only one. The value holds no names: to write names, use a [feed in a standard format](/en/channels/setup-custom-product-feed.html#country-lists-in-a-feed). Join the codes for one text:
+
+```plaintext frame="none" try model='{"record":{"markets":["DE","CH"]}}'
+<countries>{{ record.markets | array.join ", " }}</countries>
+```
+
+This gives `<countries>DE, CH</countries>`. Use a loop to write an element per country:
+
+```plaintext frame="none" try model='{"record":{"markets":["DE","CH"]}}'
+{{ for code in record.markets }}
+  <country>{{ code }}</country>
+{{ end }}
+```
+
+The **Countries in exports** setting on the attribute has no effect on a template.
 
 ## The other value types
 
