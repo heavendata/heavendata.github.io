@@ -297,7 +297,7 @@ When you import through a [data source](/en/import/data-sources.html), the mappi
 | Tags | `tags` | Replaces the product's [tags](/en/concepts/tags.html), given as [tag names](/en/import/import-products.html#columns-that-hold-tag-names). |
 | Prices | `prices` | Sets the product variant's prices, and finds or creates their [price lists](/en/concepts/price-lists.html#how-an-import-finds-a-price-list). |
 | Delivery windows | `deliverywindows` | Sets the product variant's delivery windows. |
-| Variant configuration | `variantspaceid` | Chooses the variant configuration a **new** product is created with — either its ID, or a product type key, in which case the best-matching variant configuration of that product type is used. |
+| Variant configuration | `variantspaceid` | Chooses the [variant configuration](/en/concepts/product-variants.html) a **new** product is created with, given as a variant configuration's ID, or as a product type's ID or [key](/en/concepts/product-types.html#a-product-types-key). With a product type, the product gets the variant configuration of that product type that fits the row: among those for which the row has a value in every attribute they split by, the one that splits by the most attributes. The ID of [Common attributes](/en/concepts/common-attributes.html) isn't accepted. |
 | Language code | `meta.languagecode` | Names the language the row's values are in, for translatable attributes. |
 
 The IDs, **Created**, **Last updated** and the product type fields are read-only: the platform sets them, so they are never offered as import targets. A custom entity import can set its custom attributes only.
