@@ -37,7 +37,7 @@ The tags of an [archived product](/en/products/archive-products.html) can be rea
 A product variant can't be published while:
 
 - a **Required** attribute [has no value](#required-attributes),
-- an attribute that holds several items has [fewer than its **Minimum count**](#minimum-count),
+- an attribute that holds several items has at least one, but [fewer than its **Minimum count**](#minimum-count),
 - a value doesn't match its attribute's [value format](/en/concepts/attributes.html#value-formats),
 - a value that must be unique is already in use, or
 - a file in a field didn't finish uploading.
@@ -88,7 +88,7 @@ No mark on the field says that items are missing; only the refused publish tells
 
 `Couldn't publish. Images holds 1 asset, but takes at least 2 assets. Add more, then publish again. Nothing was published.`
 
-The product list's message, and the log file you get after publishing a selection, name the attribute by its code here.
+In a **Minimum count** refusal, the product list's message and the log file you get after publishing a selection name the attribute by its code.
 
 ## Which fields the product editor marks
 
