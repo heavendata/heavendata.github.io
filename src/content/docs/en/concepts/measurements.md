@@ -45,13 +45,13 @@ The unit list is grouped by what a unit measures. **Length**, **Weight**, **Volu
 
 On a new attribute, switching **Type** between **Integer number** and **Number with decimals** keeps the unit.
 
-**A unit and Translatable exclude each other.** An attribute with a unit holds one value for every language:
+**A unit and Translatable exclude each other.** An attribute with a unit holds one value for every language. In the attribute's window, the field you can't change is read-only, and the line under it says why:
 
-| The attribute | What the window does |
+| The attribute | What is read-only |
 | --- | --- |
-| New, with **Translatable** on | **Unit** is disabled: *Turn off Translatable first.* |
-| New, with a unit | **Translatable** is disabled: *Remove the unit first.* |
-| Saved, translatable | **Unit** is disabled for good, because **Translatable** can't be changed once an attribute is saved. To use a unit, create a new attribute without **Translatable**. |
+| New, with **Translatable** on | **Unit**: *Turn off Translatable first.* |
+| New, with a unit | **Translatable**: *Remove the unit first.* |
+| Saved, translatable | **Unit**, for good: **Translatable** can't be changed once an attribute is saved. To use a unit, create a new attribute without **Translatable**. |
 
 ## Create a measurement set
 
