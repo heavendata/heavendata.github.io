@@ -111,8 +111,9 @@ record: adding and removing those takes **Edit products**.
 ### Permissions for settings
 
 Each permission below opens its pages under **Settings** in the app's sidebar. The **Manage**
-permissions also let the user change what is there. Without it, the user doesn't see the page but can still work with what is set up: for
-example, choose a product's categories without **Manage category settings**.
+permissions also let the user change what is there. A user without the permission doesn't see
+the page but can still work with what is set up: for example, choose a product's categories
+without **Manage category settings**.
 
 | Permission | Pages under Settings |
 | --- | --- |
