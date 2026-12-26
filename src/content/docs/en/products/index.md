@@ -38,10 +38,11 @@ A product variant can't be published while:
 
 - a **Required** attribute [has no value](#required-attributes),
 - an attribute that holds several items has [fewer than its **Minimum count**](#minimum-count),
+- a value doesn't match its attribute's [value format](/en/concepts/attributes.html#value-formats),
 - a value that must be unique is already in use, or
 - a file in a field didn't finish uploading.
 
-A value set on the product counts for each of its product variants. A missing value or too few items never stops you from saving: you can save an unfinished product, for example while you add its images one at a time, and complete it before you publish.
+A value set on the product counts for each of its product variants. A missing value or too few items never stops you from saving: you can save an unfinished product, for example while you add its images one at a time, and complete it before you publish. A value that a [value format](/en/concepts/attributes.html#where-a-value-is-refused) refuses is different: the product editor doesn't save it.
 
 The same check runs however the product is published: from the product editor, with **Publish** on the [product list](/en/products/product-list.html) for one product or a selection, and by an import that publishes.
 

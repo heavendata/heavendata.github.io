@@ -41,7 +41,7 @@ While an attribute is the label attribute or the identifier attribute, its **Req
 
 ### Attributes
 
-Here you define which data a record of the custom entity holds. **New attribute** adds an attribute, with the same choices as in an attribute section. For images and other files, add an **Assets** attribute: you [add its files on a record's page](#add-files-to-a-record) or [import them from file URLs](#asset-attribute-columns-in-an-import-file). Its **Minimum count** and **Maximum count**, on the **Settings** tab of the attribute's window, limit how many files a record holds. The minimum counts only once the record has a file there: turn on **Required** too if every record needs one. If the attribute is **Translatable**, the two counts apply to each language on its own. To change an attribute, select its name or ✎ **Edit attribute** on its row.
+Here you define which data a record of the custom entity holds. **New attribute** adds an attribute, with the same choices as in an attribute section. A **Text** attribute can have a [value format](./attributes.html#value-formats), such as **Email address** or **Country code**, which refuses every value that isn't one. For images and other files, add an **Assets** attribute: you [add its files on a record's page](#add-files-to-a-record) or [import them from file URLs](#asset-attribute-columns-in-an-import-file). Its **Minimum count** and **Maximum count**, on the **Settings** tab of the attribute's window, limit how many files a record holds. The minimum counts only once the record has a file there: turn on **Required** too if every record needs one. If the attribute is **Translatable**, the two counts apply to each language on its own. To change an attribute, select its name or ✎ **Edit attribute** on its row.
 
 The attributes are listed in their order, and each row has the same parts as in an attribute section — see [A section's attributes](./attributes.html#a-sections-attributes). Two things differ here:
 
@@ -152,7 +152,7 @@ Exporting needs the same permission as exporting products. If you cannot see the
 
 #### Columns an import file needs
 
-Which columns the file must have, and which rows are refused, depends on the custom entity's [General](#general) settings:
+Which columns the file must have, and which rows are refused for a missing value, depends on the custom entity's [General](#general) settings:
 
 |The custom entity has… |The file needs a column for… |These rows are not imported |
 --- | --- | ---
@@ -178,6 +178,14 @@ An **Assets** attribute is imported from file URLs: the import downloads each fi
 If a URL can't be downloaded, the record is imported, that attribute keeps the files it had, and the import log says why. [Columns that hold file URLs](/en/import/import-products.html#columns-that-hold-file-urls) covers which URLs work and what each warning means.
 
 If the attribute is **Required**, a record can't be left without a file: the row is **not imported** when its cell is empty, or when a download fails and the record has no files in the attribute yet, as a new record never has. The import log names the attribute. A record that already has files there is still updated when a download fails, and keeps them.
+
+#### Value formats in an import file
+
+A row with a value that its attribute's [value format](./attributes.html#value-formats) refuses is **not imported**. The run's log file names the row and the attribute, and says what to change. For the country code `UK`, it says:
+
+> Couldn't import the record. This value isn't a two-letter ISO country code. Change the value in the file to a code, such as DE or GB, and import again.
+
+**A value the record already holds can stop its row too**, even if the file has no column for that attribute: a value stored before the attribute got its format is checked whenever the record is imported. The log file then says that the *stored* value is the problem. Correct it on the record's page, or add a column with the right value to the file.
 
 #### Records a data source deletes
 

@@ -26,6 +26,62 @@ An **Integer number** or **Number with decimals** attribute can have a **Unit**,
 
 An attribute with a unit can't be **Translatable**, and a measurement set is never translatable or indexed. Changing a unit converts no value. See [Measurements and units](./measurements.html).
 
+## Value formats
+
+A **Text** attribute can have a **Value format**, which says what kind of text it holds, such as a GTIN or a country code. heavendata then refuses a value that isn't of that kind, and stores every accepted value written the same way: a GTIN entered as `4 006381 333931` is stored as `4006381333931`. A new Text attribute has **No format**, which checks and changes nothing by itself.
+
+| Value format | What it accepts | How the value is stored |
+| --- | --- | --- |
+| **GTIN (EAN, UPC)** | A GTIN of one of the [chosen lengths](#gtin-lengths) whose check digit, its last digit, matches the others | Without spaces and hyphens |
+| **Email address** | One email address without a name beside it, of at most 254 characters, 64 of them before the `@` | Without spaces before and after it |
+| **URL** | A whole URL that starts with `https://` or `http://`. `www.example.com` without it is refused. | Without spaces before and after it |
+| **Country code (ISO 3166-1 alpha-2)** | A two-letter code that ISO 3166-1 assigns to a country, such as `DE` or `GB`. `UK` and `EU` are refused. Checked against the codes assigned as of December 8, 2026. | In capitals, without spaces |
+| **Currency code (ISO 4217)** | A three-letter code of an active ISO 4217 currency, such as `EUR`. `DEM` is refused. Checked against the ISO 4217 list published on September 17, 2026. | In capitals, without spaces |
+
+An empty value is always accepted; to demand one, make the attribute [required](#required-attributes). If the attribute is **Translatable**, the value in each language is checked.
+
+If your [identifier attribute](./attribute-roles.html) has a value format, an import file can spell the value in any way the format accepts: `4 006381 333931` finds the product with `4006381333931`.
+
+### GTIN lengths
+
+With **GTIN (EAN, UPC)**, **GTIN lengths** sets which GTINs the attribute accepts: **GTIN-8 (EAN-8)**, **GTIN-12 (UPC-A)**, **GTIN-13 (EAN-13)** and **GTIN-14**. All four are selected at first, and at least one must be. Select only **GTIN-13 (EAN-13)**, for example, to keep the GTIN-14 of a carton off a single item.
+
+A GTIN keeps the length it was entered with, with one exception: spreadsheets often drop the leading `0` of a UPC. If **GTIN-12 (UPC-A)** is selected and an 11-digit value has a matching check digit with a `0` in front, it is stored with that `0`.
+
+### Choose a value format
+
+**Saving a value format clears the attribute's Editor, Minimum text length, Maximum text length and Regex settings, and the allowed values on its Values tab.** The format's check replaces them, and the field becomes a single line. Going back to **No format** later doesn't bring them back. A **Default value** stays, and has to match the format too.
+
+1. Open the attribute's window from [any place that lists the attribute](#create-and-change-attributes), or from the settings of its [custom entity](./custom-entities.html#attributes), and go to its **Settings** tab.
+2. Under **Value format**, choose the format.
+3. For **GTIN (EAN, UPC)**, clear the [GTIN lengths](#gtin-lengths) the attribute shouldn't accept.
+4. Choose **Done** and save the page, or choose **Save** in the window if you opened it from the **Attributes list**.
+
+### Where a value is refused
+
+| Where the value comes from | What happens to a value the format refuses |
+| --- | --- |
+| The product editor | The value isn't saved, and a line under the field says what to enter. |
+| A custom entity record's page | The record isn't saved until the value is corrected or removed. |
+| A bulk edit of products | The job ends without changing any product, and its log file says why. With **Transform value**, the other values are changed, and each refused one stays as it was. |
+| A bulk edit of custom entity records | The bulk edit doesn't start. With **Transform value**, it runs: the other values are changed, and each refused one stays as it was. |
+| A product import | The value is left out, the rest of the row is imported, and the run's log file names the row and the attribute. If the value is the identifier of a new product, the product is created without it. |
+| A custom entity import | The row isn't imported, and the run's log file names the row and the attribute. See [Value formats in an import file](./custom-entities.html#value-formats-in-an-import-file). |
+| The [heavendata API](/en/api.html) | The call is refused, and nothing it sent is saved. |
+
+### Values stored before you chose the format
+
+You can choose, change or remove a value format at any time. **Doing so changes no stored value.** What happens to a value stored earlier:
+
+| The stored value | On a product | On a custom entity record |
+| --- | --- | --- |
+| Is accepted, but written differently, such as `4006381-333931` | The next publish sends it to your channels as `4006381333931`. The product editor keeps showing the stored spelling until the value is changed. | The next save or import of the record stores it as `4006381333931`. |
+| Is refused | The product can't be published until you correct the value or remove it. | The record can't be saved until the value is corrected or removed, and [an import of the record can be refused](./custom-entities.html#value-formats-in-an-import-file). |
+
+**If imports match products or records by the attribute, tidy the stored values first.** An import finds a value stored as `4006381-333931` only by that exact spelling. A row with `4006381333931` doesn't find it, and can create a second product or record if the import creates missing ones. To tidy the values, import a file with the stored spellings once: each product or record it finds then holds `4006381333931`.
+
+What is already published stays published, with its values as they were.
+
 ## Name and labels
 
 An attribute has one **name**, the same in every language, and can have a **label** in each of your languages. Wherever the app shows an attribute — in the product editor, on the products list, and in every list, tile and picker under **Settings** — it shows the attribute's label in your [working language](./languages.html#working-language), or its name where it has no label in that language. Two people with different working languages therefore see different words for the same attribute.
