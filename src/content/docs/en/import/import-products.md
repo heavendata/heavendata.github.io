@@ -150,7 +150,7 @@ SHIRT-2;shirts
 
 The keys in a cell replace the categories the product has, and an empty cell takes the product out of all its categories. The import doesn't create categories: a row with a key that none of your categories has is not imported, and the import's log names the key.
 
-A column named *Categories* is suggested by its name. For a column with another name, such as *Product group*, the language model can suggest **Categories**, but only if every value checked is the key of one of your categories. It never suggests a column of category names; map a column of keys yourself, or give your categories keys first.
+A column named *Categories* is suggested by its name. For a column with another name, such as *Product group*, the language model can suggest **Categories**, but only if every value checked is the key of one of your categories. If it leaves the column open, map it yourself. It never suggests a column of category names.
 
 If a suggested row holds values that are not category keys of your account, it is marked **low** and says how many:
 
