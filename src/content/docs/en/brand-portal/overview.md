@@ -54,10 +54,8 @@ A file marked internal is left out of every download but one:
 
 ## Settings
 
-Before you share the portal's address, give your attributes the
-[required roles](/en/concepts/attribute-roles.html#required-roles): the portal's
-product list opens with the attributes that hold `system.basecode`, `product.sku` and
-`product.name`, and a product's page is headed by its base code and name.
+Before you share the portal's address, check that your attributes give the portal's
+product list [its columns](#columns-of-the-product-list).
 
 When the brand portal is disabled, **Settings → Brand portal** offers **Enable brand
 portal**. It opens **General settings**, where **Web address**, **Public brand name**,
@@ -72,6 +70,32 @@ shown after the field. After you save, the settings page shows these sections:
 | **Products** | **Share product data**; the **Default sort order** of the portal's product list; under **Image variants**, which [image variants](/en/assets/asset-variants.html) a visitor can download; and under **Product data downloads**, the collections and attribute sets described [next](#product-data-downloads). |
 | **Cloud drive** | **Share cloud drive files**. |
 | **Danger zone** | **Disable brand portal** takes the portal offline and resets all its settings. This can't be undone. |
+
+### Columns of the product list
+
+The portal's product list has up to three columns, in this order. heavendata finds the
+attribute for each by its [role](/en/concepts/attribute-roles.html), and the column is
+headed by the attribute's name:
+
+| What the column shows | Role | Used if no attribute holds that role |
+|---|---|---|
+| Article number | `articleNumber` | `system.basecode` |
+| SKU | `product.sku` | `system.identifier` |
+| Product name | `product.name` | — |
+
+Attributes with the [required roles](/en/concepts/attribute-roles.html#required-roles) give
+the list all three. An attribute marked **Internal** doesn't count, and an attribute that
+gives two of the columns is shown once, in the first place. A product's page is headed by
+the same article number and product name.
+
+While **Share product data** is on, the **Products** section tells you which columns the
+list is missing and which role to give to an attribute; for the article number and the SKU,
+the second role in the table works too. **Go to Attributes & sections** opens the place to
+do it, if you have the permission **Manage attribute settings**. If the section says that
+the columns can't be checked, open the page again.
+
+If no attribute gives a column, the list shows no products. Visitors read there that the
+products can't be shown, with your contact email.
 
 ### Product data downloads
 
