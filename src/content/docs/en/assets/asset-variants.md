@@ -8,15 +8,15 @@ An image variant is an image made from an asset to set its dimensions, file form
 
 Image variants are made for PNG, JPEG, GIF, TIFF, WebP, BMP, PSD, AVIF and JXL images, and for PDF and Illustrator files. A PDF or Illustrator file is rendered to an image from its first page. Any other file, such as an SVG image, has no image variant. The images can come from asset attributes or from the cloud drive.
 
-To create one, go to **Settings** > **Assets** > **Image variants** and select **New image variant**. Enter a **Name** and a **Key**, then fill in the [image variant settings](#image-variant-settings).
+To create one, go to **Settings** > **Assets** > **Image variants** and select **New image variant**. Enter a **Name** and a [**Key**](#the-key-in-the-asset-url), then fill in the [image variant settings](#image-variant-settings).
 
 **Export**, in the **More actions** menu (⋯) of the same page, writes all, the filtered or the selected image variants to an Excel or a CSV file. The same data is available as a feed: see [Export settings and prices](/en/channels/settings-and-prices.html#image-variants).
 
 ## The key in the asset URL
 
-You specify which image variant to use by providing the key as part of the asset URL: the public address of an asset is made of your account, the key and the asset ID. A file name can follow the asset ID, but it is ignored. Open an asset in the cloud drive and select **Details** > **URLs** to see its URL for each image variant.
+You specify which image variant to use by providing the key as part of the asset URL: the public address of an asset is made of your account, the key and the asset ID. A file name can follow the asset ID, but it is ignored. The URL does not change when you change the settings of an image variant. Open an asset in the cloud drive and select **Details** > **URLs** to see its URL for each image variant.
 
-A key can contain only the letters a to z and A to Z, digits and the characters `_`, `-` and `.`, and each key is used once. If you enter any other character, such as a percent sign (%) or `ö`, the app says so under **Key** and nothing is saved. The URL does not change when you change the settings of an image variant.
+A key can contain only the letters a to z and A to Z, digits and the characters `_`, `-` and `.`, and no two image variants can have the same key. If you enter any other character, such as a percent sign (%) or `ö`, the app says so under **Key**, and nothing is saved.
 
 Don't change the key of an image variant, or delete it, while a channel uses it. The stored images under the old key are removed in the background, and once that is done, every address that holds the old key stops returning an image.
 
