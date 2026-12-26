@@ -93,6 +93,8 @@ The **Key** identifies a product type outside the app: a data source's import ca
 
 If another product type already has that key, the filled-in key gets a number: `fishing_rods-2`, then `fishing_rods-3`. The app adds no number to a key you enter yourself and does not tell you when it is taken. Make sure no other product type has it: an import that names a shared key uses only one of the two, and it does not tell upper from lower case, so `Shoes` and `shoes` are the same key to it. The API does tell them apart, and it refuses to look up a key that two product types share.
 
+A key can't contain a percent sign (%). If you enter one, **Create** or **Save** is refused, and the app says so under **Key**.
+
 Renaming a saved product type does not change its key. If you change the key itself, change it wherever it is used too: a data source's import that still names the old key skips the new products it would have created with it, an API call with the old key finds nothing, and channels export the new key.
 
 ## Change a product type
