@@ -71,7 +71,7 @@ The run then ends in one of these ways:
 
 ### An import that an outage on our side delayed
 
-An import that an outage on our side interrupts can also go back to **Queued** and start again by itself later, more than once if the outage lasts. A run that did so has the same step as [a delayed export](#an-export-that-an-outage-on-our-side-delayed), which begins *An outage on our side delayed this run*, and you don't need to start it again.
+An import that an outage on our side interrupts can also go back to **Queued** and start again by itself later, more than once if the outage lasts. A run that did so has the same step as [a delayed export](#an-export-that-an-outage-on-our-side-delayed), which begins *An outage on our side delayed this run*, and you don't need to start it again while it is **Queued**.
 
 **An import that has begun to import a custom entity dataset is not delayed.** Starting it again could create the same records twice, so an outage from then on ends the run **Failed**, even if a later dataset is the one it interrupts.
 
@@ -82,7 +82,7 @@ The run then ends in one of these ways:
 | Status | What happened | What to do |
 | --- | --- | --- |
 | **Completed** | The import started again and finished | Nothing |
-| **Skipped** | A newer run of the data source started while this one waited. This can also happen to an import that you started yourself | Look at the newer run for the result. It imports only the datasets it was started for: if it has no step for one of the replaced run's datasets, import that dataset again. The newer run doesn't import files you uploaded for the replaced run. If you still need them, open the replaced run and choose [**Run stored files**](/en/import/data-sources.html#running-a-past-import-again). They then overwrite what the newer run imported for the same products or records, so don't do this if its files are more recent |
+| **Skipped** | A newer run of the data source started while this one waited. This can also happen to an import that you started yourself | Look at the newer run for the result once it has ended. It imports only the datasets it was started for: if it has no step for a dataset you need, import that dataset again. The newer run doesn't import files that were uploaded for the replaced run. If you still need them, open the replaced run and choose [**Run stored files**](/en/import/data-sources.html#running-a-past-import-again). Don't do this if the newer run's files are more recent, because the older files are then imported after them |
 | **Failed** | The outage interrupted the import after it had begun to import a custom entity dataset | Read the step that failed. If the custom entity has no [identifier attribute](/en/concepts/custom-entities.html#general) and the dataset no **Match by**, delete the records that the failed run created. Then import again |
 | **Failed** | The import still couldn't finish after several hours, or something else stopped it | Read the step that failed: it says why. For the messages listed [in the next section](#a-run-that-failed-without-getting-started-or-without-finishing), follow the table there |
 
