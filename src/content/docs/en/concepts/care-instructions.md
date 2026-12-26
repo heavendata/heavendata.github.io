@@ -5,7 +5,7 @@ sidebar:
   order: 7.5
 ---
 
-**Care instructions** is a ready-made [custom entity](./custom-entities.html) for textile care labelling. It brings 46 records, one per care symbol, such as *Machine wash, 30 °C, mild* or *Do not tumble dry*. You link each product to the records that apply to it, and a channel writes the text or symbol its market needs.
+**Care instructions** is a ready-made [custom entity](./custom-entities.html) for textile care labelling. It brings 46 records, each for one care instruction, such as *Machine wash, 30 °C, mild* or *Do not tumble dry*. You link each product to the records that apply to it, and a channel writes the text or symbol its market needs.
 
 The care texts and codes come filled in. The care symbols don't: you [upload the ones your company may use](#add-the-care-symbols).
 
@@ -58,7 +58,7 @@ It only helps people find a record in heavendata. Never use it on a care label o
 
 **The language of the records.** Names and treatments are created in German when your account's languages include German and not English, and in English in every other case. The description is filled in for every English and German language of your account; write the others yourself. Each market's text is in that market's language, whatever your account's languages are.
 
-**Some values are empty,** because the standard has no counterpart for that care instruction:
+**Some values are empty.** The care instruction then has no text or code for that market or system:
 
 | Attribute | Empty on |
 | --- | --- |
@@ -87,21 +87,22 @@ This table is a summary, not legal advice. heavendata doesn't check that a produ
 Products point to the records through an **Object reference** attribute.
 
 1. Go to **Settings → Attributes & sections** and open a section.
-2. Choose **New attribute → Object reference (custom entity records)**. Name it, for example, *Product care* with the code `product_care`, and select *Care instructions* as its **Target**.
-3. On the **Settings** tab, choose **Checkbox list** under **Editor**. People then tick the records on the product's page, each with its list picture and description. See [How people pick records](./custom-entities.html#how-people-pick-records).
-4. Include the attribute in the [product types](./product-types.html#attribute-sections) that need it.
-5. On each product, tick the care instructions that apply, usually one per treatment.
+2. Choose **New attribute → Object reference (custom entity records)**. Name it, for example, *Product care* with the code `product_care`.
+3. On the **Settings** tab, select *Care instructions* as its **Target** and choose **Checkbox list** under **Editor**. People then [tick the records](./custom-entities.html#how-people-pick-records) on the product's page.
+4. Choose **Done**, then **Save** the section.
+5. Include the attribute in the [product types](./product-types.html#attribute-sections) that need it.
+6. On each product, tick the care instructions that apply, usually one per treatment.
 
-A ready-made product type can bring an attribute that is also called *Care instructions*. That one is a **Text** attribute and doesn't point to these records.
+A ready-made product type can bring an attribute that is also called *Care instructions*. That one doesn't point to these records.
 
 ## Add the care symbols
 
 The six symbol attributes are created empty:
 
-- **ISO symbol, GINETEX symbol and Australia symbol:** the ISO 3758 symbols are trademarks of GINETEX. Upload them only if your company may use them under a [GINETEX](https://www.ginetex.net/) membership.
+- **ISO symbol, GINETEX symbol and Australia symbol:** the ISO 3758 symbols are trademarks of GINETEX in most countries. Upload them only if your company is licensed to use them ([GINETEX](https://www.ginetex.net/article/GB/care-labelling)).
 - **US symbol, China symbol and Japan symbol:** upload the symbols your care labels use.
 
-To add a symbol, open the record, drop the file onto the attribute's field and choose **Save**. Each attribute holds one file. To add many at once, [import](./custom-entities.html#asset-attribute-columns-in-an-import-file) a file with the column `code` and a column of file URLs for each symbol attribute.
+To add a symbol, open the record, drop the file onto the attribute's field and choose **Save**. Each attribute holds one file. To add many at once, [import](./custom-entities.html#asset-attribute-columns-in-an-import-file) a file with the column `code` and a column of file URLs for each symbol attribute. An empty cell removes the file a record already has.
 
 ## Write the care text in a channel
 
@@ -109,7 +110,10 @@ A [template channel](/en/channels/templates.html) can write the texts of a produ
 
 ```plaintext frame="none"
 {{ care = export.load_custom_entities(record, 'product_care') | array.sort 'care_label_position' }}
-<care>{{ care | array.map 'us_text' | array.join '. ' | export.xmlize }}</care>
+{{ text = care | array.map 'us_text' | array.join '. ' }}
+{{ if text != '' }}
+  <care>{{ text | export.xmlize }}</care>
+{{ end }}
 ```
 
 For a product with *Do not wring*, *Do not bleach* and *Machine wash, 30 °C, mild* it writes:
@@ -118,7 +122,7 @@ For a product with *Do not wring*, *Do not bleach* and *Machine wash, 30 °C, mi
 <care>Machine wash cold, permanent press. No bleach. Do not wring</care>
 ```
 
-For another market, replace `us_text` with the code of that market's text. Some of the Japanese texts end with a full stop of their own, so join them with another separator, such as `' / '`. More on the example, and how to write the symbols, is on [Custom entities in a template](/en/channels/templates/custom-entities.html#example-a-care-label-text).
+For another market, replace `us_text` with the code of that market's text. Most of the Japanese texts end with a full stop of their own, so join them with another separator, such as `' / '`. More on the example, and how to write the symbols, is on [Custom entities in a template](/en/channels/templates/custom-entities.html#example-a-care-label-text).
 
 ## Related articles
 

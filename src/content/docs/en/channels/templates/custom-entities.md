@@ -53,7 +53,9 @@ The variant form works the same way, for a reference attribute defined on varian
 
 ```plaintext frame="none"
 {{ for v in variants }}
-  {{ for c in export.load_custom_entities(v, 'product_care') }}<care>{{ c.us_text }}</care>{{ end }}
+  {{ for cert in export.load_custom_entities(v, 'certificates') }}
+    <number>{{ cert.certificate_number | export.xmlize }}</number>
+  {{ end }}
 {{ end }}
 ```
 
@@ -78,8 +80,9 @@ A product's reference attribute `product_care` links to records of the ready-mad
 
 ```plaintext frame="none"
 {{ care = export.load_custom_entities(record, 'product_care') | array.sort 'care_label_position' }}
-{{ if care.size > 0 }}
-  <care>{{ care | array.map 'us_text' | array.join '. ' | export.xmlize }}</care>
+{{ text = care | array.map 'us_text' | array.join '. ' }}
+{{ if text != '' }}
+  <care>{{ text | export.xmlize }}</care>
 {{ end }}
 ```
 
@@ -89,9 +92,9 @@ For a product linked to *Do not wring*, *Do not bleach* and *Machine wash, 30 °
 <care>Machine wash cold, permanent press. No bleach. Do not wring</care>
 ```
 
-- **`array.sort`** orders the records by their number in `care_label_position`. Without it, they come in the order they were linked.
-- **`array.map`** takes one attribute from each record and leaves out the records that have no value for it. For another market, use its attribute, such as `australia_text`. Some of the texts in `japan_text` end with a full stop of their own, so join them with another separator, such as `' / '`.
-- **The `if`** writes no `<care>` element for a product without care instructions.
+- **`array.sort`** orders the records by their number in `care_label_position`. Without it, they come in the order they were linked. A record of your own without a position comes first.
+- **`array.map`** takes one attribute from each record and leaves out the records that have no value for it. For another market, use its attribute, such as `australia_text`. Most of the texts in `japan_text` end with a full stop of their own, so join them with another separator, such as `' / '`.
+- **The `if`** writes no `<care>` element for a product without care instructions, or whose care instructions have no text for that market.
 
 To write the care symbols you uploaded, loop over the same sorted records. A symbol attribute is an [asset attribute](/en/channels/templates/assets.html), so take its first file:
 

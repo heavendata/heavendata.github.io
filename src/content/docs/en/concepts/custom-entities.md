@@ -49,11 +49,11 @@ What you create is your own: change or delete it like any other custom entity. h
 Until you choose **Create**, every attribute that the ready-made records hold a value for is locked, and a line under it says so:
 
 - You can rename a locked attribute, change its help text and move it.
-- You can't delete it or change its code, roles or settings.
+- You can't delete it or change its code, its roles, **Required**, **Translatable**, or anything on its **Settings** and **Values** tabs.
 - **Label attribute**, **Identifier attribute**, **Picture attribute** and **Subtitle attribute** can't be changed while a locked attribute holds that role.
-- You can add attributes of your own, but can make them **Required** only after the records are created, because the ready-made records have no value for them.
+- The other attributes aren't locked, and you can add your own. They can't be **Required** yet, because the ready-made records have no value for them.
 
-Once the custom entity is created, no attribute is locked any more.
+This lock ends when the custom entity is created. From then on its attributes follow the same rules as those of any custom entity: for example, the code of a saved attribute can't be changed.
 
 ## Custom entity settings
 
