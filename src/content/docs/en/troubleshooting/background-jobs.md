@@ -73,7 +73,7 @@ An import that an outage on our side interrupts can also go back to **Queued** a
 
 > An outage on our side delayed this run, so it was queued to start again automatically. Any changes already made are kept, and you don't need to do anything.
 
-Each time, the import starts again from its first dataset. It uses the files it had already fetched, so a file that changes on the server in the meantime is not fetched again. Products it had already imported are matched again, not created twice. A run that has ended still shows this step, and it can list a dataset's step more than once.
+Each time, the import starts again from its first dataset. It uses the files it had already fetched and fetches only the ones it hadn't reached yet. Products it had already imported are matched again by their identifier or article number, as in any repeated import. A run that has ended still shows this step, and it can list a dataset's step more than once.
 
 **An import that has started on a custom entity dataset doesn't wait.** Starting it again could create the same records twice, so an outage from then on ends the run **Failed**, even if a later dataset is the one it interrupts.
 
@@ -82,8 +82,8 @@ The run then ends in one of these ways:
 | Status | What happened | What to do |
 | --- | --- | --- |
 | **Completed** | The import started again and finished | Nothing |
-| **Skipped** | A newer run of the data source, scheduled or started by hand, started while this one waited. This can also happen to an import that you started yourself. No step says so | Look at the newer run for the result. It doesn't import files that you uploaded for the replaced run: upload them again |
-| **Failed** | The outage interrupted the import after it had started on a custom entity dataset | Read the step that failed. Before you import again, check whether the custom entity has an [identifier attribute](/en/concepts/custom-entities.html#general) or the dataset a **Match by**. With neither, every row creates a new record, so records that the failed run had already created are created a second time |
+| **Skipped** | A newer run of the data source started while this one waited. This can also happen to an import that you started yourself. No step says so | Look at the newer run for the result. It doesn't import files that you uploaded for the replaced run: open the replaced run and choose [**Run stored files**](/en/import/data-sources.html#running-a-past-import-again) |
+| **Failed** | The outage interrupted the import after it had started on a custom entity dataset | Read the step that failed, then import again. If the custom entity has no [identifier attribute](/en/concepts/custom-entities.html#general) and the dataset no **Match by**, first delete the records that the failed run created: an import that creates records can't match them and would create them a second time |
 | **Failed** | The import still couldn't finish after several hours, or something else stopped it | Read the step that failed: it says why. For the messages listed [in the next section](#a-run-that-failed-without-getting-started-or-without-finishing), follow the table there |
 
 ### A run that failed without getting started, or without finishing
