@@ -63,20 +63,20 @@ Each **Assets** attribute has a field on the record's page, such as **Logo** on 
 | Add files | Drop one or more files onto the field. They are added after the files already there. |
 | Change their order | Drag a file to its new place. |
 | Remove one file | Choose ⋯ on the file, then **Remove**. |
-| Remove several files | Tick them, open **Actions** at the top right of the field, and choose **Remove selected (‹n›)**. |
+| Remove several files | Tick them, open **Actions**, the last icon at the top right of the field, and choose **Remove selected (‹n›)**. |
 
 - **You can save while a file is still uploading.** The page waits for the upload, then saves the record.
-- **To drop your changes,** choose **Cancel**, then **Discard and leave**. The record keeps the files it had when it was last saved.
-- **A file that couldn't be uploaded disappears from the field.** The uploads icon in the page header then shows an error mark: select the icon to see why, and drop the file again.
+- **To drop your changes,** choose **Cancel**, then **Discard and leave**. The record keeps the files it had when it was last saved. On a new record, the second button is **Discard record**, and no record is created.
+- **A file that couldn't be uploaded disappears from the field.** The uploads icon in the page header then shows an error mark: select the icon to see why, and drop the file again. If you chose **Save** while that file was uploading, the record is saved without it, unless the field then holds too few files.
 - **Files you add here aren't listed in the cloud drive.** You find them on the record.
 
-When the field holds too few or too many files, a line under it says what to do, and the record isn't saved until you have done it. **Minimum count** and **Maximum count** are on the **Settings** tab of the attribute's window.
+A record isn't saved while the field holds too few or too many files. A line under the field then says what to do: for too many files as soon as you add them, for too few at the latest when you choose **Save** or **Create**. You set **Minimum count** and **Maximum count** on the **Settings** tab of the attribute's window.
 
-| The line under the field | Why it shows |
+| The line under the field, for example | Why it shows |
 | --- | --- |
 | `Required.` | The attribute is **Required** and holds no file. |
-| `Add assets until there are at least ‹n›.` | The field holds files, but fewer than the attribute's **Minimum count**. |
-| `Remove assets until there are no more than ‹n›.` | The field holds more files than the attribute's **Maximum count**. |
+| `Add assets until there are at least 2.` | The field holds files, but fewer than the attribute's **Minimum count**. |
+| `Remove assets until there are no more than 5.` | The field holds more files than the attribute's **Maximum count**. |
 
 ### Export records
 
