@@ -78,13 +78,15 @@ Suggestions take a moment on a large file. The step shows *Getting mapping sugge
 | **+** beside a row | Maps the same column to one more attribute. |
 | *Show only unmapped values* | Hides the rows that are already mapped. |
 
-A column you do not map is not imported, so **leave a column unmapped to leave that attribute unchanged** on your products. Each attribute can be filled from one column only; choosing one that another row already fills is refused, and the row says which attribute is taken.
+A column you do not map is not imported, so **leave a column unmapped to leave that attribute unchanged** on your products. Each field can be filled from one column only; choosing one that another row already fills is refused, and the row says which one is taken.
 
 **Images and other files** come from a column of file URLs, mapped to an attribute of the type **Assets** — see [Columns that hold file URLs](#columns-that-hold-file-urls).
 
 **Categories** come from a column of category keys, not of category names — see [Columns that hold category keys](#columns-that-hold-category-keys).
 
 **Tags** come from a column of tag names — see [Columns that hold tag names](#columns-that-hold-tag-names).
+
+**Option lists** can be filled from option codes, from labels in each language, or from one yes/no column per option. An import adds no options to the list: a cell that names an unknown option leaves the product's options as they are, and the run's log file says why. See [Import options](/en/concepts/option-lists.html#import-options).
 
 **Translations** have one target per language: a translatable attribute *Name* is offered as **Name** and as **Name (en)**, **Name (de)** and so on, for each language of your account.
 

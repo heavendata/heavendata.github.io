@@ -26,6 +26,10 @@ An **Integer number** or **Number with decimals** attribute can have a **Unit**,
 
 An attribute with a unit can't be **Translatable**, and a measurement set is never translatable or indexed. Changing a unit converts no value. See [Measurements and units](./measurements.html).
 
+## Option lists
+
+An **Option list** attribute takes its value from a fixed set of options, such as colors or materials. Each option has a code, which products store and files use, and a label, which can be translated. An attribute can allow one option per product or several. See [Option lists](./option-lists.html).
+
 ## Value formats
 
 A **Text** attribute can have a **Value format**, which says what kind of text it holds, such as a GTIN or a country code. heavendata then refuses a value that isn't of that kind, and stores every accepted value written the same way: a GTIN entered as `4 006381 333931` is stored as `4006381333931`. A new Text attribute has **No format**, which checks and changes nothing by itself.
@@ -96,7 +100,7 @@ Labels do not use [fallback languages](./languages.html#fallback-languages). An 
 | **Help text translations** | The attribute's **Help text translations** tab, one field per language | The help text in each language. Optional. |
 | **Code** | The attribute's **General** tab, when you create it | Identifies the attribute in imports, exports and templates. The same in every language, and locked once the attribute is saved. To match attributes in a file you exported, use the code: a label changes with the working language. |
 
-Labels are separate from **Translatable**: every attribute can have labels, while **Translatable** decides whether the attribute's *values* differ per language.
+Labels are separate from **Translatable**: every attribute can have labels, while **Translatable** decides whether the attribute's *values* differ per language. On an [Option list](./option-lists.html#labels-in-several-languages), **Translatable** gives each option a label per language instead; the chosen options are the same in every language.
 
 ### Finding an attribute
 
@@ -180,7 +184,7 @@ The property words mean:
 | Word | What it means |
 | --- | --- |
 | **Common** | Shown on a product type's page and on a section's own page. The attribute is in every product type and always included. See [Common attributes](./common-attributes.html). |
-| **Translatable** | The attribute has one value per language. |
+| **Translatable** | The attribute has one value per language. An **Option list** has one label per language for each option instead. |
 | **Internal** | The attribute is hidden from the brand portal. Channels still export it. |
 | **Required** | **Required** is turned on for the attribute itself. An attribute that is **Required** only in a product type or on **Common attributes** does not show this word. See [Required attributes](#required-attributes). |
 
@@ -277,13 +281,13 @@ The **Assign attribute roles** dialog shows the same words: it saves the whole s
 
 | The attribute | What to do |
 | --- | --- |
-| Saved, and marked **Indexed** | Turn off **Indexed**. If it also holds either role, see the next row. **Translatable** cannot be changed once an attribute is saved. |
+| Saved, and marked **Indexed** | Turn off **Indexed**. If it also holds either role, see the next row. **Translatable** cannot be changed once such an attribute is saved. |
 | Saved, with `system.identifier` or `system.basecode` | Move the role to an attribute that is not translatable. |
 | New, not saved yet | Turn off **Translatable**, or do either of the above. |
 
 ## Change attribute type or translatable settings later
 
-An attribute's type and **Translatable** can't be changed once the attribute is saved. To change them, replace the attribute:
+An attribute's type and **Translatable** can't be changed once the attribute is saved. The exception is an **Option list**: you can [turn its **Translatable** on or off](./option-lists.html#labels-in-several-languages) at any time. To change any other attribute, replace it:
 
 1. Open **Products**, choose **Export**, and select the attribute that identifies the product and the attribute you need to change
 2. Verify your export and ensure it contains the proper data
@@ -298,5 +302,6 @@ An attribute's type and **Translatable** can't be changed once the attribute is 
 * [Common attributes](./common-attributes.html) - attributes every product type includes
 * [Custom entities](./custom-entities.html) - the attributes of a custom entity, listed the same way
 * [Money attributes](./money-attributes.html) - amounts with a currency
+* [Option lists](./option-lists.html) - values chosen from a fixed set of options
 * [Measurements and units](./measurements.html) - numbers with a unit, and measurement sets for dimensions
 * [Optimize catalog structure](../start/optimize-catalog-structure.html)

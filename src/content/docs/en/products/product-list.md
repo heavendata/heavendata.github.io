@@ -182,6 +182,20 @@ Choose the field **Tags** in **Filter**, or the filter icon in the header of the
 
 To find every product that has a tag, whichever it is, pick all your tags with **Includes any of**.
 
+### Filter by an Option list
+
+Choose an [Option list](/en/concepts/option-lists.html) attribute in **Filter**, or the filter icon in the header of its column. Then pick one or more options:
+
+| Condition | Finds the products that hold |
+| --- | --- |
+| **Includes any of** | At least one of the options you pick |
+| **Includes all of** | Every option you pick |
+| **Includes none of** | None of the options you pick, including products without any option |
+| **Is empty** | No option |
+| **Is not empty** | At least one option, whichever it is |
+
+The column shows the options' labels in your [working language](/en/concepts/languages.html#working-language). An option without a label in that language is shown as its code. The working language makes no difference to which products are found.
+
 ### Column header filters
 
 Click the filter icon in a column header and define the filter in the menu that opens. A column header filter applies to that one column; to combine conditions, or to filter on a field that is not shown as a column, use **Filter** instead.
@@ -210,7 +224,7 @@ Which of these conditions you can choose depends on the field.
 
 **An asset attribute is filtered by its number of assets, and a product without assets has 0.** So, unlike in the table, **Equals** `0` and **Lower than** `1` find the products without assets. In **Filter**, choose **Count** under **Property** first. **Not equal** doesn't work on the count: use **Greater than** and **Lower than** in an OR group instead.
 
-**A condition on a translatable attribute is tested in your [working language](/en/concepts/languages.html#working-language).** With German selected, **Is empty** on the description finds the products with no German description, also when they have an English one.
+**A condition on a translatable attribute is tested in your [working language](/en/concepts/languages.html#working-language).** With German selected, **Is empty** on the description finds the products with no German description, also when they have an English one. An Option list holds the same options in every language, so its conditions are the exception.
 
 **Letter case makes no difference.** `red` also finds `Red` and `RED`.
 
@@ -302,6 +316,8 @@ Format | **Excel workbook** or **CSV file**.
 **Filtered products (n)** applies the list's filter in your working language, as the list does. The working language does not limit which languages the file contains.
 
 To export the asset files your products use, select **Include asset files** on the **Assets** tab. The export is then a ZIP file with every asset the exported products use; otherwise each asset is exported as a download URL.
+
+**To choose how [Option list](/en/concepts/option-lists.html) attributes are written,** open the **Option lists** tab, which is shown if your account has such an attribute. **Options in this export** starts on **Each attribute's own setting**. The other choices apply to every Option list attribute in the file: **Code**, **Code and label**, **Label** or **One yes/no column per option**. [What an export writes](/en/concepts/option-lists.html#what-an-export-writes) shows an example file of each.
 
 Click **Export** to start it. The export runs in the background.
 

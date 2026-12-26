@@ -171,7 +171,10 @@ Every attribute of the entity, one column each, whether or not the list shows it
 |Plain | One column, named after the attribute's code.
 |Translatable | One column per language, named `code.culture` — for example `description.de-DE`.
 |Assets | One column holding each file's public URL, several joined into one cell. An import reads them back — see [Asset attribute columns in an import file](#asset-attribute-columns-in-an-import-file).
+|Option list | The columns that **Options in exports** on the attribute's **Export** tab sets: codes, labels, both, or one yes/no column per option. See [What an export writes](./option-lists.html#what-an-export-writes).
 |Object reference | One column holding the **identifier** of the referenced record — its internal id when the referenced entity has no identifier attribute. Several references are joined into one cell.
+
+**To write every Option list attribute the same way in one export,** open the **Option lists** tab of the export window and choose a setting under **Options in this export**. The tab is shown if the custom entity has an Option list attribute.
 
 Column headers are the attribute **codes**, not the attribute names, so a file exports and imports again without renaming anything.
 
@@ -211,6 +214,10 @@ An **Assets** attribute is imported from file URLs: the import downloads each fi
 If a URL can't be downloaded, the record is imported, that attribute keeps the files it had, and the import log says why. [Columns that hold file URLs](/en/import/import-products.html#columns-that-hold-file-urls) covers which URLs work and what each warning means.
 
 If the attribute is **Required**, a record can't be left without a file: the row is **not imported** when its cell is empty, or when a download fails and the record has no files in the attribute yet, as a new record never has. The import log names the attribute. A record that already has files there is still updated when a download fails, and keeps them.
+
+#### Option list columns in an import file
+
+An [Option list](./option-lists.html) attribute is imported from option codes, from labels, or from one yes/no column per option, so an exported file can be imported again. A row with a code that isn't in the list is **not imported**. A label that isn't in the list leaves the record's options as they are, and the row's other values are imported. The log file names the row and the attribute in both cases. See [Import options](./option-lists.html#import-options).
 
 #### Value formats in an import file
 

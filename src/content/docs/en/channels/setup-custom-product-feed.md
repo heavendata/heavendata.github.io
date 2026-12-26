@@ -275,6 +275,18 @@ A custom entity feed offers **Record ID**, **Custom entity key**, **Created** an
 
 **Variant configuration** and **Language code** are not offered as sources. No exported record contains them, so a column mapped from either was always empty. A feed that still maps one keeps the column, and its mapping row shows *This field is no longer available, so this column stays empty. Remove the row or map another field.*
 
+### Option lists in a feed
+
+**A new feed writes the codes of an [Option list](/en/concepts/option-lists.html) attribute.** To write labels or yes/no columns instead:
+
+1. Open the feed under **Feeds** and choose **Edit file settings** in its header.
+2. On the **Option lists** tab, choose a setting under **Options in this feed**: **Each attribute's own setting**, **Code**, **Code and label**, **Label** or **One yes/no column per option**. [What an export writes](/en/concepts/option-lists.html#what-an-export-writes) shows an example of each.
+3. Save the channel.
+
+The setting applies to every Option list attribute the feed writes. A feed that uses **Transpose** ignores it.
+
+To write only one column of an attribute, whatever the setting says, pick the column itself in the mapping. For an attribute *Color*, the source list offers **Color (code)** and **Color (label, en-US)** for each language, or **Color (label)** if the attribute isn't translatable.
+
 ### Which fields an import can set
 
 When you import through a [data source](/en/import/data-sources.html), the mapping works the other way round: the fields are targets rather than sources. **An import can set your custom attributes and the fields below; everything else is read-only.**

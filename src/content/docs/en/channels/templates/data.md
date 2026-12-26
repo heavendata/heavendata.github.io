@@ -1,6 +1,6 @@
 ---
 title: "The data in a template"
-description: "What record and variants contain, how to read an attribute by its code, a measurement set and its unit, a product's categories and tags, and which page covers each of the other value types."
+description: "What record and variants contain, how to read an attribute by its code, a measurement set and its unit, the codes of an Option list, a product's categories and tags, and which page covers each of the other value types."
 ---
 
 What a template can read, and how to read a plain attribute. For the syntax see [template language basics](/en/channels/templates/language.html); for the functions, the [function reference](/en/channels/templates/functions.html).
@@ -201,6 +201,24 @@ The `if` matters: on a product with no value, `record.package_size` does not exi
 For a set of 20 x – x 5.5 cm this gives `200` for *Length*, an empty *Width* and `55` for *Height*.
 
 An **Integer number** or **Number with decimals** attribute with a unit is still a plain number in a template, in that unit, and its unit is read the same way: `export.attribute.weight.configuration.unit`.
+
+## Option lists
+
+An [**Option list**](/en/concepts/option-lists.html) attribute is a list of the chosen options' **codes**, also when a product can hold only one. The labels are not available in a template. Write a loop to print each code:
+
+```plaintext frame="none" try model='{"record":{"color":["red","navy"]}}'
+{{ for code in record.color }}
+  <color>{{ code }}</color>
+{{ end }}
+```
+
+For one text, join the codes:
+
+```plaintext frame="none" try model='{"record":{"color":["red","navy"]}}'
+<colors>{{ record.color | array.join ", " }}</colors>
+```
+
+This gives `<colors>red, navy</colors>`. The **Options in exports** setting on the attribute has no effect on a template.
 
 ## The other value types
 
