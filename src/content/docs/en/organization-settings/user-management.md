@@ -8,7 +8,7 @@ sidebar:
 You add users to your organization in [Organization settings](/en/organization-settings.html):
 invite anyone by email, or add them at once when your organization has verified
 their [email domain](#email-domains), and decide
-[what each user may do](#what-each-permission-allows) in each account. You can also
+[what each user may do](#what-permissions-allow) in each account. You can also
 [require two-factor authentication](#require-two-factor-authentication) for every user, and
 [decide whether users may stay signed in](#allow-users-to-stay-signed-in).
 Each user chooses the [language heavendata is shown in](#user-interface-language) for themselves.
@@ -47,9 +47,9 @@ What else you can do with a user depends on how they joined:
 **Cancel**, or the Back button at the top of the page, asks before it discards what
 you typed.
 
-## What each permission allows
+## What permissions allow
 
-Permissions are given per account, to a user or to a [user group](#users).
+Permissions are given per account, to a user or to a [user group](/en/organization-settings/overview.html#user-groups).
 
 - **To work in an account at all**, a user needs **Open the account**.
 - **Each permission stands on its own.** Editing, publishing, deleting, importing or exporting
@@ -75,8 +75,8 @@ All of these except **Publish products** also cover the records of your
 | **Import products** | [Import products](/en/import/import-products.html) or records from a file with **Import**, and delete products with **Import** > **Products to delete**. |
 | **Export products** | Export products or records to a file with **Export**. |
 
-**What an import does to products needs no other permission.** A user who can import can create,
-change, publish and delete products with a file, even without **Edit products**, **Publish
+**What an import does to products needs no other permission.** A user with **Import
+products** can create, change, publish and delete products with a file, even without **Edit products**, **Publish
 products** or **Delete products**. The same is true of **Edit data sources**: a
 [data source](/en/import/data-sources.html) changes products with the files it imports. Give either
 permission only to people who may do all of that.
@@ -97,6 +97,9 @@ and **Copy values between attributes** is shown but can't be selected.
 
 Without the **Edit** permission, the **Enabled** switch in the lists shows whether the channel or
 data source is on, but can't be changed.
+
+**Edit data sources** also lets the user create, change, publish and delete products through the
+files a data source imports, without any of the [permissions for products](#permissions-for-products).
 
 ### Permissions for the cloud drive
 
