@@ -44,20 +44,9 @@ A ready-made custom entity comes with its attributes, and some come with records
 
 What you create is your own: change or delete it like any other custom entity. heavendata doesn't update it later. The names of the custom entity, its attributes and its records are created in German when your account's languages include German and not English, and in English in every other case.
 
-### Locked attributes
-
-Until you choose **Create**, every attribute that the ready-made records hold a value for is locked, and a line under it says so:
-
-- You can rename a locked attribute, change its help text and move it.
-- You can't delete it or change its code, its roles, **Required**, **Translatable**, or anything on its **Settings** and **Values** tabs.
-- **Label attribute**, **Identifier attribute**, **Picture attribute** and **Subtitle attribute** can't be changed while a locked attribute holds that role.
-- The other attributes aren't locked, and you can add your own. They can't be **Required** yet, because the ready-made records have no value for them.
-
-This lock ends when the custom entity is created. The code of a saved attribute can't be changed in any custom entity, so if you want another code for an attribute that isn't locked, change it before you choose **Create**.
-
 ### Collections
 
-**Collections** is for fashion and similar brands. One record is one collection, such as *Riviera* for the season SS27. You write its text and add its images once, on the record, and every product in the collection points to it.
+**Collections** holds one record per collection, such as *Riviera* for the season SS27, for fashion and similar brands. You write a collection's text and add its images once, on the record, and every product in the collection points to it.
 
 It comes with these attributes:
 
@@ -68,13 +57,13 @@ It comes with these attributes:
 | Season | `season` | The season as text, such as `SS27`. It is the **Subtitle attribute**, so it tells *Essentials* for SS27 from *Essentials* for FW27 where people pick records. |
 | Description | `description` | The text that presents the collection to customers. **Translatable**. |
 | Main image | `main_image` | One file. It is the **Picture attribute**. |
-| Lookbook | `lookbook` | Any number of files, such as the collection's looks and campaign images |
+| Lookbook | `lookbook` | Any number of files, such as the collection's looks and campaign images. |
 
-No records come with it, so no attribute is locked: change or delete any of them before you choose **Create**. Only a **Label attribute** must be chosen. If you use one channel template in several accounts, keep the codes as they are in each of them.
+No records come with it, so no attribute is locked: change or delete any of them before you choose **Create**. The one requirement is that one of the attributes is the **Label attribute**. A template reads the attributes by their codes, so keep the codes if you want to use the same template in several accounts.
 
 To put products in collections:
 
-1. [Create the custom entity](#start-from-a-ready-made-custom-entity) from **Collections**.
+1. [Create the **Collections** custom entity](#start-from-a-ready-made-custom-entity).
 2. Select **Collections** in the sidebar and choose **New Collections**. Enter the collection's name, code, season and description, [drop its images](#add-files-to-a-record) onto **Main image** and **Lookbook**, and choose **Create**. Repeat this for each collection.
 3. Go to **Settings → Attributes & sections**, open a section and choose **New attribute → Object reference (custom entity records)**. Name it, for example, *Product collections* with the code `product_collections`.
 4. On the **Settings** tab, select *Collections* as its **Target** and choose **Checkbox list** under **Editor**. Choose **Done**, then **Save** the section.
@@ -83,7 +72,18 @@ To put products in collections:
 
 A channel can then write each product's collection text and images: see [the template example](/en/channels/templates/custom-entities.html#example-a-products-collections).
 
-**A brand portal collection is something else.** It is a [product filter that visitors choose](/en/brand-portal/overview.html#product-data-downloads) when they download product data. The two aren't linked.
+**A brand portal collection is something else.** It is a [named product filter](/en/brand-portal/overview.html#product-data-downloads) that visitors can choose when they download product data. The two aren't linked.
+
+### Locked attributes
+
+Until you choose **Create**, every attribute that the ready-made records hold a value for is locked, and a line under it says so:
+
+- You can rename a locked attribute, change its help text and move it.
+- You can't delete it or change its code, its roles, **Required**, **Translatable**, or anything on its **Settings** and **Values** tabs.
+- **Label attribute**, **Identifier attribute**, **Picture attribute** and **Subtitle attribute** can't be changed while a locked attribute holds that role.
+- The other attributes aren't locked, and you can add your own. They can't be **Required** yet, because the ready-made records have no value for them.
+
+This lock ends when the custom entity is created. The code of a saved attribute can't be changed in any custom entity, so if you want another code for an attribute that isn't locked, change it before you choose **Create**.
 
 ## Custom entity settings
 

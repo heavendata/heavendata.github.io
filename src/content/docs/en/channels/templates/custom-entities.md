@@ -136,7 +136,7 @@ A product's reference attribute `product_collections` links to records of the re
 {{ end }}
 ```
 
-For a product in the collection *Riviera*, which has two lookbook images, it writes this, apart from blank lines and with shortened URLs:
+For a product in the collection *Riviera*, which has two lookbook images, it writes this (blank lines removed, URLs shortened):
 
 ```xml frame="none"
 <collection>
