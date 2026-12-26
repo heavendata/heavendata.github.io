@@ -7,7 +7,7 @@ sidebar:
 
 A role tells heavendata what an attribute holds. Your catalog structure is yours to define, so the app has to learn which of your attributes holds the product name, which one holds the SKU it should match imports on, and which one holds the images. You tell it by giving the attribute a role: the attribute that holds the name gets the role `product.name`.
 
-Roles are set in the attribute's window, in the field **Roles** on the **General** tab. Open it from [any place that lists the attribute](./attributes.html#create-and-change-attributes), such as a product type's page. The field shows a role as its name with its id in parentheses, such as *selling price (offer.price)*; type the id to find a role in the list. A [ready-made product type](#a-ready-made-product-type-assigns-the-required-roles) assigns the required roles for you.
+Roles are set in the attribute's window, in the field **Roles** on the **General** tab. Open it from [any place that lists the attribute](./attributes.html#create-and-change-attributes), such as a product type's page. The field's list shows a role as its name with its id in parentheses, such as *selling price (offer.price)*. To find a role in the list, type its id, not its name. A [ready-made product type](#a-ready-made-product-type-assigns-the-required-roles) assigns the required roles for you.
 
 ## Required roles
 
@@ -15,10 +15,10 @@ The app relies on these five roles. Assign each to one attribute.
 
 | Role | Name | What the attribute holds |
 | --- | --- | --- |
-| `system.identifier` | identifier | The value that identifies a product variant, in most cases the SKU. An import uses it to decide whether a row updates an existing product or creates a new one. The app shows it in place of a missing product name. |
-| `system.basecode` | base code | The code a product's product variants share. Imported rows with the same base code are merged into one product with product variants, and an export groups product variants by it. |
+| `system.identifier` | identifier | The value that identifies a product variant, in most cases the SKU. An import uses it to decide whether a row updates an existing product or creates a new one. |
+| `system.basecode` | base code | The code a product's product variants share. Imported rows with the same base code are merged into one product with product variants. |
 | `product.name` | product name | The product's name. The app shows it wherever it names a product. |
-| `product.sku` | SKU | The stock keeping unit, the code that identifies a product variant for sale. heavendata doesn't check that it is unique: two product variants can have the same SKU. |
+| `product.sku` | SKU | The stock keeping unit, the code that identifies a product variant for sale. The role doesn't make the SKU unique: heavendata doesn't refuse a second product variant with the same value because of it. |
 | `product.image` | main image | An asset attribute's files. The first one is the product variant's main image. |
 
 Only one product attribute in the account can hold `system.identifier`, and only one can hold `system.basecode`. The attribute that holds `system.identifier` is always **Required**.
@@ -70,7 +70,7 @@ Every attribute a ready-made product type creates carries a role of its own, suc
 
 On a product attribute, the **Roles** field offers 20 more roles. None of them is required. Any of them can be given to a product attribute of any type. Two more, `system.customEntityPicture` and `system.customEntitySubtitle`, are offered only on a custom entity's attributes: the first on **Assets** attributes, the second on **Text** attributes. The field also shows, by its id, any other role an attribute already holds, such as a ready-made product type's own role.
 
-Where heavendata reads a role, the last column says what for. A dash means the role only says what the attribute holds. *Text search of an AI client*: a connected AI client such as Claude or ChatGPT finds products by the attribute when you [search for a text](/en/ai-clients/find-products.html#search-for-a-text), if it is a text attribute. *Reused by ready-made product types*: a ready-made product type that brings an attribute with this role uses yours — see [A ready-made product type assigns the required roles](#a-ready-made-product-type-assigns-the-required-roles).
+Where heavendata reads a role, the last column says what for. A dash means the role only says what the attribute holds. *Text search of an AI client*: a connected AI client such as Claude or ChatGPT finds products by the attribute when you [search for a text](/en/ai-clients/find-products.html#search-for-a-text), if it is a text attribute. The search also looks in the attributes that hold `system.identifier`, `system.basecode`, `product.sku` and `product.name`. *Reused by ready-made product types*: a ready-made product type that brings an attribute with this role uses yours — see [A ready-made product type assigns the required roles](#a-ready-made-product-type-assigns-the-required-roles).
 
 | Role | Name | What the attribute holds | What heavendata does with it |
 | --- | --- | --- | --- |
@@ -78,8 +78,8 @@ Where heavendata reads a role, the last column says what for. A dash means the r
 | `system.customEntityPicture` | custom entity picture | An **Assets** attribute's files. The first one is shown as a custom entity record's picture [where people pick records](./custom-entities.html#how-people-pick-records) | Set for you when you choose the custom entity's **Picture attribute** — see [Custom entities](./custom-entities.html#general) |
 | `system.customEntitySubtitle` | custom entity subtitle | A **Text** attribute's value, shown under a custom entity record's name where people pick records | Set for you when you choose the custom entity's **Subtitle attribute** — see [Custom entities](./custom-entities.html#general) |
 | `articleNumber` | article number | The article number shown to users. It doesn't group product variants into products: the role `system.basecode` does | One of the product list's [default columns](#roles-that-give-the-product-list-its-default-columns). The product list's search and product imports read the attribute that holds `system.basecode` instead. Text search of an AI client. Reused by ready-made product types |
-| `product.gtin` | GTIN | The GTIN (Global Trade Item Number), the number of 8, 12, 13 or 14 digits a barcode carries | The product list's search looks in it. A product import suggests this attribute for a column of GTINs, EANs included. Text search of an AI client. Reused by ready-made product types |
-| `product.ean` | EAN | The EAN (European Article Number), a GTIN of 13 or 8 digits | Text search of an AI client. A product import suggests the attribute that holds `product.gtin` for a column of EANs, not this one |
+| `product.gtin` | GTIN | The GTIN (Global Trade Item Number), the number of 8, 12, 13 or 14 digits a barcode carries | The product list's search looks in it. A product import suggests this attribute for a column of GTINs, EANs included, unless the column's name already matches another attribute. Text search of an AI client. Reused by ready-made product types |
+| `product.ean` | EAN | The EAN (European Article Number), a GTIN of 13 or 8 digits | Text search of an AI client |
 | `product.upc` | UPC | The UPC (Universal Product Code), a GTIN of 12 digits | — |
 | `product.isbn` | ISBN | The ISBN (International Standard Book Number) of a book, 10 or 13 digits | — |
 | `product.asin` | ASIN | The ASIN (Amazon Standard Identification Number), the code of 10 characters that identifies a product in Amazon's catalog | — |
@@ -99,14 +99,14 @@ Where heavendata reads a role, the last column says what for. A dash means the r
 
 ## Attribute roles in the heavendata API
 
-The [heavendata API](/en/api.html) lists the roles and finds attributes by them, so a program can find the attribute that holds the GTIN, for example, whatever its code is in your account. These calls need the [scope](/en/api/api-clients.html#scopes) `catalog:setup:read`:
+The [heavendata API](/en/api.html) lists the roles and finds product attributes by them, so a program can find the attribute that holds the GTIN, for example, whatever its code is in your account. These calls need the [scope](/en/api/api-clients.html#scopes) `catalog:setup:read`:
 
 | Call | What it answers |
 | --- | --- |
 | `GET /catalog/v1/attribute-roles` | The 27 roles on this page that heavendata knows by name, each with its `id`, `name` and `description`. They are the same in every account. |
 | `GET /catalog/v1/attribute-roles/{id}` | One of these roles, such as `/catalog/v1/attribute-roles/product.gtin`. |
-| `GET /catalog/v1/attributes?role=product.gtin` | The attributes that hold the role. Repeat `role` to get the attributes that hold any of several roles. |
+| `GET /catalog/v1/attributes?role=product.gtin` | The product attributes that hold the role. Repeat `role` to get the attributes that hold any of several roles. |
 
 Upper and lower case matter in a role's id. In a program, use the id and not the name: a name can change, an id doesn't.
 
-Each attribute the API answers names all its roles in `roles`. These can include a role the list doesn't have, such as a ready-made product type's own role; `?role=` finds the attribute by that one too.
+Each attribute the API answers names all its roles in `roles`. These can include a role the list doesn't have, such as a ready-made product type's own role; `?role=` finds the attribute by that one too. A custom entity's attributes, with their roles, come with the custom entity: `GET /catalog/v1/custom-entities/{key}`.
