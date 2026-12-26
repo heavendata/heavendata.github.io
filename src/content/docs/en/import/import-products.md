@@ -257,7 +257,7 @@ A row names a product variant by its values for the attributes that split the pr
 
 On a [data source](/en/import/data-sources.html), the dataset's **Default operation** decides instead: **Update existing products only** is the same as off.
 
-For example, the shirt `LINEN` is split by color, then size. It exists in red in M and L, and in blue in M. The season is stored for each color and the weight for each size:
+For example, the shirt `LINEN` is split by color, then size. It exists in red in M and L, and in blue in M. The season is stored for each color and the weight for each size. `article` is mapped to the attribute with the base code role, and `color` and `size` to the attributes that split the shirt:
 
 ```csv
 article;name;color;size;season;weight
@@ -278,7 +278,11 @@ With **Create new products** off, every row changes only the name. With it on, e
 | `blue`, `L` | Creates blue in L, without a SKU, and sets the season of blue and the weight of the new product variant |
 | `green` | Nothing. The shirt has no green, and without a size the row can't create it. |
 
-Importing the same file again creates nothing a second time: the row for blue in L then finds the product variant it created. A misspelled color together with a size does create a product variant, so check these values before you turn the option on.
+The `red`, `M` row repeats the season because **an empty cell clears the value** wherever the row reaches: without `Summer` there, red would lose its season. To leave an attribute alone, don't map its column.
+
+Importing the same file again creates nothing a second time: the row for blue in L then finds the product variant it created. If the color is a text attribute, a misspelled color together with a size creates a product variant, so check these values before you turn the option on.
+
+**For a new product, put the complete rows first.** If the first row of a new article number has no color or no size, the import can create a product without product variants, as [Import options](#3--import-options) explains. The rows after it then overwrite each other's values on that product, and the log has no warning.
 
 ### Values the import leaves out
 
@@ -294,7 +298,7 @@ A value that belongs to a color or a product variant the row didn't reach is lef
 | Option | What the row publishes |
 | --- | --- |
 | **Publish new products** | Nothing. The identifier attribute is always **Required**, so what the row creates can't be published until it has a SKU. The log has a warning. |
-| **Apply changes to published products** | Its changes, on the product variants that are already published. |
+| **Apply changes to published products** | Its changes, on the product variants that are already published. A row that creates a product variant publishes nothing, not even a changed name. |
 | **Publish modified products** | The product variant it names by all the attributes that split the product, if **Create new products** is on and the product variant has a SKU. A row that names only the product or a color publishes nothing, and neither does a row for a product without product variants. |
 
 ### Adding the SKUs later
