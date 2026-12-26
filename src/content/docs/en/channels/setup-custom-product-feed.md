@@ -17,7 +17,7 @@ We'll read all product data from our product database. If you can see the produc
 * Click "New channel" on the right
 * Click "Create" on the "Feed" card
 * Configure the channel as described below
-* Click "Create" to create your channel. Once it exists, this button reads "Save"
+* Click "Create". When you open the channel again to change it, this button reads "Save"
 
 ## General
 
@@ -45,7 +45,7 @@ The step shows only the schedule fields that apply:
 
 **To run only on some days, clear the others.** An hourly channel with **Mon** to **Fri**
 checked runs every hour on those days and not at the weekend. With no day checked, the step
-says *Choose at least one day.* and the channel cannot be saved.
+says *Choose at least one day.* and you cannot create or save the channel.
 
 **With Run at a set time unchecked, heavendata picks the time.** A daily channel then runs at the
 same time each day, an hourly one at the same minute of each hour. Both the time and the days

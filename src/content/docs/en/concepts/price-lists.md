@@ -87,7 +87,7 @@ The page needs the permission **Manage price lists**. Organization administrator
 
 On a list that already exists, the page warns that changing the currency, the type or an external ID makes the next import create another price list — [the table above](#what-makes-the-next-import-create-another-list) has every case.
 
-**Create** and **Save** show every problem at once, under its field:
+When you select **Create** or **Save**, every problem shows at once, each under its field:
 
 | Message | Why |
 | --- | --- |

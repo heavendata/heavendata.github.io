@@ -48,8 +48,8 @@ A message says so when you choose **Create** on a new source:
 > Data source created as disabled. Enter a host name and a username under Connection and
 > format to enable this data source.
 
-When you choose **Save** on an existing source, it starts with *Data source saved as
-disabled.*
+When you choose **Save** on an existing source, the message starts with
+*Data source saved as disabled.*
 
 **Enabled** stays locked, with a sentence beside it saying what is still missing, until
 both are entered under **Connection and format**. Then tick **Enabled** and save.
@@ -229,17 +229,17 @@ alike — see [Columns that hold file URLs](/en/import/import-products.html#colu
 
 ### A custom Date format needs a pattern
 
-With **Date format** set to **Custom format** and **Pattern** left empty, the source cannot
-be saved. The field turns red and says:
+With **Date format** set to **Custom format** and **Pattern** left empty, the field
+turns red and says:
 
 > Enter a pattern.
 
-**Save** is refused, with the fields that need fixing marked in red:
+**Save** is then refused:
 
 > Couldn't save. Fix the fields marked in red and try again.
 
-On a new source, **Create** is refused the same way, and the message starts with *Couldn't
-create the data source.*
+For a new source, **Create** is refused, and the message starts with *Couldn't create the
+data source.*
 
 Enter the pattern the files use — `dd.MM.yyyy` for dates such as `03.04.2026` — or choose
 one of the other formats, then choose **Save** or **Create** again.
@@ -249,11 +249,11 @@ one of the other formats, then choose **Save** or **Create** again.
 Each dataset names the file it imports, relative to the source's base path. Three
 controls sit beside that field.
 
-**Create the data source first.** All three read the file using the saved source's
-credentials, so on a new source they are inactive, and the hint beside them says *Create
-the data source first.* Choose **Create**, which takes you back to the list of data
-sources, then open the source and its dataset again. Which of the three you can use then
-depends on the [connection](#connections).
+All three read the file using the saved source's credentials, so on a new source they are
+inactive, and the hint beside them says *Create the data source first.* Close the dataset's
+window and choose **Create**, which takes you back to the list of data sources. Then open
+the source and its dataset again. Which of the three you can use then depends on the
+[connection](#connections): an **FTP push** source has none of them.
 
 | Control | What it does |
 | --- | --- |
