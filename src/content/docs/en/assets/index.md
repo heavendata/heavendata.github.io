@@ -43,8 +43,10 @@ To upload a failed file again:
    says what to do, or which files are accepted. For example: *Couldn't upload the file.
    Check your connection, then upload it again.*
 2. Do what the line says. To upload the file again, add it where you added it before; the
-   list has no button to send it again. In the **Upload** step of an import, first choose
-   **Remove file** (×) in the step itself.
+   list has no button to send it again. If the file was in a folder you uploaded to the
+   cloud drive with **Add folders**, open the folder it belongs in and add only that file
+   there. In the **Upload** step of an import, first choose **Remove file** (×) in the step
+   itself.
 
 ## Folders in the cloud drive
 
