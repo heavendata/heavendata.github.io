@@ -33,7 +33,7 @@ Not everything can be run on demand, and the control is simply absent where it c
 
 Starting a run does not stop one that is already running. If a run is already queued or running, the confirmation says so, and starting another adds a second run. For a channel or data source, the new run replaces the first one only if that one is still **Queued** and is one of these:
 
-- an import that is waiting for another run of the same data source, or that an outage on our side delayed;
+- an import that is waiting for another run of the same data source, or that [an outage on our side delayed](#an-import-that-an-outage-on-our-side-delayed);
 - an export that the channel's schedule started and that [an outage on our side delayed](#an-export-that-an-outage-on-our-side-delayed).
 
 A replaced run ends **Skipped**.
@@ -42,7 +42,7 @@ A replaced run ends **Skipped**.
 
 | Status | What it means |
 | --- | --- |
-| **Queued** | Waiting to start: for a free worker, or, for an import, for another import into the account to finish. An import, or [an export](#an-export-that-an-outage-on-our-side-delayed), that an outage on our side delayed also waits here until it starts again by itself |
+| **Queued** | Waiting to start: for a free worker, or, for an import, for another import into the account to finish. [An import](#an-import-that-an-outage-on-our-side-delayed) or [an export](#an-export-that-an-outage-on-our-side-delayed) that an outage on our side delayed also waits here until it starts again by itself |
 | **Running** | In progress now |
 | **Completed** | Ended without an error |
 | **Failed** | Stopped because of an error. The details will say what went wrong |
@@ -66,6 +66,25 @@ The run then ends in one of these ways:
 | **Skipped** | The channel's schedule had started this export, and a newer run of the channel, scheduled or started by hand, started while it waited. An export that you start yourself is never replaced. The step says *Nothing was exported because a newer run of the channel replaced this run.* | Nothing. Look at the newer run for the result |
 | **Skipped** | The channel was [deleted](/en/channels.html#deleting-and-restoring-a-channel) while the export waited. The step says so | Nothing, unless you still need the export: then restore the channel and run it again |
 | **Failed** | The export still couldn't finish after several hours, or something else stopped it | Read the step that failed: it says why. For the messages listed [in the next section](#a-run-that-failed-without-getting-started-or-without-finishing), follow the table there |
+
+### An import that an outage on our side delayed
+
+An import that an outage on our side interrupts can also go back to **Queued** and start again by itself later, more than once if the outage lasts. You don't need to start it again. The run then has the same step as a delayed export:
+
+> An outage on our side delayed this run, so it was queued to start again automatically. Any changes already made are kept, and you don't need to do anything.
+
+Each time, the import starts again from its first dataset. It uses the files it had already fetched, so a file that changes on the server in the meantime is not fetched again. Products it had already imported are matched again, not created twice. A run that has ended still shows this step, and it can list a dataset's step more than once.
+
+**An import that has started on a custom entity dataset doesn't wait.** Starting it again could create the same records twice, so an outage from then on ends the run **Failed**, even if a later dataset is the one it interrupts.
+
+The run then ends in one of these ways:
+
+| Status | What happened | What to do |
+| --- | --- | --- |
+| **Completed** | The import started again and finished | Nothing |
+| **Skipped** | A newer run of the data source, scheduled or started by hand, started while this one waited. This can also happen to an import that you started yourself. No step says so | Look at the newer run for the result. It doesn't import files that you uploaded for the replaced run: upload them again |
+| **Failed** | The outage interrupted the import after it had started on a custom entity dataset | Read the step that failed. Before you import again, check whether the custom entity has an [identifier attribute](/en/concepts/custom-entities.html#general) or the dataset a **Match by**. With neither, every row creates a new record, so records that the failed run had already created are created a second time |
+| **Failed** | The import still couldn't finish after several hours, or something else stopped it | Read the step that failed: it says why. For the messages listed [in the next section](#a-run-that-failed-without-getting-started-or-without-finishing), follow the table there |
 
 ### A run that failed without getting started, or without finishing
 
