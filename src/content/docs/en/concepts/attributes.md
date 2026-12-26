@@ -63,7 +63,8 @@ A GTIN keeps the length it was entered with, with one exception: spreadsheets of
 | --- | --- |
 | The product editor | The value isn't saved, and a line under the field says what to enter. |
 | A custom entity record's page | The record isn't saved until the value is corrected or removed. |
-| A bulk edit | The bulk edit doesn't start. |
+| A bulk edit of products | The job ends without changing any product, and its log file says why. With **Transform value**, only the values the format refuses stay as they were, and everything else is changed. |
+| A bulk edit of custom entity records | The bulk edit doesn't start. |
 | A product import | The value is left out, the rest of the row is imported, and the import's log names the row and the attribute. |
 | A custom entity import | The row isn't imported, and the import's log names the row and the attribute. See [Value formats in an import file](./custom-entities.html#value-formats-in-an-import-file). |
 | The [heavendata API](/en/api.html) | The call is refused, and nothing it sent is saved. |
@@ -76,8 +77,8 @@ You can choose, change or remove a value format at any time. **Doing so changes 
 
 | The stored value | On a product | On a custom entity record |
 | --- | --- | --- |
-| Is accepted, but written differently, such as `4006381-333931` | The next publish publishes it as `4006381333931`. | The next save or import of the record stores it as `4006381333931`. |
-| Is refused | The product can't be published until you correct the value or remove it. | The record can't be saved, and an import can't update it, until the value is corrected or removed. |
+| Is accepted, but written differently, such as `4006381-333931` | The next publish sends it to your channels as `4006381333931`. The product editor keeps showing the stored spelling until someone changes the value. | The next save or import of the record stores it as `4006381333931`. |
+| Is refused | The product can't be published until you correct the value or remove it. | The record can't be saved until the value is corrected or removed. An import can update it only if the file brings a value the format accepts. |
 
 What is already published stays published, with its values as they were.
 
