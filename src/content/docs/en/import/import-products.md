@@ -254,6 +254,8 @@ In a CSV file, put a cell with several keys in quotation marks, for the same rea
 
 **The keys in a cell replace the categories the product has, and an empty cell takes the product out of all its categories.** The categories are set on the product, not on its product variants, so give all rows of one product the same keys.
 
+**Clear the mapping to Categories if the column is empty.** Such a column is still suggested by its name, and no warning shows, because empty cells aren't checked. The import would then take every product in the file out of its categories. A file from a [product export](/en/products/product-list.html#exporting-products) can hold an empty Categories column.
+
 **A row with a key that none of your categories has is not imported**, and the import's log names the key. The import doesn't create the category.
 
 This works the same in an import from a [data source](/en/import/data-sources.html).
@@ -264,7 +266,7 @@ A column suggested by its name or from an earlier import can hold values that ar
 
 > The import finds no category for the value in 3 of the 10 rows checked. It matches a category by its category key, not by its name. Give your categories the file's values as their category keys under Settings › Categories, or map a column of category keys to Categories instead.
 
-You can start the import all the same, but it leaves those rows out. Before you change a key a category already has, check that no import maintains the category: a changed key [disconnects it from that import](/en/concepts/categories.html#categories-an-import-maintains).
+You can start the import all the same, but it leaves those rows out. Before you change a key a category already has, check that no import maintains the category: a changed key [disconnects it from that import](/en/concepts/categories.html#categories-an-import-maintains). Check too that no file you import regularly still holds the old key: its rows with that key would no longer be imported.
 
 ## Columns that hold file URLs
 
