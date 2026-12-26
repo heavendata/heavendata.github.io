@@ -15,9 +15,8 @@ ways, and each has its own **FTP credentials** — a username and a password:
 | **Upload** asset files to an asset inbox | the asset inbox | **Settings → Assets → Inboxes**, the inbox's **Allow uploads over HTTP and FTP** | an empty folder — [upload files to an asset inbox](#upload-files-to-an-asset-inbox) |
 
 One set of credentials reaches one channel, one data source or one inbox, and nothing
-else. To do two of these things, use two sets. You choose the username and password of a
-channel or a data source. For an inbox you choose only the password; its username is given
-to you.
+else. You choose the username and password of a channel or a data source. For an inbox you
+choose only the password; its username is given to you.
 
 ## Choosing a username
 
@@ -28,7 +27,7 @@ A channel's or a data source's username:
 - cannot start with `inbox.`, which is kept for asset inboxes;
 - must not be in use by any other channel or data source on heavendata. A channel's
   username is checked on every save; a data source's only when it is saved with
-  **Enabled** ticked, because that is when its login is created or changed.
+  **Enabled** ticked, because that is when the server gets its FTP credentials.
 
 Spaces before or after it are ignored. A save that breaks one of these rules is refused,
 and says which. A username already in use, for example, reads:
@@ -92,7 +91,7 @@ check the [run](/en/troubleshooting/background-jobs.html) or the inbox instead.
 
 ### The Windows `ftp` command
 
-It does not work with this server. It supports only active FTP, in which the server
+The Windows `ftp` command does not work with this server. It supports only active FTP, in which the server
 opens the data connection to your computer — and your firewall or router blocks that.
 Use WinSCP or curl.
 
@@ -124,7 +123,7 @@ This is the import direction: you, or a supplier, upload files, and a data sourc
 imports them. First set up and enable an **FTP push** data source — see
 [setting up an FTP push source](/en/import/data-sources.html#setting-up-an-ftp-push-source).
 A source that has not been saved enabled since its connection was set to **FTP push** has
-no login on the server yet, so the server refuses its FTP credentials.
+no FTP credentials on the server yet, so the server refuses the login.
 
 Give each file the file name its dataset is set up with. The server refuses a file whose
 name matches none of the data source's datasets.
@@ -180,20 +179,18 @@ files again.
 An asset inbox takes new asset files from other systems. Uploads are off until you turn
 them on and set a password:
 
-1. Open **Settings → Assets → Inboxes**. Choose **Edit** in the inbox's row menu, or select
-   **New inbox**. The default inbox does not take uploads over HTTP or FTP, so use another one.
+1. Open **Settings → Assets → Inboxes**. The default inbox does not take uploads over HTTP or
+   FTP, so choose **Edit** in the row menu of another inbox, or select **New inbox**.
 2. Turn on **Allow uploads over HTTP and FTP**.
 3. Enter a **Password** and note it down: it can't be shown again after you save.
 4. Under **FTP access**, copy the host, the port and the username. The password there is
    only a placeholder, `YOUR-PASSWORD`; use the one you entered.
 5. Select **Save**, or **Create** for a new inbox. The FTP credentials work from then on.
 
-The same password is used for uploads over HTTP.
-
 | To | Do this, then save |
 | --- | --- |
 | Keep the password | Leave **Password** empty |
-| Change the password, for example because nobody knows it anymore | Enter a new **Password**. The old one stops working, so enter the new one in every system that uploads to the inbox |
+| Change the password | Enter a new **Password**. The old one stops working, so enter the new one in every system that uploads to the inbox, over HTTP or FTP |
 | Stop uploads over HTTP and FTP | Turn off **Allow uploads over HTTP and FTP**. This removes the password; to allow uploads again, set a new one |
 
 A new or removed password counts from the next login. A system that is already connected
