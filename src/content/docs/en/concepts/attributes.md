@@ -295,7 +295,7 @@ The **Assign attribute roles** dialog shows the same words: it saves the whole s
 
 An attribute's type and **Translatable** can't be changed once the attribute is saved. The exception is the **Translatable** of an **Option list**, which you can [turn on or off](./option-lists.html#labels-in-several-languages) at any time. For every other change, replace the attribute:
 
-1. Open **Products**, choose **Export**, and select the attribute that identifies the product and the attribute you need to change
+1. Open **Products** and show two attributes as [columns](/en/products/product-list.html#choosing-columns) of the list: the one that identifies the product and the one you need to change. Choose **Export**, then **Visible product attributes**, **All products** and **Latest saved data**.
 2. Verify your export and ensure it contains the proper data
 3. [Delete the attribute](#delete-an-attribute). Until step 4, filter conditions on it are ignored — see [Filters and sorts that named the attribute](#filters-and-sorts-that-named-the-attribute).
 4. Once the delete is saved, create a new attribute with the same name and code. The old values are removed from the products in the background. Filter conditions on that code apply to it again; check that each still fits the new type.
