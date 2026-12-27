@@ -79,11 +79,11 @@ Select rows with the checkbox at the start of each row, then choose an action fr
 - **Select all:** tick the checkbox in the header of that column. This selects every row the list matches with its search, categories and filters applied, including rows not yet loaded on screen. To leave some out, untick them afterwards.
 - **To clear the selection,** click the header checkbox again while any row is selected.
 
-**With List product variants on, the rows are product variants, and so is the selection.** Select all then selects every product variant the list shows, and **Publish**, **Unpublish**, **Archive**, **Delete** and **Bulk edit** apply to those product variants rather than to the whole products they belong to.
+**With List product variants on, the rows are product variants, and so is the selection.** Select all then selects every product variant the list shows, and **Publish**, **Unpublish**, **Archive**, **Delete**, **Bulk edit** and **Copy values between attributes** apply to those product variants rather than to the whole products they belong to.
 
 ### Acting on a selection
 
-The **Actions** button opens a menu of what you can do with the selected rows. It shows only the actions your permissions allow.
+The **Actions** button opens a menu of what you can do with the selected rows. It shows only the actions your permissions allow. **Copy values between attributes** also works with nothing selected.
 
 Action | What it does
 --- | ---
@@ -94,7 +94,7 @@ Archive | Moves the selected products or product variants from **Latest saved da
 Delete | Deletes the selected products or product variants.
 Change product type | Gives the selected products another [product type](/en/concepts/product-types.html), with one of its variant configurations.
 Bulk edit | Sets, clears or transforms attribute values on all selected products or product variants in one run. See [Bulk edit](/en/products/bulk-edit.html).
-Copy values between attributes | Copies the values of one attribute into another, for example when a new attribute replaces an old one. If nothing is selected, it applies to everything the list shows. See [Copy values between attributes](/en/products/copy-values-between-attributes.html).
+Copy values between attributes | Copies the values of one attribute into another, for example when a new attribute replaces an old one. With nothing selected, it applies to everything the list shows. See [Copy values between attributes](/en/products/copy-values-between-attributes.html).
 
 **To publish or unpublish chosen product variants of one product,** select the product's status in the **Status** column; see [Publish or unpublish product variants](/en/products/publish-product-variants.html).
 

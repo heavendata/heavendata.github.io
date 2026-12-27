@@ -9,11 +9,11 @@ sidebar:
 
 You need the permission **Edit products**. To change what your [channels](/en/channels.html) get in the same run, you also need **Publish products**.
 
-Bulk edit changes attribute values only. To publish, unpublish, archive or delete many products, use the [action of that name](/en/products/product-list.html#acting-on-a-selection) on the product list.
+Bulk edit changes attribute values only. To publish, unpublish, archive or delete many products, use the [action of that name](/en/products/product-list.html#acting-on-a-selection) on the product list. To copy the values of one attribute into another, use [Copy values between attributes](/en/products/copy-values-between-attributes.html).
 
 ## Change values on many products
 
-**A bulk edit can't be undone.** If you may need the old values back, [export the selected products](/en/products/product-list.html#exporting-products) with **Latest saved data** first. If you also [change published products](#change-published-products-too), export them a second time with **Published data**: a published value can differ from the saved one, and the bulk edit replaces both.
+**A bulk edit can't be undone.** If you may need the old values back, [export the selected products](/en/products/product-list.html#exporting-products) with **All product attributes** and **Latest saved data** first. If you also [change published products](#change-published-products-too), export them a second time with **Published data**: a published value can differ from the saved one, and the bulk edit replaces both.
 
 1. On the [product list](/en/products/product-list.html#selecting-products), select the products. To change only some product variants, turn on **List product variants** first and select those.
 2. Click **Actions** and choose **Bulk edit**. The window says how many products or product variants it applies to.
@@ -108,7 +108,6 @@ If the attribute isn't translatable, turn off **Per language** in a Text templat
 
 A pipeline that reads another attribute, or more than one, is shown in the row only as its number of nodes. To change it, click **Edit pipeline** again.
 
-To copy values from one attribute to another unchanged, use [Copy values between attributes](/en/products/copy-values-between-attributes.html) instead.
 
 ## Change published products too
 

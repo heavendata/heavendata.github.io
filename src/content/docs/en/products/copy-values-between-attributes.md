@@ -5,9 +5,11 @@ sidebar:
   order: 3
 ---
 
-**Copy values between attributes** copies the values of one attribute into another attribute of the same product, on all the products or product variants you choose, in one run. Use it when a new attribute replaces an old one, for example when a *Description* that isn't translatable has to become a translatable one. The attribute you copy from keeps its values.
+**Copy values between attributes** copies the values of one attribute into another attribute of the same product, on all the products or product variants you choose, in one run. Use it when a new attribute replaces an old one, for example when a *Description* that isn't translatable has to become a translatable one. The attribute you copy from keeps its values, unless the same run also copies into it.
 
 You need the permission **Edit products**. To change what your [channels](/en/channels.html) get in the same run, you also need **Publish products**.
+
+You can copy between attributes only, not from or into categories, tags or [price lists](/en/concepts/price-lists.html). The [identifier attribute](/en/concepts/attribute-roles.html) can be copied from, but not into.
 
 To enter one new value for many products, to clear a value, or to change a value within its own attribute, use [Bulk edit](/en/products/bulk-edit.html) instead.
 
@@ -29,8 +31,6 @@ The run works in the background, so you can close the window once it has started
 
 One field can be copied into several others: click the **+** at the end of its row. Each field can be copied into only once in a run; a translatable attribute and one of its languages count as the same field.
 
-You can copy between attributes only, not from or into categories, tags or [price lists](/en/concepts/price-lists.html). The [identifier attribute](/en/concepts/attribute-roles.html) can be copied from, but not into.
-
 ### Which products the copy changes
 
 | Selected in the list | The copy changes |
@@ -40,7 +40,7 @@ You can copy between attributes only, not from or into categories, tags or [pric
 
 **Unlike the other actions, the copy also runs when nothing is selected.** **Review** says which of the two applies, for example *Applies to all 1,180 products that match the filter.*
 
-While the list shows products, the copy applies to every product variant of each product. With **List product variants** on, it applies to the product variants only. An attribute that product variants share still changes for all of them, also for those you didn't select.
+While the list shows products, the copy applies to every product variant of each product. With **List product variants** on, it applies to the product variants only. If the copy changes an attribute that product variants share, it changes for all of them, also for those you didn't select. [Copy from product variants to the whole product](#copy-from-product-variants-to-the-whole-product) says when a selection of only some of them is enough.
 
 ## What is copied
 
@@ -60,7 +60,7 @@ All mappings read the values from before the run, so their order makes no differ
 
 ### Translatable attributes
 
-A translatable attribute is offered as a whole, for example *Product description*, and once for each language, for example *Product description (de-DE)*. A translatable [Option list](/en/concepts/option-lists.html) is the exception: it is offered only as a whole, because its value is the same in every language, and the table below doesn't apply to it. Its options are copied into another Option list whether or not either of them is translatable.
+A translatable attribute is offered as a whole, for example *Product description*, and once for each language, for example *Product description (de-DE)*. A translatable attribute whose value is the same in every language, such as an [Option list](/en/concepts/option-lists.html), is offered only as a whole, and the table below doesn't apply to it. The options of an Option list are copied into another one whether or not either of them is translatable.
 
 | Copy from | Copy into | Result |
 | --- | --- | --- |
@@ -86,30 +86,30 @@ A node that gives no value, or an empty one, leaves the field you copy into as i
 
 In a **JavaScript** or **Text template** node, `record` holds all attributes of the product variant, unlike in a bulk edit.
 
-**In a Text template node, turn off Per language unless you copy into a whole translatable attribute.** It is on by default, and the node then gives a value for every language:
+**In a Text template node, turn off Per language unless you copy into a whole translatable attribute.** With it off, copy from one language, not from a whole translatable attribute: the text would otherwise hold the values of all languages in technical form. **Per language** is on by default, and the node then gives a value for every language:
 
 | Copy into | Result with **Per language** on |
 | --- | --- |
 | A whole translatable attribute | Every language gets the text made for it. Where the attribute you copy from has no value in a language, the text uses the [fallback language](/en/concepts/languages.html#fallback-languages)'s value |
-| One language | The language holds the texts of all languages as one technical text, such as `I18N(de-DE:"Hemd")`, and the run reports success |
+| One language | The same [technical text](#translatable-attributes) as when you copy a whole translatable attribute into one language |
 | An attribute that isn't translatable | Nothing is copied, and the log file says so |
 
 ## Copy from product variants to the whole product
 
-Product variants can hold a value each while the attribute you copy into holds [one value for all of them](/en/concepts/product-variants.html#choose-which-attributes-each-level-holds), for the whole product or, for example, for each color. This is the case when you move *Material* from every size up to the product. **Copy the first product variant's value into fields that product variants share**, on **Copy options**, decides what is copied:
+When you copy from an attribute that each product variant holds into one that they [share](/en/concepts/product-variants.html#choose-which-attributes-each-level-holds), the option **Copy the first product variant's value into fields that product variants share** on **Copy options** decides what is copied. For example, you move *Material* from every size up to the product, or up to each color.
 
-| The product variants have | Option off (the default) | Option on |
+| In the attribute you copy from, the product variants have | Option off (the default) | Option on |
 | --- | --- | --- |
 | All the same value | The value is copied | The value is copied |
 | Different values | Nothing is copied, and the log file says so | The first value that isn't empty is copied |
 | A value in some, none in others | Nothing is copied, and the log file says so | The first value that isn't empty is copied |
 | No value in any of them | The shared attribute keeps its value | **The shared attribute is cleared**, or only the language the copy would have filled |
 
-- **Values are compared after the nodes have run.** Two different values that a node makes equal count as the same.
+- **Values are compared after the nodes have run.** Two different values that a node makes equal count as the same. The attribute is cleared only if the values were empty before the nodes ran.
 - **Don't rely on which product variant is the first.** Turn the option on only if any of the values will do.
 - **With List product variants on, only the selected product variants count:**
   - With the option off, select all product variants that share the attribute. Otherwise nothing is copied, even if their values are the same.
-  - With the option on, the shared attribute is cleared if the selected product variants have no value, even if one you didn't select has one.
+  - With the option on, the shared attribute is cleared if the selected product variants have no value to copy from, even if one you didn't select has one.
 - **If a node fails for one of the product variants,** nothing is copied into the shared attribute, and the log file says so.
 - **A mapping with a JavaScript or Text template node never clears the attribute.**
 - **A Required attribute can be cleared too.** The product can then [not be published](/en/products.html#what-refuses-a-publish) until it has a value again.
@@ -139,13 +139,15 @@ The window shows the result when the run has finished. If you closed it, click *
 | Message | What it means |
 | --- | --- |
 | *Copied values in 12 products.* | The copy changed these products. |
-| *Some values couldn't be copied in 3 products.* | At least one mapping was skipped in these products. Their other mappings were copied, except any that would change a field a skipped mapping copies from. A skipped mapping with a JavaScript or Text template node counts as copying from every field, so it holds all the others back. The message can appear together with *Copied values*. |
+| *Some values couldn't be copied in 3 products.* | At least one mapping was skipped in these products. The message can appear together with *Copied values*. |
 | *Couldn't copy values in 3 products.* | Nothing was changed. In these products, at least one mapping was skipped. |
 | *No values needed copying.* | The fields already hold these values, the fields you copy from are empty, or the nodes gave no value. |
 
 With **List product variants** on, the messages count product variants.
 
-To see which values couldn't be copied, click **View details**, then **View** beside `copy-values-log.txt` under **Log files**. Each line names the field, the reason and what to do about it. It also names the product, unless only its product variants have an SKU and the product has no [base code](/en/concepts/attribute-roles.html), which is usually the article number.
+**When a mapping is skipped in a product, its other mappings are still copied,** except any that would change a field the skipped mapping copies from. A mapping with a JavaScript or Text template node counts as copying from every field: if it is skipped, nothing is copied in that product.
+
+To see which values couldn't be copied, click **View details**, then **View** beside `copy-values-log.txt` under **Log files**. Each line names the field, the reason and what to do about it. It also names the product, or the product variant if each product variant holds the field. A line about a shared field names neither if only the product variants have an SKU and the product has no [base code](/en/concepts/attribute-roles.html).
 
 ### If the run stops partway
 
