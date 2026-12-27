@@ -23,13 +23,13 @@ For example, to copy *Description* into the English value of the translatable at
 4. In the new row, click the field under **Copy into** and choose *Product description (en-US)*.
 5. To copy other attributes in the same run, click **Add mapping** again. Click **Next**.
 6. On **Copy options**, choose whether to [change published products too](#change-published-products-too), and what happens to [attributes that product variants share](#copy-from-product-variants-to-the-whole-product). Both options are off by default. Click **Next**.
-7. On **Review**, check the number of products and the mappings. Then click the button that counts them, for example **Copy values in 12 products**.
+7. On **Review**, check the number of products and the mappings. It lists the two fields of each mapping, not its [nodes](#change-values-on-the-way). Then click the button that counts them, for example **Copy values in 12 products**.
 
 The run works in the background, so you can close the window once it has started. [Check the result](#check-the-result) when it has finished.
 
-One field can be copied into several others: click the **+** at the end of its row. Each field can be copied into only once in a run.
+One field can be copied into several others: click the **+** at the end of its row. Each field can be copied into only once in a run; a translatable attribute and one of its languages count as the same field.
 
-You can copy between attributes only, not from or into categories, tags or prices. The [identifier attribute](/en/concepts/attribute-roles.html) can be copied from, but not into.
+You can copy between attributes only, not from or into categories, tags or [price lists](/en/concepts/price-lists.html). The [identifier attribute](/en/concepts/attribute-roles.html) can be copied from, but not into.
 
 ### Which products the copy changes
 
@@ -58,17 +58,19 @@ All mappings read the values from before the run, so their order makes no differ
 
 ### Translatable attributes
 
-A translatable attribute is offered as a whole, for example *Product description*, and once for each language, for example *Product description (de-DE)*.
+A translatable attribute is offered as a whole, for example *Product description*, and once for each language, for example *Product description (de-DE)*. A translatable [Option list](/en/concepts/option-lists.html) or [Country list](/en/concepts/country-lists.html) is offered only as a whole, because its value is the same in every language.
 
 | Copy from | Copy into | Result |
 | --- | --- | --- |
 | An attribute that isn't translatable | One language | That language gets the value |
-| An attribute that isn't translatable | The whole translatable attribute | Your account's [default language](/en/concepts/languages.html) gets the value |
+| An attribute that isn't translatable, or one language | A whole translatable attribute | Your account's [default language](/en/concepts/languages.html) gets the value. If the account has no default language, nothing is copied: copy into one language instead |
 | A whole translatable attribute | Another whole translatable attribute | Each language gets its own value |
 | One language | One language, or an attribute that isn't translatable | The value of that language is copied |
 | A whole translatable attribute | An attribute that isn't translatable | Nothing is copied, and the log file says so. Copy from one language instead |
 
-Languages that get no value keep the one they have.
+Languages that get no value keep the one they have. An empty language isn't filled from its [fallback language](/en/concepts/languages.html#fallback-languages).
+
+**Don't copy a whole translatable attribute into a single language.** The window doesn't refuse it, and the run reports success, but the language then holds the values of all languages as one technical text, such as `I18N(de-DE:"Hemd")`. Copy from one language instead.
 
 ## Change values on the way
 
@@ -78,7 +80,7 @@ A mapping can run each value through nodes before it is saved, for example to re
 2. Click the arrow between them. The field processing pipeline opens.
 3. Add the nodes and close the pipeline.
 
-A node that gives no value, or an empty one, leaves the field you copy into as it is. If a node can't convert a value, the field keeps its value too, and the log file names the node.
+A node that gives no value, or an empty one, leaves the field you copy into as it is. The log file doesn't mention it, for example when **Text to number** finds no number in a text. If a node fails, such as a script with an error, the field keeps its value too, and the log file names the node.
 
 In a **JavaScript** or **Text template** node, `record` holds all attributes of the product variant, unlike in a bulk edit.
 
@@ -91,12 +93,14 @@ Product variants can hold a value each while the attribute you copy into holds [
 | All the same value | The value is copied | The value is copied |
 | Different values | Nothing is copied, and the log file says so | The first value that isn't empty is copied |
 | A value in some, none in others | Nothing is copied, and the log file says so | The first value that isn't empty is copied |
-| No value in any of them | The shared attribute keeps its value | **The shared attribute is cleared** |
+| No value in any of them | The shared attribute keeps its value | **The shared attribute is cleared**, or only the one language you copy into |
 
 - **Values are compared after the nodes have run.** Two different values that a node makes equal count as the same.
 - **Don't rely on which product variant is the first.** Turn the option on only if any of the values will do.
-- **With List product variants on, only the selected product variants count.** With the option off, select all product variants that share the attribute. Otherwise nothing is copied, even if their values are the same.
-- **If a value can't be copied from one of the product variants,** for example because a node can't convert it, nothing is copied into the shared attribute, and the log file says so.
+- **With List product variants on, only the selected product variants count:**
+  - With the option off, select all product variants that share the attribute. Otherwise nothing is copied, even if their values are the same.
+  - With the option on, the shared attribute is cleared if the selected product variants have no value, even if one you didn't select has one.
+- **If a node fails for one of the product variants,** nothing is copied into the shared attribute, and the log file says so.
 - **A mapping with a JavaScript or Text template node never clears the attribute.**
 - **A Required attribute can be cleared too.** The product can then [not be published](/en/products.html#what-refuses-a-publish) until it has a value again.
 
@@ -124,15 +128,17 @@ The window shows the result when the run has finished. If you closed it, click *
 | Message | What it means |
 | --- | --- |
 | *Copied values in 12 products.* | The copy changed these products. |
-| *Some values couldn't be copied in 3 products.* | At least one mapping was skipped in these products. Their other mappings were copied. The message can appear together with *Copied values*. |
+| *Some values couldn't be copied in 3 products.* | At least one mapping was skipped in these products. Their other mappings were copied, except any that would change a field a skipped mapping copies from. The message can appear together with *Copied values*. |
 | *Couldn't copy values in 3 products.* | Nothing was changed. In these products, at least one mapping was skipped. |
-| *No values needed copying.* | The fields already hold these values, or the fields you copy from are empty. |
+| *No values needed copying.* | The fields already hold these values, the fields you copy from are empty, or the nodes gave no value. |
 
-To see which values couldn't be copied, click **View details** and choose `copy-values-log.txt` under **Log files**. Each line names the product, the field, the reason and what to do about it.
+With **List product variants** on, the messages count product variants.
+
+To see which values couldn't be copied, click **View details**, then **View** beside `copy-values-log.txt` under **Log files**. Each line names the field, the reason and what to do about it. It also names the product, unless the product has no article number and only its product variants have an SKU.
 
 ### If the run stops partway
 
 The changes made until then are kept. What to do depends on your mappings:
 
-- **No mapping copies from a field that the run also copies into:** run the same copy again. It finishes the rest.
-- **A mapping does,** for example when you swap two attributes or change an attribute's values in place: don't copy the same products again, because their values would change a second time. If the run's message refers you to the log file, the file lists the products that were changed: leave them out. If the message tells you to find them yourself, compare the products' values first.
+- **No mapping copies from a field that the run also copies into, and none has a JavaScript or Text template node:** run the same copy again. It finishes the rest.
+- **Any other run,** for example one that swaps two attributes or changes an attribute's values in place: don't copy the same products again, because their values would change a second time. If the run's message refers you to the log file, the file lists the products that were changed: leave them out. If the message tells you to find them yourself, compare the products' values first.

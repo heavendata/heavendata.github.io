@@ -51,7 +51,6 @@ With these settings, you write a product's text once in British English and add 
 
 - a CSV export,
 - a template,
-- copying values between attributes,
 - the picture and the subtitle of a custom entity record, [where people pick records](./custom-entities.html#how-people-pick-records).
 
 An Excel export and a JSON export leave the value empty. The product editor and the product list show a product's own value in your working language, or nothing; they never show the fallback language's value in its place.
