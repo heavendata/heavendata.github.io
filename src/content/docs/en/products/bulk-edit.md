@@ -102,7 +102,9 @@ To work a value out from other attributes, use the pipeline editor, the same one
 
 A **Source field** can read any attribute of the product, but [some combinations can't give a value](#when-a-product-keeps-its-value). The result is always saved in the row's own attribute. The editor also offers **Static value**, but a bulk edit with one in it can't start: to write a fixed value, use **Set value**, except on [translatable attributes](#translatable-attributes).
 
-**In a bulk edit, a JavaScript or Text template node doesn't see the whole product.** Its `record` holds only the row's own attribute and the attributes that a **Source field** in the same pipeline reads. Any other attribute counts as missing, so a text built from it is saved without that part. Add a **Source field** for each attribute the script or template reads from `record`.
+**In a bulk edit, a JavaScript or Text template node doesn't see the whole product.** Its `record` holds only the row's own attribute and the attributes that a **Source field** in the same pipeline reads. Any other attribute counts as missing: a Text template saves the text without that part, and a script gets `undefined`, which it can write into the text as the word *undefined*. Add a **Source field** for each attribute the script or template reads from `record`.
+
+If the attribute isn't translatable, turn off **Per language** in a Text template node. It is on by default, and the attribute then keeps its value.
 
 A pipeline that reads another attribute, or more than one, is shown in the row only as its number of nodes. To change it, click **Edit pipeline** again.
 
