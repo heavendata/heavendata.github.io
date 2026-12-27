@@ -264,9 +264,11 @@ A row with a value that its attribute's [value format](./attributes.html#value-f
 
 #### Records a data source deletes
 
-A dataset of a [data source](/en/import/data-sources.html) can delete the records that no row of its file matches, each time it is imported — the dataset's **Records not in the file** tab. With **Default operation** set to **Delete records in the file**, a dataset deletes the records its file lists. A record that a published product or another record uses in a required field is **not deleted** by an import: the import log lists it as skipped and names what uses it, and the import goes on to delete the other records. Records that the same step deletes don't count: if only they use the record, it is deleted with them. To delete a record the import kept, replace it where it is used and import again, or delete it on the list — see [Delete records](#delete-records).
+A dataset of a [data source](/en/import/data-sources.html) can delete the records that no row of its file matches, each time it is imported — the dataset's **Records not in the file** tab. With **Default operation** set to **Delete records in the file**, a dataset deletes the records its file lists. A record that a published product or another record uses in a required field is **not deleted** by an import: the log file lists it as skipped and names what uses it, and the import goes on to delete the other records. A record that is used only by records the same dataset deletes in that run is deleted with them. To delete a record the import kept, replace it where it is used and import again, or delete it on the list, which can also unpublish products or empty fields — see [Delete records](#delete-records).
 
 ## Delete records
+
+This is what happens when you delete records in the app. An import keeps a record that is used in a required field; see [Records a data source deletes](#records-a-data-source-deletes).
 
 Deleting a record removes it from every product and record that uses it, in required and optional fields alike. A record that nothing uses in a required field is deleted after one confirmation. When a published product or another record uses it in a required field, the app asks a second time, naming up to three of them — for example `"Shirt 42" and "Berlin store" use it in a required field.` — and saying what confirming also does:
 

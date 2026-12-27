@@ -476,9 +476,9 @@ read, even if the run left out another file because it was unchanged.
 
 ### Deleting and unpublishing products
 
-A data source can delete products in two ways, and unpublish them in one:
+Two settings of a data source can delete products, and the second can unpublish them instead:
 
-| Set under | What it removes |
+| Setting | What happens |
 | --- | --- |
 | A dataset's **Default operation**, set to **Delete products in the file** | Deletes the products and product variants whose identifiers the file lists |
 | The actions for **Products not in the file** or **Products not in any file** | Deletes or unpublishes the published product variants that no row matches. A product variant that isn't published is left alone |
@@ -486,19 +486,18 @@ A data source can delete products in two ways, and unpublish them in one:
 The two are separate settings. A dataset that has both deletes the products its file lists and also
 runs its actions on the products the file doesn't list.
 
-**Deleting can't be undone,** and it can remove more than the product variants themselves:
-
-| When a delete removes | This is deleted too |
-| --- | --- |
-| The last product variant of a level, such as the last size of the color green | The level: the color green, with the values it holds |
-| The last product variant of a product | The product |
+**Deleting can't be undone,** and it can remove more than the product variants themselves. When
+the last product variant of a level is deleted, such as the last size of the color green, the
+level is deleted too. When a product's last product variant is deleted, so is the product. See
+[what is deleted](/en/import/import-products.html#delete-products).
 
 Unpublishing deletes nothing: the levels and the product stay in heavendata.
 
-**A product or product variant that a published product or a record uses in a required field is
-kept.** The step counts it as skipped, its log file names what uses it, and the others are
-still deleted or unpublished. What the same step deletes or unpublishes doesn't count as using
-it: if only such products use it, it goes too, whatever the order of the rows in the file.
+**A product or product variant that a published product or a custom entity record uses in a
+required field is kept.** The step counts it as skipped, its log file names what uses it, and
+the others are still deleted or unpublished. Products that the same step deletes or unpublishes
+don't count: if only they use it, it is deleted or unpublished too, whatever the order of the
+rows in the file.
 
 For the records of a custom entity, see
 [records a data source deletes](/en/concepts/custom-entities.html#records-a-data-source-deletes).
