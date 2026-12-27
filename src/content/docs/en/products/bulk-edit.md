@@ -27,7 +27,7 @@ The run works in the background, so you can close the window once it has started
 
 **A product that doesn't have an attribute stays as it is.** Which attributes a product has depends on its [product type](/en/concepts/product-types.html).
 
-The attribute with the role [identifier](/en/concepts/attribute-roles.html) isn't offered, because a bulk edit can't change it.
+The [identifier attribute](/en/concepts/attribute-roles.html) isn't offered, because a bulk edit can't change it.
 
 ### Which product variants change
 
@@ -36,13 +36,13 @@ The attribute with the role [identifier](/en/concepts/attribute-roles.html) isn'
 | Products | Every product variant of the selected products |
 | Product variants, with **List product variants** on | The selected product variants |
 
-**An attribute that several product variants share changes for all of them,** also for those you didn't select. A name kept once for the whole product is an example. Each [variant configuration](/en/concepts/product-variants.html#choose-which-attributes-each-level-holds) sets which attributes are shared.
+**An attribute that several product variants share changes for all of them,** also for those you didn't select, for example a name set on the product. Each [variant configuration](/en/concepts/product-variants.html#choose-which-attributes-each-level-holds) sets which attributes are shared.
 
 ## Choose what happens to the value
 
 | Choice | What it does |
 | --- | --- |
-| **Set value** | Replaces the value with the one you enter. A yes/no attribute starts on No. Not offered for **Assets** attributes. |
+| **Set value** | Replaces the value with the one you enter. A yes/no attribute starts on No. Not offered for **Assets** attributes, and [doesn't work on translatable attributes](#translatable-attributes). |
 | **Transform value** | Changes the value each product already has; see [Transform values](#transform-values). |
 | **Clear value** | Removes the value. |
 
@@ -58,7 +58,7 @@ An [Option list](/en/concepts/option-lists.html) has these choices in place of *
 
 **Transform value** and **Clear value** change **All languages**. To change only some, choose **Specific languages** and pick them; the other languages keep their values.
 
-**Set value doesn't work on an attribute with a value for each language.** The run then changes nothing, not even the other attributes in the window, and its log file says that the field doesn't take the value. To set such a value on many products, [import it from a file](/en/import/import-products.html). Attributes that hold one value for all languages, such as Option lists and Country lists, aren't affected.
+**Set value doesn't work on a translatable attribute that holds a value for each language.** The run then changes nothing, not even the other attributes in the window, and its log file says that the field doesn't take the value. To set such a value on many products, [import it from a file](/en/import/import-products.html). Option lists and Country lists aren't affected, because their value is the same in every language.
 
 ## Transform values
 
@@ -77,14 +77,14 @@ You can add several nodes. They run from top to bottom, each on the result of th
 
 | What happens | The attribute | In the log file |
 | --- | --- | --- |
-| The product has no value | Stays empty | No |
+| The attribute is empty, or, in a [pipeline that reads other attributes](#combine-several-attributes), all of those are | Stays as it is | No |
 | The nodes give no value, for example **Text to number** on `approx. 12` | Keeps its value | Yes |
 | The result doesn't fit the attribute, for example text for a number or an option the list doesn't have | Keeps its value | Yes |
 | The nodes can't read one item of a list | Keeps the whole list | Yes |
 
 In a translatable attribute, this is decided for each language: one language can keep its value while the others change. The product's other attributes in the bulk edit change either way.
 
-**A transformation never clears a value, with one exception.** If **Filter assets by file type** leaves no file in an **Assets** attribute, the attribute is cleared. To prevent that, select **Keep all assets if none would be left** in the node. In all other cases, use **Clear value** to remove a value. A node setting such as **Empty value** doesn't do it here, unlike in an import.
+**A transformation never clears a value, with one exception.** If **Filter assets by file type** leaves no file in an **Assets** attribute, the attribute is cleared. To prevent that, select **Keep all assets if none would be left** in the node. A node setting such as **Empty value** doesn't clear the attribute here, unlike in an import. To remove a value, use **Clear value**.
 
 ### Combine several attributes
 
@@ -93,12 +93,12 @@ To work a value out from other attributes, use the pipeline editor, the same one
 1. Add the title attribute and choose **Transform value**.
 2. Click **Edit pipeline**. The pipeline starts with a **Source field** that reads the title itself. Select it and choose the brand attribute instead.
 3. Add the node **Join texts** after it, and set its **Separator** to a space.
-4. Click **Add source** beside the **Source field** above **Join texts**, choose **Source field**, and choose the model attribute.
-5. Close the editor.
+4. Point at the **Source field** again and click **Add source** beside it. Choose **Source field**, then the model attribute.
+5. Close the editor, and click the button that counts your selection.
 
-A **Source field** can read any attribute of the product. The result is always saved in the row's own attribute. The editor also offers **Static value**, but a bulk edit with one in it can't start: to write a fixed value, use **Set value**.
+A **Source field** can read any attribute of the product. The result is always saved in the row's own attribute. The editor also offers **Static value**, but a bulk edit with one in it can't start: to write a fixed value, use **Set value**, except on [translatable attributes](#translatable-attributes).
 
-A pipeline that reads another attribute, or that has a branch, is shown in the row only as its number of nodes. To change it, click **Edit pipeline** again. A product is left as it is if all the attributes the pipeline reads are empty.
+A pipeline that reads another attribute, or more than one, is shown in the row only as its number of nodes. To change it, click **Edit pipeline** again.
 
 To copy values from one attribute to another unchanged, use **Copy values between attributes** in the **Actions** menu instead.
 
@@ -108,7 +108,7 @@ To copy values from one attribute to another unchanged, use **Copy values betwee
 
 | The checkbox is | What changes |
 | --- | --- |
-| Cleared (the default) | Only the latest saved data. Your channels get the changes once you publish the products. A product that was **Published** becomes **Modified**. |
+| Not selected (the default) | Only the latest saved data. Your channels get the changes once you publish the products. A product that was **Published** becomes **Modified**. |
 | Selected | The latest saved data and the published data, so your channels get the changes. |
 
 With the checkbox selected:
@@ -118,8 +118,6 @@ With the checkbox selected:
 - **A transformed value is published as it was saved.** The nodes run once, on the latest saved data.
 - **Required attributes aren't checked.** If you clear a [Required](/en/products.html#required-attributes) attribute, the published product no longer has a value for it.
 
-Without the permission **Publish products**, the checkbox can't be selected.
-
 ## Check the result
 
 The window shows the result when the run has finished. If you closed it, find the run under **Settings → Background jobs**; see [Background jobs](/en/troubleshooting/background-jobs.html).
@@ -127,10 +125,10 @@ The window shows the result when the run has finished. If you closed it, find th
 | Message | What it means |
 | --- | --- |
 | *Values changed in 12 products.* | The bulk edit changed these products. |
-| *Some values couldn't be changed in 3 products.* | These products kept at least one value; the message can follow the one above. The log file names each product, the attribute and the reason. |
+| *Some values couldn't be changed in 3 products.* | These products kept at least one value. The message can appear together with *Values changed*. The log file names each product, the attribute and the reason. |
 | *No values needed changing.* | There was nothing to change, for example because the values to clear were already empty, or because the products don't have these attributes. |
 | *Couldn't run the bulk edit.* | Nothing was changed. The message says why, or refers you to the log file. |
 
 To open the log file, click **View details** and choose `bulk-edit-log.txt` under **Log files**.
 
-**If a run with Transform value stops partway, don't run it again on the same products.** The products it already changed would be transformed a second time: a price raised by 5% would be raised by 5% again. The run's message says whether the log file lists the changed products. Leave these products out when you start the bulk edit again.
+**If a run with Transform value stops partway, don't run it again on the same products.** The products it already changed would be transformed a second time: a price raised by 5% would be raised by 5% again. The run's message says whether the log file lists the changed products. If it does, leave these products out when you start the bulk edit again. If it doesn't, compare the products' values first.

@@ -93,7 +93,7 @@ Add tags, Remove tags | Adds [tags](/en/concepts/tags.html) to the selected prod
 Archive | Moves the selected products or product variants from **Latest saved data** to **Archived** and unpublishes them, without deleting their data. See [Archive products](/en/products/archive-products.html).
 Delete | Deletes the selected products or product variants.
 Change product type | Gives the selected products another [product type](/en/concepts/product-types.html), with one of its variant configurations.
-Bulk edit | Sets, clears or transforms attribute values on all selected products or product variants in one run. To publish, unpublish or delete, use the actions of that name in this menu. See [Bulk edit](/en/products/bulk-edit.html).
+Bulk edit | Sets, clears or transforms attribute values on all selected products or product variants in one run. See [Bulk edit](/en/products/bulk-edit.html).
 
 **To publish or unpublish chosen product variants of one product,** select the product's status in the **Status** column; see [Publish or unpublish product variants](/en/products/publish-product-variants.html).
 

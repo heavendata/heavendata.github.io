@@ -47,7 +47,7 @@ In a drop-down list, what typing does depends on how many countries the attribut
 - **More than 20:** the list has a search field, which finds codes and names in the same way.
 - **20 or fewer:** typing jumps to a country by its name, so `de` can choose Denmark. Pick the country from the list instead.
 
-To change many products at once, select them in the [product list](/en/products/product-list.html) and open **Bulk edit**. It offers **Add countries**, **Remove countries** and **Replace countries**, or only the last two if **Maximum count** is 1.
+To change many products at once, select them in the [product list](/en/products/product-list.html) and open [**Bulk edit**](/en/products/bulk-edit.html). It offers **Add countries**, **Remove countries** and **Replace countries**, or only the last two if **Maximum count** is 1.
 
 ## Offer fewer countries
 

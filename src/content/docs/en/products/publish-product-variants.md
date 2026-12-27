@@ -7,7 +7,7 @@ sidebar:
 
 The **Publish or unpublish product variants** window sets, for each product variant of one product, whether your [channels](/en/channels.html) get it. Nothing changes for your channels until you choose the button at the bottom of the window.
 
-You need the permission to publish products. To publish or unpublish many products at once, use **Actions** on the [product list](/en/products/product-list.html#acting-on-a-selection) instead.
+You need the permission **Publish products**. To publish or unpublish many products at once, use **Actions** on the [product list](/en/products/product-list.html#acting-on-a-selection) instead.
 
 ## Open the window
 
