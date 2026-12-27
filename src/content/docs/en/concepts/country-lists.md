@@ -120,7 +120,7 @@ The choice applies to every Country list attribute in that export or feed. To wr
 
 ## Import countries
 
-Every column an export writes can be imported again, whichever setting wrote it. Text that the node [**Option list to text**](/en/reference/pipeline-nodes.html#option-list-to-text) writes is the exception: export the attribute itself instead. To copy the exact values, export the codes: yes/no columns can't empty the attribute, because a product without countries has empty cells there, and those change nothing.
+Every column an export writes can be imported again, whichever setting wrote it. The one exception is a column that holds code and name together, which the node [**Option list to text**](/en/reference/pipeline-nodes.html#option-list-to-text) can write. To copy the exact values, export the codes: yes/no columns can't empty the attribute, because a product without countries has empty cells there, and those change nothing.
 
 **An import never adds a country to the countries to choose from.**
 

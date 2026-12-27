@@ -124,7 +124,7 @@ For example, a product's *Color* holds the options `navy` and `sand`. In German,
 - An option without a label in the language is written as its code. The node doesn't use its label in another language.
 - The options are in the order the product holds them.
 - A JSON feed gets one text too, not a list.
-- **The text is for output only.** To import the values again, export the attribute itself. An import doesn't read `navy (Dunkelblau)` as an option, for example.
+- **An import can't read Code (label) or Code (name) back:** it doesn't read `navy (Dunkelblau)` as an option. To import the values again, export the attribute itself.
 
 **To test it in the [Preview](#test-a-node-in-the-preview),** enter codes, not labels: one code as **Text**, or several as **List of texts**, one per line. The Preview writes them with the labels or names of the connected attribute.
 

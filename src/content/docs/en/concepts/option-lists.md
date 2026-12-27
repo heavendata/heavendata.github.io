@@ -147,7 +147,7 @@ The choice applies to every Option list attribute in that export or feed. To wri
 
 ## Import values into an Option list
 
-Every column an export writes can be imported again, whichever setting wrote it. Text that the node [**Option list to text**](/en/reference/pipeline-nodes.html#option-list-to-text) writes is the exception: export the attribute itself instead. **An import never creates an option:** add new options on the attribute's **Options** tab first.
+Every column an export writes can be imported again, whichever setting wrote it. The one exception is a column that holds code and label together, which the node [**Option list to text**](/en/reference/pipeline-nodes.html#option-list-to-text) can write. **An import never creates an option:** add new options on the attribute's **Options** tab first.
 
 ### Which columns you can map
 
