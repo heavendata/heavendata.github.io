@@ -498,8 +498,8 @@ data. **But it removes them from every field that refers to them,** on products 
 back.
 
 **A product or product variant that a published product or a custom entity record uses in a
-required field is kept.** The log file lists it as skipped and names what uses it, and the others
-are still deleted or unpublished. Where to look depends on the setting:
+required field is kept.** The log file lists it as skipped and, where it can, says whether products or
+records use it. The others are still deleted or unpublished. Where to look depends on the setting:
 
 | Kept by | Log file | Counted in a step |
 | --- | --- | --- |
@@ -511,7 +511,8 @@ Products that the same setting deletes or unpublishes in the run don't count: if
 it is deleted or unpublished too, whatever the order of the rows in the file. Across the two
 settings the order matters, because a dataset deletes the products in its file first. A product in
 the file that is used only by a product *not* in the file is kept, even if the actions then delete
-or unpublish that other product. Import the file again to delete it.
+or unpublish that other product. To delete it, import the file again yourself: a scheduled run leaves
+out an [unchanged file](#unchanged-files).
 
 For the records of a custom entity, see
 [records a data source deletes](/en/concepts/custom-entities.html#records-a-data-source-deletes).
