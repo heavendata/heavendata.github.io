@@ -295,12 +295,14 @@ The **Assign attribute roles** dialog shows the same words: it saves the whole s
 
 An attribute's type and **Translatable** can't be changed once the attribute is saved. The exception is the **Translatable** of an **Option list**, which you can [turn on or off](./option-lists.html#labels-in-several-languages) at any time. For every other change, replace the attribute:
 
-1. Open **Products** and show two attributes as [columns](/en/products/product-list.html#choosing-columns) of the list: the one that identifies the product and the one you need to change. Choose **Export**, then **Visible product attributes**, **All products** and **Latest saved data**.
+1. Open **Products** and show only two attributes as [columns](/en/products/product-list.html#choosing-columns) of the list: the identifier attribute and the one you need to change. Choose **Export**, then **Visible product attributes**, **All products** and **Latest saved data**.
 2. Verify your export and ensure it contains the proper data
 3. [Delete the attribute](#delete-an-attribute). Until step 4, filter conditions on it are ignored — see [Filters and sorts that named the attribute](#filters-and-sorts-that-named-the-attribute).
-4. Once the delete is saved, create a new attribute with the same name and code. The old values are removed from the products in the background. Filter conditions on that code apply to it again; check that each still fits the new type.
+4. Once the delete is saved, create a new attribute with the same name and code. The old values are removed from the products in the background. Saved filter conditions on that code apply to it again; check that each still fits the new type.
 5. Include the new attribute in the product types that need it. If you create it on a product type's page, it is already included in that one
-6. Re-import products from step 2 (**Products → Import**). This is what brings the values back.
+6. Re-import products from step 2 (**Products → Import**). This is what brings the values back. The old values were removed from published products too, so choose **Apply changes to published products** in the [import options](/en/import/import-products.html#3--import-options) for channels to get the values again.
+
+The export writes a translatable attribute as one column per language, such as `name.en-US` and `name.de-DE`. If the new attribute isn't translatable, map the column of the one language you want to keep to it yourself in the import. The values in the other languages are not imported.
 
 ## Related articles
 
