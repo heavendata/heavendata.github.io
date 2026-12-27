@@ -143,11 +143,11 @@ sku;color.red;color.navy;color.sand
 | [Product export](/en/products/product-list.html#exporting-products) and [custom entity export](./custom-entities.html#export-records) | **Options in this export**, on the **Option lists** tab of the export window | **Each attribute's own setting** |
 | A [feed of a channel](/en/channels/setup-custom-product-feed.html#option-lists-in-a-feed) | **Options in this feed**, on the **Option lists** tab of **Edit file settings** | **Code** in a new feed |
 
-The choice applies to every Option list attribute in that export or feed. To write one field of a feed in another way, use the node [**Option list to text**](/en/channels/setup-custom-product-feed.html#write-one-option-list-or-country-list-its-own-way).
+The choice applies to every Option list attribute in that export or feed. To write code and label together in one column of a feed, or to give one column its own separator, use the node [**Option list to text**](/en/channels/setup-custom-product-feed.html#write-one-option-list-or-country-list-its-own-way).
 
 ## Import values into an Option list
 
-Every column an export writes can be imported again, whichever setting wrote it. **An import never creates an option:** add new options on the attribute's **Options** tab first.
+Every column an export writes can be imported again, whichever setting wrote it. Text that the node [**Option list to text**](/en/reference/pipeline-nodes.html#option-list-to-text) writes is the exception: export the attribute itself instead. **An import never creates an option:** add new options on the attribute's **Options** tab first.
 
 ### Which columns you can map
 

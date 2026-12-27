@@ -7,8 +7,6 @@ sidebar:
 
 A **field processing pipeline** builds one field's value, node by node, before it is written: into the product in an import, into the feed's column in a channel. This page lists its sources and nodes with their settings, and says how to test a node before you run an import or a feed. **Add node** also offers newer nodes that this page doesn't list yet, each with a sentence that says what it does.
 
-Imports and channel feeds offer the same nodes, with one exception: [**Option list to text**](#option-list-to-text) isn't offered in imports.
-
 ## How a pipeline works
 
 A pipeline starts with a **source**: a **Source field**, which reads a field of the record, or a **Static value**. Each node after it takes the values connected into it and gives one value on. The value of the last node is what is written. When a node has nothing to give, it gives **No output**, and the field is left as it is — see [No output and Empty value](#no-output-and-empty-value).
@@ -86,55 +84,6 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | **Trim whitespace** | Text | Removes whitespace at the start or end, or replaces duplicate whitespace with one space | **Remove whitespace at the start** (on) · **Remove whitespace at the end** (on) · **Replace duplicate whitespace with one space** (off) |
 | **Yes/no to text** | Text, Yes/no values | Writes a yes/no value as text | **Output if yes** (`1`) · **Output if no** (`0`) · **Output if empty** (`0`). An empty input gives the text of **Output if no**; **Output if empty** doesn't change that. |
 
-### Option list to text
-
-**Option list to text** writes the value of an [Option list](/en/concepts/option-lists.html) or [Country list](/en/concepts/country-lists.html) attribute as one text. Use it to write one field of a feed in its own format, language or separator, whatever the attribute's or the feed's setting for Option lists and Country lists is.
-
-**Connect the attribute's own field directly to the node:** a **Source field** set to the attribute, such as *Color* or *Color (code)*, with no other node between them. The node reads its first input only.
-
-| Setting | What it does |
-| --- | --- |
-| **Format** | What is written for each option: **Label** (the default), **Code** or **Code (label)**. For a Country list, the choices are **Name**, **Code** and **Code (name)**. |
-| **Language** | The language of the labels or names. A new node starts with your account's [default language](/en/concepts/languages.html), if it has one, and keeps its language if you change the default later. Not shown for **Code**, or if the Option list isn't translatable. |
-| **Value separator** | The text between two options, written exactly as you enter it, spaces included (`\|`). It can't be empty. The **Value separator** of a channel's CSV format doesn't change it. Not shown if the attribute's **Maximum count** is 1. |
-
-For example, a product's *Color* holds the options `navy` and `sand`. In German, `navy` has the label *Dunkelblau*, and `sand` has no label. Its *Markets* are Germany and Switzerland. With a comma and a space as the **Value separator**, the node writes:
-
-| **Format** | *Color*, in German | *Markets*, in English |
-| --- | --- | --- |
-| **Label** or **Name** | `Dunkelblau, sand` | `Germany, Switzerland` |
-| **Code** | `navy, sand` | `DE, CH` |
-| **Code (label)** or **Code (name)** | `navy (Dunkelblau), sand` | `DE (Germany), CH (Switzerland)` |
-
-- An option without a label in the language is written as its code. The node doesn't use its label in another language.
-- The options are in the order the product holds them.
-- A JSON feed gets one text too, not a list.
-- **Don't use the text to import the values again.** An import doesn't read `navy (Dunkelblau)` as an option. Export the attribute itself for that.
-
-**Where it is offered:** in a channel's feed, in [Copy values between attributes](/en/products/copy-values-between-attributes.html#change-values-on-the-way) and in a bulk edit's [**Transform value**](/en/products/bulk-edit.html#transform-values). Imports and data sources don't offer it, because a file's column has no options to look up.
-
-**To test it in the [Preview](#test-a-node-in-the-preview),** enter codes, not labels: one code as **Text**, or several as **List of texts**, one per line. The Preview writes them with the labels of the connected attribute.
-
-#### When the node can't use its input
-
-The node's settings then say what is wrong, and the channel can't be saved until you fix it:
-
-| Connected to the node | What to do |
-| --- | --- |
-| Another node, such as **Trim whitespace** | Connect the attribute's field directly to **Option list to text**. |
-| A **Static value** | Connect the attribute's field instead. |
-| A field with only the labels or names, such as *Color (label, de-DE)* | Connect *Color* instead, and choose the language in the node. |
-| An Option list or Country list of a referenced record | Connect an attribute of the product itself or, in a custom entity feed, of the record itself. The node can't read a referenced record. |
-| Any other field, or nothing | Connect the field of an Option list or Country list attribute. |
-
-If a feed runs and the node can't write the text, the record is exported without a value for this field, and the log file says why:
-
-| The log file says | What to do |
-| --- | --- |
-| *"Option list to text" can't tell which attribute this value comes from.* | Connect the attribute's field directly to the node. |
-| *"Option list to text" has no language to write the labels in.* For a Country list: *to write the names in.* | Choose a **Language** in the node. |
-| *"Option list to text" is set to the language ‹language›, which isn't one of the account's languages.* | Choose another **Language** in the node. A channel with such a node can still be saved. |
-
 ### Patterns in Join texts
 
 A **Pattern** has placeholders, and the node fills them with its input values, numbered from 0 in input order: `{0}` is the first value, `{1}` the second. With a pattern, the node doesn't use **Separator** and **Maximum length**.
@@ -149,6 +98,55 @@ A **Pattern** has placeholders, and the node fills them with its input values, n
 | --- | --- |
 | Off (the default) | The **Default value**, or **No output** when that is empty |
 | On | `Cotton / ` — the pattern, with `{1}` left blank |
+
+### Option list to text
+
+**Option list to text** writes the value of an [Option list](/en/concepts/option-lists.html) or [Country list](/en/concepts/country-lists.html) attribute as one text. Use it to write one field of a feed in its own format, language or separator, whatever the attribute's or the feed's setting for Option lists and Country lists is. For the steps, see [Write one Option list or Country list its own way](/en/channels/setup-custom-product-feed.html#write-one-option-list-or-country-list-its-own-way).
+
+**Where it is offered:** in a channel's feed, in [Copy values between attributes](/en/products/copy-values-between-attributes.html#change-values-on-the-way) and in a bulk edit's [**Transform value**](/en/products/bulk-edit.html#transform-values). Imports and data sources don't offer it, because a file's column has no options to look up.
+
+**Connect the attribute's own field directly to the node:** a **Source field** set to the attribute, such as *Color* or *Color (code)*, with no other node between them. The node reads its first input only.
+
+| Setting | What it does |
+| --- | --- |
+| **Format** | What is written for each option: **Label** (the default), **Code** or **Code (label)**. For a Country list, the choices are **Name**, **Code** and **Code (name)**. |
+| **Language** | The language of the labels or names. A new node starts with your account's [default language](/en/concepts/languages.html), if it has one, and keeps its language if you change the default later. Not shown for **Code**, or if the Option list isn't translatable. |
+| **Value separator** | The text between two options (`\|` by default), written exactly as you enter it, spaces included. It can't be empty. The **Value separator** of a channel's CSV format doesn't change it. Not shown if the attribute's **Maximum count** is 1. |
+
+For example, a product's *Color* holds the options `navy` and `sand`. In German, `navy` has the label *Dunkelblau*, and `sand` has no label. Its *Markets* are Germany and Switzerland. With a comma and a space as the **Value separator**, the node writes:
+
+| **Format** | *Color*, in German | *Markets*, in English |
+| --- | --- | --- |
+| **Label** or **Name** | `Dunkelblau, sand` | `Germany, Switzerland` |
+| **Code** | `navy, sand` | `DE, CH` |
+| **Code (label)** or **Code (name)** | `navy (Dunkelblau), sand` | `DE (Germany), CH (Switzerland)` |
+
+- An option without a label in the language is written as its code. The node doesn't use its label in another language.
+- The options are in the order the product holds them.
+- A JSON feed gets one text too, not a list.
+- **The text is for output only.** To import the values again, export the attribute itself. An import doesn't read `navy (Dunkelblau)` as an option, for example.
+
+**To test it in the [Preview](#test-a-node-in-the-preview),** enter codes, not labels: one code as **Text**, or several as **List of texts**, one per line. The Preview writes them with the labels or names of the connected attribute.
+
+#### When the node can't use its input
+
+If the node is connected to something it can't read, its settings say what is wrong. In a feed, you can't save the channel until you fix it:
+
+| Connected to the node | What to do |
+| --- | --- |
+| Another node, such as **Trim whitespace** | Connect the attribute's field directly to **Option list to text**. |
+| A **Static value** | Connect the attribute's field instead. |
+| A field with only the labels or names, such as *Color (label, de-DE)* | Connect *Color* instead, and choose the language in the node. |
+| An Option list or Country list of a referenced record | Connect an attribute of the product itself or, in a custom entity feed, of the record itself. The node can't read a referenced record. |
+| Any other field, or nothing | Connect the field of an Option list or Country list attribute. |
+
+If a feed's run can't write the text, the record [has no value for the field](#when-a-node-cant-build-a-value), and the log file says why:
+
+| The log file says | What to do |
+| --- | --- |
+| *"Option list to text" can't tell which attribute this value comes from.* | Connect the attribute's field directly to the node. |
+| *"Option list to text" has no language to write the labels in.* For a Country list: *to write the names in.* | Choose a **Language** in the node. |
+| *"Option list to text" is set to the language ‹language›, which isn't one of the account's languages.* | Choose another **Language** in the node. A channel with such a node can still be saved. |
 
 ### Value sources
 
@@ -207,6 +205,7 @@ The step's log file has an entry per value, naming the field, and the record: by
 
 - [JavaScript node](/en/reference/javascript-node.html) — the script, its limits, and every message about a failed script
 - [Measurement nodes](/en/reference/measurement-nodes.html) — read, convert and write measurements and their units
+- [Option lists](/en/concepts/option-lists.html) and [Country lists](/en/concepts/country-lists.html) — the attributes that **Option list to text** reads
 - [Price lists](/en/concepts/price-lists.html) — how **Build price** finds or creates a price list
 - [Import or delete products from a file](/en/import/import-products.html) — the import's **Map columns** step
 - [Data sources](/en/import/data-sources.html) — a dataset's **Mapping** tab

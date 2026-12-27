@@ -116,11 +116,11 @@ If the attribute offers every country, this writes 249 columns, ordered by code.
 | [Product export](/en/products/product-list.html#exporting-products) and [custom entity export](./custom-entities.html#export-records) | **Countries in this export**, on the **Country lists** tab of the export window | **Each attribute's own setting** |
 | A [feed of a channel](/en/channels/setup-custom-product-feed.html#country-lists-in-a-feed) | **Countries in this feed**, on the **Country lists** tab of **Edit file settings** | **Code** in a new feed |
 
-The choice applies to every Country list attribute in that export or feed. To write one field of a feed in another way, use the node [**Option list to text**](/en/channels/setup-custom-product-feed.html#write-one-option-list-or-country-list-its-own-way).
+The choice applies to every Country list attribute in that export or feed. To write code and name together in one column of a feed, or to give one column its own separator, use the node [**Option list to text**](/en/channels/setup-custom-product-feed.html#write-one-option-list-or-country-list-its-own-way).
 
 ## Import countries
 
-Every column an export writes can be imported again, whichever setting wrote it. To copy the exact values, export the codes: yes/no columns can't empty the attribute, because a product without countries has empty cells there, and those change nothing.
+Every column an export writes can be imported again, whichever setting wrote it. Text that the node [**Option list to text**](/en/reference/pipeline-nodes.html#option-list-to-text) writes is the exception: export the attribute itself instead. To copy the exact values, export the codes: yes/no columns can't empty the attribute, because a product without countries has empty cells there, and those change nothing.
 
 **An import never adds a country to the countries to choose from.**
 
