@@ -46,7 +46,7 @@ A product variant can't be published while:
 
 A value set on the product counts for each of its product variants. A missing value or too few items never stops you from saving: you can save an unfinished product, for example while you add its images one at a time, and complete it before you publish. A value that a [value format](/en/concepts/attributes.html#where-a-value-is-refused) refuses is different: the product editor doesn't save it.
 
-The same check runs however the product is published: from the product editor, with **Publish** on the [product list](/en/products/product-list.html) for one product or a selection, and by an import that publishes. A bulk edit that [changes published products too](/en/products/bulk-edit.html#change-published-products-too) is different: it doesn't check **Required** attributes or a **Minimum count**.
+The same check runs however the product is published: from the product editor, with **Publish** on the [product list](/en/products/product-list.html) for one product or a selection, and by an import that publishes. A bulk edit that [changes published products too](/en/products/bulk-edit.html#change-published-products-too) is different: it doesn't check **Required** attributes or a **Minimum count**. The same goes for [copying values between attributes](/en/products/copy-values-between-attributes.html#change-published-products-too) with that option.
 
 ### Required attributes
 
