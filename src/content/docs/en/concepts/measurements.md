@@ -27,11 +27,22 @@ Both work on products, product variants and custom entities: on a custom entity 
 
 ## Give a number attribute a unit
 
-1. In the sidebar, open **Settings → Attributes & sections** and select the section that holds the attribute — or add a new one with **New attribute → Number**.
-2. Open the attribute with ✎ **Edit attribute**, and go to its **Settings** tab.
-3. Under **Type**, choose **Integer number** or **Number with decimals**.
+1. In the sidebar, open **Settings → Attributes & sections** and select a section.
+2. Open the attribute with ✎ **Edit attribute**, or add one with **New attribute → Number with decimals** and enter its **Name** on the **General** tab.
+3. Go to the **Settings** tab. On a new attribute, choose the **Type**: **Integer number** or **Number with decimals**. Switching between the two keeps the unit.
 4. Choose the **Unit**, such as **Kilograms (kg)**. The field is optional; **No unit** removes it.
-5. Choose **Done**, then **Save** the section.
+5. Choose **Done**, then **Save** the section, and include a new attribute in the [product types](/en/concepts/product-types.html#attribute-sections) that need it.
+
+**A unit and Translatable exclude each other**, because a number attribute with a unit holds one value for every language. In the attribute's window, the field you can't change is read-only, and the line under it says why. **Translatable** is on the **General** tab, **Unit** on **Settings**.
+
+| The attribute | Read-only | The line under it |
+| --- | --- | --- |
+| New, with **Translatable** on | **Unit** | *Turn off Translatable first. An attribute with a unit holds one value for every language.* |
+| New, with a unit | **Translatable** | *Remove the unit first. An attribute with a unit holds one value for every language.* |
+| Saved, translatable | **Unit** | *Create a new attribute without Translatable to use a unit. Translatable can't be changed once an attribute is saved.* |
+| Saved, translatable or not | **Translatable** | A line that starts *Can't be changed:* and says what products hold for the attribute |
+
+To give a saved translatable number a unit, [replace the attribute](/en/concepts/attributes.html#change-attribute-type-or-translatable-settings-later) with one that isn't translatable. On a saved number that isn't translatable, you can still choose, [change](#changing-a-unit) or remove the unit.
 
 The unit list is grouped by what a unit measures. **Length**, **Weight**, **Volume**, **Area** and **Temperature** come first, each starting with its common units; every other quantity follows. Type in the list to filter it by a unit's name or symbol, such as `fl oz`.
 
@@ -42,16 +53,6 @@ The unit list is grouped by what a unit measures. **Length**, **Weight**, **Volu
 | Volume | ml, cl, l, m³, fl oz (US fluid ounces) |
 | Area | cm², m² |
 | Temperature | °C, °F, K |
-
-On a new attribute, switching **Type** between **Integer number** and **Number with decimals** keeps the unit.
-
-**A unit and Translatable exclude each other.** An attribute with a unit holds one value for every language:
-
-| The attribute | What the window does |
-| --- | --- |
-| New, with **Translatable** on | **Unit** is disabled: *Turn off Translatable first.* |
-| New, with a unit | **Translatable** is disabled: *Remove the unit first.* |
-| Saved, translatable | **Unit** is disabled for good, because **Translatable** can't be changed once an attribute is saved. To use a unit, create a new attribute without **Translatable**. |
 
 ## Create a measurement set
 
