@@ -2,7 +2,7 @@
 title: "Archive products"
 description: "Take products or product variants you no longer sell out of your current products without losing their data, and view, export, unarchive or delete them later."
 sidebar:
-  order: 5
+  order: 6
 ---
 
 Archive a product, or some of its product variants, when you no longer sell it but want to keep its data. Your [channels](/en/channels.html) and the [brand portal](/en/brand-portal/overview.html) stop getting it, and nobody can change it. It is no longer among your current products, which the product list shows as **Latest saved data**. Archiving deletes nothing, and you can [unarchive](#unarchive) the product later, unless something [changed in the meantime that prevents it](#if-the-unarchive-is-refused).

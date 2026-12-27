@@ -15,6 +15,7 @@ Most tasks start from the [product list](/en/products/product-list.html).
 | --- | --- |
 | Choose which product variants of a product your channels get | [Publish or unpublish product variants](/en/products/publish-product-variants.html) |
 | Set, clear or transform attribute values on many products at once | [Bulk edit](/en/products/bulk-edit.html) |
+| Copy the values of one attribute into another on many products | [Copy values between attributes](/en/products/copy-values-between-attributes.html) |
 | Mark products for your own work, and find them again | [Tags](/en/concepts/tags.html) |
 | See or change a product variant's prices | [Edit a product variant's prices](/en/products/product-variant-prices.html) |
 | Take products you no longer sell out of your current products without losing their data, bring them back or delete them | [Archive products](/en/products/archive-products.html) |

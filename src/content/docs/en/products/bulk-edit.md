@@ -108,7 +108,7 @@ If the attribute isn't translatable, turn off **Per language** in a Text templat
 
 A pipeline that reads another attribute, or more than one, is shown in the row only as its number of nodes. To change it, click **Edit pipeline** again.
 
-To copy values from one attribute to another unchanged, use **Copy values between attributes** in the **Actions** menu instead.
+To copy values from one attribute to another unchanged, use [Copy values between attributes](/en/products/copy-values-between-attributes.html) instead.
 
 ## Change published products too
 

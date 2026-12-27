@@ -11,15 +11,18 @@ A **field processing pipeline** builds one field's value, node by node, before i
 
 A pipeline starts with a **source**: a **Source field**, which reads a field of the record, or a **Static value**. Each node after it takes the values connected into it and gives one value on. The value of the last node is what is written. When a node has nothing to give, it gives **No output**, and the field is left as it is — see [No output and Empty value](#no-output-and-empty-value).
 
-**To open a field's pipeline**, use the arrow button beside the field. Pointing at it shows **Edit pipeline**; the number on it counts the field's nodes. The button is in three places:
+**To open a field's pipeline**, use the arrow button beside the field. Pointing at it shows **Edit pipeline**; the number on it counts the field's nodes. The button is in four places:
 
 | Where | The field's arrow |
 | --- | --- |
 | A channel's feed | On each row of the feed, between the source and the output column |
 | A data source | The dataset's **Mapping** tab, at the left of a mapped field. It is disabled until the row has a field to map into |
 | An import from the product list | The **Map columns** step, at the left of each row |
+| [Copy values between attributes](/en/products/copy-values-between-attributes.html) | The **Map fields** step, between the two fields of each row. It is disabled until the row has a field to copy into |
 
 **A [bulk edit](/en/products/bulk-edit.html#transform-values) of products uses the same nodes**, to change values the products already have. Choose **Transform value** for an attribute, then add nodes with **Add node**, or open the pipeline with **Edit pipeline**. A bulk edit can't start with a [**Static value**](/en/products/bulk-edit.html#combine-several-attributes) in the pipeline, and **Empty value** [doesn't clear the attribute](/en/products/bulk-edit.html#when-a-product-keeps-its-value). In **JavaScript** and **Text template**, `record` holds [only the attributes the pipeline reads](/en/products/bulk-edit.html#combine-several-attributes), not the whole product.
+
+**When you [copy values between attributes](/en/products/copy-values-between-attributes.html#change-values-on-the-way)**, neither **No output** nor **Empty value** changes the field you copy into, and `record` holds all attributes of the product variant.
 
 An empty pipeline offers **Add source**. In a pipeline, point at a node: a **+** after it adds the next node, a **+** before it adds a node in front, and **Add source** beside it adds another input. Each **+** opens **Add node**, with a search box and the categories down the side: **Text**, **Numbers**, **Boolean**, **Date & time**, **Lists**, **Assets** and **Code**. A node can be in more than one category. **Add source** opens the same panel with **Sources** only. Select a node to open its settings, with its [Preview](#test-a-node-in-the-preview) below them.
 

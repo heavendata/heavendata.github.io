@@ -2,7 +2,7 @@
 title: "Publish or unpublish product variants"
 description: "Choose which product variants of a product your channels get: one at a time, a whole level, or all of them in one press, and publish the saved changes of the ones already published."
 sidebar:
-  order: 3
+  order: 4
 ---
 
 The **Publish or unpublish product variants** window sets, for each product variant of one product, whether your [channels](/en/channels.html) get it. Nothing changes for your channels until you choose the button at the bottom of the window.

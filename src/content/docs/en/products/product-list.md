@@ -94,6 +94,7 @@ Archive | Moves the selected products or product variants from **Latest saved da
 Delete | Deletes the selected products or product variants.
 Change product type | Gives the selected products another [product type](/en/concepts/product-types.html), with one of its variant configurations.
 Bulk edit | Sets, clears or transforms attribute values on all selected products or product variants in one run. See [Bulk edit](/en/products/bulk-edit.html).
+Copy values between attributes | Copies the values of one attribute into another, for example when a new attribute replaces an old one. If nothing is selected, it applies to everything the list shows. See [Copy values between attributes](/en/products/copy-values-between-attributes.html).
 
 **To publish or unpublish chosen product variants of one product,** select the product's status in the **Status** column; see [Publish or unpublish product variants](/en/products/publish-product-variants.html).
 

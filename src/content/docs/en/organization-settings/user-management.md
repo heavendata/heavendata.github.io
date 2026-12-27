@@ -69,7 +69,7 @@ All of these except **Publish products** also cover the records of your
 | Permission | Lets the user |
 | --- | --- |
 | **View products** | See **Products** in the sidebar and the [product list](/en/products/product-list.html), and open the list of a custom entity's records. To open a single product or record, the user also needs **Edit products**. |
-| **Edit products** | Open products and records, create them with **New product** or **New ‹name›**, change their values, files and prices, duplicate products, change their product type, add and remove tags, and use [**Bulk edit**](/en/products/bulk-edit.html) and **Copy values between attributes**. |
+| **Edit products** | Open products and records, create them with **New product** or **New ‹name›**, change their values, files and prices, duplicate products, change their product type, add and remove tags, and use [**Bulk edit**](/en/products/bulk-edit.html) and [**Copy values between attributes**](/en/products/copy-values-between-attributes.html). |
 | **Publish products** | [Publish and unpublish](/en/products/publish-product-variants.html) products and product variants, and [archive and unarchive](/en/products/archive-products.html) them. |
 | **Delete products** | Delete products, product variants, archived products and records. A user with **Manage product types** can delete all records of a custom entity without it. |
 | **Import products** | [Import products](/en/import/import-products.html) or records from a file with **Import**, and delete products with **Import** > **Products to delete**. |

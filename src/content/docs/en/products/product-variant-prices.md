@@ -2,7 +2,7 @@
 title: "Edit a product variant's prices"
 description: "See, add, change and delete the prices of a product variant in the product editor: what Valid today and Valid on mean, how to create a price list by naming it, and what to do when a change is refused."
 sidebar:
-  order: 4
+  order: 5
 ---
 
 The **Prices** section of the product editor shows every price of a product variant, one row per price, and you edit them right in the table. Each price belongs to one [price list](/en/concepts/price-lists.html) and can have a sale price and dates it is valid from and until. A product without product variants has its prices on the product itself.
