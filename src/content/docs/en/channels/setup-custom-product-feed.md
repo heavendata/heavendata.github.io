@@ -299,6 +299,32 @@ The setting applies to every Country list attribute that the mapping picks by it
 
 To write only one column of an attribute, whatever the setting says, pick the column itself in the mapping: **Markets (code)**, or **Markets (name, en-US)** for the names in a language.
 
+### Write one Option list or Country list its own way
+
+**To give one field its own format, use the node [Option list to text](/en/reference/pipeline-nodes.html#option-list-to-text).** It writes the options of one attribute as one text: labels, codes, or both, such as `navy (Dark blue)`. Which setting to use depends on what it should change:
+
+| To set the format for | Use |
+| --- | --- |
+| Every export and feed that uses the attribute's own setting | **Options in exports** or **Countries in exports**, on the attribute's **Export** tab |
+| All Option lists or all Country lists in one feed | **Options in this feed** or **Countries in this feed**, under **Edit file settings** |
+| One field of one feed | The node **Option list to text** |
+
+Use the node when a field needs:
+
+- another language, format or separator than the feed's other Option lists or Country lists
+- code and label together in one column
+- the same attribute twice, for example as codes in one column and as German labels in another
+
+To add the node:
+
+1. In the feed's mapping, map the attribute, for example *Color*, to the output column.
+2. Click the arrow between the source and the output column to open the pipeline.
+3. Point at the **Source field**, click the **+** after it, and choose **Option list to text**.
+4. Select the node, and set its **Format**, **Language** and **Value separator**.
+5. Close the pipeline and save the channel.
+
+The feed's and the attribute's setting don't change a column that the node writes.
+
 ### Which fields an import can set
 
 When you import through a [data source](/en/import/data-sources.html), the mapping works the other way round: the fields are targets rather than sources. **An import can set your custom attributes and the fields below; everything else is read-only.**

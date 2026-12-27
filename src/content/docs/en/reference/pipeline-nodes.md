@@ -1,11 +1,13 @@
 ---
 title: "Field processing pipeline nodes"
-description: "Every node of the field processing pipeline, in imports and channel feeds alike: what each one does, its settings and their defaults, No output and Empty value, testing a node in the Preview, and what happens when a node can't build a value."
+description: "The nodes of the field processing pipeline, in imports and channel feeds: what each one does, its settings and their defaults, No output and Empty value, testing a node in the Preview, and what happens when a node can't build a value."
 sidebar:
   order: 5
 ---
 
-A **field processing pipeline** builds one field's value, node by node, before it is written: into the product in an import, into the feed's column in a channel. It has 26 nodes and 2 sources, and all of them are offered in imports and in channel feeds alike. This page lists every one with its settings, and says how to test a node before you run an import or a feed.
+A **field processing pipeline** builds one field's value, node by node, before it is written: into the product in an import, into the feed's column in a channel. This page lists its sources and nodes with their settings, and says how to test a node before you run an import or a feed. **Add node** also offers newer nodes that this page doesn't list yet, each with a sentence that says what it does.
+
+Imports and channel feeds offer the same nodes, with one exception: [**Option list to text**](#option-list-to-text) isn't offered in imports.
 
 ## How a pipeline works
 
@@ -26,7 +28,7 @@ A pipeline starts with a **source**: a **Source field**, which reads a field of 
 
 An empty pipeline offers **Add source**. In a pipeline, point at a node: a **+** after it adds the next node, a **+** before it adds a node in front, and **Add source** beside it adds another input. Each **+** opens **Add node**, with a search box and the categories down the side: **Text**, **Numbers**, **Boolean**, **Date & time**, **Lists**, **Assets** and **Code**. A node can be in more than one category. **Add source** opens the same panel with **Sources** only. Select a node to open its settings, with its [Preview](#test-a-node-in-the-preview) below them.
 
-**A node that isn't complete** is refused when you save a channel's feed or a data source's dataset: it is marked *This node isn't complete.*, with the settings it still needs marked in red, and the field's row says *A node in this pipeline isn't complete. Select Edit pipeline and fix the settings marked in red.*
+**A node that isn't complete** is refused when you save a channel's feed or a data source's dataset: it is marked *This node isn't complete.*, with what is missing or wrong marked in red, and the field's row says *A node in this pipeline isn't complete. Select Edit pipeline and fix the errors marked in red.*
 
 ## No output and Empty value
 
@@ -70,6 +72,7 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | **Limit to range** | Numbers | Keeps the number between a minimum and a maximum | **Minimum value** · **Maximum value** (both empty). The minimum must be below the maximum. |
 | **Measurements to text** | Text, Numbers | Writes measurements and their unit as text, such as `20 x 10 x 5 cm` | See [Measurement nodes](/en/reference/measurement-nodes.html#measurements-to-text) |
 | **Number to text** | Text, Numbers | Writes a number as text | **Number of decimals** (2) · **Decimal separator** (`.`) · **Thousands separator** (empty) · **Insert before number** · **Insert after number** (empty). The panel shows an example output. |
+| **Option list to text** | Text, Lists | Writes the options of an Option list or the countries of a Country list as one text: labels, codes, or both | See [Option list to text](#option-list-to-text). Not offered in imports |
 | **Pick input as text** | Text, Lists | Takes one of its inputs, by position, as text | **Index** (0): the first input is 0 · **Default value** (empty), given when there is no input at that index. It counts the node's inputs, not list items — unlike **Pick item from list**: one list connected to it is one input. |
 | **Pick item from list** | Lists | Joins all inputs into one list and takes one item, such as the first image | **Index** (0): the first item is 0 · **Output if no item at this index**: No output · Empty value · Specific value (No output); **Output value** for Specific value. It skips inputs that give **No output** or **Empty value**, so they take no position; empty text is an item. |
 | **Regular expression** | Text, Code | Matches the text with a regular expression and replaces the match | **Pattern** (required), without the enclosing slashes, such as `[0-9a-z]` or `\s` · **Replacement** (empty), where `$1`, `$2` and so on insert the match's groups, counted from 1 · **Case-insensitive matching** (off) · **Return an empty value if the pattern doesn't match** (off) |
@@ -82,6 +85,55 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | **Text to yes/no** | Text, Boolean | Tests the text against a condition and outputs one value if it holds and another if it doesn't | **Operator**: `= (equals)` · `!= (not equal)` · contains · does not contain · starts with · does not start with · ends with · does not end with · is empty · is not empty · matches regex (`= (equals)`) · **Value** (empty) · **Case sensitive** (off). Under **Output**: **True - condition matches** and **False - no match** |
 | **Trim whitespace** | Text | Removes whitespace at the start or end, or replaces duplicate whitespace with one space | **Remove whitespace at the start** (on) · **Remove whitespace at the end** (on) · **Replace duplicate whitespace with one space** (off) |
 | **Yes/no to text** | Text, Boolean | Writes a yes/no value as text | **Output if yes** (`1`) · **Output if no** (`0`) · **Output if empty** (`0`). An empty input gives the text of **Output if no**; **Output if empty** doesn't change that. |
+
+### Option list to text
+
+**Option list to text** writes the value of an [Option list](/en/concepts/option-lists.html) or [Country list](/en/concepts/country-lists.html) attribute as one text. Use it to write one field of a feed in its own format, language or separator, whatever the attribute's or the feed's setting for Option lists and Country lists is.
+
+**Connect the attribute's own field directly to the node:** a **Source field** set to the attribute, such as *Color* or *Color (code)*, with no other node between them. The node reads its first input only.
+
+| Setting | What it does |
+| --- | --- |
+| **Format** | What is written for each option: **Label** (the default), **Code** or **Code (label)**. For a Country list, the choices are **Name**, **Code** and **Code (name)**. |
+| **Language** | The language of the labels or names. A new node starts with your account's default language, and keeps its language if you change the default later. Not shown for **Code**, or if the Option list isn't translatable. |
+| **Value separator** | The text between two options, written exactly as you enter it, spaces included (`\|`). It can't be empty. The **Value separator** of a channel's CSV format doesn't change it. Not shown if the attribute's **Maximum count** is 1. |
+
+For example, a product's *Color* holds the options `navy` and `sand`. In German, `navy` has the label *Dunkelblau*, and `sand` has no label. Its *Markets* are Germany and Switzerland. With a comma and a space as the **Value separator**, the node writes:
+
+| **Format** | *Color*, in German | *Markets*, in English |
+| --- | --- | --- |
+| **Label** or **Name** | `Dunkelblau, sand` | `Germany, Switzerland` |
+| **Code** | `navy, sand` | `DE, CH` |
+| **Code (label)** or **Code (name)** | `navy (Dunkelblau), sand` | `DE (Germany), CH (Switzerland)` |
+
+- An option without a label in the language is written as its code. The node doesn't use its label in another language.
+- The options are in the order the product holds them.
+- A JSON feed gets one text too, not a list.
+- **Don't use the text to import the values again.** An import doesn't read `navy (Dunkelblau)` as an option. Export the attribute itself for that.
+
+**Where it is offered:** in a channel's feed, in [Copy values between attributes](/en/products/copy-values-between-attributes.html#change-values-on-the-way) and in a bulk edit's [**Transform value**](/en/products/bulk-edit.html#transform-values). Imports and data sources don't offer it, because a file's column has no options to look up.
+
+**To test it in the [Preview](#test-a-node-in-the-preview),** enter codes, not labels: one code as **Text**, or several as **List of texts**, one per line. The Preview writes them with the labels of the connected attribute.
+
+#### When the node can't use its input
+
+The node's settings then say what is wrong, and the channel can't be saved until you fix it:
+
+| Connected to the node | What to do |
+| --- | --- |
+| Another node, such as **Trim whitespace** | Connect the attribute's field directly to **Option list to text**. |
+| A **Static value** | Connect the attribute's field instead. |
+| A field with only the labels or names, such as *Color (label, de-DE)* | Connect *Color* instead, and choose the language in the node. |
+| An Option list or Country list of a referenced record | Connect an attribute of the product itself or, in a custom entity feed, of the record itself. The node can't read a referenced record. |
+| Any other field | Connect the field of an Option list or Country list attribute. |
+
+If a feed runs and the node can't write the text, the field is left out of the record, and the log file says why:
+
+| The log file says | What to do |
+| --- | --- |
+| *"Option list to text" can't tell which attribute this value comes from.* | Connect the attribute's field directly to the node. |
+| *"Option list to text" has no language to write the labels in.* For a Country list: *to write the names in.* | Choose a **Language** in the node. |
+| *"Option list to text" is set to the language ‹language›, which isn't one of the account's languages.* | Choose another **Language** in the node. A channel with such a node can still be saved. |
 
 ### Patterns in Join texts
 
