@@ -27,7 +27,7 @@ Both work on products, product variants and custom entities: on a custom entity 
 
 ## Give a number attribute a unit
 
-1. In the sidebar, open **Settings → Attributes & sections** and select the section that holds the attribute — or add a new one with **New attribute → Number**.
+1. In the sidebar, open **Settings → Attributes & sections** and select the section that holds the attribute — or add a new one with **New attribute → Number with decimals**.
 2. Open the attribute with ✎ **Edit attribute**, and go to its **Settings** tab.
 3. Under **Type**, choose **Integer number** or **Number with decimals**.
 4. Choose the **Unit**, such as **Kilograms (kg)**. The field is optional; **No unit** removes it.
@@ -45,13 +45,14 @@ The unit list is grouped by what a unit measures. **Length**, **Weight**, **Volu
 
 On a new attribute, switching **Type** between **Integer number** and **Number with decimals** keeps the unit.
 
-**A unit and Translatable exclude each other.** An attribute with a unit holds one value for every language. In the attribute's window, the field you can't change is read-only, and the line under it says why:
+**A unit and Translatable exclude each other.** A number attribute with a unit holds one value for every language. In the attribute's window, the field you can't change is read-only, and the line under it says why:
 
 | The attribute | What is read-only |
 | --- | --- |
 | New, with **Translatable** on | **Unit**: *Turn off Translatable first.* |
 | New, with a unit | **Translatable**: *Remove the unit first.* |
-| Saved, translatable | **Unit**, for good: **Translatable** can't be changed once an attribute is saved. To use a unit, create a new attribute without **Translatable**. |
+| Saved, translatable | **Unit** and **Translatable**, for good: a number attribute's **Translatable** can't be changed once it is saved. To use a unit, create a new attribute without **Translatable**. |
+| Saved, not translatable | **Translatable**, for good. You can still choose, [change](#changing-a-unit) or remove the **Unit**. |
 
 ## Create a measurement set
 
