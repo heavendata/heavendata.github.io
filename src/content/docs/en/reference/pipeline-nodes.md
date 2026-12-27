@@ -26,7 +26,7 @@ A pipeline starts with a **source**: a **Source field**, which reads a field of 
 
 **When you [copy values between attributes](/en/products/copy-values-between-attributes.html#change-values-on-the-way)**, neither **No output** nor **Empty value** changes the field you copy into. In **JavaScript** and **Text template**, `record` holds all attributes of the product variant.
 
-An empty pipeline offers **Add source**. In a pipeline, point at a node: a **+** after it adds the next node, a **+** before it adds a node in front, and **Add source** beside it adds another input. Each **+** opens **Add node**, with a search box and the categories down the side: **Text**, **Numbers**, **Boolean**, **Date & time**, **Lists**, **Assets** and **Code**. A node can be in more than one category. **Add source** opens the same panel with **Sources** only. Select a node to open its settings, with its [Preview](#test-a-node-in-the-preview) below them.
+An empty pipeline offers **Add source**. In a pipeline, point at a node: a **+** after it adds the next node, a **+** before it adds a node in front, and **Add source** beside it adds another input. Each **+** opens **Add node**, with a search box and the categories down the side: **Text**, **Numbers**, **Yes/no values**, **Date & time**, **Lists**, **Assets** and **Code**. A node can be in more than one category. **Add source** opens the same panel with **Sources** only. Select a node to open its settings, with its [Preview](#test-a-node-in-the-preview) below them.
 
 **A node that isn't complete** is refused when you save a channel's feed or a data source's dataset: it is marked *This node isn't complete.*, with what is missing or wrong marked in red, and the field's row says *A node in this pipeline isn't complete. Select Edit pipeline and fix the errors marked in red.*
 
@@ -63,7 +63,7 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | **Calculate** | Numbers | Adds, subtracts, multiplies or divides the inputs, or applies a formula | **Operation**: Add · Subtract · Multiply · Divide · Use formula (Add). **Value** (0): one more number the operation applies, after the inputs — the node sums itself up as *a + b + … + 0*. With Multiply or Divide, set **Value** to 1 to calculate with the inputs alone. With **Use formula**, **Formula**, in which the inputs are `a`, `b`, `c` and so on, in input order. Subtract and Divide start from the first input. |
 | **Change text case** | Text | Changes the text's case | **Case** (Uppercase): Uppercase · Lowercase · Title Case · Sentence case · camel · PascalCase · snake · UP · kebab-case · Train-Case · SCREAMING-KEBAB-CASE · Capitalize Words · Capitalize first letter · Invert case · Altern |
 | **Clean up HTML** | Text | Tidies HTML markup | **Remove element attributes, such as class or style** (off). It keeps `src` and `alt`, so an image still shows. |
-| **Combine yes/no values** | Boolean | Gives one yes/no value from several | **Operation**: All inputs must be true · One or more inputs must be true · Exactly one input must be true (All inputs must be true). **Negate** (off) |
+| **Combine yes/no values** | Yes/no values | Gives one yes/no value from several | **Operation**: All inputs must be true · One or more inputs must be true · Exactly one input must be true (All inputs must be true). **Negate** (off) |
 | **Convert unit** | Numbers | Converts a number from one unit to another, such as cm to mm | See [Measurement nodes](/en/reference/measurement-nodes.html#convert-unit) |
 | **Extract part of text** | Text | Takes part of the text by position and length | **First character** (1) · **Length** (1). Characters count from 1; a negative **First character** counts from the end, so -1 is the last character. A **Length** of 0 takes the rest of the text, and a negative one takes the characters before **First character**. |
 | **JavaScript** | Code | Runs your own function on the value | **Script**: a new node starts with `function convert(input, record) { return input; }`. See [JavaScript node](/en/reference/javascript-node.html) |
@@ -82,9 +82,9 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | **Text to hash** | Text | Hashes the text | **Hash algorithm**: MD5 · SHA-1 · SHA-256 · SHA-512 (MD5) |
 | **Text to measurements** | Text, Numbers | Reads numbers and their unit from text, such as `20x10x5 cm` | See [Measurement nodes](/en/reference/measurement-nodes.html#text-to-measurements) |
 | **Text to number** | Numbers | Reads a number from text | **Decimal separator** (`.`). When the text holds more than the number, it reads the first run of digits, spaces, points, commas and minus signs, so `12 kg` gives 12. When that run isn't a number on its own, as in `ca. 12 kg` or `10 - 20 cm`, it gives **No output**. |
-| **Text to yes/no** | Text, Boolean | Tests the text against a condition and outputs one value if it holds and another if it doesn't | **Operator**: `= (equals)` · `!= (not equal)` · contains · does not contain · starts with · does not start with · ends with · does not end with · is empty · is not empty · matches regex (`= (equals)`) · **Value** (empty) · **Case sensitive** (off). Under **Output**: **True - condition matches** and **False - no match** |
+| **Text to yes/no** | Text, Yes/no values | Tests the text against a condition and outputs one value if it holds and another if it doesn't | **Operator**: `= (equals)` · `!= (not equal)` · contains · does not contain · starts with · does not start with · ends with · does not end with · is empty · is not empty · matches regex (`= (equals)`) · **Value** (empty) · **Case sensitive** (off). Under **Output**: **True - condition matches** and **False - no match** |
 | **Trim whitespace** | Text | Removes whitespace at the start or end, or replaces duplicate whitespace with one space | **Remove whitespace at the start** (on) · **Remove whitespace at the end** (on) · **Replace duplicate whitespace with one space** (off) |
-| **Yes/no to text** | Text, Boolean | Writes a yes/no value as text | **Output if yes** (`1`) · **Output if no** (`0`) · **Output if empty** (`0`). An empty input gives the text of **Output if no**; **Output if empty** doesn't change that. |
+| **Yes/no to text** | Text, Yes/no values | Writes a yes/no value as text | **Output if yes** (`1`) · **Output if no** (`0`) · **Output if empty** (`0`). An empty input gives the text of **Output if no**; **Output if empty** doesn't change that. |
 
 ### Option list to text
 
@@ -95,7 +95,7 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | Setting | What it does |
 | --- | --- |
 | **Format** | What is written for each option: **Label** (the default), **Code** or **Code (label)**. For a Country list, the choices are **Name**, **Code** and **Code (name)**. |
-| **Language** | The language of the labels or names. A new node starts with your account's default language, and keeps its language if you change the default later. Not shown for **Code**, or if the Option list isn't translatable. |
+| **Language** | The language of the labels or names. A new node starts with your account's [default language](/en/concepts/languages.html), if it has one, and keeps its language if you change the default later. Not shown for **Code**, or if the Option list isn't translatable. |
 | **Value separator** | The text between two options, written exactly as you enter it, spaces included (`\|`). It can't be empty. The **Value separator** of a channel's CSV format doesn't change it. Not shown if the attribute's **Maximum count** is 1. |
 
 For example, a product's *Color* holds the options `navy` and `sand`. In German, `navy` has the label *Dunkelblau*, and `sand` has no label. Its *Markets* are Germany and Switzerland. With a comma and a space as the **Value separator**, the node writes:
@@ -125,9 +125,9 @@ The node's settings then say what is wrong, and the channel can't be saved until
 | A **Static value** | Connect the attribute's field instead. |
 | A field with only the labels or names, such as *Color (label, de-DE)* | Connect *Color* instead, and choose the language in the node. |
 | An Option list or Country list of a referenced record | Connect an attribute of the product itself or, in a custom entity feed, of the record itself. The node can't read a referenced record. |
-| Any other field | Connect the field of an Option list or Country list attribute. |
+| Any other field, or nothing | Connect the field of an Option list or Country list attribute. |
 
-If a feed runs and the node can't write the text, the field is left out of the record, and the log file says why:
+If a feed runs and the node can't write the text, the record is exported without a value for this field, and the log file says why:
 
 | The log file says | What to do |
 | --- | --- |
