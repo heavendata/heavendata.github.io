@@ -301,7 +301,7 @@ To write only one column of an attribute, whatever the setting says, pick the co
 
 ### When to use each attribute's own setting
 
-**If another system reads the file, choose one of the feed's own settings,** such as **Code**. A change on an attribute's **Export** tab then doesn't change the feed's columns. With **One yes/no column per option** or **One yes/no column per country**, the feed still gets a new column when you add an option to the attribute or a country to its countries to choose from.
+**If another system reads the file, choose one of the feed's own settings,** such as **Code**. A change on an attribute's **Export** tab then doesn't change the feed's columns. **Code** is the only setting that always writes one column. The others can add or remove columns when you change the attribute's options or countries, or your account's languages.
 
 **Choose Each attribute's own setting if the feed should change with its attributes,** or if its attributes need different settings. Each run then writes the columns that **Options in exports** or **Countries in exports** sets on each attribute's **Export** tab at that time.
 
@@ -318,7 +318,7 @@ A feed created before December 15, 2026 uses **Each attribute's own setting** un
 | One column of codes, or of labels or names in one language | That column in the mapping, such as **Color (code)** or **Color (label, en-US)** |
 | One column with code and label together, or with a separator of its own | The node **Option list to text** |
 
-Neither the feed's nor the attribute's setting changes a column that a pipeline node computes, whether it is this node or another one.
+If a column's pipeline has this or any other node after the **Source field**, neither the feed's nor the attribute's setting changes the column.
 
 To add the node:
 
