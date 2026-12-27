@@ -277,39 +277,39 @@ A custom entity feed offers **Record ID**, **Custom entity key**, **Created** an
 
 ### Option lists in a feed
 
-**A new feed writes the codes of an [Option list](/en/concepts/option-lists.html) attribute.** To write labels or yes/no columns instead:
+**A new feed writes the codes of an [Option list](/en/concepts/option-lists.html) attribute.** A feed created before December 15, 2026 writes what the attribute's **Export** tab sets, until you choose another setting. To write labels or yes/no columns instead:
 
 1. Open the feed under **Feeds** and choose **Edit file settings** in its header.
-2. On the **Option lists** tab, choose a setting under **Options in this feed**: **Each attribute's own setting**, **Code**, **Code and label**, **Label** or **One yes/no column per option**. [What an export writes](/en/concepts/option-lists.html#what-an-export-writes) shows an example of each.
+2. On the **Option lists** tab, choose a setting under **Options in this feed**: **Each attribute's own setting**, **Code**, **Code and label**, **Label** or **One yes/no column per option**. [What an export writes](/en/concepts/option-lists.html#what-an-export-writes) shows an example of each. To decide, see [When to use each attribute's own setting](#when-to-use-each-attributes-own-setting).
 3. Choose **Done**, and save the channel.
 
-The setting applies to every Option list attribute that the mapping picks by its own name, such as **Color**, or that **Add attributes the mapping doesn't use** adds. A feed that uses **Transpose** ignores it.
+The setting applies to every Option list attribute that you map as a whole, such as **Color** rather than **Color (code)**, or that **Add attributes the mapping doesn't use** adds. It doesn't change a column whose pipeline has a node after the **Source field**. A feed that uses **Transpose** ignores it, and writes the columns its transpose settings name.
 
 To write only one column of an attribute, whatever the setting says, pick the column itself in the mapping. For an attribute *Color*, the source list offers **Color (code)** and **Color (label, en-US)** for each language, or **Color (label)** if the attribute isn't translatable.
 
 ### Country lists in a feed
 
-**A new feed writes the ISO codes of a [Country list](/en/concepts/country-lists.html) attribute,** such as `DE`. To write names or yes/no columns instead:
+**A new feed writes the ISO codes of a [Country list](/en/concepts/country-lists.html) attribute,** such as `DE`. A feed created before December 15, 2026 writes what the attribute's **Export** tab sets, until you choose another setting. To write names or yes/no columns instead:
 
 1. Open the feed under **Feeds** and choose **Edit file settings** in its header.
-2. On the **Country lists** tab, choose a setting under **Countries in this feed**: **Each attribute's own setting**, **Code**, **Code and name**, **Name** or **One yes/no column per country**. [What an export writes](/en/concepts/country-lists.html#what-an-export-writes) shows an example of each.
+2. On the **Country lists** tab, choose a setting under **Countries in this feed**: **Each attribute's own setting**, **Code**, **Code and name**, **Name** or **One yes/no column per country**. [What an export writes](/en/concepts/country-lists.html#what-an-export-writes) shows an example of each. To decide, see [When to use each attribute's own setting](#when-to-use-each-attributes-own-setting).
 3. Choose **Done**, and save the channel.
 
-The setting applies to every Country list attribute that the mapping picks by its own name, such as **Markets**, or that **Add attributes the mapping doesn't use** adds. A feed that uses **Transpose** ignores it.
+The setting applies to every Country list attribute that you map as a whole, such as **Markets** rather than **Markets (code)**, or that **Add attributes the mapping doesn't use** adds. It doesn't change a column whose pipeline has a node after the **Source field**. A feed that uses **Transpose** ignores it, and writes the columns its transpose settings name.
 
 To write only one column of an attribute, whatever the setting says, pick the column itself in the mapping: **Markets (code)**, or **Markets (name, en-US)** for the names in a language.
 
 ### When to use each attribute's own setting
 
-**If another system reads the file, choose one of the feed's own settings,** such as **Code**. A change on an attribute's **Export** tab then doesn't change the feed's columns. **Code** is the only setting that always writes one column. The others can add or remove columns when you change the attribute's options or countries, or your account's languages.
+**If another system reads the file, choose a setting other than Each attribute's own setting,** preferably **Code**. A change on an attribute's **Export** tab then doesn't change the feed's columns. **Code** always writes one column. Label and name columns can change with your account's languages, and yes/no columns with the attribute's options or countries to choose from.
 
 **Choose Each attribute's own setting if the feed should change with its attributes,** or if its attributes need different settings. Each run then writes the columns that **Options in exports** or **Countries in exports** sets on each attribute's **Export** tab at that time.
 
-A feed created before December 15, 2026 uses **Each attribute's own setting** until you choose another. So does a feed that a program sends to the [heavendata API](/en/api.html) without `optionsInThisFeed` or `countriesInThisFeed`, even if you chose a setting in the app before.
+**If a program saves the feed through the [heavendata API](/en/api.html),** it has to send `optionsInThisFeed` and `countriesInThisFeed` each time it sends the feed. A field it leaves out goes back to **Each attribute's own setting**, even if you chose another one in the app.
 
 ### Write one Option list or Country list its own way
 
-**To give one field its own format, use the node [Option list to text](/en/reference/pipeline-nodes.html#option-list-to-text).** It writes the value of one attribute as one text: labels or names, codes, or both, such as `navy (Dark blue)`. Often a simpler setting is enough:
+**To give one column its own format, use the node [Option list to text](/en/reference/pipeline-nodes.html#option-list-to-text).** It writes the value of an Option list or Country list as one text: labels or names, codes, or both, such as `navy (Dark blue)`. Often a simpler setting is enough:
 
 | To set the format for | Use |
 | --- | --- |
@@ -318,7 +318,7 @@ A feed created before December 15, 2026 uses **Each attribute's own setting** un
 | One column of codes, or of labels or names in one language | That column in the mapping, such as **Color (code)** or **Color (label, en-US)** |
 | One column with code and label together, or with a separator of its own | The node **Option list to text** |
 
-If a column's pipeline has this or any other node after the **Source field**, neither the feed's nor the attribute's setting changes the column.
+Neither the feed's nor the attribute's setting changes a column that the node writes.
 
 To add the node:
 
