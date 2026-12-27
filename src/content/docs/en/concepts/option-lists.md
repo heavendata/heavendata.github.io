@@ -76,7 +76,7 @@ With a **Maximum count** of 1, the product editor shows a drop-down list. Otherw
 Take the option off everything that holds it, then delete it or change its code. For an option that products hold:
 
 1. In the [product list](/en/products/product-list.html#filter-by-an-option-list), turn on **List product variants**, so that you change only the product variants that hold the option. Then filter the attribute with **Includes any of** and the option, and select all product variants found.
-2. Optional: to give them another option instead, open **Bulk edit** and use **Add options** with the new option first. **Replace options** would also remove every other option a product variant holds.
+2. Optional: to give them another option instead, open [**Bulk edit**](/en/products/bulk-edit.html) and use **Add options** with the new option first. **Replace options** would also remove every other option a product variant holds.
 3. Open **Bulk edit** and use **Remove options** with the option. Select **Apply changes to published products**, because a published product that holds the option also prevents the deletion.
 4. Open the attribute, delete the option or change its code, and save.
 

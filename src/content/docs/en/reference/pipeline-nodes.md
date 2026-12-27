@@ -19,6 +19,8 @@ A pipeline starts with a **source**: a **Source field**, which reads a field of 
 | A data source | The dataset's **Mapping** tab, at the left of a mapped field. It is disabled until the row has a field to map into |
 | An import from the product list | The **Map columns** step, at the left of each row |
 
+**A [bulk edit](/en/products/bulk-edit.html#transform-values) of products uses the same nodes**, to change values the products already have. Choose **Transform value** for an attribute, then add nodes with **Add node**, or open the pipeline with **Edit pipeline**. Two things differ from an import: a pipeline can't contain a **Static value**, and a node that gives **No output** or **Empty value** leaves the attribute's value as it is.
+
 An empty pipeline offers **Add source**. In a pipeline, point at a node: a **+** after it adds the next node, a **+** before it adds a node in front, and **Add source** beside it adds another input. Each **+** opens **Add node**, with a search box and the categories down the side: **Text**, **Numbers**, **Boolean**, **Date & time**, **Lists**, **Assets** and **Code**. A node can be in more than one category. **Add source** opens the same panel with **Sources** only. Select a node to open its settings, with its [Preview](#test-a-node-in-the-preview) below them.
 
 **A node that isn't complete** is refused when you save a channel's feed or a data source's dataset: it is marked *This node isn't complete.*, with the settings it still needs marked in red, and the field's row says *A node in this pipeline isn't complete. Select Edit pipeline and fix the settings marked in red.*
