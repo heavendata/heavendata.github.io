@@ -491,13 +491,27 @@ the last product variant of a level is deleted, such as the last size of the col
 level is deleted too. When a product's last product variant is deleted, so is the product. See
 [what is deleted](/en/import/import-products.html#delete-products).
 
-Unpublishing deletes nothing: the levels and the product stay in heavendata.
+Unpublishing keeps the product variants, their levels and the product in heavendata, with their own
+data. **But it removes them from every field that refers to them,** on products and on records of a
+[custom entity](/en/concepts/custom-entities.html), just as deleting does.
+[Publishing them again](/en/products/publish-product-variants.html) doesn't bring those references
+back.
 
 **A product or product variant that a published product or a custom entity record uses in a
-required field is kept.** The step counts it as skipped, its log file names what uses it, and
-the others are still deleted or unpublished. Products that the same step deletes or unpublishes
-don't count: if only they use it, it is deleted or unpublished too, whatever the order of the
-rows in the file.
+required field is kept.** The log file lists it as skipped and names what uses it, and the others
+are still deleted or unpublished. Where to look depends on the setting:
+
+| Kept by | Log file | Counted in a step |
+| --- | --- | --- |
+| **Delete products in the file** | The dataset's | Yes, as skipped in the dataset's step |
+| The actions for **Products not in the file** | The dataset's | No |
+| The actions for **Products not in any file** | The run's own, `run.log.json` | No |
+
+Products that the same setting deletes or unpublishes in the run don't count: if only they use it,
+it is deleted or unpublished too, whatever the order of the rows in the file. Across the two
+settings the order matters, because a dataset deletes the products in its file first. A product in
+the file that is used only by a product *not* in the file is kept, even if the actions then delete
+or unpublish that other product. Import the file again to delete it.
 
 For the records of a custom entity, see
 [records a data source deletes](/en/concepts/custom-entities.html#records-a-data-source-deletes).
