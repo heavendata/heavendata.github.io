@@ -13,7 +13,7 @@ Bulk edit changes attribute values only. To publish, unpublish, archive or delet
 
 ## Change values on many products
 
-**A bulk edit can't be undone.** If you may need the old values back, [export the selected products](/en/products/product-list.html#exporting-products) with **Latest saved data** first.
+**A bulk edit can't be undone.** If you may need the old values back, [export the selected products](/en/products/product-list.html#exporting-products) with **Latest saved data** first. If you also [change published products](#change-published-products-too), export them a second time with **Published data**: a published value can differ from the saved one, and the bulk edit replaces both.
 
 1. On the [product list](/en/products/product-list.html#selecting-products), select the products. To change only some product variants, turn on **List product variants** first and select those.
 2. Click **Actions** and choose **Bulk edit**. The window says how many products or product variants it applies to.
@@ -37,6 +37,8 @@ The [identifier attribute](/en/concepts/attribute-roles.html) isn't offered, bec
 | Product variants, with **List product variants** on | The selected product variants |
 
 **An attribute that several product variants share changes for all of them,** also for those you didn't select, for example a name set on the product. Each [variant configuration](/en/concepts/product-variants.html#choose-which-attributes-each-level-holds) sets which attributes are shared.
+
+**Don't change an attribute that splits products into [product variants](/en/concepts/product-variants.html), such as a color or a size, for a whole selection.** The bulk edit doesn't warn you: **Set value** or **Replace options** gives all the selected product variants the same value, and **Clear value** or **Remove options** can leave them without one. You can then no longer tell the product variants of a product apart by it.
 
 ## Choose what happens to the value
 
@@ -81,6 +83,8 @@ You can add several nodes. They run from top to bottom, each on the result of th
 | The nodes give no value, for example **Text to number** on `approx. 12` | Keeps its value | Yes |
 | The result doesn't fit the attribute, for example text for a number or an option the list doesn't have | Keeps its value | Yes |
 | The nodes can't read one item of a list | Keeps the whole list | Yes |
+| The attribute holds one value for several product variants, and the nodes read an attribute that [each of them holds its own value for](/en/concepts/product-variants.html#choose-which-attributes-each-level-holds) | Keeps its value | Yes |
+| The attribute isn't translatable, and the nodes read a translatable attribute in all its languages instead of one | Keeps its value | Yes |
 
 In a translatable attribute, this is decided for each language: one language can keep its value while the others change. The product's other attributes in the bulk edit change either way.
 
@@ -96,7 +100,9 @@ To work a value out from other attributes, use the pipeline editor, the same one
 4. Click **Add source** beside the first **Source field**. Choose **Source field**, then the model attribute.
 5. Close the editor, and click the button that counts your selection.
 
-A **Source field** can read any attribute of the product. The result is always saved in the row's own attribute. The editor also offers **Static value**, but a bulk edit with one in it can't start: to write a fixed value, use **Set value**, except on [translatable attributes](#translatable-attributes).
+A **Source field** can read any attribute of the product, but [some combinations can't give a value](#when-a-product-keeps-its-value). The result is always saved in the row's own attribute. The editor also offers **Static value**, but a bulk edit with one in it can't start: to write a fixed value, use **Set value**, except on [translatable attributes](#translatable-attributes).
+
+**In a bulk edit, a JavaScript or Text template node doesn't see the whole product.** Its `record` holds only the row's own attribute and the attributes that a **Source field** in the same pipeline reads. Any other attribute counts as missing, so a text built from it is saved without that part. Add a **Source field** for each attribute the script or template reads from `record`.
 
 A pipeline that reads another attribute, or more than one, is shown in the row only as its number of nodes. To change it, click **Edit pipeline** again.
 
@@ -120,7 +126,7 @@ With the checkbox selected:
 
 ## Check the result
 
-The window shows the result when the run has finished. If you closed it, find the run under **Settings → Background jobs**; see [Background jobs](/en/troubleshooting/background-jobs.html).
+The window shows the result when the run has finished. If you closed it, click **Active jobs** in the header and select the run. If it is no longer listed there, find it under **Settings → Background jobs**, which needs the permission **View background jobs**; see [Background jobs](/en/troubleshooting/background-jobs.html).
 
 | Message | What it means |
 | --- | --- |
