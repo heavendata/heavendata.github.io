@@ -29,7 +29,7 @@ Both work on products, product variants and custom entities: on a custom entity 
 
 1. In the sidebar, open **Settings → Attributes & sections** and select a section.
 2. Open the attribute with ✎ **Edit attribute**, or add one with **New attribute → Number with decimals** and enter its **Name** on the **General** tab.
-3. Go to the **Settings** tab. On a new attribute, choose the **Type**: **Integer number** or **Number with decimals**.
+3. Go to the **Settings** tab. On a new attribute, choose the **Type**: **Integer number** or **Number with decimals**. Switching between the two keeps the unit.
 4. Choose the **Unit**, such as **Kilograms (kg)**. The field is optional; **No unit** removes it.
 5. Choose **Done**, then **Save** the section, and include a new attribute in the [product types](/en/concepts/product-types.html#attribute-sections) that need it.
 
@@ -40,7 +40,7 @@ Both work on products, product variants and custom entities: on a custom entity 
 | New, with **Translatable** on | **Unit** | *Turn off Translatable first. An attribute with a unit holds one value for every language.* |
 | New, with a unit | **Translatable** | *Remove the unit first. An attribute with a unit holds one value for every language.* |
 | Saved, translatable | **Unit** | *Create a new attribute without Translatable to use a unit. Translatable can't be changed once an attribute is saved.* |
-| Saved, translatable or not | **Translatable** | *Can't be changed: …*, and what products hold for it |
+| Saved, translatable or not | **Translatable** | A line that starts *Can't be changed:* and says what products hold for the attribute |
 
 To give a saved translatable number a unit, [replace the attribute](/en/concepts/attributes.html#change-attribute-type-or-translatable-settings-later) with one that isn't translatable. On a saved number that isn't translatable, you can still choose, [change](#changing-a-unit) or remove the unit.
 
@@ -53,8 +53,6 @@ The unit list is grouped by what a unit measures. **Length**, **Weight**, **Volu
 | Volume | ml, cl, l, m³, fl oz (US fluid ounces) |
 | Area | cm², m² |
 | Temperature | °C, °F, K |
-
-On a new attribute, switching **Type** between **Integer number** and **Number with decimals** keeps the unit.
 
 ## Create a measurement set
 
