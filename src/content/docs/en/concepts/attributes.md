@@ -296,7 +296,7 @@ The **Assign attribute roles** dialog shows the same words: it saves the whole s
 An attribute's type and **Translatable** can't be changed once the attribute is saved. The exception is the **Translatable** of an **Option list**, which you can [turn on or off](./option-lists.html#labels-in-several-languages) at any time. To change the type, or **Translatable** on any other attribute, replace the attribute. Replacing it deletes its values on every product, and the export in step 1 is how you bring them back. The steps are for an attribute of products:
 
 1. Open **Products** and show only two attributes as [columns](/en/products/product-list.html#choosing-columns) of the list: the identifier attribute and the one you need to change. Choose **Export**, then **Visible product attributes**, **All products** and **Latest saved data**. For a translatable attribute, see the table below these steps for the **Format**.
-2. Open the file and check that it holds the values you want to keep.
+2. Open the file and check that it holds the values you want to keep. An Excel workbook cuts a text longer than 32,767 characters, without a message.
 3. [Delete the attribute](#delete-an-attribute). Until step 4, filter conditions on it are ignored — see [Filters and sorts that named the attribute](#filters-and-sorts-that-named-the-attribute).
 4. Once the delete is saved, create a new attribute with the same name and code. The old values are removed from the products in the background. Saved filter conditions on that code apply to it again; check that each still fits the new type.
 5. Include the new attribute in the product types that need it. If you create it on a product type's page, it is already included in that one.
