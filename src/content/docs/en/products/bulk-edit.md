@@ -58,7 +58,7 @@ An [Option list](/en/concepts/option-lists.html) has these choices in place of *
 
 **Transform value** and **Clear value** change **All languages**. To change only some, choose **Specific languages** and pick them; the other languages keep their values.
 
-**Set value doesn't work on an attribute with a value for each language.** The run then changes nothing, not even the other attributes in the window, and its log file says that the field doesn't take the value. To set such a value on many products, [import it from a file](/en/import/import-products.html). Option lists and Country lists aren't affected, because they hold the same value in every language.
+**Set value doesn't work on an attribute with a value for each language.** The run then changes nothing, not even the other attributes in the window, and its log file says that the field doesn't take the value. To set such a value on many products, [import it from a file](/en/import/import-products.html). Attributes that hold one value for all languages, such as Option lists and Country lists, aren't affected.
 
 ## Transform values
 
@@ -68,7 +68,7 @@ For example, to change *Polyester* to *Recycled polyester* in every material tex
 
 1. Add the attribute that holds the material and choose **Transform value**.
 2. Click **Add node** and choose **Replace text**.
-3. Enter `Polyester` under **Search** and `Recycled polyester` under **Replacement**.
+3. Click **Add replacement**. Enter `Polyester` under **Search** and `Recycled polyester` under **Replacement**. **Case sensitive** is on, so *polyester* with a small p isn't replaced; turn it off to replace both.
 4. Click the button that counts your selection.
 
 You can add several nodes. They run from top to bottom, each on the result of the one before. To change the order, drag a node by its handle, or open its **More actions** and choose **Move up** or **Move down**.
@@ -88,11 +88,15 @@ In a translatable attribute, this is decided for each language: one language can
 
 ### Combine several attributes
 
-To work a value out from other attributes, for example to join brand and model into a title, click **Edit pipeline** in the row. The pipeline editor opens, the same one as in imports and channels:
+To work a value out from other attributes, use the pipeline editor, the same one as in imports and channels. For example, to join brand and model into a title:
 
-- **Add source** adds a **Source field**, which can read any attribute of the product.
-- The result is always saved in the row's own attribute.
-- **Static value** isn't allowed. To write a fixed value, use **Set value**.
+1. Add the title attribute and choose **Transform value**.
+2. Click **Edit pipeline**. The pipeline starts with a **Source field** that reads the title itself. Select it and choose the brand attribute instead.
+3. Add the node **Join texts** after it, and set its **Separator** to a space.
+4. Click **Add source** beside **Join texts**, choose **Source field**, and choose the model attribute.
+5. Close the editor.
+
+A **Source field** can read any attribute of the product. The result is always saved in the row's own attribute. The editor also offers **Static value**, but a bulk edit with one in it can't start: to write a fixed value, use **Set value**.
 
 A pipeline that reads another attribute, or that has a branch, is shown in the row only as its number of nodes. To change it, click **Edit pipeline** again. A product is left as it is if all the attributes the pipeline reads are empty.
 
@@ -122,11 +126,11 @@ The window shows the result when the run has finished. If you closed it, find th
 
 | Message | What it means |
 | --- | --- |
-| *Values changed in 12 products.* | The bulk edit is done, and no product kept a value it should have changed. |
-| *Some values couldn't be changed in 3 products.* | Those products kept at least one value. The log file names each product, the attribute and the reason. |
-| *No values needed changing.* | There was nothing to change: the values are already as the bulk edit would leave them, or the products don't have these attributes. |
-| *Couldn't run the bulk edit.* | Nothing was changed. The log file says why. |
+| *Values changed in 12 products.* | The bulk edit changed these products. |
+| *Some values couldn't be changed in 3 products.* | These products kept at least one value; the message can follow the one above. The log file names each product, the attribute and the reason. |
+| *No values needed changing.* | There was nothing to change, for example because the values to clear were already empty, or because the products don't have these attributes. |
+| *Couldn't run the bulk edit.* | Nothing was changed. The message says why, or refers you to the log file. |
 
 To open the log file, click **View details** and choose `bulk-edit-log.txt` under **Log files**.
 
-**If a run with Transform value stops partway, don't run it again on the same products.** The products it already changed would be transformed a second time, so *Recycled polyester* could become *Recycled Recycled polyester*. The run's message says whether the log file lists the changed products. Leave these products out when you start the bulk edit again.
+**If a run with Transform value stops partway, don't run it again on the same products.** The products it already changed would be transformed a second time: a price raised by 5% would be raised by 5% again. The run's message says whether the log file lists the changed products. Leave these products out when you start the bulk edit again.
