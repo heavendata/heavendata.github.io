@@ -77,7 +77,7 @@ You can add several nodes. They run from top to bottom, each on the result of th
 
 | What happens | The attribute | In the log file |
 | --- | --- | --- |
-| The attribute is empty, or, in a [pipeline that reads other attributes](#combine-several-attributes), all of those are | Stays as it is | No |
+| Every attribute the nodes read is empty. That is the attribute itself, unless you [combine several attributes](#combine-several-attributes) | Stays as it is | No |
 | The nodes give no value, for example **Text to number** on `approx. 12` | Keeps its value | Yes |
 | The result doesn't fit the attribute, for example text for a number or an option the list doesn't have | Keeps its value | Yes |
 | The nodes can't read one item of a list | Keeps the whole list | Yes |
@@ -93,7 +93,7 @@ To work a value out from other attributes, use the pipeline editor, the same one
 1. Add the title attribute and choose **Transform value**.
 2. Click **Edit pipeline**. The pipeline starts with a **Source field** that reads the title itself. Select it and choose the brand attribute instead.
 3. Add the node **Join texts** after it, and set its **Separator** to a space.
-4. Point at the **Source field** again and click **Add source** beside it. Choose **Source field**, then the model attribute.
+4. Click **Add source** beside the first **Source field**. Choose **Source field**, then the model attribute.
 5. Close the editor, and click the button that counts your selection.
 
 A **Source field** can read any attribute of the product. The result is always saved in the row's own attribute. The editor also offers **Static value**, but a bulk edit with one in it can't start: to write a fixed value, use **Set value**, except on [translatable attributes](#translatable-attributes).
@@ -116,7 +116,7 @@ With the checkbox selected:
 - **Only the attributes in this bulk edit are published.** Other saved changes of a product stay unpublished.
 - **Product variants that aren't published stay unpublished.**
 - **A transformed value is published as it was saved.** The nodes run once, on the latest saved data.
-- **Required attributes aren't checked.** If you clear a [Required](/en/products.html#required-attributes) attribute, the published product no longer has a value for it.
+- **Required attributes and minimum counts aren't checked.** If you clear a [Required](/en/products.html#required-attributes) attribute, the published product no longer has a value for it. If you remove options, it can hold fewer than the attribute's [**Minimum count**](/en/products.html#minimum-count).
 
 ## Check the result
 
@@ -131,4 +131,4 @@ The window shows the result when the run has finished. If you closed it, find th
 
 To open the log file, click **View details** and choose `bulk-edit-log.txt` under **Log files**.
 
-**If a run with Transform value stops partway, don't run it again on the same products.** The products it already changed would be transformed a second time: a price raised by 5% would be raised by 5% again. The run's message says whether the log file lists the changed products. If it does, leave these products out when you start the bulk edit again. If it doesn't, compare the products' values first.
+**If a run with Transform value stops partway, don't run it again on the same products.** The products it already changed would be transformed a second time: a price raised by 5% would be raised by 5% again. If the run's message refers you to the log file, the file lists the changed products: leave them out when you start the bulk edit again. If the message tells you to find them yourself, compare the products' values first.
