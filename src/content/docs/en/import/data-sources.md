@@ -483,6 +483,9 @@ A data source can delete products in two ways, and unpublish them in one:
 | A dataset's **Default operation**, set to **Delete products in the file** | Deletes the products and product variants whose identifiers the file lists |
 | The actions for **Products not in the file** or **Products not in any file** | Deletes or unpublishes the published product variants that no row matches. A product variant that isn't published is left alone |
 
+The two are separate settings. A dataset that has both deletes the products its file lists and also
+runs its actions on the products the file doesn't list.
+
 **Deleting can't be undone,** and it can remove more than the product variants themselves:
 
 | When a delete removes | This is deleted too |

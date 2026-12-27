@@ -264,7 +264,7 @@ A row with a value that its attribute's [value format](./attributes.html#value-f
 
 #### Records a data source deletes
 
-A dataset of a [data source](/en/import/data-sources.html) can delete the records that no row of its file matches, each time it is imported — the dataset's **Records not in the file** tab. With **Default operation** set to **Delete records in the file**, a dataset deletes the records its file lists instead. A record that a published product or another record uses in a required field is **not deleted** by an import: the import log lists it as skipped and names what uses it, and the import goes on to delete the other records. Records that the same step deletes don't count: if only they use the record, it is deleted with them. To delete a record the import kept, replace it where it is used and import again, or delete it on the list — see [Delete records](#delete-records).
+A dataset of a [data source](/en/import/data-sources.html) can delete the records that no row of its file matches, each time it is imported — the dataset's **Records not in the file** tab. With **Default operation** set to **Delete records in the file**, a dataset deletes the records its file lists. A record that a published product or another record uses in a required field is **not deleted** by an import: the import log lists it as skipped and names what uses it, and the import goes on to delete the other records. Records that the same step deletes don't count: if only they use the record, it is deleted with them. To delete a record the import kept, replace it where it is used and import again, or delete it on the list — see [Delete records](#delete-records).
 
 ## Delete records
 
