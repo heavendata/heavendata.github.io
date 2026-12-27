@@ -93,7 +93,7 @@ To work a value out from other attributes, use the pipeline editor, the same one
 1. Add the title attribute and choose **Transform value**.
 2. Click **Edit pipeline**. The pipeline starts with a **Source field** that reads the title itself. Select it and choose the brand attribute instead.
 3. Add the node **Join texts** after it, and set its **Separator** to a space.
-4. Click **Add source** beside **Join texts**, choose **Source field**, and choose the model attribute.
+4. Click **Add source** beside the **Source field** above **Join texts**, choose **Source field**, and choose the model attribute.
 5. Close the editor.
 
 A **Source field** can read any attribute of the product. The result is always saved in the row's own attribute. The editor also offers **Static value**, but a bulk edit with one in it can't start: to write a fixed value, use **Set value**.
