@@ -299,6 +299,14 @@ The setting applies to every Country list attribute that the mapping picks by it
 
 To write only one column of an attribute, whatever the setting says, pick the column itself in the mapping: **Markets (code)**, or **Markets (name, en-US)** for the names in a language.
 
+### When to use each attribute's own setting
+
+**If another system reads the file, choose one of the feed's own settings,** such as **Code**. A change on an attribute's **Export** tab then doesn't change the feed's columns. With **One yes/no column per option** or **One yes/no column per country**, the feed still gets a new column when you add an option to the attribute or a country to its countries to choose from.
+
+**Choose Each attribute's own setting if the feed should change with its attributes,** or if its attributes need different settings. Each run then writes the columns that **Options in exports** or **Countries in exports** sets on each attribute's **Export** tab at that time.
+
+A feed created before December 15, 2026 uses **Each attribute's own setting** until you choose another. So does a feed that a program sends to the [heavendata API](/en/api.html) without `optionsInThisFeed` or `countriesInThisFeed`, even if you chose a setting in the app before.
+
 ### Write one Option list or Country list its own way
 
 **To give one field its own format, use the node [Option list to text](/en/reference/pipeline-nodes.html#option-list-to-text).** It writes the value of one attribute as one text: labels or names, codes, or both, such as `navy (Dark blue)`. Often a simpler setting is enough:
@@ -310,7 +318,7 @@ To write only one column of an attribute, whatever the setting says, pick the co
 | One column of codes, or of labels or names in one language | That column in the mapping, such as **Color (code)** or **Color (label, en-US)** |
 | One column with code and label together, or with a separator of its own | The node **Option list to text** |
 
-The feed's and the attribute's setting don't change a column that the node writes.
+Neither the feed's nor the attribute's setting changes a column that a pipeline node computes, whether it is this node or another one.
 
 To add the node:
 
