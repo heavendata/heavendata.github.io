@@ -456,8 +456,12 @@ Your file needs one column: the identifier of each product or product variant to
 | --- | --- |
 | A product | The product with all its product variants |
 | One product variant | That product variant, with any product variants below it. The rest of the product stays |
+| The last product variants of a level, such as every size of the color green | Those product variants and the level, with the values it holds |
+| Every product variant of a product | The whole product |
 | Nothing, or only an archived product ([delete archived products](/en/products/archive-products.html#delete-archived-products) on the product list instead) | Nothing — the row is skipped and the log says so |
-| A product or product variant that a published product or record still requires | Nothing — the row is skipped with a warning in the log, and the other rows go on |
+| A product or product variant that a published product or a record uses in a required field | Nothing — the row is skipped with a warning in the log, and the other rows go on |
+
+**What the same file deletes doesn't count as using it.** If a product is used in a required field only by products that the file deletes too, it is deleted with them, whatever the order of the rows.
 
 References to a deleted product from other products are removed.
 

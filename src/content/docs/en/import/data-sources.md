@@ -474,6 +474,32 @@ If one file lists all your products, set the actions on that dataset's **Product
 file** tab instead. They then run when that file is imported with all its rows
 read, even if the run left out another file because it was unchanged.
 
+### Deleting and unpublishing products
+
+A data source can delete products in two ways, and unpublish them in one:
+
+| Set under | What it removes |
+| --- | --- |
+| A dataset's **Default operation**, set to **Delete products in the file** | Deletes the products and product variants whose identifiers the file lists |
+| The actions for **Products not in the file** or **Products not in any file** | Deletes or unpublishes the published product variants that no row matches. A product variant that isn't published is left alone |
+
+**Deleting can't be undone,** and it can remove more than the product variants themselves:
+
+| When a delete removes | This is deleted too |
+| --- | --- |
+| The last product variant of a level, such as the last size of the color green | The level: the color green, with the values it holds |
+| The last product variant of a product | The product |
+
+Unpublishing deletes nothing: the levels and the product stay in heavendata.
+
+**A product or product variant that a published product or a record uses in a required field is
+kept.** The step counts it as skipped, its log file names what uses it, and the others are
+still deleted or unpublished. What the same step deletes or unpublishes doesn't count as using
+it: if only such products use it, it goes too, whatever the order of the rows in the file.
+
+For the records of a custom entity, see
+[records a data source deletes](/en/concepts/custom-entities.html#records-a-data-source-deletes).
+
 ### Archived products
 
 An import doesn't see [archived products](/en/products/archive-products.html): no row matches
