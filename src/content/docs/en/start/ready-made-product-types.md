@@ -26,10 +26,10 @@ Every ready-made product type creates these 13 attributes in three sections, unl
 | General | Color | Text with 19 values to pick from, such as Beige, Black, Blue and Multicolor | Half of the product types split their product variants by it. |
 | Media and links | Images | Assets | |
 | Media and links | URL | Text | |
-| Weight and dimensions | Net weight | Number | A number in kilograms; there is no unit field. |
-| Weight and dimensions | Length | Number | The length of the product, in centimeters. |
-| Weight and dimensions | Width | Number | The width of the product, in centimeters. |
-| Weight and dimensions | Height | Number | The height of the product, in centimeters. |
+| Weight and dimensions | Net weight | Number with decimals, in kilograms (kg) | |
+| Weight and dimensions | Length | Number with decimals, in centimeters (cm) | The length of the product. |
+| Weight and dimensions | Width | Number with decimals, in centimeters (cm) | The width of the product. |
+| Weight and dimensions | Height | Number with decimals, in centimeters (cm) | The height of the product. |
 
 Four more things hold for every ready-made product type:
 
@@ -38,7 +38,27 @@ Four more things hold for every ready-made product type:
 - **Its attributes start as Optional**, except the SKU, which is **Required**. An attribute your account already has can start at another level ([what Create creates](/en/concepts/product-types.html#create-it)). Set the [requirement level](/en/concepts/product-types.html#requirement-levels) **Required** on every other attribute a product must have a value for before it is published.
 - **No selling price.** No ready-made product type creates a money attribute for one. Keep it in a money attribute of your own, or as prices in price lists — see [Money attributes and prices](/en/concepts/money-attributes.html#money-attributes-and-prices).
 
-Most of a product type's own attributes, listed below, offer values to pick from and accept any other value you type. A value list is created in the language the product type is created in. Only Name and Description can be created **Translatable** ([when](/en/concepts/product-types.html#which-language-a-ready-made-product-type-is-created-in)).
+Most of a product type's own attributes, listed below, are text: they offer values to pick from and accept any other value you type. The exceptions are the [measures](#measures-are-numbers-with-a-unit). A value list is created in the language the product type is created in. Only Name and Description can be created **Translatable** ([when](/en/concepts/product-types.html#which-language-a-ready-made-product-type-is-created-in)).
+
+### Measures are numbers with a unit
+
+A ready-made product type creates each of these attributes as a **Number with decimals**. All but Pack size have a [unit](/en/concepts/measurements.html):
+
+| Attribute | Unit |
+| --- | --- |
+| Net weight | Kilograms (kg) |
+| Length, Width, Height | Centimeters (cm) |
+| Diameter, Pot size | Centimeters (cm) |
+| Volume | Milliliters (ml) |
+| Bottle size | Liters (l) |
+| Screen size | Inches (in) |
+| Storage capacity, RAM | Gigabytes (GB) |
+| Wattage | Watts (W) |
+| Pack size | None: the number of items in one pack |
+
+You enter only the number, and an import converts a value that names another unit: `0.75 l` in a column mapped to *Volume* is stored as `750` ([import and export](/en/concepts/measurements.html#import-and-export)). To work in another unit, [change the attribute's unit](/en/concepts/measurements.html#changing-a-unit) before you enter values, because a later change converts none of them.
+
+**Attributes created before December 18, 2026 stay as they are**, and a ready-made product type you create now reuses them. Net weight, Length, Width and Height from before that date are numbers without a unit; you can [give them one](/en/concepts/measurements.html#give-a-number-attribute-a-unit). The other attributes in the table are text with values to pick from; to have numbers instead, [replace the attribute](/en/concepts/attributes.html#change-attribute-type-or-translatable-settings-later), which is possible only while no variant configuration splits by it.
 
 ## The 18 groups
 

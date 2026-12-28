@@ -45,6 +45,14 @@ If *Color* is an [Option list](./option-lists.html), each color of a product hol
 - **The app shows a color by its options' labels,** in the language you work in: *Red*, or *Red (red)* if the attribute [shows codes beside labels](./option-lists.html#settings). Several options are joined by ` + `, in the order of the attribute's **Options** tab.
 - **Import files can name a color by codes or labels.** See [Products split by an Option list](/en/import/import-products.html#products-split-by-an-option-list).
 
+### Split by a number with a unit
+
+If *Volume* is a number attribute with the [unit](./measurements.html) milliliters, the app names each volume of a product by the number and the unit's symbol: *750 ml*. The number has a decimal point in every language, such as *12.5 ml*.
+
+- **The same amount in another unit is the same volume.** An import converts a value into the attribute's unit, so rows with `750 ml` and `0.75 l` name the same volume.
+- **Changing the attribute's unit renames the volumes and converts nothing.** *750 ml* becomes *750 l* ([Changing a unit](./measurements.html#changing-a-unit)).
+- **An export's [Variant path](/en/reference/record-keys.html#product-keys) holds the number without its unit**, such as `750`.
+
 ## Set up a variant configuration
 
 1. In the sidebar, open **Settings → Product types** and select the product type, or create a new one ([Product types](./product-types.html)).
