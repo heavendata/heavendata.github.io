@@ -396,7 +396,7 @@ That's the most common format. It's just a text file where the first row contain
 | `.` | `12.5` |
 | `,` | `12,5` |
 
-It doesn't change a [measurement set](/en/concepts/measurements.html#import-and-export), which always has a decimal point, or a number that a [**Number to text**](/en/reference/pipeline-nodes.html) node writes, which has the node's own separator.
+It doesn't change a [measurement set](/en/concepts/measurements.html#import-and-export), which has a decimal point, or a number written by a [**Number to text**](/en/reference/pipeline-nodes.html) or [**Measurements to text**](/en/reference/measurement-nodes.html) node, which has the node's own separator.
 
 #### Excel
 Used if this channel is intended for manual processing. E.g. combine it with the **Email** transfer to send updates to other departments.
