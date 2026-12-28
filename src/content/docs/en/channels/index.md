@@ -99,7 +99,11 @@ same file names. If it should deliver somewhere else, change the **Host name**, 
 
 **Download saves a channel's settings as a file, and Import creates a new channel from that file,**
 in the same account or in another one. To copy a channel within one account,
-[**Duplicate**](#duplicate-a-channel) is quicker: it opens the copy in the editor before it is created.
+[**Duplicate**](#duplicate-a-channel) is quicker, because it needs no file.
+
+**A channel that publishes by File transfer or Email delivers to the same place as the original,**
+under the same file names. If it should deliver somewhere else, change that in step 5, before you run
+or enable the channel.
 
 1. In the **Channels** list, open the channel's menu and choose **Download**. Your browser saves the
    file `channels.json`.
@@ -107,8 +111,9 @@ in the same account or in another one. To copy a channel within one account,
 3. Choose **Import** in the **More actions** menu (⋯) at the top.
 4. Choose **Upload files**, select the file, and choose **Import**. You can add several files and
    import them together.
-5. Open the new channel with **Edit** in its menu. Enter what the import leaves empty under
-   **Publishing**, and check [what the channel refers to](#what-the-other-account-needs).
+5. Open the new channel with **Edit** in its menu. Under **Publishing**, enter the password or access
+   key, and change the **Host name**, **Path** or **Recipients** if the channel should deliver
+   somewhere else. Then check [what the channel refers to](#what-the-other-account-needs).
 6. Choose **Save**, then turn on **Enabled** in the channel's row.
 
 To download a channel, you need the
@@ -124,18 +129,13 @@ CSV file, which can't be imported.
 
 ### What the imported channel has
 
-| Setting | In the imported channel |
-|---|---|
-| **Name** | The original's name followed by *copy* |
-| **Enabled** | Off |
-| **Password** or **Access key** under **Publishing** | Empty. Enter it before you enable the channel. As with a [duplicate](#duplicate-a-channel), you may not be warned that it is missing. |
-| **Username** of a channel that publishes by **FTP server** | The same as the original's, so the import is refused while the original uses it. See [Import a channel that publishes by FTP server](#import-a-channel-that-publishes-by-ftp-server). |
-| **Feed URL** of a channel that publishes by **HTTP pull** | New |
-| Everything else, such as feeds, filters, templates, the schedule and recipients | The same as the original's |
+**An imported channel is set up like a [duplicate](#duplicate-a-channel):** its name ends in *copy*, it is
+disabled, its password or access key is empty, and an **HTTP pull** channel has a new feed URL.
+Feeds, filters, templates, the schedule and the email recipients are the same as the original's.
 
-**A channel that publishes by File transfer or Email delivers to the same place as the original,**
-under the same file names. If it should deliver somewhere else, change the **Host name**, **Path** or
-**Recipients** under **Publishing** before you run or enable it.
+The one difference is the username of a channel that publishes by **FTP server**. It stays the same, so
+the import is refused while the original uses it: see
+[Import a channel that publishes by FTP server](#import-a-channel-that-publishes-by-ftp-server).
 
 ### What the other account needs
 
@@ -151,9 +151,8 @@ the channel:
 | A custom entity as a feed | The file has no records. | Create the custom entity with the same key. |
 | An image variant in **Mapping** | The column holds image URLs that answer `404 Not Found`. | Create the [image variant](/en/assets/asset-variants.html) with the same key, or choose another one. |
 
-One case is refused instead: an **If/then/else** node whose condition compares an attribute the other
-account doesn't have in a way that text can't be compared, such as *greater than*. Create the attribute
-with the same code and type, then import the file again.
+An **If/then/else** node that uses an attribute the other account doesn't have can make the whole import
+fail: see [If an import fails](#if-an-import-fails).
 
 ### Import a channel that publishes by FTP server
 
@@ -163,11 +162,12 @@ the original channel exists, importing its file is refused, in the same account 
 
 To import the channel under another username:
 
-1. In the original's account, [duplicate the channel](#duplicate-a-channel), and enter the
-   new username under **Publishing**.
+1. In the original's account, [duplicate the channel](#duplicate-a-channel): enter the new username under
+   **Publishing**, and choose **Create**.
 2. Choose **Download** in the duplicate's menu.
-3. [Delete the duplicate](#deleting-and-restoring-a-channel). This frees the new username.
-4. Import the file, and enter a password under **Publishing** in the imported channel.
+3. [Delete the duplicate](#deleting-and-restoring-a-channel), which frees the new username. This needs the
+   **Delete channels** permission.
+4. Import the file, and continue with step 5 of [Copy a channel to another account](#copy-a-channel-to-another-account).
 
 ### If an import fails
 
@@ -177,7 +177,7 @@ could be imported are created, and choosing **Import** again sends only the ones
 | Message | What to do |
 |---|---|
 | *Its username for the heavendata FTP server is already in use. …* | See [Import a channel that publishes by FTP server](#import-a-channel-that-publishes-by-ftp-server). |
-| *The condition on … in "If/then/else" has no operator that can compare text. …* | The account has no attribute with the code the condition uses. See [What the other account needs](#what-the-other-account-needs). |
+| *A condition in "If/then/else" has no operator that can compare text. Choose an operator.* | The condition uses a comparison that doesn't work on text, such as *greater than*, on an attribute this account doesn't have. Create the attribute with the same code and type, then import the file again. |
 | *Couldn't import the file. It has no channels. Choose another file.* | Choose a file that was saved with **Download** in a channel's menu. |
 | *Couldn't import the file. It can't be read as JSON. Choose another file.* | The file is damaged or isn't a `.json` file. Download the channel again. |
 
