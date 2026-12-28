@@ -343,7 +343,7 @@ To add the node:
 
 **A product that is on sale but has no sale price gets an empty column.** To write its price instead, click **Add condition** in the node and add *"Sale price" (Source field)* **Greater than** `0`. Both conditions then have to match:
 
-| *Price* | *Sale price* | *On sale* | The column |
+| *Price* | *Sale price* | *On sale* | The column gets |
 | --- | --- | --- | --- |
 | 50 | 39.90 | Yes | 39.9 |
 | 50 | 39.90 | No, or no value | 50 |

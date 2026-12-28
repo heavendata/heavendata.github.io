@@ -90,7 +90,7 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 
 ### If/then/else
 
-**If/then/else** checks conditions on its inputs. It gives the **Then output** if they match, and the **Otherwise output** if they don't. Use it to choose between two fields, to fill an empty field from another one, or to write a text such as *in stock* for a number. For the steps, see the example [Write the sale price while a product is on sale](/en/channels/setup-custom-product-feed.html#write-the-sale-price-while-a-product-is-on-sale).
+**If/then/else** checks conditions on its inputs. It gives the **Then output** if they match, and the **Otherwise output** if they don't. For the steps, see the example [Write the sale price while a product is on sale](/en/channels/setup-custom-product-feed.html#write-the-sale-price-while-a-product-is-on-sale).
 
 **Connect every field that a condition or an output needs** to the node, with **Add source**. The node can't read any other field of the record. Its settings name each input by its field and the node it comes from, such as *"Stock" (Source field)*.
 
@@ -111,7 +111,7 @@ Some examples:
 | Ignore a supplier's `-` in an import | *Material* **Equals** `-` | **No output**, to leave the stored value unchanged, or **Empty value**, to clear it | Input *Material* |
 | Use one name for a material in a bulk edit | *Material* **Contains** `cott` | Text `Cotton`, which replaces the whole value | Input *Material*, to keep the other materials |
 
-**For a third case, use a second If/then/else.** Connect it to the first one as an input, and choose it as the first one's **Otherwise output**.
+**For a third case, use a second If/then/else.** Connect it to the first one as an input. Then set the first one's **Otherwise output** to **Input value**, and choose the second node as the **Input**.
 
 #### Which conditions an input offers
 
@@ -119,8 +119,8 @@ The type of an input decides its conditions:
 
 | The input | Is compared as | Conditions |
 | --- | --- | --- |
-| A number or money attribute, or the node **Calculate** or **Round number** | A number | **Equals**, **Not equal**, **Greater than**, **Lower than** and so on, **Is empty** |
-| A date attribute | A date | The same comparisons with a date you enter, **Is null**, **Is not null** |
+| A number or money attribute, or the node **Calculate** or **Round number** | A number | **Equals**, **Not equal**, **Greater than**, **Greater or equal**, **Lower than**, **Lower or equal**, **Is empty** |
+| A date attribute | A date | The same six comparisons, with a date you enter, and **Is null**, **Is not null** |
 | A yes/no attribute, or the node **Text to yes/no** or **Combine yes/no values** | Yes or no | The switch **Value**: on for yes, off for no |
 | An Option list or Country list attribute | Its options or countries | **Includes any of**, **Includes all of**, **Includes none of**, **Is empty**, **Is not empty** |
 | Any other attribute that holds a list, such as **Assets**, or the node **Split text into list** | A list | **Includes**, **Does not include**, **In**, **Not in**, **Is empty**, **Is not empty** |
@@ -132,21 +132,21 @@ A condition compares an input with a value you enter, not with another input or 
 
 #### What a condition matches
 
-The conditions match as they do in a [filter](/en/products/product-list.html#what-a-condition-matches), except on [translatable fields](#translatable-fields):
+The conditions match as they do in a [filter](/en/products/product-list.html#what-a-condition-matches), except on [translatable attributes](#translatable-attributes-in-ifthenelse):
 
 - Upper and lower case count as the same.
 - **A condition that excludes something also matches an input without a value.** *Material* **Not equal** `Cotton` matches a product without a material, and a yes/no input with **Value** off matches a product that has no value for it.
 - **Is empty** matches **No output**, **Empty value**, an empty text and an empty list.
 
-**In a bulk edit, a product stays as it is if all the attributes the pipeline reads are empty**, even if a condition such as **Is empty** would match.
+**In a bulk edit, a product whose read attributes are all empty [keeps its value](/en/products/bulk-edit.html#when-a-product-keeps-its-value)**, even if a condition such as **Is empty** matches.
 
-#### Translatable fields
+#### Translatable attributes in If/then/else
 
-**If a condition reads a translatable field, the node decides for each language on its own.** In the example with the short description, a product that has a short description in English only gets that one in English, and its *Description* in German. A language gets no output if none of the fields that the conditions and outputs use has a value in it.
+**If a condition reads a translatable attribute, the node decides for each language on its own.** Take the example that fills an empty short description: a product with an English short description, but no German one, gets its *Short description* in English and its *Description* in German. A language gets no output if none of the attributes that the conditions and outputs use has a value in it.
 
-**The node decides once for all languages** if no condition reads a translatable field, or if the product has no value in any language for the translatable fields that the conditions read. It then gives the output with all its languages.
+**The node decides once for all languages** if no condition reads a translatable attribute, or if the product has no value in any language for the translatable attributes that the conditions read. It then gives the output with all its languages.
 
-**In a CSV or Excel feed, a column can stay empty if only one of the two outputs is translatable** and no condition reads a translatable field, for example the text `n/a` if *On sale* is yes, and otherwise *Description*. To avoid this, map one output column for each language, and choose the field of that language in the **Source field**, such as *Description (en-US)*.
+**In a CSV or Excel feed, a column can stay empty if only one of the two outputs is translatable** and no condition reads a translatable attribute, for example the text `n/a` if *On sale* is yes, and otherwise *Description*. To avoid this, map one output column for each language, and choose the field of that language in the **Source field**, such as *Description (en-US)*.
 
 ### Patterns in Join texts
 
@@ -314,10 +314,9 @@ The step's log file has an entry per value, naming the field, and the record: by
 
 - [Columns that hold file URLs](/en/import/import-products.html#columns-that-hold-file-urls) — import images and other files
 - [JavaScript node](/en/reference/javascript-node.html) — the script, its limits, and every message about a failed script
-- [Custom product feeds](/en/channels/setup-custom-product-feed.html#write-the-sale-price-while-a-product-is-on-sale) — an example with **If/then/else**, step by step
 - [Measurement nodes](/en/reference/measurement-nodes.html) — read, convert and write measurements and their units
 - [Option lists](/en/concepts/option-lists.html) and [Country lists](/en/concepts/country-lists.html) — the attributes that **Option list to text** reads
 - [Price lists](/en/concepts/price-lists.html) — how **Build price** finds or creates a price list
 - [Import or delete products from a file](/en/import/import-products.html) — the import's **Map columns** step
 - [Data sources](/en/import/data-sources.html) — a dataset's **Mapping** tab
-- [Custom product feeds](/en/channels/setup-custom-product-feed.html) — a feed's fields
+- [Custom product feeds](/en/channels/setup-custom-product-feed.html) — a feed's fields, and an example with **If/then/else** step by step
