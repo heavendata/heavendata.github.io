@@ -9,6 +9,18 @@ The **JavaScript** node runs a function you write on a field's value. Your scrip
 
 **To choose a value by a condition**, such as the sale price while a product is on sale and otherwise the price, use the node [If/then/else](/en/reference/pipeline-nodes.html#ifthenelse) instead of a script.
 
+**For these jobs on a text or a number, there are nodes too:**
+
+| To | Use |
+| --- | --- |
+| Round a number, also to a price ending such as .99 | [**Round number**](/en/reference/pipeline-nodes.html#round-number) |
+| Take a part out of a text with a regular expression | [**Extract with regular expression**](/en/reference/pipeline-nodes.html#nodes) |
+| Add leading zeros | [**Fill text to length**](/en/reference/pipeline-nodes.html#nodes) |
+| Split a text into a list | [**Split text into list**](/en/reference/pipeline-nodes.html#split-text-into-list) |
+| Remove HTML tags | [**HTML to text**](/en/reference/pipeline-nodes.html#html-to-text) |
+| Shorten a text without cutting a word | [**Shorten text**](/en/reference/pipeline-nodes.html#shorten-text) |
+| Make a URL slug, encode a text for a URL, or add parameters to a URL | [**Text to URL slug**, **Encode text for URL** and **Add URL parameters**](/en/reference/pipeline-nodes.html#nodes-for-urls) |
+
 ## The script
 
 The node has one setting, **Script**. It must define a function named `convert`:
