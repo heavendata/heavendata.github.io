@@ -533,13 +533,18 @@ product split by color, then size:
 | **Create new products and update existing ones** | One of the product's colors | That color in all its sizes |
 | **Create new products and update existing ones** | A color and a size | That one product variant |
 
-**A more specific row for the same product narrows what is kept.** If one row stands for the whole
-product and others for some of its colors or product variants, only what those others keep is kept.
+**If several products have the same article number, the row keeps product variants of only one of
+them.** The actions treat the other products as not in the file. To keep product variants of each
+product, use rows with the SKUs of those product variants.
+
+**A more specific row for the same product narrows what is kept.** If one row names the
+whole product and other rows name some of its colors or product variants, the actions leave alone only
+what those other rows keep.
 Likewise, a row for red in M narrows a row for red to red in M. With **Update existing products
 only**, a color or a size doesn't make a row more specific; only a SKU does.
 
 For example, a shirt with the article number `LINEN` is published in red in M and L, and in blue in M.
-Only the rows that say so have a SKU:
+A row has a SKU only where the table says so:
 
 | Rows for the shirt in the file | **Create new products and update existing ones** keeps | **Update existing products only** keeps |
 | --- | --- | --- |
@@ -548,8 +553,10 @@ Only the rows that say so have a SKU:
 | `LINEN`, and a row with the SKU of red M | Red M | Red M |
 | `LINEN` with the color red, and a row with the SKU of blue M | Red M, red L, blue M | **Blue M only** |
 
-**Don't mix the two kinds of row for one product.** To keep all of it, use one row with only its
-article number. To keep only some of its product variants, use one row with the SKU of each.
+**Don't mix rows with and without a SKU for one product.** To keep all of it, use one row with its
+article number and no SKU, color or size. In that row, fill in every mapped column that holds a
+value the whole product shares, such as the name: [an empty cell clears the value](/en/import/import-products.html#rows-without-a-sku).
+To keep only some of its product variants, use one row with the SKU of each.
 
 For **Products not in any file**, the rows of all the files that create or update products count
 together, each by its own dataset's **Default operation**. A row with a SKU in one file also narrows
