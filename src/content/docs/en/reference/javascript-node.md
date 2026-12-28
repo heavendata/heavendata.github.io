@@ -7,6 +7,8 @@ sidebar:
 
 The **JavaScript** node runs a function you write on a field's value. Your script defines a function named `convert`; the node calls it once per value, with the value and the record, and gives on what it returns. Each call has 150 ms, 100 statements and 1 MB of memory. It is offered in imports and in channel feeds alike, under **Code** in **Add node** — how to open a pipeline and add a node is on [Field processing pipeline nodes](/en/reference/pipeline-nodes.html#how-a-pipeline-works).
 
+**You don't need a script to choose a value by a condition**, such as the sale price while a product is on sale and otherwise the price. Use the node [If/then/else](/en/reference/pipeline-nodes.html#ifthenelse) instead.
+
 ## The script
 
 The node has one setting, **Script**. It must define a function named `convert`:

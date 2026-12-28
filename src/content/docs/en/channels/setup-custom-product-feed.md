@@ -328,6 +328,27 @@ To add the node:
 4. Select the node, and set its **Format**, **Language** and **Value separator**.
 5. Close the pipeline and save the channel.
 
+### Write the sale price while a product is on sale
+
+**To write one field or another, depending on a condition, use the node [If/then/else](/en/reference/pipeline-nodes.html#ifthenelse).** In this example, one output column gets the sale price while a product is on sale, and otherwise the price. The products have three attributes: *Price*, *Sale price*, and *On sale*, a yes/no attribute.
+
+1. In the feed's mapping, map *Price* to the output column.
+2. Click the arrow between the source and the output column (**Edit pipeline**).
+3. Point at the **Source field**, click the **+** after it, and choose **If/then/else**.
+4. Click **Add source** beside the **Source field**, and choose **Source field**. In its settings, choose *Sale price*. Add *On sale* in the same way.
+5. Select the **If/then/else** node. In its condition, choose *"On sale" (Source field)* and turn on **Value**.
+6. Under **Then output**, keep **Input value**, and choose *"Sale price" (Source field)* as the **Input**.
+7. Under **Otherwise output**, choose **Input value**, and *"Price" (Source field)* as the **Input**.
+8. Close the pipeline and save the channel.
+
+**A product that is on sale but has no sale price gets an empty column.** To write its price instead, click **Add condition** in the node and add *"Sale price" (Source field)* **Greater than** `0`. Both conditions then have to match:
+
+| *Price* | *Sale price* | *On sale* | The column |
+| --- | --- | --- | --- |
+| 50 | 39.90 | Yes | 39.9 |
+| 50 | 39.90 | No, or no value | 50 |
+| 50 | None | Yes | 50 |
+
 ### Which fields an import can set
 
 When you import through a [data source](/en/import/data-sources.html), the mapping works the other way round: the fields are targets rather than sources. **An import can set your custom attributes and the fields below; everything else is read-only.**

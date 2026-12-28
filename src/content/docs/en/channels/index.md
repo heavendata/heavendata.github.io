@@ -98,7 +98,7 @@ same file names. If it should deliver somewhere else, change the **Host name**, 
 
 ### Set up If/then/else nodes again
 
-**Create is refused until every If/then/else node in the copy is complete.** The copy doesn't show the
+**Create is refused until every [If/then/else](/en/reference/pipeline-nodes.html#ifthenelse) node in the copy is complete.** The copy doesn't show the
 lost conditions, so open the original in a second browser tab to look them up.
 
 1. In the copy, choose **Create**. The editor opens a feed with an incomplete node and marks the field.
