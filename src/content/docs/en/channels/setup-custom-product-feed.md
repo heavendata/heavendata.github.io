@@ -151,14 +151,14 @@ A product feed contains published products, so the date is the published product
 | An import with any of the [publish settings](/en/import/data-sources.html#publish-settings) on read a row for the product | Only if the import changed the published product. |
 | The file of an image was replaced, or its name or file name was changed | Yes, at once, without publishing the product again. |
 | A custom entity record the product links to was deleted | Yes, at once, without publishing the product again. |
-| A custom entity record the product links to got a new name or identifier | Yes, at once, without publishing the product again. The product's next publish, or its next import with a publish setting on, counts once more, even if nothing else changed. |
-| Another product that the product links to got a new name or identifier | The same, from the moment that other product is published again. If it had never been published, the new name counts only with the product's own next publish, or its next import with a publish setting on. |
+| A custom entity record the product links to got a new name or identifier | Yes, at once, without publishing the product again. The next publish of the product, by you or by an import, counts once more, even if nothing else changed. |
+| Another product that the product links to got a new name or identifier | The same, from the moment that other product is published again. If it wasn't published before, the new name counts only from the next publish of the product itself, by you or by an import. |
 | Another product that the product links to was unpublished | Yes, at once, without publishing the product again. |
 | An attribute the product had a value for was deleted | Yes, without publishing the product again. |
 | A tag was added to the product or removed from it, also by merging or deleting the tag | Yes, at once, without publishing the product again. |
 | A category, price list or tag was renamed | No. |
 
-**An import of your whole catalog puts only the products it changes into the feed,** and once more those that link to a record or product with a new name or identifier. You can import all products every night with a publish setting on, and the feed stays small.
+**An import of your whole catalog puts only the products it changes into the feed,** and, if it publishes them, once more those that link to a record or product with a new name or identifier. You can import all products every night with a publish setting on, and the feed stays small.
 
 #### What moves a record's Last updated
 
