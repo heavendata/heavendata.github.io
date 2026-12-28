@@ -1,6 +1,6 @@
 ---
 title: "Image variants"
-reviewed: false
+reviewed: true
 sidebar:
   order: 1
 ---
@@ -73,5 +73,5 @@ Transformations change the look of the image after it is resized and converted t
 |--|-- |
 |Remove background color| It's typically used to remove white backgrounds if you need an image with transparent backgrounds. Choose the **Color to replace** (white by default) and a **Tolerance**. Only the background that touches the edge of the image is removed, so the same color inside the object stays. Choose PNG or GIF as the file format, because JPEG cannot be transparent. Note that this transformation may need some adjustments or can produce bad quality results. You'll have to remove the background manually in an external tool and upload the result in this case.
 |Add background color| Adds a background color to images with transparent background.
-|Transform color space| Converts the image to **SRGB**, **CMYK** or **Gray**.
-|Optimize file size| Optimizes the image size to reduce load times. Images larger than 2 MB are not optimized.
+|Transform color space| Converts the image to **SRGB**, **CMYK** or **Gray**. For CMYK, choose JPEG as the file format, because PNG and GIF images cannot be CMYK.
+|Optimize file size| Optimizes the image size to reduce load times. An image that is still larger than 2 MB after it is resized and converted is not optimized.
