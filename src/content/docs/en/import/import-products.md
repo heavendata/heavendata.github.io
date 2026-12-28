@@ -44,7 +44,7 @@ The file's format is detected for you. While it is read, the step says *Reading 
 
 **Check the preview before you go on.** Under **Preview**, the step shows about the first 200 rows of the file as they were read, before anything is imported. If columns are shifted or a value runs across two columns, the file format settings are wrong — fix them here. If a row cannot be read at all, the step shows **Errors** instead of the preview, with that row's **Row** and **Line** numbers, the **Columns found** and **Columns expected**, and the **Row as read**. Reading stops at that row, so fix it and upload the file again to find any further ones.
 
-If the file can't be read in the format shown under **File format**, the step shows this under **Errors** instead of the preview, and the numbers below it are all 0:
+If the file can't be read in the format shown under **File format**, the step shows this under **Errors** instead of the preview, with 0 for **Row**, **Line** and both column counts:
 
 > Couldn't read the file. It may be damaged, or not saved in the format it's read as. Check that the file opens, and that it's saved in that format.
 
