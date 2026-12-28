@@ -327,7 +327,9 @@ again: see
 If you have two-factor authentication on, setting, changing or resetting your password, or
 removing Google, Microsoft or a passkey, also makes every browser, this one too, ask for the
 code at your next sign-in with your password, Google or Microsoft, even where you ticked
-**Trust this browser for 30 days**.
+**Trust this browser for 30 days**. A browser where you ticked it less than 30 minutes ago can
+still skip the code until those 30 minutes are over, also after you
+[sign out of all other browsers](#sign-out-of-all-other-browsers).
 
 ## Emails about your sign-in
 
