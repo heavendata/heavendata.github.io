@@ -198,8 +198,10 @@ Under **Existing products**, choose what channels get when a row updates a produ
 | Option | What it does |
 | --- | --- |
 | **Apply changes to published products** | Published products get the values from the file, so channels get them. Products never published stay unpublished. |
-| **Publish modified products** | Each product variant the import finds by a row's identifier attribute value is published with all its changes, including one never published before. For a row without a value for it, see [What a row without a SKU publishes](#what-a-row-without-a-sku-publishes). |
+| **Publish modified products** | Each product variant the import finds by a row's identifier attribute value is published with all its changes, including one never published before. |
 | **Save changes without publishing** | Published products change, but channels see the new values only once you publish the changes. Selected by default. |
+
+If a row has no SKU, the publish options work differently from what these two tables say: see [What a row without a SKU publishes](#what-a-row-without-a-sku-publishes).
 
 So to import existing products without publishing anything, keep the default, **Save changes without publishing**; the changed products show their unpublished changes until someone publishes them.
 
@@ -330,10 +332,13 @@ A value that belongs to a color or a product variant the row didn't reach is lef
 | Option | What the row publishes |
 | --- | --- |
 | **Publish new products** | Nothing. The identifier attribute is always **Required**, so what the row creates can't be published until it has a SKU. The log has a warning. |
-| **Apply changes to published products** | Its changes, on the product variants that are already published. A row that creates a product variant publishes nothing, not even a changed name. |
+| **Apply changes to published products** | Its changes, on the product variants that are already published. If the row creates a product variant, that one stays unpublished; the row's other changes, such as a new name, still reach the published product variants. With **Publish new products** or **Publish modified products** as well, see below the table. |
 | **Publish modified products** | The product variant it names, if that has a SKU and the import may create products. A row that names only the product or a color publishes nothing, and neither does a row for a product without product variants. |
 
-On a data source, you can tick the last two together. A row that names an existing product variant without a SKU then publishes nothing, and the log has a warning.
+In two combinations, a row publishes less than the table says, and the log has a warning:
+
+- **Publish new products** with **Apply changes to published products**: a row that creates a product variant publishes nothing, not even a new name.
+- **Apply changes to published products** with **Publish modified products**, which only a data source can combine: with **Create new products** on, a row that names an existing product variant that has no SKU publishes nothing, not even a new name.
 
 ### Adding the SKUs later
 
