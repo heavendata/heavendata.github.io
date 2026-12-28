@@ -344,14 +344,14 @@ The run's log file names the problem with the value. In the second case, if **Cr
 
 ## Columns that hold codes, labels or names
 
-A column named like an Option list or a Country list, such as *Color*, can hold the list's codes, or its labels or country names in one language. The **Map columns** step compares the column's values in about the first 200 rows of the file with all of them. It suggests the field for a language's labels or names if they match more of the values than the codes do, and otherwise the field for the codes.
+A column named like an Option list or a Country list, such as *Color*, can hold the list's codes, or its labels or country names in one language. The **Map columns** step compares the column's values in about the first 200 rows of the file with all of them. It suggests the field for a language's labels or names if they match more of the different values than the codes do, and otherwise the field for the codes.
 
 **Check the suggested field in these cases,** and choose the field for the labels or names yourself if it is wrong:
 
 | Case | Why the suggestion can be wrong |
 | --- | --- |
 | The suggestion is tagged **Earlier import** | It repeats the field from your last import, even if that column held codes and this one holds labels. |
-| The first 200 rows match the codes and the labels, or two languages, equally well, as *Orange* does in English and German | The step suggests the codes, or the language that comes first in your account. It doesn't see that later rows hold other values. |
+| The first 200 rows match the codes and the labels, or two languages, equally well, as *Orange* does in English and German | The step suggests the codes, or picks one of the languages. It doesn't see that later rows hold other values. |
 | A cell holds several values, separated by another character than `\|` | The step makes its suggestions before you can set the **Value separator** under **Data format**. To get new ones, set the separator, then select **Clear all mappings** and **Auto map**. This also empties the rows you mapped yourself. |
 
 The mapping of a [data source](/en/import/data-sources.html) goes by the column's name only. Such a column is mapped to the codes there, so choose the field for the labels or names yourself.
