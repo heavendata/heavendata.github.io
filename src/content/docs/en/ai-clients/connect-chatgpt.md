@@ -105,26 +105,6 @@ For example:
 - "Create an image variant of 1000 × 1000 pixels as a JPEG."
 - "Where do I set up a channel?"
 
-### Tasks you do in the app
-
-For many tasks that ChatGPT can't do, or can do only in part, it can look up where in heavendata you do
-them. It can tell you:
-
-- **The page**, such as **Integrations** > **Channels**, with a link if you're allowed to open it. Doing the
-  task there can need a further permission: with **View channels** you can open the page, but only with
-  **Edit channels** can you set up a channel.
-- **Who can open the page**, if you aren't allowed to: the permission it needs, or that only an administrator can
-  open it. In the first case, ask an administrator of the organization the account belongs to for every permission
-  the task needs, or have someone who has them do it. In the second, ask an administrator to do the task.
-- **The documentation page** about the task, if there is one.
-
-For a page in **Organization settings**, such as **Team** > **Users**, ChatGPT can name the page, but it has no link to
-it and can't check whether you're allowed to open it. From the user menu in the app,
-[open Organization settings](/en/organization-settings.html#open-organization-settings) for the organization the
-account belongs to.
-
-Looking up the page changes nothing in heavendata. You do the task yourself on the page.
-
 ### Files in the chat
 
 When you ask ChatGPT to show files from the cloud drive, one file appears as a card in the chat, and
@@ -142,6 +122,26 @@ The new file can be of another file type. The file name, which new links to the 
 new ending: `logo.jpg` replaced by a PNG becomes `logo.png`. If the new file
 type has no image variants, such as SVG, the links to the file's image variants stop working. See
 [When a file is replaced](/en/assets/asset-variants.html#when-a-file-is-replaced).
+
+### Tasks you do in the app
+
+For many tasks that ChatGPT can't do, or can do only in part, it can look up where in heavendata you do
+them. It can tell you:
+
+- **The page**, such as **Integrations** > **Channels**, with a link if you're allowed to open it. The task can
+  need a further permission: the **View channels** permission lets you open this page, and setting up a channel
+  needs **Edit channels**.
+- **Who can open the page**, if you aren't allowed to. If ChatGPT names a permission, ask an administrator of the
+  organization the account belongs to for that permission and any other the task needs, or have someone who has them
+  do the task. If only an administrator can open the page, ask an administrator to do the task.
+- **The documentation page** about the task, if there is one.
+
+For a page in **Organization settings**, such as **Team** > **Users**, ChatGPT gives only the page's name, without
+a link, and can't check whether you're allowed to open it. To get there,
+[open Organization settings](/en/organization-settings.html#open-organization-settings) from the user menu, for the
+organization the account belongs to.
+
+Looking up the page changes nothing in heavendata.
 
 ## What is sent where
 
