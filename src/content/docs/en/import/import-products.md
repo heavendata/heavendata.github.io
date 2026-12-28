@@ -80,7 +80,7 @@ Suggestions take a moment on a large file. The step shows *Getting mapping sugge
 
 A column you do not map is not imported, so **leave a column unmapped to leave that attribute unchanged** on your products. Each field can be filled from one column only; choosing one that another row already fills is refused, and the row says which one is taken.
 
-**Images and other files** come from a column of file URLs, mapped to an attribute of the type **Assets** — see [Columns that hold file URLs](#columns-that-hold-file-urls).
+**Images and other files** come from a column of file URLs, mapped to an attribute of the type **Assets** — see [Columns that hold file URLs](#columns-that-hold-file-urls). To take only some of them, such as the first two JPEGs, [add nodes](#import-only-some-of-a-columns-files).
 
 **Categories** come from a column of category keys, not of category names — see [Columns that hold category keys](#columns-that-hold-category-keys).
 
@@ -408,6 +408,30 @@ This works the same in an import from a [data source](/en/import/data-sources.ht
 | A path or file name without a host, such as `/images/shirt.jpg` | Can't download it, even with a remote server set up. Write the host in front of the path. |
 
 **An image or document that hasn't changed isn't downloaded again.** The import remembers which URL a file came from. When a later import meets the same URL, it asks the server whether the image or document has changed since, and keeps the one it has if the server says no. An HTTP server that doesn't answer that question sends it again on every import. A data source that runs on its own skips a [data file that hasn't changed](/en/import/data-sources.html#unchanged-files), and so the URLs in it.
+
+### Import only some of a column's files
+
+If a column lists more files than you want, add nodes that choose among the URLs. The import downloads only the files that are left. For example, this supplier's cell holds a PDF and three images, and you want the first two JPEGs:
+
+```csv
+sku;images
+SHIRT-1;"https://img.example.com/care.pdf|https://img.example.com/front.jpg|https://img.example.com/back.jpg|https://img.example.com/detail.jpg"
+```
+
+1. On **Map columns**, map the column to your **Assets** attribute and select **Edit pipeline** at the left of its row.
+2. Point at the **Source field** node, select the **+** after it and choose **Filter assets by file type**.
+3. Leave **Assets to keep** on **Only the file types chosen**, and choose **JPEG (.jpg)** under **File types**.
+4. Point at the new node, select the **+** after it and choose **Keep first items**.
+5. In **Number of items to keep**, enter `2`.
+6. Close the window.
+
+The product gets `front.jpg` and `back.jpg`. The order of the nodes matters: with **Keep first items** first, the PDF would count as one of the two.
+
+**The file type comes from the ending of the URL**, because the file isn't downloaded yet. A URL without a known ending, such as `https://img.example.com/image?id=5`, is left out here. To keep such URLs, choose **All except the file types chosen** and pick the types you don't want.
+
+**If no file is left, the import removes the files the attribute held**, as an empty cell does. To import all files of the cell in that case, select **Keep all assets if none would be left** in **Filter assets by file type**.
+
+To put the files in order by file name, add **Sort assets**. The settings of all three nodes are under [Lists of assets](/en/reference/pipeline-nodes.html#lists-of-assets). On a data source, add the nodes on the dataset's **Mapping** tab.
 
 ### When a file can't be downloaded
 

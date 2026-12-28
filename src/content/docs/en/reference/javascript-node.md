@@ -61,9 +61,25 @@ A custom attribute is read by its attribute code, as in `record.get('color')`.
 | An array of these | A list. An `undefined` item is left out; a `null` item is an **Empty value** in the list |
 | `undefined`, or no `return` | **No output** — an import leaves the stored value unchanged |
 | `null` | **Empty value** — an import clears the stored value |
+| An asset, or a list with an asset in it | An error, even if the script only passes on what it received: see [Assets](#assets) |
 | Any other object | An error: see [Couldn't use the script's result](#messages-about-a-failed-script) |
 
 When a script has nothing to give, return `undefined` to keep what is stored, and `null` only to clear it on purpose. To check which one a script gives, [test the node in the Preview](/en/reference/pipeline-nodes.html#test-a-node-in-the-preview): give it **No output** as its input and read **Output**.
+
+### Assets
+
+**A script can't return assets.** It can read them, but it can't sort, filter or shorten the files of an **Assets** attribute. Use these nodes instead:
+
+| To | Use |
+| --- | --- |
+| Keep only the first files | **Keep first items** |
+| Put the files in order by name or file name | **Sort assets** |
+| Keep or leave out file types, such as PDF | **Filter assets by file type** |
+| Take one file | **Pick item from list** |
+
+Their settings are on [Field processing pipeline nodes](/en/reference/pipeline-nodes.html#lists-of-assets).
+
+In an import, a column of file URLs is text until the files are downloaded, so a script can change the URLs. A cell with several URLs reaches the script as one text.
 
 ## Limits
 

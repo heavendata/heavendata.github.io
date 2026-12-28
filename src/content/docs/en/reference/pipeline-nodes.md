@@ -64,9 +64,11 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | **Combine yes/no values** | Yes/no values | Gives one yes/no value from several | **Operation**: All inputs must be true · One or more inputs must be true · Exactly one input must be true (All inputs must be true). **Negate** (off) |
 | **Convert unit** | Numbers | Converts a number from one unit to another, such as cm to mm | See [Measurement nodes](/en/reference/measurement-nodes.html#convert-unit) |
 | **Extract part of text** | Text | Takes part of the text by position and length | **First character** (1) · **Length** (1). Characters count from 1; a negative **First character** counts from the end, so -1 is the last character. A **Length** of 0 takes the rest of the text, and a negative one takes the characters before **First character**. |
+| **Filter assets by file type** | Lists, Assets | Keeps only the assets of the file types you choose, or all the others | **Assets to keep**: Only the file types chosen · All except the file types chosen (Only the file types chosen) · **File types** (none; at least one is required). Under **Options**: **Keep all assets if none would be left** (off). See [Filter assets by file type](#filter-assets-by-file-type) |
 | **JavaScript** | Code | Runs your own function on the value | **Script**: a new node starts with `function convert(input, record) { return input; }`. See [JavaScript node](/en/reference/javascript-node.html) |
 | **Join lists** | Lists | Joins several lists into one list | None. It skips inputs that give **No output** or **Empty value**. When every input gives **No output**, it gives **No output**; when an input gives **Empty value** and none gives an item, it gives an empty list, which an import stores as cleared. |
 | **Join texts** | Text | Writes the inputs one after another, with a separator, or fills a pattern with them | **Separator** (`,`) · **Maximum length** (empty): an input is added only while the text stays shorter · **Default value** (empty). Under **Pattern**: **Pattern** (empty), such as `Hello {0}!` · **Apply when the inputs are empty** (off). See [Patterns in Join texts](#patterns-in-join-texts) |
+| **Keep first items** | Lists, Assets | Joins all inputs into one list and keeps its first items, such as the first 2 images | **Number of items to keep** (empty; a whole number of 1 or more is required). A shorter list stays as it is. It works on any list, not only on assets. See [Lists of assets](#lists-of-assets) |
 | **Limit to range** | Numbers | Keeps the number between a minimum and a maximum | **Minimum value** · **Maximum value** (both empty). The minimum must be below the maximum. |
 | **Measurements to text** | Text, Numbers | Writes measurements and their unit as text, such as `20 x 10 x 5 cm` | See [Measurement nodes](/en/reference/measurement-nodes.html#measurements-to-text) |
 | **Number to text** | Text, Numbers | Writes a number as text | **Number of decimals** (2) · **Decimal separator** (`.`) · **Thousands separator** (empty) · **Insert before number** · **Insert after number** (empty). The panel shows an example output. |
@@ -75,6 +77,7 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | **Pick item from list** | Lists | Joins all inputs into one list and takes one item, such as the first image | **Index** (0): the first item is 0 · **Output if no item at this index**: No output · Empty value · Specific value (No output); **Output value** for Specific value. It skips inputs that give **No output** or **Empty value**, so they take no position; empty text is an item. |
 | **Regular expression** | Text, Code | Matches the text with a regular expression and replaces the match | **Pattern** (required), without the enclosing slashes, such as `[0-9a-z]` or `\s` · **Replacement** (empty), where `$1`, `$2` and so on insert the match's groups, counted from 1 · **Case-insensitive matching** (off) · **Return an empty value if the pattern doesn't match** (off) |
 | **Replace text** | Text | Replaces one or more texts | One row per replacement: **Search**, **Case sensitive**, **Match word**, **Pattern is regular expression**, **Replacement**; **Add replacement** adds a row, and the replacements can be pasted from and copied to the clipboard. **Output if no match**: Unchanged input value · No output · Empty value · Specific value (Unchanged input value); **Output value** for Specific value. Here Empty value gives empty text, which an import also stores as cleared. |
+| **Sort assets** | Lists, Assets | Joins all inputs into one list and puts its assets in order | **Sort by**: File name · Name (File name) · **Direction**: Ascending · Descending (Ascending). See [Sort assets](#sort-assets) |
 | **Text template** | Text, Code | Builds text from a template | **Template**: `sources[0]`, `sources[1]` and so on are the inputs, and `record.` followed by an attribute code reads any field · **Per language** (on): applies the template for each language. The template language is [Scriban](/en/channels/templates/language.html); inside the node most `export.*` functions return nothing, and `record._categories` isn't available. |
 | **Text to date** | Text, Date & time | Reads a date, or a date and time, from text | The format the text is in: **ISO standard** (the default), such as `2021-10-24` or `2021-10-24T15:30` · **RFC standard**, such as `Sun, 21 Oct 2018 12:16:24 GMT` · **Language-specific**, with **Language** · **Custom pattern**, with **Pattern**. Under **Output conversions**, **Output time zone**. Under **Empty value handling**, **Treat as empty before**: a date before it gives an empty value. Both are [value sources](#value-sources). |
 | **Text to hash** | Text | Hashes the text | **Hash algorithm**: MD5 · SHA-1 · SHA-256 · SHA-512 (MD5) |
@@ -148,6 +151,49 @@ If a feed's run can't write the text, the record [has no value for the field](#w
 | *"Option list to text" has no language to write the labels in.* For a Country list: *to write the names in.* | Choose a **Language** in the node. |
 | *"Option list to text" is set to the language ‹language›, which isn't one of the account's languages.* | Choose another **Language** in the node. A channel with such a node can still be saved. |
 
+### Lists of assets
+
+**Keep first items**, **Sort assets** and **Filter assets by file type** shorten, sort and filter the files of an **Assets** attribute. Each one joins all its inputs into one list, in input order, and gives a list on, so you can put one after another. The order of the nodes matters: to get the first two JPEGs, filter first, then keep the first 2 items.
+
+- The assets that a node leaves out aren't deleted. Only the list changes, and the files stay in your account.
+- In a translatable attribute, each language's list is handled on its own.
+- **No output** stays **No output**, and an empty list stays an empty list.
+
+**In an import, a cell with several URLs is a list for these three nodes**, split at the **Value separator** of the import's data format, if the field it is mapped to holds a list. For **Pick item from list** and **Join lists**, it is a list only if the field is an **Assets** attribute. For all other nodes, the cell is one text. An import downloads only the URLs that the last node gives on: see [Import only some of a column's files](/en/import/import-products.html#import-only-some-of-a-columns-files).
+
+**The [Preview](#test-a-node-in-the-preview) doesn't split a text.** To test one of these nodes with several files, choose **List of texts** and enter one file name or URL per line.
+
+#### Sort assets
+
+Upper and lower case count as the same, and numbers count as numbers: in ascending order, `image2.jpg` comes before `image10.jpg`. Assets with the same name keep their order.
+
+**Name** is the name shown on the asset, and **File name** is in its details. They are usually the same. In an import, both choices sort by the file name at the end of the URL.
+
+#### Filter assets by file type
+
+**File types** offers two groups and eleven types:
+
+| File type | What it covers |
+| --- | --- |
+| **Any image** | Every image format, SVG included, but not Illustrator, EPS and Photoshop files |
+| **Any video** | Every video format |
+| **JPEG (.jpg)**, **PNG**, **WebP**, **GIF**, **SVG**, **TIFF (.tif)**, **PDF**, **MP4**, **Illustrator (.ai)**, **EPS**, **Photoshop (.psd)** | That format |
+
+**Where the type comes from:** for a stored asset, it is the file type stored with it. If that doesn't tell the type, the ending of the file name decides. In an import the files aren't downloaded yet, so the ending of the URL decides, such as `.jpg`. Anything after a `?` is ignored.
+
+**An asset whose type isn't known** is left out with **Only the file types chosen**, and kept with **All except the file types chosen**.
+
+**If no asset is left**, the node gives an empty list. What that does depends on where the pipeline runs:
+
+| Where | The field |
+| --- | --- |
+| An import | Is cleared |
+| A channel's feed | Is empty |
+| [Copy values between attributes](/en/products/copy-values-between-attributes.html#change-values-on-the-way) | Keeps its value |
+| A [bulk edit](/en/products/bulk-edit.html#when-a-product-keeps-its-value) | Is cleared if it is an **Assets** attribute, and otherwise keeps its value |
+
+This applies if the filter is the last node, or if only the nodes of this section follow it. For example, *Only the file types chosen* with **PNG** clears the attribute of a product whose only image is a JPEG. To prevent that, select **Keep all assets if none would be left**: the node then gives its whole list on, with the assets of the other types.
+
 ### Value sources
 
 Each field of **Build price**, and **Output time zone** and **Treat as empty before** of **Text to date**, says where its value comes from:
@@ -203,6 +249,7 @@ The step's log file has an entry per value, naming the field, and the record: by
 
 ## Related articles
 
+- [Columns that hold file URLs](/en/import/import-products.html#columns-that-hold-file-urls) — import images and other files
 - [JavaScript node](/en/reference/javascript-node.html) — the script, its limits, and every message about a failed script
 - [Measurement nodes](/en/reference/measurement-nodes.html) — read, convert and write measurements and their units
 - [Option lists](/en/concepts/option-lists.html) and [Country lists](/en/concepts/country-lists.html) — the attributes that **Option list to text** reads
