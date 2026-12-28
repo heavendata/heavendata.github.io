@@ -146,7 +146,7 @@ The checkbox list shows in the product editor and on a custom entity record's pa
 
 ## Work with records
 
-In the sidebar, every custom entity is listed by its name under **Catalog**, below **Products**. Select one to open its records, and select **New ‹name›** — for example **New Manufacturers** — to add a record by hand. **Import** in the page header reads records from a file, and **Export** beside it writes them to an Excel or a CSV file — see [Import records](#import-records) and [Export records](#export-records). To delete records, see [Delete records](#delete-records).
+In the sidebar, every custom entity is listed by its name under **Catalog**, below **Products**. Select one to open its records, and select **New ‹name›** — for example **New Manufacturers** — to add a record by hand. In the **More actions** menu (⋯) in the header, **Import** reads records from a file, and **Export** writes them to an Excel or a CSV file — see [Import records](#import-records) and [Export records](#export-records). To delete records, see [Delete records](#delete-records).
 
 ### Add files to a record
 
@@ -160,7 +160,7 @@ To add files to a record, drop them onto the field of an **Assets** attribute on
 | Remove several files | Tick them, open **Actions**, the last icon at the top right of the field, and choose **Remove selected (‹n›)**. |
 
 - **You can save while a file is still uploading.** The page waits for the upload, then saves the record. If the upload fails, the record is saved without that file, or not saved if the field then holds too few files.
-- **A file that couldn't be uploaded disappears from the field.** **Show uploads**, the cloud icon in the page header, then shows an error mark. Select the icon to [see what to do](/en/assets.html#check-your-uploads), and drop the file again.
+- **A file that couldn't be uploaded disappears from the field.** **Show uploads**, the cloud icon in the header, then shows an error mark. Select the icon to [see what to do](/en/assets.html#check-your-uploads), and drop the file again.
 - **If the attribute is Translatable, each language has its own files.** The field shows those of your [working language](/en/concepts/languages.html#working-language). A file in any one language is enough for **Required**. If the record isn't saved because of too few or too many files and no line shows under the field, check the other languages.
 - **To discard your changes,** choose **Cancel**, then **Discard and leave**. On a new record, choose **Discard record** instead, and no record is created.
 
@@ -174,7 +174,7 @@ A record isn't saved while the field holds too few or too many files. For the la
 
 ### Export records
 
-**Export** in the page header writes the entity's records to an Excel or a CSV file. Use it to bulk-edit records in a spreadsheet and import them back, to hand the data to someone outside the PIM, or to copy an entity's records to another account.
+**Export**, in the **More actions** menu (⋯) in the header of the entity's list, writes its records to an Excel or a CSV file. Use it to bulk-edit records in a spreadsheet and import them back, to hand the data to someone outside the PIM, or to copy an entity's records to another account.
 
 Choose which records to export:
 
@@ -213,7 +213,7 @@ The two formats differ on a translatable attribute, other than an Option list, t
 
 Reference attribute columns hold the same identifiers the import reads, so an exported file can be corrected and imported again as it is — see [Reference attribute columns in an import file](#reference-attribute-columns-in-an-import-file) for how those values are matched, and what happens when one of them matches nothing.
 
-Exporting needs the same permission as exporting products. If you cannot see the **Export** button, ask an administrator for it.
+Exporting needs the same permission as exporting products. If the menu has no **Export**, ask an administrator for it.
 
 ### Import records
 

@@ -16,7 +16,7 @@ A download always has every field. In a feed you choose the fields.
 
 | Export | One row for each | Download it under | Order of the rows |
 | --- | --- | --- | --- |
-| **Attributes** | [Custom attribute](/en/concepts/attributes.html) | **Settings → Attributes & sections → Attributes list** | By section name, then in the order of the section |
+| **Attributes** | [Custom attribute](/en/concepts/attributes.html) | **Settings → Attributes & sections**, then **Attributes list** in the **More actions** menu (⋯) | By section name, then in the order of the section |
 | **Attribute sections** | Attribute section | **Settings → Attributes & sections** | By name |
 | **Languages** | [Language of your account](/en/concepts/languages.html) | **Settings → Languages** | By language code |
 | **Image variants** | [Image variant](/en/assets/asset-variants.html) | **Settings → Assets → Image variants** | By name |

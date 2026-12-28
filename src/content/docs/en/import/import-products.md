@@ -14,7 +14,7 @@ Use these for a one-off file. For a file that arrives again and again — from a
 | Create products, or change products you already have | **Import** → **Products** | **Upload** · **Map columns** · **Import options** · **Review** | **Import products** |
 | Delete products | **Import** → **Products to delete** | **Upload** · **Map columns** · **Review** | **Delete products** |
 
-**Import** is a button in the product list's header, between **Export** and **New product**. If you cannot see it, you lack the permission to import products — ask an administrator for it. That one permission covers both menu items, deleting included.
+**Import** is a button in the header of the product list, at the top right between **Export** and **New product**. If you cannot see it, you lack the permission to import products — ask an administrator for it. That one permission covers both menu items, deleting included.
 
 Every step has the same footer: **Cancel** at the left, and the step's own button at the right — **Next** on every step before **Review** — with **Back** beside it from the second step on. Nothing is imported or deleted until you select the button on **Review**.
 
@@ -544,7 +544,7 @@ A deletion says *the deletion had already started* and *To delete with your chan
 
 ## If you leave the page
 
-**Once you have chosen a file, every way out of the steps asks first** — **Cancel**, the back button in the header, the breadcrumb, the sidebar and your browser's back button:
+**Once you have chosen a file, every way out of the steps asks first** — **Cancel**, the pages under **Show pages above** (the icon before the page's title), the sidebar and your browser's back button:
 
 > Discard your import settings?
 

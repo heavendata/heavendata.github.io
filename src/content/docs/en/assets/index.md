@@ -18,7 +18,7 @@ or kept in the cloud drive.
 
 ## Check your uploads
 
-**Show uploads**, the cloud icon in the page header, opens the **Uploads** list. It
+**Show uploads**, the cloud icon in the header, opens the **Uploads** list. It
 shows the files you upload to the cloud drive, on a product or a custom entity record, or
 in the **Upload** step of an import. It doesn't show files you give a data source with
 **Upload and import**. The icon is there only while the list has a file in it.

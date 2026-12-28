@@ -5,11 +5,13 @@ sidebar:
 ---
 Most tasks related to product editing, import and export start at the product list page.
 
-## Page toolbar
+## Header
+
+The header at the top of the window shows the page's title and what you can do on the whole list.
 
 Element | Description
 --- | ---
-Number of products | The number of products the list shows, with its search, categories and filters applied. It is shown beside the **Products** heading.
+Number of products | The number of products the list shows, with its search, categories and filters applied. It is shown beside the title **Products**.
 Export | Opens **Export products**; see [Exporting products](#exporting-products).
 Import | Opens a menu: **Products** imports products from a file, **Products to delete** deletes the products a file lists. See [Import or delete products from a file](/en/import/import-products.html); for files that arrive regularly, use a [data source](/en/import/data-sources.html) instead.
 New product | Create a new product.
@@ -114,12 +116,14 @@ The change runs in the background, so you can close the window. It applies at on
 
 The list opens on **Latest saved data**: all your products that aren't [archived](/en/products/archive-products.html), published or not. To see the archived ones, click **Latest saved data** in the list toolbar and choose **Archived**. The list keeps your choice in this browser, also after a reload; choose **Latest saved data** to go back.
 
+While **Archived** is chosen, a line above the list toolbar says *Only archived products are shown. They can't be changed, and channels don't get them.*
+
 Under **Archived**, search, filters, columns, sorting and **List product variants** work as usual, but on the archived products only. What differs:
 
 - **The products can't be changed.** Clicking a product opens it to view, if you have the permission **Edit products**.
 - **Actions offers Unarchive and Delete only.** Each needs its [permission](/en/products/archive-products.html).
 - **Filtering on Status doesn't help.** The list shows every archived product as **Archived**, but the filter counts it as **Draft**. **Published**, **Modified** and **Partially published** find nothing, also in a [product view](#product-views).
-- **The page toolbar has Export only.** **Import** and **New product** are not shown.
+- **The header has Export only.** **Import** and **New product** are not shown.
 - **If a product is only partly archived,** the list shows its archived product variants here and the others under **Latest saved data**.
 
 If a search under **Latest saved data** doesn't find a product you know, look under **Archived** too.
@@ -308,7 +312,7 @@ When you change the list while it shows a product view, for example by adding a 
 
 ## Exporting products
 
-**Export** in the page toolbar opens **Export products**. On its **Products** tab you choose what goes into the file:
+**Export** in the header opens **Export products**. On its **Products** tab you choose what goes into the file:
 
 Option | Choices
 --- | ---
