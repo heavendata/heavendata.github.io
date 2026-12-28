@@ -368,8 +368,12 @@ capitalization: `LAMP-1` and `lamp-1` stay two records.
 **A row with no value in the field is never merged with another row.** It is treated like a row in
 a dataset that doesn't merge rows. If you merge by the
 [identifier attribute](/en/import/import-products.html#before-you-start-the-identifier-attribute),
-such a row has no identifier. In a product dataset, it can still name its product by the
-[article number](/en/import/import-products.html#rows-without-a-sku); otherwise it isn't imported.
+such a row has no identifier, so it isn't imported.
+
+**Don't map the article number in a product dataset that merges by the SKU**, not even to let
+[rows without a SKU](/en/import/import-products.html#rows-without-a-sku) find their product: the
+merged records would store it in square brackets, such as `[LINEN]`. Import rows without a SKU with a
+dataset that doesn't merge rows.
 
 ### What to map in a dataset that merges rows
 
@@ -409,6 +413,13 @@ the file name `lamps.csv`:
 A run imports the datasets in the order the data source lists them: the first creates and updates
 the products, the second adds the images to them.
 
+The two always run together. **Run selected datasets** and **Upload and import** list the file once
+for each dataset, but choosing it for one chooses it for both.
+
+**Only the log file of the second dataset is kept.** Each dataset has its own step with its own counts,
+but both log files have the same name, so the second replaces the first. When the step of the first
+dataset counts skipped or refused records, the log file doesn't name them.
+
 **Check the publish settings of the second dataset.** The products exist by the time it runs, so
 **Publish new products** doesn't publish the images. Turn on **Apply changes to published
 products** to add them to products that are already published — see
@@ -432,8 +443,8 @@ To stop merging rows, empty **Aggregate by field** and save.
 > a column to this one under Mapping.
 
 In a custom entity dataset, it asks you to enter the key of a field a mapping fills. You can't
-save the data source until you do, or until you empty the field. The heavendata API refuses such a
-dataset too, and names the field `aggregateByField`.
+save the data source until a mapping fills the field or the field is empty. The heavendata API
+refuses such a dataset too, and names the field `aggregateByField`.
 
 ## Running a data source
 
