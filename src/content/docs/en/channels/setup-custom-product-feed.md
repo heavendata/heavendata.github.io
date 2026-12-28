@@ -339,7 +339,7 @@ When you import through a [data source](/en/import/data-sources.html), the mappi
 | Prices | `prices` | Sets the product variant's prices, and finds or creates their [price lists](/en/concepts/price-lists.html#how-an-import-finds-a-price-list). |
 | Delivery windows | `deliverywindows` | Sets the product variant's delivery windows. |
 | Variant configuration | `variantspaceid` | Chooses the [variant configuration](/en/concepts/product-variants.html) of a **new** product, and with it the product type. The value is a product type's [key](/en/concepts/product-types.html#a-product-types-key) or ID, or a variant configuration's ID; [how the import chooses](#how-an-import-chooses-the-variant-configuration) is below. |
-| Language code | `meta.languagecode` | Names the language the row's values are in, for translatable attributes. |
+| Language code | `meta.languagecode` | Names the language the row's values are in, for translatable attributes. Without it, they are in [your account's default language](/en/concepts/languages.html#values-without-a-language-in-an-import), or in its only language. |
 
 **Product ID**, **Variant ID**, **Parent variant ID**, **Created**, **Last updated**, **Product type key** and **Product type name** are read-only, so they are never offered as import targets. To choose the product type of new products, set the dataset's **Default product type**, or map **Variant configuration** to choose it row by row. A custom entity import can set its custom attributes only.
 

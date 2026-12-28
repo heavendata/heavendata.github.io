@@ -230,6 +230,10 @@ A row that updates an existing record keeps the record's name when the file has 
 
 The **Map columns** step of the import warns while a column the file needs is not mapped. If no row could be imported — the identifier attribute is not mapped, or the label attribute is not mapped and the custom entity has no identifier attribute — **Next** stays on **Map columns** and says which attribute to map a column to. The import starts only from the **Review** step that follows, which says what the import will do; its button is named after the custom entity, for example **Import Manufacturers**. Each row that is refused for a missing value is listed in the import log with the attribute and what to add.
 
+#### Translatable columns in an import file
+
+A **Translatable** attribute, other than an Option list, can be filled from one column per language, as an export writes them, or from a single column without a language, such as `description`. The import stores the single column's values in your account's default language, or in its only language. If your account has several languages and no default language, a row with such a value is **not imported**. See [Values without a language in an import](./languages.html#values-without-a-language-in-an-import).
+
 #### Reference attribute columns in an import file
 
 A reference attribute is imported by the **identifier** of the record it points to — the value of that entity's identifier attribute, which is also what an export writes into the column. A multi-reference column holds several identifiers in one cell, separated by `|` (or by the **Value separator** set in the import's data format). An empty cell removes the references from the record.

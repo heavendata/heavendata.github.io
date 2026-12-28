@@ -1,6 +1,6 @@
 ---
 title: "Languages"
-description: "The languages your account keeps product data in — how to add one, what the default language, fallback languages and requirement levels do, which codes an import accepts for a language, and how your working language differs from all of them."
+description: "The languages your account keeps product data in — how to add one, what the default language, fallback languages and requirement levels do, which language an import puts a value in, and how your working language differs from all of them."
 sidebar:
   order: 8
 ---
@@ -28,7 +28,7 @@ A language's page groups its settings in three sections.
 | Section | Field | What it does |
 | --- | --- | --- |
 | **Language** | **Language** | The language itself, chosen from a list. It can't be changed after you save, because its translations are stored under it. To use another language, add a new language. |
-| **Language** | **Default language** | Values without a language are taken to be in this language, for example when an attribute is made translatable. One language at most is the default: turning it on for one language turns it off for the one that was the default before. Turning it off leaves your account with no default language. |
+| **Language** | **Default language** | Values without a language are taken to be in this language, for example when an attribute is made translatable, or when [an import reads one](#values-without-a-language-in-an-import). One language at most is the default: turning it on for one language turns it off for the one that was the default before. Turning it off leaves your account with no default language. |
 | **Missing translations** | **Fallback language** | Optional. The language whose value is used for this one where a translatable attribute has no value in it — see [Fallback languages](#fallback-languages). It is chosen from your account's languages. |
 | **Missing translations** | **Requirement level** | How strongly a value in this language is asked for: **Required**, **Recommended** or **Optional**. A new language starts as **Optional**. See [Requirement levels](#requirement-levels). |
 | **Imports** | **Custom language codes** | Optional. Codes your import files use for this language, if the accepted codes don't include them. Enter one per line. |
@@ -95,7 +95,45 @@ Use **Required** only where a missing value breaks an integration or is hard to 
 
 ## Language codes in an import
 
-An import puts a row's values into a language when the column mapped to **Language code** holds one of that language's accepted codes. Upper and lower case don't matter. The accepted codes come from the language itself — for English (United Kingdom) they are `eng`, `en`, `en-GB`, `en_GB`, `English (United Kingdom)`, `GB` and `English`. If your files use a code that isn't among them, add it to **Custom language codes**, one per line.
+A product import puts a row's values into a language when the column mapped to **Language code** holds one of that language's accepted codes. Upper and lower case don't matter. The accepted codes come from the language itself — for English (United Kingdom) they are `eng`, `en`, `en-GB`, `en_GB`, `English (United Kingdom)`, `GB` and `English`. If your files use a code that isn't among them, add it to **Custom language codes**, one per line.
+
+## Values without a language in an import
+
+**An import stores a value without a language in your account's default language.** If no language is the default and your account has only one language, it uses that one. So this file is enough to import product names into a translatable attribute *Name*:
+
+```csv
+sku;name
+SHIRT-1;Leinenhemd
+SHIRT-2;Wollpullover
+```
+
+With German (Germany) as the default language, both names are stored in German. Names the products have in other languages stay as they are.
+
+The field you map the column to, and **Language code**, decide the language of a value:
+
+| The column is mapped to | A column is mapped to **Language code** | The value is stored in |
+| --- | --- | --- |
+| **Name (de-DE)** | Yes or no | German (Germany) |
+| **Name** | Yes | The language the row's code stands for |
+| **Name** | No | The default language, or your account's only language |
+
+This applies to products and custom entity records, in a file you import yourself and in a [data source](/en/import/data-sources.html). A custom entity import has no **Language code** field, so a column mapped to **Name** always follows the last row of the table. A translatable **Option list** holds the same options in every language, so its codes need no language, and each of its label columns names one.
+
+**An empty cell clears the value in that one language** and leaves the other languages as they are.
+
+### When the import finds no language
+
+The import can't store the value in these cases:
+
+- A column is mapped to **Language code**, but the row's cell is empty or holds a code that none of your languages accepts. The default language isn't used then.
+- No column is mapped to **Language code**, and your account has several languages but no default language, or no languages at all.
+
+| The import is for | What happens to the row |
+| --- | --- |
+| Products | It is imported without the value. What the product had stays as it is. |
+| A custom entity | It isn't imported. If the cell is empty, it is imported, and the record keeps the values it had. |
+
+The import's log names the row and the attribute, and says: *This field is translatable, so its value needs a language.* Correct the code in the file, turn on **Default language** for one of your languages, or map the column to the field of one language, such as **Name (de-DE)**. Then import the file again.
 
 ## Working language
 
