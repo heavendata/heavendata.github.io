@@ -338,7 +338,7 @@ To add the node:
 4. Select the node, choose **Custom pattern** as its **Date format**, and enter `dd.MM.yyyy` as the **Pattern**.
 5. Close the pipeline and save the channel.
 
-**To move the date as well,** add the node [**Shift date**](/en/reference/pipeline-nodes.html#shift-date) between the **Source field** and **Date to text**. With `3` under **Days**, the column gets `17.12.2026`. Without **Date to text** after it, the moved date is written like the feed's other dates.
+**To move the date as well,** add the node [**Shift date**](/en/reference/pipeline-nodes.html#shift-date) between the **Source field** and **Date to text**. With `3` under **Days**, the column gets `17.12.2026`. Without **Date to text** after it, a CSV or Excel feed writes the moved date like its other dates.
 
 If the date is in a text attribute, see [what the date nodes read](/en/reference/pipeline-nodes.html#what-the-date-nodes-read).
 

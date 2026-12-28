@@ -287,7 +287,7 @@ If the node can't use a pattern, such as `'today'`, which contains no part of a 
 
 **A month is a calendar month.** If the new month is too short to have the day, the result is its last day. To move a date by a year, enter 12 months.
 
-**The result is a date.** An import can store it in a **Date** attribute. In a CSV feed it is written in the channel's **Date format**, and in an Excel feed as a date cell. To write it in another format, add **Date to text** after it.
+**The result is a date.** An import can store it in a **Date** attribute. In a CSV feed it is written in the channel's **Date format**, and in an Excel feed as a date cell. A JSON feed writes `{"_type":"localdatetime","value":"2026-12-17T00:00:00.000"}`, without the offset that a **Date** attribute has there. To write it in another format, add **Date to text** after it.
 
 ### What the date nodes read
 
