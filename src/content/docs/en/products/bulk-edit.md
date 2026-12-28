@@ -103,7 +103,7 @@ The order of the nodes matters: with **Keep first items** at the top, a JPEG in 
 
 **Transform value clears an attribute in one case only:** it is an **Assets** attribute, **Filter assets by file type** leaves no asset, and no later node changes that empty result. For example, a filter that keeps only **PNG** clears the attribute of a product whose only image is a JPEG.
 
-- **Sort assets**, **Keep first items**, another **Filter assets by file type** and an **If/then/else** that gives the list on unchanged don't prevent it. With any other node after the filter, the attribute keeps its value.
+- **Sort assets**, **Keep first items**, another **Filter assets by file type** and an **If/then/else** that gives the list on unchanged don't prevent it. With any other node after the filter, the attribute isn't cleared: it keeps its value, unless the node gives other assets, for example **Join lists** with the images of a second attribute.
 - In a translatable attribute, only the languages without an asset left are cleared.
 - If the filter reads another attribute through a [**Source field**](#combine-several-attributes), the row's own attribute is cleared, whatever it holds.
 - With [**Apply changes to published products**](#change-published-products-too) selected, the published value is cleared too.
