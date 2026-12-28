@@ -87,7 +87,7 @@ Create,** and the original doesn't change. You need the
 
 **A copy that publishes by File transfer or Email delivers to the same place as the original,** under the
 same file names. If it should deliver somewhere else, change the **Host name**, **Path** or
-**Recipients** under **Publishing** before you enable it.
+**Recipients** under **Publishing** before you run or enable it.
 
 1. In the **Channels** list, open the channel's menu and choose **Duplicate**.
 2. Under **Publishing**, enter what the copy leaves empty, and change anything else that should
