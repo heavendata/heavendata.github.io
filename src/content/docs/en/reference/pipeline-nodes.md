@@ -58,7 +58,7 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | --- | --- | --- | --- |
 | **Asset to public URL** | Assets | Gives the public URL of an asset's file | **Image variant**: *Original (key default)*, *Original (key original)*, then your [image variants](/en/assets/asset-variants.html) by name (*Original (key default)*). Both Original options give the same file under a different URL. |
 | **Build price** | Numbers | Makes one price from columns or fixed values, and finds or creates its [price list](/en/concepts/price-lists.html) | Nine fields, each a [value source](#value-sources): **Amount** (Constant value 0) · **Sale price** · **Currency code** · **Valid from** · **Valid until** · **Price list name** · **Price list external ID** · **Price list external ID system** (Constant value `erp`) · **Price list type**. **Amount**, **Currency code** and **Price list name** are required, and without all three it makes no price. An amount of 0 is a price. It needs at least one input connected, even when every field is a constant value. |
-| **Calculate** | Numbers | Adds, subtracts, multiplies or divides the inputs, or applies a formula | **Operation**: Add · Subtract · Multiply · Divide · Use formula (Add). **Value** (0): one more number the operation applies, after the inputs — the node sums itself up as *a + b + … + 0*. With Multiply or Divide, set **Value** to 1 to calculate with the inputs alone. With **Use formula**, **Formula**, in which the inputs are `a`, `b`, `c` and so on, in input order. Subtract and Divide start from the first input. |
+| **Calculate** | Numbers | Adds, subtracts, multiplies or divides the inputs, or applies a formula. By default, it gives **No output** if a number is missing: see [Missing numbers in Calculate](#missing-numbers-in-calculate) | **Operation**: Add · Subtract · Multiply · Divide · Use formula (Add). **Value** (0): one more number the operation applies, after the inputs — the node sums itself up as *a + b + … + 0*. With Multiply or Divide, set **Value** to 1 to calculate with the inputs alone. With **Use formula**, **Formula**, in which the inputs are `a`, `b`, `c` and so on, in input order. Subtract and Divide start from the first input. |
 | **Change text case** | Text | Changes the text's case | **Case** (Uppercase): Uppercase · Lowercase · Title Case · Sentence case · camel · PascalCase · snake · UP · kebab-case · Train-Case · SCREAMING-KEBAB-CASE · Capitalize Words · Capitalize first letter · Invert case · Altern |
 | **Clean up HTML** | Text | Tidies HTML markup | **Remove element attributes, such as class or style** (off). It keeps `src` and `alt`, so an image still shows. |
 | **Combine yes/no values** | Yes/no values | Gives one yes/no value from several | **Operation**: All inputs must be true · One or more inputs must be true · Exactly one input must be true (All inputs must be true). **Negate** (off) |
@@ -87,6 +87,23 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | **Text to yes/no** | Text, Yes/no values | Tests the text against a condition and outputs one value if it holds and another if it doesn't | **Operator**: `= (equals)` · `!= (not equal)` · contains · does not contain · starts with · does not start with · ends with · does not end with · is empty · is not empty · matches regex (`= (equals)`) · **Value** (empty) · **Case sensitive** (off). Under **Output**: **True - condition matches** and **False - no match** |
 | **Trim whitespace** | Text | Removes whitespace at the start or end, or replaces duplicate whitespace with one space | **Remove whitespace at the start** (on) · **Remove whitespace at the end** (on) · **Replace duplicate whitespace with one space** (off) |
 | **Yes/no to text** | Text, Yes/no values | Writes a yes/no value as text | **Output if yes** (`1`) · **Output if no** (`0`) · **Output if empty** (`0`). An empty input gives the text of **Output if no**; **Output if empty** doesn't change that. |
+
+### Missing numbers in Calculate
+
+By default, **Calculate** gives a result only if every input it uses is a number. If one of them isn't, the node gives **No output**: an import leaves the field's stored value unchanged, and in a feed the record has no value for the field.
+
+For example, an import divides a supplier's *Stock* by 10. If a row has no stock, the product keeps the stock it has.
+
+These inputs count as missing:
+
+- **No output**, **Empty value**, empty text and an empty list
+- A text that can't be read as a number, such as `n/a`. A number with a unit, such as `12 kg`, is read as 12
+
+The number 0 is not missing: the node calculates with it.
+
+**One missing number is enough**, even if you add several inputs: the node doesn't add up the others. With **Use formula**, only the inputs that the formula names count.
+
+An import or a feed writes no log entry for a missing number. To see what the node gives, [test it in the Preview](#test-a-node-in-the-preview) with the test input **No output**.
 
 ### If/then/else
 
@@ -306,6 +323,7 @@ Changing the node's settings keeps your test inputs, so you can switch **Output 
 A node that can't build a value leaves **that field** out of the record. The rest of the record is written, and the run goes on. In an import the value stored before stays; in a feed the record has no value for the field. That happens when:
 
 - a [JavaScript node's script fails](/en/reference/javascript-node.html#when-a-script-fails) — wherever it is in the pipeline, the nodes after it don't run. A script whose result can't be used is the exception: the node after it gets that error as its input, as below;
+- **Calculate** divides by 0, or its result is too large, and the node is set to give **No output** then, as it is by default;
 - a node gets another node's error as its input, and can't do anything with it;
 - a node gets a value of a type it can't take. A feed's log entry begins *Couldn't use a value because a node can't take it. Check the source data and the node's settings.*; an import's says *This value couldn't be converted for this field. Check the value in the file and the field's mapping, and import again.*
 
