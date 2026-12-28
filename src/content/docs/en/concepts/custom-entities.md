@@ -361,6 +361,6 @@ With **Delete all records**, records of the custom entity that use each other do
 Channels stop getting the deleted products.
 
 1. Select **Reset catalog**, type your account key and select **Reset catalog permanently**.
-2. If a record uses products in a required field, the app asks once more, `Reset the catalog?`. Choose **Reset catalog** to reset it, which also empties that field on those records.
+2. If a record uses products in a required field, the app asks once more, `Reset the catalog?`. Choose **Reset catalog** to reset it, which also removes the published products from that field on those records.
 
 The reset runs in the background. The page shows the job, and you can leave the page and keep working. If you left it, click **Active jobs** in the header and select the job, named `Reset catalog`. If it is no longer listed there, find it under **Settings → Background jobs**.
