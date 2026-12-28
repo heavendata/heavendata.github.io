@@ -38,7 +38,7 @@ A new node starts with a script that gives its input on unchanged — two commen
 | Text | a string |
 | A number | a number |
 | A yes/no value | `true` or `false` |
-| A date | a `Date` |
+| A date | a `Date`, in UTC: see [Dates](#dates) |
 | A list | an array, whole — so `input.map(…)` and `input.filter(…)` work. An empty item in it is `null` |
 | A value per language | an object; `input.get('en-US')` gives the text of one language |
 | A measurement set | an object with one number per measurement, by its code: `input.height` |
@@ -67,6 +67,14 @@ A custom attribute is read by its attribute code, as in `record.get('color')`.
 | Any other object | An error: see [Couldn't use the script's result](#messages-about-a-failed-script) |
 
 When a script has nothing to give, return `undefined` to keep what is stored, and `null` only to clear it on purpose. To check which one a script gives, [test the node in the Preview](/en/reference/pipeline-nodes.html#test-a-node-in-the-preview): give it **No output** as its input and read **Output**.
+
+### Dates
+
+**A script's time zone is UTC.** A **Date** attribute has no time zone, so its stored date and time reach the script as a time in UTC: May 1, 2026 is `2026-05-01T00:00:00.000Z`. `input.getDate()` and `input.getUTCDate()` both give `1`, and a `Date` you return keeps the date and time it has in UTC.
+
+To give a date as text, write it in the script: `input.toISOString().slice(0, 10)` gives `2026-05-01`. To write it in another format, use the node [Date to text](/en/reference/pipeline-nodes.html#date-to-text) instead of a script.
+
+In an import, a date in a CSV file reaches the script as the text in the cell. An Excel cell formatted as a date reaches it as a `Date`.
 
 ### Assets
 
