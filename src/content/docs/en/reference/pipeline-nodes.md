@@ -107,7 +107,7 @@ These inputs count as missing:
 - **No output**, **Empty value**, empty text and an empty list
 - A text that can't be read as a number, such as `n/a`
 - With Add, Subtract, Multiply or Divide, a list with an item that isn't a number
-- A measurement set, and the output of [**Text to measurements**](/en/reference/measurement-nodes.html#text-to-measurements). For a set, choose one of its measurements in the **Source field** instead
+- A measurement set, and the output of [**Text to measurements**](/en/reference/measurement-nodes.html#text-to-measurements). In a feed, choose one measurement of the set in the **Source field** instead
 - In a feed, or in [Copy values between attributes](/en/products/copy-values-between-attributes.html), a translatable attribute with all its languages. Choose the field of one language in the **Source field** instead, such as *Description (en-US)*
 
 The number 0 is not missing, and a number with a unit, such as `12 kg`, is read as 12.
@@ -115,7 +115,7 @@ The number 0 is not missing, and a number with a unit, such as `12 kg`, is read 
 **Two settings change the default:**
 
 - **Use 0 for inputs that are missing, empty, or not a number** calculates with 0 instead.
-- **Output if the values can't be calculated** gives **Empty value** or a number of your own instead of **No output**. It also applies to a division by 0, to a result that is too large, and to a formula that can't be calculated or gets a list with several values. **Pick item from list** gives a formula one value of a list.
+- **Output if the values can't be calculated** gives **Empty value** or a number of your own instead of **No output**. It also applies to a division by 0, to a result that is too large, and to a formula that has no result for the record's values, such as the square root of a negative number, or that gets a list with several values. It doesn't apply to a mistake in the formula itself. **Pick item from list** gives a formula one value of a list.
 
 **In a bulk edit, a product whose read attributes are all empty [keeps its value](/en/products/bulk-edit.html#when-a-product-keeps-its-value)** with either setting, because the nodes don't run.
 
@@ -339,7 +339,7 @@ Changing the node's settings keeps your test inputs, so you can switch **Output 
 A node that can't build a value leaves **that field** out of the record. The rest of the record is written, and the run goes on. In an import the value stored before stays; in a feed the record has no value for the field. That happens when:
 
 - a [JavaScript node's script fails](/en/reference/javascript-node.html#when-a-script-fails) — wherever it is in the pipeline, the nodes after it don't run. A script whose result can't be used is the exception: the node after it gets that error as its input, as below;
-- **Calculate**, with **Output if the values can't be calculated** left at **No output**, divides by 0, gets a result that is too large, or has a formula that can't be calculated or gets a list with several values. A [missing number](#missing-numbers-in-calculate) is not one of these cases;
+- **Calculate**, with **Output if the values can't be calculated** left at **No output**, divides by 0, gets a result that is too large, or has a formula that gets a list with several values or has no result for the record's values. A mistake in the formula itself leaves the field out whatever you choose there. A [missing number](#missing-numbers-in-calculate) is not one of these cases;
 - a node gets another node's error as its input, and can't do anything with it;
 - a node gets a value of a type it can't take. A feed's log entry begins *Couldn't use a value because a node can't take it. Check the source data and the node's settings.*; an import's says *This value couldn't be converted for this field. Check the value in the file and the field's mapping, and import again.*
 
