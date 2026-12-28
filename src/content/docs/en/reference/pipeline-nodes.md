@@ -37,7 +37,7 @@ These are two different results, and in an import they do opposite things:
 | **No output** | The field's stored value is **left unchanged** | The record has no value for the field |
 | **Empty value** | The field's stored value is **cleared** | The column is empty; a JSON feed writes `null` |
 
-Two nodes let you choose what they give when they have nothing to give: **Pick item from list**, under **Output if no item at this index**, and **Replace text**, under **Output if no match**. Both show the hint *In an import, No output leaves the field's stored value unchanged, and Empty value clears it.* A **Source field** gives **No output** for a field the record doesn't have, unless **Return empty value if field is missing** is ticked.
+Two nodes let you choose what they give when they have nothing to give: **Pick item from list**, under **Output if no item at this index**, and **Replace text**, under **Output if no match**. Both show the hint *In an import, No output leaves the field's stored value unchanged, and Empty value clears it.* [**If/then/else**](#ifthenelse) can give either one as its output. A **Source field** gives **No output** for a field the record doesn't have, unless **Return empty value if field is missing** is ticked.
 
 To see which of the two a node gives, before you import anything, [test it in the Preview](#test-a-node-in-the-preview).
 
@@ -65,6 +65,7 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | **Convert unit** | Numbers | Converts a number from one unit to another, such as cm to mm | See [Measurement nodes](/en/reference/measurement-nodes.html#convert-unit) |
 | **Extract part of text** | Text | Takes part of the text by position and length | **First character** (1) · **Length** (1). Characters count from 1; a negative **First character** counts from the end, so -1 is the last character. A **Length** of 0 takes the rest of the text, and a negative one takes the characters before **First character**. |
 | **Filter assets by file type** | Lists, Assets | Keeps only the assets of the file types you choose, or all the others | **Assets to keep**: Only the file types chosen · All except the file types chosen (Only the file types chosen) · **File types** (none; at least one is required). Under **Options**: **Keep all assets if none would be left** (off). See [Filter assets by file type](#filter-assets-by-file-type) |
+| **If/then/else** | Text, Numbers, Yes/no values | Gives one output when its conditions match, and another when they don't | Conditions on the node's inputs · **Then output**: Input value · No output · Empty value · Specific value (Input value, the first input) · **Otherwise output**: the same choices (No output). See [If/then/else](#ifthenelse) |
 | **JavaScript** | Code | Runs your own function on the value | **Script**: a new node starts with `function convert(input, record) { return input; }`. See [JavaScript node](/en/reference/javascript-node.html) |
 | **Join lists** | Lists | Joins several lists into one list | None. It skips inputs that give **No output** or **Empty value**. When every input gives **No output**, it gives **No output**; when an input gives **Empty value** and none gives an item, it gives an empty list, which an import stores as cleared. |
 | **Join texts** | Text | Writes the inputs one after another, with a separator, or fills a pattern with them | **Separator** (`,`) · **Maximum length** (empty): an input is added only while the text stays shorter · **Default value** (empty). Under **Pattern**: **Pattern** (empty), such as `Hello {0}!` · **Apply when the inputs are empty** (off). See [Patterns in Join texts](#patterns-in-join-texts) |
@@ -86,6 +87,69 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | **Text to yes/no** | Text, Yes/no values | Tests the text against a condition and outputs one value if it holds and another if it doesn't | **Operator**: `= (equals)` · `!= (not equal)` · contains · does not contain · starts with · does not start with · ends with · does not end with · is empty · is not empty · matches regex (`= (equals)`) · **Value** (empty) · **Case sensitive** (off). Under **Output**: **True - condition matches** and **False - no match** |
 | **Trim whitespace** | Text | Removes whitespace at the start or end, or replaces duplicate whitespace with one space | **Remove whitespace at the start** (on) · **Remove whitespace at the end** (on) · **Replace duplicate whitespace with one space** (off) |
 | **Yes/no to text** | Text, Yes/no values | Writes a yes/no value as text | **Output if yes** (`1`) · **Output if no** (`0`) · **Output if empty** (`0`). An empty input gives the text of **Output if no**; **Output if empty** doesn't change that. |
+
+### If/then/else
+
+**If/then/else** checks conditions on its inputs. It gives the **Then output** if they match, and the **Otherwise output** if they don't. For the steps, see the example [Write the sale price while a product is on sale](/en/channels/setup-custom-product-feed.html#write-the-sale-price-while-a-product-is-on-sale).
+
+**Connect every field that a condition or an output needs** to the node, with **Add source**. The node can't read any other field of the record. Its settings name each input by its field and the node it comes from, such as *"Stock" (Source field)*.
+
+You set the conditions as in the product list's [Filter](/en/products/product-list.html#filter): with **Add condition** and **Add group**, combined by AND or OR. For each of the two outputs, you choose what the node gives:
+
+| Output | What the node gives |
+| --- | --- |
+| **Input value** | The value of the **Input** you choose, unchanged: a list stays a list, and an asset stays an asset. With only one input connected, there is nothing to choose |
+| **No output**, **Empty value** | No value; see [No output and Empty value](#no-output-and-empty-value) |
+| **Specific value** | The **Output value** you enter: a **Text**, a **Number**, **Yes** or **No** |
+
+Some examples:
+
+| To | Condition | **Then output** | **Otherwise output** |
+| --- | --- | --- | --- |
+| Write the availability | *Stock* **Greater than** `0` | Text `in stock` | Text `out of stock` |
+| Fill an empty short description | *Short description* **Is empty** | Input *Description* | Input *Short description* |
+| Ignore a supplier's `-` in an import | *Material* **Equals** `-` | **No output**, to leave the stored value unchanged, or **Empty value**, to clear it | Input *Material* |
+| Use one name for a material in a bulk edit | *Material* **Contains** `cott` | Text `Cotton`, which replaces the whole value | Input *Material*, to keep the other materials |
+
+**For a third case, use a second If/then/else.** Connect it to the first one as an input. Then set the first one's **Otherwise output** to **Input value**, and choose the second node as the **Input**.
+
+#### Which conditions an input offers
+
+The type of an input decides its conditions:
+
+| The input | Is compared as | Conditions |
+| --- | --- | --- |
+| A number or money attribute, or the node **Calculate** or **Round number** | A number | **Equals**, **Not equal**, **Greater than**, **Greater or equal**, **Lower than**, **Lower or equal**, **Is empty** |
+| A date attribute | A date | The same six comparisons, with a date you enter, and **Is null**, **Is not null** |
+| A yes/no attribute, or the node **Text to yes/no** or **Combine yes/no values** | Yes or no | The switch **Value**: on for yes, off for no |
+| An Option list or Country list attribute | Its options or countries | **Includes any of**, **Includes all of**, **Includes none of**, **Is empty**, **Is not empty** |
+| The node **Split text into list** | A list of texts | **Includes**, **Does not include**, **In**, **Not in**, **Is empty**, **Is not empty** |
+| An **Assets** or **Object reference** attribute | Empty or not | **Is empty**, **Is not empty**. The other conditions of a list are offered too, but they can't find a file or a record by its name: **Includes** never matches, and **Does not include** always does |
+| Anything else, such as a text attribute or most other nodes | Text | **Equals**, **Contains**, **Starts with**, **Ends with** and their opposites, **Is empty**, **Is not empty** |
+
+**In an import, every column of the file is compared as text.** To compare a column as a number, add the node **Calculate** between its **Source field** and **If/then/else**, and leave its settings as they are: it then gives the column's number unchanged.
+
+**In a feed, a field that isn't an attribute of the product itself takes only conditions that text has too**, such as **Equals**. Examples are *Created* and a field of a referenced record, such as *Brand > Founded*. The app offers number and date conditions for such a field, but you can't save the channel with one that text doesn't have, such as **Greater than**. To compare a number, add **Calculate** in between, as in an import.
+
+A condition compares an input with a value you enter, not with another input or with today's date. To compare two numbers, subtract them with **Calculate**, connect the result, and compare it with 0.
+
+#### What a condition matches
+
+The conditions match as they do in a [filter](/en/products/product-list.html#what-a-condition-matches), except on [translatable attributes](#translatable-attributes-in-ifthenelse), and on **Assets** attributes, whose files the node can't count:
+
+- Upper and lower case count as the same.
+- **A condition that excludes something also matches an input without a value.** *Material* **Not equal** `Cotton` matches a product without a material, and a yes/no input with **Value** off matches a product that has no value for it.
+- **Is empty** matches **No output**, **Empty value**, an empty text and an empty list.
+
+**In a bulk edit, a product whose read attributes are all empty [keeps its value](/en/products/bulk-edit.html#when-a-product-keeps-its-value)**, even if a condition such as **Is empty** matches.
+
+#### Translatable attributes in If/then/else
+
+**If a condition reads a translatable attribute, the node decides for each language on its own.** Take the example that fills an empty short description: a product with an English short description, but no German one, gets its *Short description* in English and its *Description* in German. A language gets no output if none of the attributes that the conditions and outputs use has a value in it.
+
+**The node decides once for all languages** if no condition reads a translatable attribute, or if the product has no value in any language for the translatable attributes that the conditions read. It then gives the output with all its languages.
+
+**In a CSV or Excel feed, a column can stay empty if only one of the two outputs is translatable** and no condition reads a translatable attribute, for example the text `n/a` if *On sale* is yes, and otherwise *Description*. To avoid this, map one output column for each language, and choose the field of that language in the **Source field**, such as *Description (en-US)*.
 
 ### Patterns in Join texts
 
@@ -258,4 +322,4 @@ The step's log file has an entry per value, naming the field, and the record: by
 - [Price lists](/en/concepts/price-lists.html) — how **Build price** finds or creates a price list
 - [Import or delete products from a file](/en/import/import-products.html) — the import's **Map columns** step
 - [Data sources](/en/import/data-sources.html) — a dataset's **Mapping** tab
-- [Custom product feeds](/en/channels/setup-custom-product-feed.html) — a feed's fields
+- [Custom product feeds](/en/channels/setup-custom-product-feed.html) — a feed's fields, and an example with **If/then/else** step by step
