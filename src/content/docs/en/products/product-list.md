@@ -73,7 +73,7 @@ The columns for dates, the product ID, categories, tags and variant configuratio
 
 **Created, Last updated, Product ID and Tags belong to the whole product.** With **List product variants** on, every product variant of a product shows the same dates, product ID and tags, even if only one of them changed.
 
-The filter in the column header doesn't work reliably for **Created**, **Last updated**, **Categories** and **Variant configuration**; see [Column header filters](#column-header-filters).
+To filter on **Created**, **Last updated**, **Categories** or **Variant configuration**, use [Filter](#filter) in the toolbar: their columns have no filter in the header.
 
 ## Selecting products
 
@@ -213,7 +213,7 @@ The column shows the countries' names in your working language, each with its co
 
 Click the filter icon in a column header and define the filter in the menu that opens. A column header filter applies to that one column; to combine conditions, or to filter on a field that is not shown as a column, use **Filter** instead.
 
-**For Created, Last updated, Categories and Variant configuration, use [Filter](#filter) in the toolbar.** The filter in the header of these four columns doesn't work reliably. With **Contains**, the list shows *Couldn't load the products.* With **Equals** and a date, it shows *No products match your search or filter*, even if there are products from that day. Click **Reset** in that filter to see the rows again. Use **Filter** for the columns of your **Date**, **Object reference** and **Measurement set** attributes too: their header filter is the same.
+**Some columns have no filter in their header:** **Created**, **Last updated**, **Categories**, **Variant configuration**, and the columns of your **Date**, **Object reference** and **Measurement set** attributes. Use [Filter](#filter) in the toolbar for them. The column of a single measurement, such as *Package size › Height*, has a filter in its header.
 
 ### What a condition matches
 
@@ -235,7 +235,7 @@ Which of these conditions you can choose depends on the field.
 
 **To leave out the products with no value,** add a second condition on the same field to the same AND group: **Is not empty** or **Is not null**, whichever the field offers. For a number, **Filter** offers neither, so replace **Not equal** by two conditions in an OR group: **Greater than** `5` and **Lower than** `5` find every number other than 5, and no product without one. A yes/no attribute has no such condition: a filter can't separate the products set to no from the products with no value.
 
-**An asset attribute is filtered by its number of assets, and a product without assets has 0.** So, unlike in the table, **Equals** `0` and **Lower than** `1` find the products without assets. In **Filter**, choose **Count** under **Property** first. **Not equal** doesn't work on the count: use **Greater than** and **Lower than** in an OR group instead.
+**An asset attribute is filtered by its number of assets, and a product without assets has 0.** So, unlike in the table, **Equals** `0` and **Lower than** `1` find the products without assets. In **Filter**, choose **Count** under **Property** first.
 
 **A condition on a translatable attribute is tested in your [working language](/en/concepts/languages.html#working-language).** With German selected, **Is empty** on the description finds the products with no German description, also when they have an English one. An Option list or a Country list holds the same value in every language, so their conditions are the exception.
 
@@ -319,12 +319,12 @@ When you change the list while it shows a product view, for example by adding a 
 Option | Choices
 --- | ---
 What to export | **Product data**, or [**Product variant prices**](#exporting-prices).
-Columns | **All product attributes**, or **Visible product attributes (n)** — only the attributes and fields shown as columns in the list.
+Columns | **All product attributes**, or **Visible product attributes (n)** — only the attributes and fields shown as columns in the list, without **Categories** and **Variant configuration**.
 Products | **All products**; **Filtered products (n)** — the products the list matches with its search, categories and filters applied; or **Selected products (n)** — the rows you selected. While **List product variants** is on, the last option reads **Selected product variants (n)**, and the export holds the product variants you selected.
 Data | **Published data** — only published products, with the values that are published; or **Latest saved data** — every product that isn't archived, with its saved changes, including those that aren't published yet.
 Format | **Excel workbook** or **CSV file**.
 
-**With Visible product attributes, the Categories and Variant configuration columns aren't exported, and the Tags column is exported empty.** Remove the Tags column from the file before you import it again: an empty cell [removes all of a product's tags](/en/import/import-products.html#columns-that-hold-tag-names).
+**With Visible product attributes, the Tags column is exported empty.** Remove the Tags column from the file before you import it again: an empty cell [removes all of a product's tags](/en/import/import-products.html#columns-that-hold-tag-names).
 
 **Filtered products (n)** applies the list's filter in your working language, as the list does. The working language does not limit which languages the file contains.
 

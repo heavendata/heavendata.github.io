@@ -51,8 +51,8 @@ its product variants matches all conditions.
 A category includes its subcategories only when every product must be in it. In an *or*, such as "red
 or in the category Sale", name the subcategories too.
 
-Your AI client can't filter products by their **Status** itself. In the product list, filter by it in
-the header of the **Status** column and save a
+Your AI client can't filter products by their **Status** itself. In the product list, choose **Status** in
+[**Filter**](/en/products/product-list.html#filter) and save a
 [product view](/en/products/product-list.html#product-views). Then name the view: "the products in my
 view Drafts". Products can't be filtered by their prices in a price list.
 
