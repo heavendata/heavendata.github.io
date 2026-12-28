@@ -52,7 +52,7 @@ While the list shows products, the copy applies to every product variant of each
 | Is empty | It keeps its value. The only exception is an [option for shared attributes](#copy-from-product-variants-to-the-whole-product) |
 | Has a value that doesn't fit, for example text without a number for a number attribute, or an option the list doesn't have | It keeps its value, and the log file says why |
 
-**A number attribute or a [money attribute](/en/concepts/money-attributes.html) takes the number from a text,** so `12 kg` becomes `12`. The log file doesn't mention what was left out. A comma counts as a thousands separator, not as the decimal separator: `2,5` becomes `25`, and `12,99 €` becomes `1299`. If your texts have decimal commas, add the node **Text to number** to the mapping, with `,` as its **Decimal separator**; see [Change values on the way](#change-values-on-the-way).
+**A number attribute or a [money attribute](/en/concepts/money-attributes.html) takes the number from a text,** so `12 kg` becomes `12`. The log file doesn't mention what was left out. A minus sign or hyphen beside the number makes it negative: `A-12` becomes `-12`. If a point, a comma or a hyphen in the text keeps the number from being read, as in `ca. 12 kg` or `10 - 20 cm`, nothing is copied, and the log file says why. A comma counts as a thousands separator, not as the decimal separator: `2,5` becomes `25`, and `12,99 €` becomes `1299`. If your texts have decimal commas, add the node **Text to number** to the mapping, with `,` as its **Decimal separator**; see [Change values on the way](#change-values-on-the-way).
 
 If the product's [product type](/en/concepts/product-types.html) doesn't include the attribute you copy into, nothing is copied into it, and the log file says so.
 
@@ -166,7 +166,7 @@ To copy values between attributes of many records of a [custom entity](/en/conce
 
 - **Only the ticked records are changed.** The button shows only while records are ticked, so there is no copy with nothing selected.
 - **Channels get the changes at once.** Records have no draft and no published version, and no product variants, so there is no **Copy options** step, and the permission **Edit products** is enough. The copy can't be undone: [export the records first](/en/concepts/custom-entities.html#change-many-records-at-once) if you may need the old values back.
-- **The copy never empties an attribute,** required or not: if the field you copy from is empty in a record, the field you copy into keeps its value there.
+- **An empty value is never copied,** whether or not the attribute you copy into is required: if the field you copy from is empty in a record, the field you copy into keeps its value there.
 - **A record that already lacks a required value stays as it is,** with all its values, unless the same copy gives it every required value it lacks. Add the missing values on the record's page, then copy again with only this record ticked.
 
 The [result](#check-the-result) counts records, and the log file is `custom-entity-copy-values-log.txt`. It names each record in which a value couldn't be copied and says why. If a record was left unchanged as a whole, its line names no field, but the text names the required attributes the record lacks. [If the run stops partway](#if-the-run-stops-partway) applies to records too.
