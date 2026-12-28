@@ -19,8 +19,8 @@ Every ready-made product type creates these 13 attributes in three sections, unl
 | --- | --- | --- | --- |
 | General | SKU | Text | Identifies one product variant. |
 | General | Article number | Text | The code all product variants of a product share. |
-| General | Name | Text | |
-| General | Description | Text | |
+| General | Name | Text | [Translatable](/en/concepts/product-types.html#whether-name-and-description-are-translatable) if your account has a default language, or exactly one language. |
+| General | Description | Text | Translatable in the same case as Name. |
 | General | Brand | Text | |
 | General | GTIN | Text | |
 | General | Color | Text with 19 values to pick from, such as Beige, Black, Blue and Multicolor | Half of the product types split their product variants by it. |
@@ -38,7 +38,7 @@ Four more things hold for every ready-made product type:
 - **Its attributes start as Optional**, except the SKU, which is **Required**. An attribute your account already has can start at another level ([what Create creates](/en/concepts/product-types.html#create-it)). Set the [requirement level](/en/concepts/product-types.html#requirement-levels) **Required** on every other attribute a product must have a value for before it is published.
 - **No selling price.** No ready-made product type creates a money attribute for one. Keep it in a money attribute of your own, or as prices in price lists — see [Money attributes and prices](/en/concepts/money-attributes.html#money-attributes-and-prices).
 
-Most of a product type's own attributes, listed below, are text: they offer values to pick from and accept any other value you type. The exceptions are the [attributes that are numbers](#attributes-that-are-numbers). A value list is created in the language the product type is created in. Only Name and Description can be created **Translatable** ([when](/en/concepts/product-types.html#which-language-a-ready-made-product-type-is-created-in)).
+Most of a product type's own attributes, listed below, are text: they offer values to pick from and accept any other value you type. The exceptions are the [attributes that are numbers](#attributes-that-are-numbers). A value list is created in the language the product type is created in.
 
 ## Attributes that are numbers
 

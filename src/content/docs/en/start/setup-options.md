@@ -25,7 +25,9 @@ General products fits any kind of product. It brings [the 13 attributes every re
 
 From the **New product type** page, create a ready-made product type for each kind of product you sell: *Tops & shirts*, *Sofas & armchairs*, *Smartphones* and so on. Each one reuses the attributes General products already created and adds the ones its kind of product needs. The full list is on [Ready-made product types](./ready-made-product-types.html); the steps are on [Product types](/en/concepts/product-types.html#create-a-product-type-from-a-ready-made-one).
 
-The names are created in English or German, depending on your account's languages ([which language](/en/concepts/product-types.html#which-language-a-ready-made-product-type-is-created-in)). Standard setup is refused with *Your catalog already has data. Delete product types and attributes first.* when the account already has an attribute or a section.
+The names are created in English or German, depending on your account's languages ([which language](/en/concepts/product-types.html#which-language-a-ready-made-product-type-is-created-in)). A new account has no languages yet, so Standard setup creates Name and Description with one value for all languages, and that can't be changed later. If you want them [translatable](/en/concepts/product-types.html#whether-name-and-description-are-translatable), choose **Empty setup** instead, add your languages under **Settings → Languages**, and then create *General products* from the **New product type** page.
+
+Standard setup is refused with *Your catalog already has data. Delete product types and attributes first.* when the account already has an attribute or a section.
 
 Accounts set up before 21 October 2026 got the product type *Simple product* instead. Its attributes are reused by the ready-made product types in the same way.
 

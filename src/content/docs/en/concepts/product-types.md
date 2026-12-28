@@ -71,7 +71,20 @@ Creating a ready-made product type your account already has creates a second pro
 
 The ready-made product types exist in English and German. The app shows and creates them in German when your account's languages include German and not English, and in English in every other case, including an account with both. The rule applies to the product type's name, its sections, its attributes and their values. Attribute codes and the product type's key are English in every account, so an import mapping works the same way in a German account. The app's own text on these pages stays English.
 
-Name and Description are created **Translatable** when your account has a default language, or exactly one language; otherwise they hold one value per product, as every other attribute a ready-made product type creates does. **Translatable** can't be changed once the attribute is created, so check it on the page before you choose **Create**.
+### Whether Name and Description are translatable
+
+It depends on your account's [languages](./languages.html) when you create the product type:
+
+| Your account has | Name and Description are created |
+| --- | --- |
+| A default language, or exactly one language | **Translatable**: they hold one value per language. An import stores a value without a language [in the default language or the only one](./languages.html#values-without-a-language-in-an-import), so a file with a single *Name* column still works. |
+| No language, or several and none is the default | Not translatable: they hold one value for all languages. |
+
+Every other attribute a ready-made product type creates holds one value for all languages.
+
+**Set up your languages before you create your first ready-made product type,** because **Translatable** can't be changed once the attribute is created. Add them under **Settings → Languages**, and if there are several, turn on **Default language** for one. To decide it yourself, select Name or Description on the product type's page while it is still marked **New**, and turn **Translatable** on or off on the **General** tab.
+
+**A Name or Description your account already has is reused as it is.** One that a ready-made product type created before December 20, 2026 is not translatable, unless **Translatable** was turned on by hand. To have it translatable, [replace the attribute](./attributes.html#change-attribute-type-or-translatable-settings-later). In step 4 of the replacement, turn on **Translatable** and choose the [role](./attribute-roles.html) `product.name` for Name or `product.description` for Description, so that the next ready-made product type reuses it.
 
 ## Create a product type from a blank one
 
