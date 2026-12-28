@@ -52,7 +52,7 @@ While the list shows products, the copy applies to every product variant of each
 | Is empty | It keeps its value. The only exception is an [option for shared attributes](#copy-from-product-variants-to-the-whole-product) |
 | Has a value that doesn't fit, for example text without a number for a number attribute, or an option the list doesn't have | It keeps its value, and the log file says why |
 
-**A number attribute or a [money attribute](/en/concepts/money-attributes.html) takes the number from a text,** so `12 kg` becomes `12`. The log file doesn't mention what was left out. A comma isn't read as the decimal separator but ignored: `2,5` becomes `25`, and `12,99 €` becomes `1299`. If your texts have decimal commas, add the node **Text to number** to the mapping, with `,` as its **Decimal separator**; see [Change values on the way](#change-values-on-the-way).
+**A number attribute or a [money attribute](/en/concepts/money-attributes.html) takes the number from a text,** so `12 kg` becomes `12`. The log file doesn't mention what was left out. A comma counts as a thousands separator, not as the decimal separator: `2,5` becomes `25`, and `12,99 €` becomes `1299`. If your texts have decimal commas, add the node **Text to number** to the mapping, with `,` as its **Decimal separator**; see [Change values on the way](#change-values-on-the-way).
 
 If the product's [product type](/en/concepts/product-types.html) doesn't include the attribute you copy into, nothing is copied into it, and the log file says so.
 
