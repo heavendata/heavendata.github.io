@@ -107,7 +107,7 @@ SHIRT-1;Leinenhemd
 SHIRT-2;Wollpullover
 ```
 
-With German (Germany) as the default language, both names are stored in German. Names the products have in other languages stay as they are.
+With German (Germany) as the default language and `name` mapped to **Name**, both names are stored in German. Names the products have in other languages stay as they are.
 
 The field you map the column to, and **Language code**, decide the language of a value:
 
@@ -117,6 +117,8 @@ The field you map the column to, and **Language code**, decide the language of a
 | **Name** | Yes | The language the row's code stands for |
 | **Name** | No | The default language, or your account's only language |
 
+If the file has a column for each language, map each one to its language, the default language too: a mapping can't hold both **Name** and **Name (en-US)**.
+
 This applies to products and custom entity records, in a file you import yourself and in a [data source](/en/import/data-sources.html). A custom entity import has no **Language code** field, so a column mapped to **Name** always follows the last row of the table. A translatable **Option list** holds the same options in every language, so its codes need no language, and each of its label columns names one.
 
 **An empty cell clears the value in that one language** and leaves the other languages as they are.
@@ -125,13 +127,13 @@ This applies to products and custom entity records, in a file you import yoursel
 
 The import can't store the value in these cases:
 
-- A column is mapped to **Language code**, but the row's cell is empty or holds a code that none of your languages accepts. The default language isn't used then.
+- A column is mapped to **Language code**, but the row's cell in that column is empty or holds a code that none of your languages accepts. The default language isn't used then.
 - No column is mapped to **Language code**, and your account has several languages but no default language, or no languages at all.
 
 | The import is for | What happens to the row |
 | --- | --- |
 | Products | It is imported without the value. What the product had stays as it is. |
-| A custom entity | It isn't imported. If the cell is empty, it is imported, and the record keeps the values it had. |
+| A custom entity | It isn't imported. Only if the attribute's own cell is empty too, the row is imported, and the record keeps the values it had. |
 
 The import's log names the row and the attribute, and says: *This field is translatable, so its value needs a language.* Correct the code in the file, turn on **Default language** for one of your languages, or map the column to the field of one language, such as **Name (de-DE)**. Then import the file again.
 
