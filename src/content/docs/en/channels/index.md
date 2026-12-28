@@ -70,6 +70,35 @@ Fetches are recorded per file name. If you rename a feed's file, the line starts
 fetch. A feed with a date placeholder in its file name, such as `products_{yyyyMMdd}.csv`, shows the last fetch
 of the file that its latest run wrote.
 
+## Duplicate a channel
+
+**Duplicate opens a copy of the channel that isn't created yet.** The copy exists once you choose
+**Create**. The original doesn't change.
+
+You need the
+[**Edit channels** permission](/en/organization-settings/user-management.html#permissions-for-channels-and-data-sources).
+
+1. In the **Channels** list, open the channel's menu and choose **Duplicate**. The channel
+   editor opens on the copy.
+2. Change what should differ, and enter what the copy leaves empty (see the table).
+3. Choose **Create**. You return to the **Channels** list, with the copy in it.
+4. To run the copy, turn on **Enabled** in its row.
+
+If you leave the copy without changing anything, no channel is created. If you did change something,
+you are asked whether to create it.
+
+| Setting | In the copy |
+|---|---|
+| **Name** | The original's name followed by *copy*, for example *Winter catalog copy* |
+| **Enabled** | Off |
+| **Feeds, format, templates and publishing** | The same as the original's, except for the two rows below |
+| **Passwords** | Empty |
+| **Username** of a channel that publishes by **FTP server** | Empty. Enter one that no other channel or data source uses; the copy can't be created without it. |
+
+**A copy that publishes by File transfer or Email delivers to the same place as the original.** Change
+the folder, file name or recipients under **Publishing** before you enable it, if it should deliver
+somewhere else.
+
 ## Deleting and restoring a channel
 
 **Deleting a channel stops it but keeps it**, with its settings, passwords and versions, so

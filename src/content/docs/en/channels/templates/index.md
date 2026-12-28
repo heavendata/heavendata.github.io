@@ -71,7 +71,7 @@ An older channel can be on Liquid without anyone having chosen it:
 
 | Channel | What **Options → Template language** shows | What to do |
 | --- | --- | --- |
-| Created before the setting existed | **Liquid** | Switching means rewriting its templates — **Duplicate** the channel from the channels list and convert the copy |
+| Created before the setting existed | **Liquid** | Switching means rewriting its templates — [**Duplicate** the channel](/en/channels.html#duplicate-a-channel) from the channels list and convert the copy |
 | Created from a **Template "‹entity›" feed** card before 4 September 2026 | **Liquid** | If its templates are still empty, set **Scriban (recommended)** and save before you write anything; otherwise convert a copy, as above |
 
 :::caution
