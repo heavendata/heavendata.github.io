@@ -123,16 +123,19 @@ The type of an input decides its conditions:
 | A date attribute | A date | The same six comparisons, with a date you enter, and **Is null**, **Is not null** |
 | A yes/no attribute, or the node **Text to yes/no** or **Combine yes/no values** | Yes or no | The switch **Value**: on for yes, off for no |
 | An Option list or Country list attribute | Its options or countries | **Includes any of**, **Includes all of**, **Includes none of**, **Is empty**, **Is not empty** |
-| Any other attribute that holds a list, such as **Assets**, or the node **Split text into list** | A list | **Includes**, **Does not include**, **In**, **Not in**, **Is empty**, **Is not empty** |
+| The node **Split text into list** | A list of texts | **Includes**, **Does not include**, **In**, **Not in**, **Is empty**, **Is not empty** |
+| An **Assets** or **Object reference** attribute | Empty or not | **Is empty**, **Is not empty**. The other conditions of a list are offered too, but they can't find a file or a record by its name: **Includes** never matches, and **Does not include** always does |
 | Anything else, such as a text attribute or most other nodes | Text | **Equals**, **Contains**, **Starts with**, **Ends with** and their opposites, **Is empty**, **Is not empty** |
 
 **In an import, every column of the file is compared as text.** To compare a column as a number, add the node **Calculate** between its **Source field** and **If/then/else**, and leave its settings as they are: it then gives the column's number unchanged.
+
+**In a feed, a field that isn't an attribute of the product itself takes only conditions that text has too**, such as **Equals**. Examples are *Created* and a field of a referenced record, such as *Brand > Founded*. The app offers number and date conditions for such a field, but you can't save the channel with one that text doesn't have, such as **Greater than**. To compare a number, add **Calculate** in between, as in an import.
 
 A condition compares an input with a value you enter, not with another input or with today's date. To compare two numbers, subtract them with **Calculate**, connect the result, and compare it with 0.
 
 #### What a condition matches
 
-The conditions match as they do in a [filter](/en/products/product-list.html#what-a-condition-matches), except on [translatable attributes](#translatable-attributes-in-ifthenelse):
+The conditions match as they do in a [filter](/en/products/product-list.html#what-a-condition-matches), except on [translatable attributes](#translatable-attributes-in-ifthenelse), and on **Assets** attributes, whose files the node can't count:
 
 - Upper and lower case count as the same.
 - **A condition that excludes something also matches an input without a value.** *Material* **Not equal** `Cotton` matches a product without a material, and a yes/no input with **Value** off matches a product that has no value for it.
