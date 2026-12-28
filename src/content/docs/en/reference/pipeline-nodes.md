@@ -1,6 +1,6 @@
 ---
 title: "Field processing pipeline nodes"
-description: "The nodes of the field processing pipeline, in imports and channel feeds: what each one does, its settings and their defaults, No output and Empty value, testing a node in the Preview, and what happens when a node can't build a value."
+description: "The nodes of the field processing pipeline, in imports and channel feeds: what each one does, its settings and their defaults, the functions of a Calculate formula, No output and Empty value, testing a node in the Preview, and what happens when a node can't build a value."
 sidebar:
   order: 5
 ---
@@ -69,7 +69,7 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | **Add URL parameters** | Text | Adds parameters to a URL, such as `utm_source` for tracking | One row per parameter: **Name** (required) · **Value** (empty). **Add parameter** adds a row; at least one is required. See [Nodes for URLs](#nodes-for-urls) |
 | **Asset to public URL** | Assets | Gives the public URL of an asset's file | **Image variant**: *Original (key default)*, *Original (key original)*, then your [image variants](/en/assets/asset-variants.html) by name (*Original (key default)*). Both Original options give the same file under a different URL. |
 | **Build price** | Numbers | Makes one price from columns or fixed values, and finds or creates its [price list](/en/concepts/price-lists.html) | Nine fields, each a [value source](#value-sources): **Amount** (Constant value 0) · **Sale price** · **Currency code** · **Valid from** · **Valid until** · **Price list name** · **Price list external ID** · **Price list external ID system** (Constant value `erp`) · **Price list type**. **Amount**, **Currency code** and **Price list name** are required, and without all three it makes no price. An amount of 0 is a price. It needs at least one input connected, even when every field is a constant value. |
-| **Calculate** | Numbers | Adds, subtracts, multiplies or divides the inputs, or applies a formula. By default, it gives **No output** if a number is missing: see [Missing numbers in Calculate](#missing-numbers-in-calculate) | **Operation**: Add · Subtract · Multiply · Divide · Use formula (Add). **Value** (empty): one more number the operation applies, after the inputs. Leave it empty to calculate with the inputs alone. With **Use formula**, **Formula**, in which the inputs are `a`, `b`, `c` and so on, in input order. Subtract and Divide start from the first input. **Output if the values can't be calculated**: No output · Empty value · Specific value (No output); **Output value** for Specific value. Under **Options**: **Use 0 for inputs that are missing, empty, or not a number** (off) |
+| **Calculate** | Numbers | Adds, subtracts, multiplies or divides the inputs, or applies a formula. By default, it gives **No output** if a number is missing: see [Missing numbers in Calculate](#missing-numbers-in-calculate) | **Operation**: Add · Subtract · Multiply · Divide · Use formula (Add). **Value** (empty): one more number the operation applies, after the inputs. Leave it empty to calculate with the inputs alone. Subtract and Divide start from the first input; the line under **Operation** says what the node does with the inputs connected to it, by name. With **Use formula**, **Formula** (empty; required): see [Formulas in Calculate](#formulas-in-calculate). **Output if the values can't be calculated**: No output · Empty value · Specific value (No output); **Output value** for Specific value. Under **Options**: **Use 0 for inputs that are missing, empty, or not a number** (off) |
 | **Change text case** | Text | Changes the text's case | **Case** (Uppercase): Uppercase · Lowercase · Title Case · Sentence case · camel · PascalCase · snake · UP · kebab-case · Train-Case · SCREAMING-KEBAB-CASE · Capitalize Words · Capitalize first letter · Invert case · Altern |
 | **Clean up HTML** | Text | Tidies HTML markup | **Remove element attributes, such as class or style** (off). It keeps `src` and `alt`, so an image still shows. |
 | **Combine yes/no values** | Yes/no values | Gives one yes/no value from several | **Operation**: All inputs must be true · One or more inputs must be true · Exactly one input must be true (All inputs must be true). **Negate** (off) |
@@ -111,7 +111,7 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 
 ### Missing numbers in Calculate
 
-By default, **Calculate** gives a result only if every input it uses is a number. If one of them isn't, it gives [**No output**](#no-output-and-empty-value). With **Use formula**, it uses only the inputs that the formula names.
+By default, **Calculate** gives a result only if every input it uses is a number. If one of them isn't, it gives [**No output**](#no-output-and-empty-value). With **Use formula**, it uses only the inputs that [the formula](#formulas-in-calculate) names.
 
 For example, an import divides a supplier's *Stock* by 10, with the **Operation** Divide and the **Value** `10`. If a row has no stock, the product keeps the stock it has.
 
@@ -133,6 +133,63 @@ The number 0 is not missing, and a number with a unit, such as `12 kg`, is read 
 **In a bulk edit, a product whose read attributes are all empty [keeps its value](/en/products/bulk-edit.html#when-a-product-keeps-its-value)** with either setting, because the nodes don't run.
 
 **Calculate** writes no log entry for a missing number in an import or a feed.
+
+### Formulas in Calculate
+
+With the **Operation** **Use formula**, **Calculate** works out what you write in **Formula**. For example, `Round(a * 1.19, 2)` adds 19% tax to a price and rounds the result to 2 decimals.
+
+**Each input has a letter:** `a` is the first input, `b` the second, and so on up to `z`. **Inputs in the formula**, above the box, lists each letter with its input, such as `a: "Price" (Source field)`. An input after the 26th has no letter, so a formula can't use it.
+
+- **A letter stays with its input.** When you add, delete or reorder inputs, the app changes the letters in the formula, so it still calculates with the same inputs.
+- **A letter without an input is refused**, with a message such as *"c" isn't an input of this node.* The same happens when you delete an input that the formula uses.
+- **In a [bulk edit](/en/products/bulk-edit.html#transform-values), a node in the row of an attribute has one input**, `a`. To use another attribute, select **Edit pipeline** and connect it to the node.
+
+**How to write a formula:**
+
+- Write the inputs' letters in lowercase, and the functions exactly as in the [list below](#functions-in-a-formula): `Round` works, `round` and `ROUND` don't.
+- Write decimals with a point, and separate the values of a function with commas: `Round(a * 1.19, 2)`.
+- Write a percentage as a decimal: `a * 0.19`, not `a * 19%`.
+- The result must be a number. A comparison alone, such as `a > 100`, gives none: use it in `if`.
+
+| To | Write |
+| --- | --- |
+| Add, subtract, multiply, divide | `+` `-` `*` `/`. Multiplication and division come first; use parentheses to change that, as in `(a + b) / 2` |
+| Get the remainder of a division | `a % 3` |
+| Compare, in a condition | `>` `>=` `<` `<=` `=` `!=` (not equal) |
+| Combine conditions | `and`, `or`, `not(…)`, as in `if(a > 10 and b > 0, 1, 0)` |
+
+`^` doesn't raise a number to a power, and gives a wrong number instead. Use `Pow`.
+
+[**Test the formula in the Preview**](#test-a-node-in-the-preview) before you run an import or a feed: the app checks the letters, but not whether a function exists or has the right values.
+
+### Functions in a formula
+
+These are the functions a formula in **Calculate** can use. Each needs exactly the values shown.
+
+| Function | What it gives | Example |
+| --- | --- | --- |
+| `Round(number, decimals)` | The number rounded to 0 to 15 decimals. A half is rounded away from 0 | `Round(a, 2)`: 1.785 gives 1.79 |
+| `Ceiling(number)` | The next whole number up | `Ceiling(a)`: 12.1 gives 13 |
+| `Floor(number)` | The next whole number down | `Floor(a)`: 12.9 gives 12 |
+| `Truncate(number)` | The number without its decimals | `Truncate(a)`: -12.5 gives -12 |
+| `Min(number, number)` | The smaller of two numbers | `Min(a, b)`: 80 and 60 give 60 |
+| `Max(number, number)` | The larger of two numbers. For three, write `Max(Max(a, b), c)` | `Max(a, 0)`: -4 gives 0 |
+| `Abs(number)` | The number without its minus sign | `Abs(a)`: -5 gives 5 |
+| `Sign(number)` | -1 for a negative number, 0 for 0, 1 for a positive number | `Sign(a)`: -7 gives -1 |
+| `if(condition, then, otherwise)` | One of two numbers, depending on a condition | `if(a > 100, 0, 4.95)`: 80 gives 4.95 |
+| `ifs(condition, number, condition, number, …, otherwise)` | The number after the first condition that is true, or the last number if none is | `ifs(a > 100, 0, a > 50, 2.95, 4.95)`: 80 gives 2.95 |
+| `in(number, number, number, …)` | Whether the first number is one of the others. Use it as a condition | `if(in(a, 1, 2, 3), 1, 0)`: 2 gives 1 |
+| `Pow(number, power)` | The number raised to a power. The power must be a whole number: with another one, the result is wrong | `Pow(a, 2)`: 3 gives 9 |
+| `Sqrt(number)` | The square root | `Sqrt(a)`: 9 gives 3 |
+| `Exp(number)` | *e* raised to a power | `Exp(a)`: 0 gives 1 |
+| `Ln(number)` | The natural logarithm | `Ln(a)`: 1 gives 0 |
+| `Log(number, base)` | The logarithm to a base | `Log(a, 2)`: 8 gives 3 |
+| `Log10(number)` | The logarithm to base 10 | `Log10(a)`: 100 gives 2 |
+| `Sin(angle)`, `Cos(angle)`, `Tan(angle)` | The sine, cosine or tangent of an angle in radians | `Cos(a)`: 0 gives 1 |
+| `Asin(number)`, `Acos(number)`, `Atan(number)`, `Atan2(y, x)` | The angle, in radians | `Acos(a)`: 1 gives 0 |
+| `IEEERemainder(number, divisor)` | The difference to the nearest multiple of the divisor, which can be negative. For the usual remainder, use `%` | `IEEERemainder(a, 3)`: 8 gives -1 |
+
+**A condition can't test whether an input is missing.** If an input that the formula names is [missing](#missing-numbers-in-calculate), the formula isn't calculated, even if the input stands only in the part of an `if` that isn't used. To calculate with 0 instead, tick **Use 0 for inputs that are missing, empty, or not a number**.
 
 ### Extract with regular expression
 
