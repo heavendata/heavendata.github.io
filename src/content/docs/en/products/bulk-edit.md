@@ -7,6 +7,8 @@ sidebar:
 
 **Bulk edit** changes attribute values on all the products or product variants you select, in one run. For each attribute, you set one new value, clear the value, or transform the value each product already has, for example to replace a word in every material text.
 
+The records of a [custom entity](/en/concepts/custom-entities.html#change-many-records-at-once) have a bulk edit too, with [a few differences](#bulk-edit-custom-entity-records).
+
 You need the permission **Edit products**. To change what your [channels](/en/channels.html) get in the same run, you also need **Publish products**.
 
 Bulk edit changes attribute values only. To publish, unpublish, archive or delete many products, use the [action of that name](/en/products/product-list.html#acting-on-a-selection) on the product list. To copy the values of one attribute into another, use [Copy values between attributes](/en/products/copy-values-between-attributes.html).
@@ -145,7 +147,6 @@ If the attribute isn't translatable, turn off **Per language** in a Text templat
 
 A pipeline that reads another attribute, or more than one, is shown in the row only as its number of nodes. To change it, click **Edit pipeline** again.
 
-
 ## Change published products too
 
 **Apply changes to published products** decides whether your channels get the changes with this run:
@@ -176,3 +177,14 @@ The window shows the result when the run has finished. If you closed it, click *
 To open the log file, click **View details** and choose `bulk-edit-log.txt` under **Log files**.
 
 **If a run with Transform value stops partway, don't run it again on the same products.** The products it already changed would be transformed a second time: a price raised by 5% would be raised by 5% again. If the run's message refers you to the log file, the file lists the changed products: leave them out when you start the bulk edit again. If the message tells you to find them yourself, compare the products' values first.
+
+## Bulk edit custom entity records
+
+To change many records of a [custom entity](/en/concepts/custom-entities.html), open its list, [tick the records](/en/concepts/custom-entities.html#change-many-records-at-once) and click **Bulk edit** above the list. You choose attributes and what happens to their values as for products, and **Transform value** has the same nodes. These things differ:
+
+- **Channels get the changes at once.** Records have no draft and no published version, so there is no **Apply changes to published products**, and the permission **Edit products** is enough. The bulk edit can't be undone: [export the records first](/en/concepts/custom-entities.html#change-many-records-at-once) if you may need the old values back.
+- **A required attribute can't be emptied.** **Clear value** isn't offered for it. If another change would leave it empty in a record, for example **Remove options** that takes away the last option, the attribute keeps its value there. The record's other changes are made.
+- **A record that already lacks a required value stays as it is,** with all its values, unless the same bulk edit gives it every required value it lacks. Add the missing values on the record's page, then run the bulk edit again for this record.
+- **Set value on a translatable attribute stops the bulk edit before it starts.** The window stays open with the message *Couldn't change the values.*, there is no log file, and no record is changed, not even in the other attributes. Remove the row to run the rest, and [import the values](/en/concepts/custom-entities.html#translatable-columns-in-an-import-file) instead. The import needs an [identifier attribute](/en/concepts/custom-entities.html#general): without one, **Import** on the list creates a new record from every row. As for products, Option lists and Country lists aren't affected.
+
+The [result](#check-the-result) counts records, and the log file is `custom-entity-bulk-edit-log.txt`. It names each record that kept a value and says why.

@@ -146,7 +146,38 @@ The checkbox list shows in the product editor and on a custom entity record's pa
 
 ## Work with records
 
-In the sidebar, every custom entity is listed by its name under **Catalog**, below **Products**. Select one to open its records, and select **New ‹name›** in the header — for example **New Manufacturers** — to add a record by hand. **Import** and **Export** are in the **More actions** menu (⋯) beside it: see [Import records](#import-records) and [Export records](#export-records). To delete records, see [Delete records](#delete-records).
+In the sidebar, every custom entity is listed by its name under **Catalog**, below **Products**. Select one to open its records, and select **New ‹name›** in the header — for example **New Manufacturers** — to add a record by hand. **Import** and **Export** are in the **More actions** menu (⋯) beside it: see [Import records](#import-records) and [Export records](#export-records). To change or delete several records, [tick them in the list](#change-many-records-at-once).
+
+### Change many records at once
+
+Tick records in the list, and buttons for them appear above it, beside the number of records ticked. To change or delete the records, use:
+
+| Button | What it does | Permission |
+| --- | --- | --- |
+| **Bulk edit** | Sets, clears or transforms attribute values on all the ticked records | **Edit products** |
+| **Delete** | [Deletes the ticked records](#delete-the-records-you-tick) | **Delete products** |
+
+- **To tick every record,** select the checkbox in the list's header row. It ticks all the records the filter matches, also those further down that the list hasn't loaded yet. You can then clear the ones to leave out.
+- **Changing the filter clears all ticks,** so set the filter first.
+
+**Records have no draft, so channels get the changes at once.** Neither a bulk edit nor a delete can be undone.
+
+**Before a bulk edit,** [export the ticked records](#export-records) if you may need the old values back. If the custom entity has an [identifier attribute](#general), importing that file with **Import** on the list puts the old values back. It also overwrites other changes made to the records since the export. Three kinds of attributes need care:
+
+- **Translatable attributes:** export to **Excel**. A CSV file [fills a missing language with its fallback language's value](#what-the-file-contains), and importing it would save that value.
+- **Option lists and Country lists:** choose **Code** in the [export window](#what-the-file-contains). With yes/no columns, an import can't empty an attribute that held nothing before the bulk edit.
+- **Object reference (products):** clear the mapping of this column in the import, which suggests it. A row with a product in it isn't imported, so the import can't put these references back.
+
+To change values on the ticked records:
+
+1. Click **Bulk edit**. The window says how many records it applies to.
+2. Click **Add attribute**, choose the attribute, then [what happens to its value](/en/products/bulk-edit.html#choose-what-happens-to-the-value), for example **Set value** to give all the records the same country.
+3. To change more attributes in the same run, click **Add attribute** again.
+4. Click the button that counts the records, for example **Change values in 12 records**.
+
+It works like the bulk edit of products. [Bulk edit custom entity records](/en/products/bulk-edit.html#bulk-edit-custom-entity-records) says what differs, such as what happens to required attributes.
+
+**To give each record a value of its own, use a spreadsheet instead:** [export the records](#export-records), edit the file and import it with **Import** on the list. This needs an [identifier attribute](#general) too, because without one **Import** creates a new record from every row.
 
 ### Add files to a record
 
@@ -174,7 +205,7 @@ A record isn't saved while the field holds too few or too many files. For the la
 
 ### Export records
 
-**Export**, in the **More actions** menu (⋯) in the header of the custom entity's list, writes its records to an Excel or a CSV file. Use it to edit many records in a spreadsheet and import them back, to hand the data to someone outside heavendata, or to copy a custom entity's records to another account.
+**Export**, in the **More actions** menu (⋯) in the header of the custom entity's list, writes its records to an Excel or a CSV file. Use it to [give each record a value of its own](#change-many-records-at-once) in a spreadsheet, to hand the data to someone outside heavendata, or to copy a custom entity's records to another account.
 
 Choose which records to export:
 
@@ -182,11 +213,9 @@ Choose which records to export:
 --- | ---
 |All | Every record of the custom entity.
 |‹n› filtered | The records the list filter currently matches. Available once a filter is set and matches at least one record; until then it reads `Filtered` with no count.
-|‹n› selected | The records you ticked in the list. Available once at least one row is selected; until then it reads `Selected` with no count.
+|‹n› selected | The records you ticked in the list. Available once at least one record is ticked; until then it reads `Selected` with no count.
 
-The window starts on the narrowest option that applies — your selection if you have one, otherwise your filter, otherwise all records — and follows the list while it is open, so you can change the filter or the selection behind the window without reopening it. An option that does not apply is shown grayed out with a note saying what to do to enable it, rather than hidden.
-
-Ticking rows works over any number of records: select all, then untick the few you do not want, and the export covers everything the filter matches except those.
+The window starts on the narrowest option that applies — your selection if you have one, otherwise your filter, otherwise all records — and follows the list while it is open, so you can change the filter or the selection behind the window without reopening it. Changing the filter [clears the ticks](#change-many-records-at-once). An option that does not apply is shown grayed out with a note saying what to do to enable it, rather than hidden.
 
 Choose **Excel** or **CSV** as the format, then select **Export**. The file is produced as a background job, so it is safe to close the window or leave the page — the job keeps running. The window shows the job's progress in place and offers **Download** when it finishes. You can also find the job later under **Settings > Background jobs**, named `Export ‹entity name›` — see [Background jobs](/en/troubleshooting/background-jobs.html). That list needs its own permission, so you may be able to export without being able to open it; download from the window if you are not sure.
 
@@ -211,7 +240,7 @@ Column headers are the attribute **codes**, not the attribute names, so a file e
 
 The two formats differ on a translatable attribute, other than an Option list, that has no value in one language. **CSV** writes the value of that language's fallback language, so the cell is filled — unless the language has no fallback configured, in which case CSV leaves it empty too. **Excel** always leaves the cell empty. If you need to see which languages are genuinely untranslated, export to Excel.
 
-Reference attribute columns hold the same identifiers the import reads, so an exported file can be corrected and imported again as it is — see [Reference attribute columns in an import file](#reference-attribute-columns-in-an-import-file) for how those values are matched, and what happens when one of them matches nothing.
+Reference attribute columns hold the same identifiers the import reads, so an exported file can be corrected and imported again as it is, except for columns of [**Object reference (products)**](#change-many-records-at-once) attributes — see [Reference attribute columns in an import file](#reference-attribute-columns-in-an-import-file) for how those values are matched, and what happens when one of them matches nothing.
 
 Exporting needs the same permission as exporting products. If you don't see **Export**, ask an administrator for it.
 
@@ -268,13 +297,39 @@ A row with a value that its attribute's [value format](./attributes.html#value-f
 
 #### Records a data source deletes
 
-A dataset of a [data source](/en/import/data-sources.html) can delete the records that no row of its file matches, each time it is imported — the dataset's **Records not in the file** tab. With **Default operation** set to **Delete records in the file**, a dataset deletes the records its file lists. A record that a published product or another record uses in a required field is **not deleted** by an import: the log file lists it as skipped and, where it can, says whether products or records use it, and the import goes on to delete the other records. A record that is used only by records the same setting deletes in that run is deleted with them. If a dataset has both settings, it deletes the records in its file first, so a record in the file that is used only by a record *not* in the file is kept until you import the file again. To delete a record the import kept, replace it where it is used and import again, or delete it on the list, which can also unpublish products or empty fields — see [Delete records](#delete-records).
+A dataset of a [data source](/en/import/data-sources.html) can delete the records that no row of its file matches, each time it is imported — the dataset's **Records not in the file** tab. With **Default operation** set to **Delete records in the file**, a dataset deletes the records its file lists. A record that a published product or another record uses in a required field is **not deleted** by an import: the log file lists it as skipped and, where it can, says whether products or records use it, and the import goes on to delete the other records. A record that is used only by records the same setting deletes in that run is deleted with them. If a dataset has both settings, it deletes the records in its file first, so a record in the file that is used only by a record *not* in the file is kept until you import the file again. To delete a record the import kept, replace it where it is used and import again, or delete it from its row on the list, which can also unpublish products or empty fields — see [Delete one record or every record](#delete-one-record-or-every-record).
 
 ## Delete records
 
-The two ways to delete in the table below can delete a record even when it is used in a required field. An import keeps such a record; see [Records a data source deletes](#records-a-data-source-deletes). So does **Delete** for the records you tick on the list.
+A deleted record is removed from every product and record that uses it, and a delete can't be undone. What happens to a record that a published product or another record uses in a **required** field depends on how you delete it:
 
-Deleting a record removes it from every product and record that uses it, in required and optional fields alike. A record that nothing uses in a required field is deleted after one confirmation. When a published product or another record uses it in a required field, the app asks a second time, naming up to three of them — for example `"Shirt 42" and "Berlin store" use it in a required field.` — and saying what confirming also does:
+| You delete | A record in use in a required field |
+| --- | --- |
+| [The records you tick](#delete-the-records-you-tick) | Is kept, and the others are deleted. A record used there only by records deleted in the same run is deleted with them |
+| [One record from its row, or every record](#delete-one-record-or-every-record) | Is deleted if you confirm a second question, which [isn't always asked](#delete-one-record-or-every-record) |
+| [Records through a data source](#records-a-data-source-deletes) | Is kept, and the others are deleted |
+
+### Delete the records you tick
+
+1. In the custom entity's list, [tick the records](#change-many-records-at-once) and click **Delete** above the list.
+2. Confirm with the button that counts them, for example **Delete 3 records**.
+
+The records are deleted in the background, so you can close the window once the run has started. If you leave it open, it shows the result at the end, for example:
+
+> Deleted 58 records. Couldn't delete 2 records. Open the job's log file to see which and why.
+
+To open the log file, click **View details** and choose `custom-entity-delete-log.txt` under **Log files**. It names each record that was kept and what uses it. Replace the record there and delete it again, or [delete it from its row](#delete-one-record-or-every-record), which asks whether to delete it anyway.
+
+If you closed the window, find the run under **Active jobs** in the header or, with the permission **View background jobs**, under **Settings → Background jobs**. It is named `Delete records`.
+
+### Delete one record or every record
+
+| To delete | Go to | First question | Then, if something uses it in a required field |
+| --- | --- | --- | --- |
+| One record | The custom entity's list, ⋯ on the record's row → **Delete** | `Delete "‹name›"?` — **Delete record** | Asks again, with the same button |
+| Every record of a custom entity | **Settings > Custom entities**, ⋯ on the custom entity's row → **Delete all records** | `Delete all records in "‹name›"?` — **Delete all records** | Asks again, with *them* in place of *it* and the same button |
+
+A record that nothing uses in a required field is deleted after one confirmation. When a published product or another record uses it in a required field, the app asks a second time, naming up to three of them — for example `"Shirt 42" and "Berlin store" use it in a required field.` — and saying what confirming also does:
 
 | What uses the record in a required field | Confirming also… | The second question ends |
 | --- | --- | --- |
@@ -282,12 +337,7 @@ Deleting a record removes it from every product and record that uses it, in requ
 | Other records | empties that field on those records | `Deleting it also empties that field on those records. This can't be undone.` |
 | Both | does both | `Deleting it also unpublishes those products and empties that field on those records. This can't be undone.` |
 
-| To delete | Go to | First question | Then, if something uses it in a required field |
-| --- | --- | --- | --- |
-| One record | The custom entity's list, ⋯ on the record's row → **Delete** | `Delete "‹name›"?` — **Delete record** | Asks again, with the same button |
-| Every record of a custom entity | **Settings > Custom entities**, ⋯ on the custom entity's row → **Delete all records** | `Delete all records in "‹name›"?` — **Delete all records** | Asks again, with *them* in place of *it* and the same button |
-
-The second question comes only when everything that uses the record in a required field is a published product or another record. When something else uses it there, or the app cannot say what does, it asks nothing more: it says it couldn't delete the record and what to replace first, and nothing is deleted.
+With **Delete all records**, records of the custom entity that use each other don't count, because all of them are deleted. The second question comes only when everything that uses the record in a required field is a published product or another record. When something else uses it there, or the app cannot say what does, it asks nothing more: it says it couldn't delete the record and what to replace first, and nothing is deleted.
 
 **Cancel** at either question leaves everything as it was. After a confirmed delete that unpublished products, the message says how many, for example `"Acme" deleted and 2 products unpublished`. The unpublished products stay in the product list; publish them again once their required field has a value.
 
