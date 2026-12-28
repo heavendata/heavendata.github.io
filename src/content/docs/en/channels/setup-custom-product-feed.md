@@ -250,7 +250,7 @@ You can add columns in two ways, and use both in one feed. Leave **Auto** above 
 
 1. Below the rows, select **Add fields**.
 2. In the list, select each field the feed should write. Each one adds a column, and the list stays open until you click outside it.
-3. Check that **Fields to export** shows the field you selected. If two fields have similar names, it can show the other one. To change it, select it, then select the right field in the list.
+3. Check that **Fields to export** shows the field you selected. If two fields have similar names or keys, it can show the other one. To change it, select it, then select the right field in the list.
 4. The new column is named after the field's key, such as `data.color`. An Excel feed leaves out `data.` and writes `color`. To change the name, select it, enter another one and choose **Rename**.
 
 **To start from the column names,** for example because the system that reads the feed expects certain names:
