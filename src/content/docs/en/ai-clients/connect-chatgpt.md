@@ -76,9 +76,9 @@ ChatGPT can do only what your own permissions allow in the account.
 | List the image variants | With their keys, sizes and file formats |
 | Export products | As an Excel, CSV or JSON file, with a link to download it. The file is kept for 1 day |
 | Change attribute values and prices, and create or change custom entity records | Needs **Allow it to change data** |
-| Import products or custom entity records from a CSV or Excel file | Needs **Allow it to change data**. [Attach the file or give a link to it](#give-a-file) |
+| Import products or custom entity records from a CSV or Excel file | Needs **Allow it to change data**, and works where ChatGPT can pass on the file you attach to the chat |
 | Rename files and folders in the cloud drive | Needs **Allow it to change data**. Links to a renamed file keep working |
-| Replace a file in the cloud drive with a new one, up to 100 MB | Needs **Allow it to change data**. Give [a link to the new file](#give-a-file). See [Replace a file](#replace-a-file) |
+| Replace a file in the cloud drive with a new one, up to 100 MB | Needs **Allow it to change data**, and works where ChatGPT can pass the new file on. See [Replace a file](#replace-a-file) |
 | Create, change and delete image variants | Needs **Allow it to change data**. If you change the key of an image variant or delete it, the links that use the key soon stop working |
 
 ChatGPT can't set up product types or channels, and it can't add files to the cloud drive, move them or
@@ -112,14 +112,6 @@ two to ten files as a row of tiles. Select a tile to open its card.
 Under **Download**, the card has links to the **Original** and to each image variant of the file. They
 save the file instead of opening it in the browser. An internal file is marked **Internal**.
 
-### Give a file
-
-To import a file, attach it to the chat. If ChatGPT can't pass the attached file on, give it a link to
-the file instead. To replace a file in the cloud drive, give ChatGPT a link to the new file.
-
-The link must start with `https` and open the file itself, without a sign-in and without redirecting to
-another address. Short links and many share links redirect, so they don't work.
-
 ### Replace a file
 
 The new file takes the place of the old one, which isn't kept. Links to the file keep working and open
@@ -133,7 +125,8 @@ file type, such as SVG, the links to the file's image variants stop working. See
 ## What is sent where
 
 - ChatGPT asks heavendata for data as you. heavendata's answers, including small
-  previews of the files it shows, go to OpenAI, the company that runs ChatGPT, under your own agreement with OpenAI.
+  previews of the files it shows, go to OpenAI, the company that runs ChatGPT, under your own
+  agreement with OpenAI.
 - heavendata runs no AI model of its own for this.
 
 ## Sign ChatGPT out

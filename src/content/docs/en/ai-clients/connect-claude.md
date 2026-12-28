@@ -84,7 +84,7 @@ Select **Allow**. To change these choices later, disconnect heavendata in Claude
 it again and sign in. In Claude Code, run `claude mcp logout heavendata`, then
 `claude mcp login heavendata`.
 
-In a chat in Claude, select **+**, then **Connectors**, and check that heavendata is turned on.
+In a chat, select **+**, then **Connectors**, and check that heavendata is turned on.
 
 ## What Claude can do
 
