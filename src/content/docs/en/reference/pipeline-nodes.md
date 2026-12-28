@@ -11,6 +11,8 @@ A **field processing pipeline** builds one field's value, node by node, before i
 
 A pipeline starts with a **source**: a **Source field**, which reads a field of the record, or a **Static value**. Each node after it takes the values connected into it and gives one value on. The value of the last node is what is written. When a node has nothing to give, it gives **No output**, and the field is left as it is — see [No output and Empty value](#no-output-and-empty-value).
 
+**A value can also be a list**, such as the items that [**Split text into list**](#split-text-into-list) makes from one text. A node after **Split text into list** that changes a text or a number changes each item on its own: **Change text case**, for example, changes the case of each. Some nodes take the list as a whole: a [**JavaScript**](/en/reference/javascript-node.html#what-convert-receives) node gets it as an array, **Text template** gets it as a list in `sources[0]`, **Join texts** joins its items to one text, and **Calculate** adds, subtracts, multiplies or divides them to one result. A formula in **Calculate** [can't use a list with several items](#missing-numbers-in-calculate), and **Text to measurements** can't read a list: take one item with **Pick item from list** first.
+
 **To open a field's pipeline**, use the arrow button beside the field. Pointing at it shows **Edit pipeline**; the number on it counts the field's nodes. The button is in four places:
 
 | Where | The field's arrow |
@@ -64,6 +66,7 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 
 | Node | Categories | What it does | Settings: choices (default) |
 | --- | --- | --- | --- |
+| **Add URL parameters** | Text | Adds parameters to a URL, such as `utm_source` for tracking | One row per parameter: **Name** (required) · **Value** (empty). **Add parameter** adds a row; at least one is required. See [Nodes for URLs](#nodes-for-urls) |
 | **Asset to public URL** | Assets | Gives the public URL of an asset's file | **Image variant**: *Original (key default)*, *Original (key original)*, then your [image variants](/en/assets/asset-variants.html) by name (*Original (key default)*). Both Original options give the same file under a different URL. |
 | **Build price** | Numbers | Makes one price from columns or fixed values, and finds or creates its [price list](/en/concepts/price-lists.html) | Nine fields, each a [value source](#value-sources): **Amount** (Constant value 0) · **Sale price** · **Currency code** · **Valid from** · **Valid until** · **Price list name** · **Price list external ID** · **Price list external ID system** (Constant value `erp`) · **Price list type**. **Amount**, **Currency code** and **Price list name** are required, and without all three it makes no price. An amount of 0 is a price. It needs at least one input connected, even when every field is a constant value. |
 | **Calculate** | Numbers | Adds, subtracts, multiplies or divides the inputs, or applies a formula. By default, it gives **No output** if a number is missing: see [Missing numbers in Calculate](#missing-numbers-in-calculate) | **Operation**: Add · Subtract · Multiply · Divide · Use formula (Add). **Value** (empty): one more number the operation applies, after the inputs. Leave it empty to calculate with the inputs alone. With **Use formula**, **Formula**, in which the inputs are `a`, `b`, `c` and so on, in input order. Subtract and Divide start from the first input. **Output if the values can't be calculated**: No output · Empty value · Specific value (No output); **Output value** for Specific value. Under **Options**: **Use 0 for inputs that are missing, empty, or not a number** (off) |
@@ -72,8 +75,12 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | **Combine yes/no values** | Yes/no values | Gives one yes/no value from several | **Operation**: All inputs must be true · One or more inputs must be true · Exactly one input must be true (All inputs must be true). **Negate** (off) |
 | **Convert unit** | Numbers | Converts a number from one unit to another, such as cm to mm | See [Measurement nodes](/en/reference/measurement-nodes.html#convert-unit) |
 | **Date to text** | Text, Date & time | Writes a date as text, in the format you choose | **Date format**: ISO date · ISO date and time · ISO date with offset · ISO date and time with offset · RFC 1123 date and time · Custom pattern (ISO date). **Pattern** (empty), for Custom pattern. See [Date to text](#date-to-text) |
+| **Encode text for URL** | Text | Encodes a text so it can be one part of a URL: a space becomes `%20` | None. See [Nodes for URLs](#nodes-for-urls) |
 | **Extract part of text** | Text | Takes part of the text by position and length | **First character** (1) · **Length** (1). Characters count from 1; a negative **First character** counts from the end, so -1 is the last character. A **Length** of 0 takes the rest of the text, and a negative one takes the characters before **First character**. |
+| **Extract with regular expression** | Text | Gives the first text that a regular expression matches, such as `250` from `Weight: 250 g` | **Pattern** (required), without the enclosing slashes · **Output if no match**: No output · Empty value · Specific value (No output); **Output value** for Specific value. Under **Options**: **Case-insensitive matching** (off). See [Extract with regular expression](#extract-with-regular-expression) |
+| **Fill text to length** | Text | Adds a character to a text until it has a set length, such as `42` to `00042` | **Length** (empty; a whole number from 1 to 1,000 is required) · **Fill character** (`0`): exactly one character, which can be a space · **Fill at**: Start · End (Start). A longer text stays as it is, and an empty one stays empty. A number is filled as text: a minus sign and a decimal separator count, so `-42` becomes `00-42`. |
 | **Filter assets by file type** | Lists, Assets | Keeps only the assets of the file types you choose, or all the others | **Assets to keep**: Only the file types chosen · All except the file types chosen (Only the file types chosen) · **File types** (none; at least one is required). Under **Options**: **Keep all assets if none would be left** (off). See [Filter assets by file type](#filter-assets-by-file-type) |
+| **HTML to text** | Text | Removes the HTML tags and keeps the text and its line breaks | None. See [HTML to text](#html-to-text) |
 | **If/then/else** | Text, Numbers, Yes/no values | Gives one output when its conditions match, and another when they don't | Conditions on the node's inputs · **Then output**: Input value · No output · Empty value · Specific value (Input value, the first input) · **Otherwise output**: the same choices (No output). See [If/then/else](#ifthenelse) |
 | **JavaScript** | Code | Runs your own function on the value | **Script**: a new node starts with `function convert(input, record) { return input; }`. See [JavaScript node](/en/reference/javascript-node.html) |
 | **Join lists** | Lists | Joins several lists into one list | None. It skips inputs that give **No output** or **Empty value**. When every input gives **No output**, it gives **No output**; when an input gives **Empty value** and none gives an item, it gives an empty list, which an import stores as cleared. |
@@ -87,13 +94,17 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | **Pick item from list** | Lists | Joins all inputs into one list and takes one item, such as the first image | **Index** (0): the first item is 0 · **Output if no item at this index**: No output · Empty value · Specific value (No output); **Output value** for Specific value. It skips inputs that give **No output** or **Empty value**, so they take no position; empty text is an item. |
 | **Regular expression** | Text, Code | Matches the text with a regular expression and replaces the match | **Pattern** (required), without the enclosing slashes, such as `[0-9a-z]` or `\s` · **Replacement** (empty), where `$1`, `$2` and so on insert the match's groups, counted from 1 · **Case-insensitive matching** (off) · **Return an empty value if the pattern doesn't match** (off) |
 | **Replace text** | Text | Replaces one or more texts | One row per replacement: **Search**, **Case sensitive**, **Match word**, **Pattern is regular expression**, **Replacement**; **Add replacement** adds a row, and the replacements can be pasted from and copied to the clipboard. **Output if no match**: Unchanged input value · No output · Empty value · Specific value (Unchanged input value); **Output value** for Specific value. Here Empty value gives empty text, which an import also stores as cleared. |
+| **Round number** | Numbers | Rounds a number to decimal places, or to a price ending such as .99 | **Round**: To nearest · Up · Down (To nearest) · **Round to**: Decimal places · Price ending (Decimal places). **Number of decimals** (2): 0 to 6, for Decimal places. **Ending** (0.99): 0 to 0.99, for Price ending. See [Round number](#round-number) |
 | **Shift date** | Date & time | Moves a date later or earlier | **Months** · **Weeks** · **Days** · **Hours** (0 each): whole numbers, negative to move the date earlier. See [Shift date](#shift-date) |
+| **Shorten text** | Text | Cuts a text to a maximum length, after a whole word | **Maximum length** (100): a whole number of 1 or more. Under **Options**: **Add an ellipsis (…)** (off). See [Shorten text](#shorten-text) |
 | **Sort assets** | Lists, Assets | Joins all inputs into one list and puts its assets in order | **Sort by**: File name · Name (File name) · **Direction**: Ascending · Descending (Ascending). See [Sort assets](#sort-assets) |
+| **Split text into list** | Text, Lists | Splits a text into a list at a separator | **Value separator** (`,`; required), which can be several characters or a space. See [Split text into list](#split-text-into-list) |
 | **Text template** | Text, Code | Builds text from a template | **Template**: `sources[0]`, `sources[1]` and so on are the inputs, and `record.` followed by an attribute code reads any field · **Per language** (on): applies the template for each language. The template language is [Scriban](/en/channels/templates/language.html); inside the node most `export.*` functions return nothing, and `record._categories` isn't available. |
 | **Text to date** | Text, Date & time | Reads a date, or a date and time, from text | The format the text is in: **ISO standard** (the default), such as `2021-10-24` or `2021-10-24T15:30` · **RFC standard**, such as `Sun, 21 Oct 2018 12:16:24 GMT` · **Language-specific**, with **Language** · **Custom pattern**, with **Pattern**. Under **Output conversions**, **Output time zone**. Under **Empty value handling**, **Treat as empty before**: a date before it gives an empty value. Both are [value sources](#value-sources). |
 | **Text to hash** | Text | Hashes the text | **Hash algorithm**: MD5 · SHA-1 · SHA-256 · SHA-512 (MD5) |
 | **Text to measurements** | Text, Numbers | Reads numbers and their unit from text, such as `20x10x5 cm` | See [Measurement nodes](/en/reference/measurement-nodes.html#text-to-measurements) |
 | **Text to number** | Numbers | Reads a number from text | **Decimal separator** (`.`). When the text holds more than the number, it reads the first run of digits, spaces, points, commas and minus signs, so `12 kg` gives 12. When that run isn't a number on its own, as in `ca. 12 kg` or `10 - 20 cm`, it gives **No output**. |
+| **Text to URL slug** | Text | Turns a text into the readable part of a web address, such as `Grüne Jacke` to `gruene-jacke` | None. See [Nodes for URLs](#nodes-for-urls) |
 | **Text to yes/no** | Text, Yes/no values | Tests the text against a condition and outputs one value if it holds and another if it doesn't | **Operator**: `= (equals)` · `!= (not equal)` · contains · does not contain · starts with · does not start with · ends with · does not end with · is empty · is not empty · matches regex (`= (equals)`) · **Value** (empty) · **Case sensitive** (off). Under **Output**: **True - condition matches** and **False - no match** |
 | **Trim whitespace** | Text | Removes whitespace at the start or end, or replaces duplicate whitespace with one space | **Remove whitespace at the start** (on) · **Remove whitespace at the end** (on) · **Replace duplicate whitespace with one space** (off) |
 | **Yes/no to text** | Text, Yes/no values | Writes a yes/no value as text | **Output if yes** (`1`) · **Output if no** (`0`) · **Output if empty** (`0`). An empty input gives the text of **Output if no**; **Output if empty** doesn't change that. |
@@ -122,6 +133,37 @@ The number 0 is not missing, and a number with a unit, such as `12 kg`, is read 
 **In a bulk edit, a product whose read attributes are all empty [keeps its value](/en/products/bulk-edit.html#when-a-product-keeps-its-value)** with either setting, because the nodes don't run.
 
 **Calculate** writes no log entry for a missing number in an import or a feed.
+
+### Extract with regular expression
+
+**Extract with regular expression** gives the first match in the text. If the **Pattern** has a group in parentheses, it gives only what the first group matches:
+
+| The text | **Pattern** | The node gives |
+| --- | --- | --- |
+| `Weight: 250 g` | `[0-9]+ g` | `250 g` |
+| `Weight: 250 g` | `([0-9]+) g` | `250` |
+| `Weight: 12.5 g` | `([0-9.,]+) g` | `12.5` |
+
+An empty text stays empty, whatever **Output if no match** is. To replace the match instead, use **Regular expression** or **Replace text**.
+
+### Round number
+
+**Round number** rounds to a number of decimal places, or to a price ending. The result depends on **Round**:
+
+| The number | **Round to** | To nearest | Up | Down |
+| --- | --- | --- | --- | --- |
+| 24.3719 | Decimal places, 2 | 24.37 | 24.38 | 24.37 |
+| 12.5 | Decimal places, 0 | 13 | 13 | 12 |
+| -12.5 | Decimal places, 0 | -13 | -12 | -13 |
+| 12.40 | Price ending, 0.99 | 11.99 | 12.99 | 11.99 |
+| 12.99 | Price ending, 0.99 | 12.99 | 12.99 | 12.99 |
+| 12.40 | Price ending, 0.95 | 11.95 | 12.95 | 11.95 |
+
+- **To nearest can lower a price.** To never go below the calculated price, choose **Up**.
+- **With a price ending, a number stays as it is if it is negative**, or if rounding would make it negative: 0.30 stays 0.30 with **To nearest** and **Down**.
+- **The number of decimals in a feed can vary:** 12.5 rounded to 2 decimals is written as `12.5`, not `12.50`. To always write two, add **Number to text** after the node, and set its **Decimal separator** too.
+- **A text is read as a number** with the **Decimal separator** of the import or of the channel's CSV format, and with a point everywhere else; `12 kg` is read as 12. If the text uses another separator, add **Text to number** first and set the separator there. Otherwise the number can be wrong: read with a point, `12,5` becomes 125.
+- **A text without a readable number**, such as `n/a`, gives **No output**. Empty text stays empty, so in an import it clears the stored value.
 
 ### If/then/else
 
@@ -200,6 +242,96 @@ A **Pattern** has placeholders, and the node fills them with its input values, n
 | --- | --- |
 | Off (the default) | The **Default value**, or **No output** when that is empty |
 | On | `Cotton / ` — the pattern, with `{1}` left blank |
+
+### Split text into list
+
+**Split text into list** splits a text at each **Value separator** that you set in the node. It removes the spaces around each item and leaves out empty items: with `;` as the separator, `red; blue;;green` becomes a list of `red`, `blue` and `green`. A text without the separator becomes a list with one item, and an empty text an empty list. Enter the separator without the spaces around it: with `; `, a semicolon and a space, the example isn't split at `;;`.
+
+To get one item of the list, such as the first, add **Pick item from list**. A field that holds one value and isn't a text, such as a number, needs this node: without it, an import writes the number of items into a number attribute.
+
+What is written if the list is the pipeline's result:
+
+| Where | What is written |
+| --- | --- |
+| An import into a field that holds a list, such as an Option list | The list |
+| An import into a text attribute | One text, with the import's **Value separator** between the items |
+| [Copy values between attributes](/en/products/copy-values-between-attributes.html) or a [bulk edit](/en/products/bulk-edit.html#transform-values), into a text attribute | One text, with `\|` between the items |
+| A CSV feed | One cell, with the **Value separator** of the channel's format between the items |
+| An Excel feed | One cell, with `\|` between the items |
+| A JSON feed | A list |
+
+**An import into an Option list doesn't need the node** if the import's **Value separator** is the character between the options: the import then splits the cell itself. Use the node if the column has a different separator, or if other nodes have to change the items one by one.
+
+### Shorten text
+
+**Shorten text** cuts a text after the last whole word that fits into the **Maximum length**. For `Warm winter jacket for men`:
+
+| **Maximum length** | **Add an ellipsis (…)** | The node gives |
+| --- | --- | --- |
+| 20 | Off | `Warm winter jacket` |
+| 20 | On | `Warm winter jacket…` |
+| 18 | On | `Warm winter…` |
+
+- The ellipsis counts towards the maximum length. It is added only to a text that was cut.
+- If the first word alone is too long, it is cut inside the word.
+- An emoji or a letter with an accent counts as one character, and is never cut in half.
+- **HTML tags count as text** and can be cut too. For a text with HTML, add [**HTML to text**](#html-to-text) first.
+
+### HTML to text
+
+**HTML to text** gives the text of HTML without its markup. For example, `<p>Soft &amp; warm</p><ul><li>100 % wool</li><li>Made in Italy</li></ul>` becomes three lines:
+
+```text
+Soft & warm
+100 % wool
+Made in Italy
+```
+
+- **Each paragraph, heading, line break, list item and table row starts a new line.** The cells of a table row are separated by a space. There are no empty lines, and several spaces become one, except in a `<pre>` element.
+- **Codes become characters:** `&amp;` becomes `&`, and `&szlig;` becomes `ß`.
+- **A link keeps its text, but not its address.** An image leaves nothing behind, not even its `alt` text.
+- **These elements are left out with their content:** `script`, `style`, `template`, `title`, `iframe`, `video`, `audio`, `canvas`, `noscript`, `noembed`, `noframes`, and any element hidden with `display: none` in its `style` attribute.
+- **A text without tags** keeps its spaces and line breaks. Only its codes become characters.
+- **Tags written as codes aren't removed:** `&lt;p&gt;Soft&lt;/p&gt;` becomes the text `<p>Soft</p>`. To remove them, add the node a second time.
+
+To keep the HTML and only tidy it, use **Clean up HTML** instead.
+
+### Nodes for URLs
+
+| To | Use | Example |
+| --- | --- | --- |
+| Make a readable part of a web address from a name | **Text to URL slug** | `Grüne Jacke, Größe 42` becomes `gruene-jacke-groesse-42` |
+| Put a text into a URL | **Encode text for URL** | `Größe & Farbe/rot` becomes `Gr%C3%B6%C3%9Fe%20%26%20Farbe%2Frot` |
+| Add parameters to a whole URL | **Add URL parameters** | With the parameter `utm_source` and the value `newsletter`, `https://shop.example/jacket?size=42#reviews` becomes `https://shop.example/jacket?size=42&utm_source=newsletter#reviews` |
+
+**Text to URL slug** writes lowercase letters, digits and hyphens:
+
+- `ä`, `ö`, `ü` and `ß` become `ae`, `oe`, `ue` and `ss`, whatever the language is. Other Latin letters with an accent lose it: `Crème brûlée` becomes `creme-brulee`.
+- Apostrophes are left out. Spaces, punctuation and other characters between two words become one hyphen.
+- Letters of other scripts, such as Cyrillic or Greek, stay in their script.
+
+**Encode text for URL** is for one part of a URL, such as a parameter's value. Don't use it on a whole URL: it also encodes `:`, `/` and `?`.
+
+**Add URL parameters** adds the parameters at the end of the URL, but before a `#`:
+
+- **A parameter that the URL already has is replaced,** and the new one is added at the end. Upper and lower case count as different: `ref` doesn't replace `Ref`.
+- **Enter names and values as plain text.** The node encodes them: `e mail` becomes `e%20mail`.
+- **Every record gets the same values.**
+- The node doesn't check that its input is a URL. An empty input stays empty.
+
+**To add a value that differs for each record**, such as the SKU, use **Join texts** instead. This works for URLs without a `#`:
+
+1. Connect the URL to **Join texts** as its first input.
+2. Connect the SKU to **Encode text for URL**, and that node to **Join texts** as its second input.
+3. In **Join texts**, set the **Pattern** to `{0}?sku={1}`, or to `{0}&sku={1}` if the URLs already have parameters.
+
+**If a record can be without a URL**, the pattern gives `?sku=` and the SKU even then. To leave the field empty instead:
+
+1. Add [**If/then/else**](#ifthenelse) after **Join texts**.
+2. Select **Add source** beside **Join texts**, and choose the URL's field in the new **Source field**.
+3. In **If/then/else**, set the condition that the URL's field **Is empty**.
+4. Set **Then output** to **No output**.
+5. Set **Otherwise output** to **Input value**, and choose the input that ends in *(Join texts)*.
 
 ### Option list to text
 
