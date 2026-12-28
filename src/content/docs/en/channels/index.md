@@ -30,12 +30,13 @@ what its own templates write:**
 | **Feed** | CSV, Excel or JSON, chosen in the **Format** step. You can shape each field with a [field processing pipeline](/en/reference/pipeline-nodes.html). | The receiving system takes a table or a JSON list. |
 | **Template product feed** or **Template "‹entity›" feed** | Whatever the channel's own templates write, such as XML. This is a [template channel](/en/channels/templates.html), and it has no **Format** step. | The output has to match an exact document structure that the other side specified. |
 
-How a feed writes [Option list](/en/concepts/option-lists.html) and [Country list](/en/concepts/country-lists.html) attributes is set for each feed: see [Option lists in a feed](/en/channels/setup-custom-product-feed.html#option-lists-in-a-feed) and [Country lists in a feed](/en/channels/setup-custom-product-feed.html#country-lists-in-a-feed). A template reads the codes of an [Option list](/en/channels/templates/data.html#option-lists) or a [Country list](/en/channels/templates/data.html#country-lists).
+How a feed writes [Option list](/en/concepts/option-lists.html) and [Country list](/en/concepts/country-lists.html) attributes is set for each feed: see [Option lists and Country lists in a feed](/en/channels/setup-custom-product-feed.html#option-lists-and-country-lists-in-a-feed). A template reads the codes of an [Option list](/en/channels/templates/data.html#option-lists) or a [Country list](/en/channels/templates/data.html#country-lists).
 
 ## Manage your channels
 
 [Manage channels](/en/channels/manage-channels.html) explains how to duplicate a channel, copy it to
-another account, delete and restore it, and go back to an earlier version.
+another account, delete and restore it, go back to an earlier version, and see when a feed was last
+fetched.
 
 ## Saving a channel before Publishing is complete
 
@@ -48,29 +49,3 @@ enabled nor run by hand.
 |---|---|
 | **File transfer** | a host name, and for SFTP a username |
 | **Email** | a **Subject**, and at least one address under **Recipients**, one address per line. Addresses typed on one line, separated by commas, semicolons or spaces, keep the channel disabled. |
-
-## When a feed was last fetched
-
-**A channel's Dashboard shows when another system last fetched each feed**, so you can check
-that the receiving system still reads it. It is a line under the feed's URL, shown only on a
-channel that publishes by **HTTP pull**.
-
-| The line says | What it means |
-|---|---|
-| *Last fetched 9 hours ago* | The last fetch of the feed's file. Point at the line for the date and time. |
-| *No fetch recorded since ‹date›* | No fetch is recorded since that date; an earlier one isn't known. Recording began on November 19, 2026, and a fetch is kept for 90 days. |
-
-| Request to the feed's URL | Counts as a fetch? |
-|---|---|
-| A complete download of the file, or of a part of it | Yes |
-| A request answered with `304 Not Modified`, because the system already has the current file | Yes |
-| A download that was broken off | No |
-| A `HEAD` request, which asks only for the file's headers | No |
-| A refused request, for example with a wrong password | No |
-
-**Every reader counts, you included.** Opening the feed's URL yourself moves the time, and so does
-a second system that reads the same feed. The dashboard doesn't show who fetched it.
-
-Fetches are recorded per file name. If you rename a feed's file, the line starts again without a
-fetch. A feed with a date placeholder in its file name, such as `products_{yyyyMMdd}.csv`, shows the last fetch
-of the file that its latest run wrote.

@@ -204,7 +204,7 @@ An **Integer number** or **Number with decimals** attribute with a unit is still
 
 ## Option lists
 
-An [**Option list**](/en/concepts/option-lists.html) attribute is a list of the chosen options' **codes**, also when a product can hold only one. The value holds no labels: to write labels, use a [feed in a standard format](/en/channels/setup-custom-product-feed.html#option-lists-in-a-feed). Write a loop to print each code:
+An [**Option list**](/en/concepts/option-lists.html) attribute is a list of the chosen options' **codes**, also when a product can hold only one. The value holds no labels: to write labels, use a [feed in a standard format](/en/channels/setup-custom-product-feed.html#option-lists-and-country-lists-in-a-feed). Write a loop to print each code:
 
 ```plaintext frame="none" try model='{"record":{"color":["red","navy"]}}'
 {{ for code in record.color }}
@@ -232,7 +232,7 @@ The **Options in exports** setting on the attribute has no effect on a template.
 
 ## Country lists
 
-A [**Country list**](/en/concepts/country-lists.html) attribute is a list of the countries' **ISO codes**, also when a product can hold only one. The value holds no names: to write names, use a [feed in a standard format](/en/channels/setup-custom-product-feed.html#country-lists-in-a-feed). Join the codes for one text:
+A [**Country list**](/en/concepts/country-lists.html) attribute is a list of the countries' **ISO codes**, also when a product can hold only one. The value holds no names: to write names, use a [feed in a standard format](/en/channels/setup-custom-product-feed.html#option-lists-and-country-lists-in-a-feed). Join the codes for one text:
 
 ```plaintext frame="none" try model='{"record":{"markets":["DE","CH"]}}'
 <countries>{{ record.markets | array.join ", " }}</countries>

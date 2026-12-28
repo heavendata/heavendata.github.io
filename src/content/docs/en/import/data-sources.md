@@ -14,7 +14,8 @@ file you upload — see [running a data source](#running-a-data-source).
 
 Each file a data source imports is a **dataset**: one file and the mapping that
 turns its columns into product data, so a source with a product file and a price file has
-two datasets.
+two datasets. The fields a mapping can fill are in
+[Fields an import can set](/en/import/import-fields.html).
 
 For a one-off file, use the product list's **Import** menu instead —
 [Import or delete products from a file](/en/import/import-products.html).

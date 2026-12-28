@@ -4,12 +4,8 @@ reviewed: false
 sidebar:
   order: 1
 ---
-A product feed is a file that contains all or a filtered set of your products. Typically we'll provide a URL where other systems can find and read
+A product feed is a file that contains your published products, or those of them that a filter selects. Typically we'll provide a URL where other systems can find and read
 this feed and import your products from. This article describes how to create your own custom feeds. To duplicate a channel, copy it to another account, delete it or go back to an earlier version, see [Manage channels](/en/channels/manage-channels.html).
-
-## Preconditions
-
-We'll read all product data from our product database. If you can see the products under "Products" in the sidebar, it's alright. If not, please import your products first.
 
 ## Create a new feed
 
@@ -98,7 +94,7 @@ A filter is built the same way as the product list's: conditions on fields, comb
 
 **To export exactly the products your team has tagged,** add a condition on the field **Tags**. The [conditions](/en/products/product-list.html#filter-by-tags) are those of the product list: **Includes any of**, **Includes all of**, **Includes none of** and **Is empty**.
 
-A tag you add to a published product, or remove from it, counts from the channel's next run. You don't have to publish the product again. The change also [moves the product's Last updated](#what-moves-a-products-last-updated), so it counts for [a condition on recent changes](#only-what-changed-recently).
+A tag you add to a published product, or remove from it, counts from the channel's next run. You don't have to publish the product again. The change also [moves the product's Last updated](/en/channels/recent-changes.html#what-moves-a-products-last-updated), so it counts for [a condition on recent changes](/en/channels/recent-changes.html#only-what-changed-recently).
 
 **Before you delete a tag, check the filters that use it:** the feed can end up with no products, or with all of them. See [Delete a tag](/en/concepts/tags.html#delete-a-tag).
 
@@ -113,132 +109,11 @@ On a translatable text attribute, a feed's filter selects a product or a custom 
 | *is empty* | The attribute has no value in any language. |
 | *is not empty* | The attribute has a value in at least one language. |
 
-**A translatable number, number range, money, date, yes/no or asset attribute is different.** In a product feed, the only condition that works on it is [**Last updated**](#only-the-images-that-changed) of a translatable asset attribute, which counts a change in any language. Any other condition makes the run fail. A custom entity feed reads the condition in the account's default language only, and the run fails when the account has no default language.
+**A translatable number, number range, money, date, yes/no or asset attribute is different.** In a product feed, the only condition that works on it is [**Last updated**](/en/channels/recent-changes.html#only-the-images-that-changed) of a translatable asset attribute, which counts a change in any language. Any other condition makes the run fail. A custom entity feed reads the condition in the account's default language only, and the run fails when the account has no default language.
 
 ### Only what changed recently
 
-**To export only the records that are new or changed, filter on a date with Within the last.** The condition keeps a record whose date lies in the last hours or days, counted back from the moment the channel runs. The feed stays current without anyone editing the date, so a receiving system can import a few changed products every hour instead of the whole catalog.
-
-The condition is offered in the filter of every product feed and custom entity feed, and of a template channel, on these fields:
-
-| Field | What the condition keeps |
-| --- | --- |
-| **Last updated** | Records changed within the period. What counts as a change is below, for [a product](#what-moves-a-products-last-updated) and for [a custom entity record](#what-moves-a-records-last-updated). |
-| **Created** | Records created within the period. In a product feed, that is when the product was published for the first time, or for the first time since it was last unpublished. |
-| A **Date** attribute of your own, such as a release date | Records whose date lies within the period, **or in the future**. In a product feed, a [translatable](#conditions-on-a-translatable-attribute) **Date** attribute makes the run fail. |
-
-**Last updated** and **Created** belong to the whole product: the condition keeps every row of the product, even if only one product variant changed. A **Date** attribute that is set per product variant is checked for each product variant, so only the rows with a matching date are kept.
-
-1. In the filter, choose **Add condition** and pick the field.
-2. Choose the operator **Within the last**.
-3. Enter a whole number and choose **hours** or **days**.
-
-**A day is 24 hours, not a calendar day.** `7 days` in a channel that runs at 15:00 starts at 15:00 a week earlier. A **Date** attribute that holds a day without a time counts from 00:00 UTC on that day, so `30 days` keeps today and the 29 days before it, with today being the day in UTC. Use days for such an attribute: `6 hours` leaves out today's date in a run after 06:00 UTC.
-
-**The condition works only in AND groups.** If its group, or any group around it, is set to OR, the row says so. Until you fix it, **Done** doesn't close the filter of a feed, and a template channel can't be saved. A group you add with **Add group** starts as OR.
-
-To export only the products whose images changed, use the asset attribute's own **Last updated** instead: see [Only the images that changed](#only-the-images-that-changed).
-
-#### What moves a product's Last updated
-
-A product feed contains published products, so the date is the published product's.
-
-| What happened | Does it count? |
-| --- | --- |
-| The product, or one of its product variants, was published | Yes, unless there was nothing new to publish. |
-| One of its product variants was unpublished | Yes. |
-| The product was edited, and the change isn't published yet | No, not until it is published. |
-| An import with any of the [publish settings](/en/import/data-sources.html#publish-settings) on read a row for the product | Only if the import changed the published product. |
-| The file of an image was replaced, or its name or file name was changed | Yes, at once, without publishing the product again. |
-| A custom entity record the product links to was deleted | Yes, at once, without publishing the product again. |
-| A custom entity record the product links to got a new name or identifier | Yes, at once, without publishing the product again. The next publish of the product, by you or by an import, counts once more, even if nothing else changed. |
-| Another product that the product links to got a new name or identifier | The same, from the moment that other product is published again. If it wasn't published before, the new name counts only from the next publish of the product itself, by you or by an import. |
-| Another product that the product links to was unpublished | Yes, at once, without publishing the product again. |
-| An attribute the product had a value for was deleted | Yes, without publishing the product again. |
-| A tag was added to the product or removed from it, also by merging or deleting the tag | Yes, at once, without publishing the product again. |
-| A category, price list or tag was renamed | No. |
-
-**An import of your whole catalog puts only the products it changes into the feed,** and, if it publishes them, once more those that link to a record or product with a new name or identifier. You can import all products every night with a publish setting on, and the feed stays small.
-
-#### What moves a record's Last updated
-
-A custom entity record has no published version. Its **Last updated** moves when:
-
-- a save or an import changes the record
-- the file of an asset in it is replaced, or the asset's name or file name is changed
-- a record it links to is deleted, or gets a new name or identifier
-- a product it links to is unpublished, or is published again with a new name or identifier
-
-#### Use the feed for updates
-
-**A product that is deleted or unpublished is missing from the feed, and nothing in the feed says so.** Check that the receiving system keeps products that a file doesn't contain. To have it remove products you no longer publish, also give it a feed of all products, for example once a day, and have it remove the products missing from that feed only.
-
-**Give a second product feed in the same channel its own file name.** Two product feeds in one channel with the format CSV are both called `products.csv` at first, and so share one URL. To add a feed, choose **New feed** under **Feeds**, then **Product data**. Open the new feed, choose **Edit file settings**, and enter a **File name** such as `changed-products.csv`. If the two feeds need different schedules, put them in separate channels.
-
-#### Choose the period
-
-**The period has to cover the longest time between two runs of the channel plus the longest time between two fetches by the receiving system.** A channel that runs only from **Mon** to **Fri** has its longest gap over the weekend, even if it runs every hour on those days. To cover a failed run as well, add the longest time between two runs once more. If the channel publishes by **HTTP pull**, its **Dashboard** shows [when the feed was last fetched](/en/channels.html#when-a-feed-was-last-fetched).
-
-| The channel runs | The feed is fetched | Shortest period | With one failed run covered |
-| --- | --- | --- | --- |
-| Every hour, every day of the week | Every hour | 2 hours | 3 hours |
-| Every day | Every day | 2 days | 3 days |
-
-A change is listed again in every run within the period, so a longer period is safe, but the receiving system gets the same changes more often.
-
-**If the channel didn't run, or the feed wasn't fetched, for longer than the period,** set a longer period that covers the gap, save the channel and choose **Run now**. Set the period back once the receiving system has imported the feed.
-
-### Only the images that changed
-
-**To export only the products whose images changed recently, filter on the asset attribute's Last updated.** Some receiving systems download every image a feed lists, each time they import it, whether or not the file changed. With this condition, such a system downloads only the images of those products. A system that sends `If-None-Match` or `If-Modified-Since` when it requests an image already skips unchanged files, and doesn't need this.
-
-The condition is offered in the filter of a product feed and of a template channel for products, not for custom entities.
-
-1. In the filter, choose **Add condition** and pick your asset attribute, for example **Images**.
-2. In the **Property** box next to it, or below it in a narrow window, choose **Last updated**. Until you do, the row says *This field can't be filtered. Choose another field.*
-3. **Within the last** is already chosen. Beside it, enter a whole number and choose **hours** or **days**.
-
-As with every **Within the last** condition, a day is 24 hours, and the condition [works only in AND groups](#only-what-changed-recently).
-
-If you delete the asset attribute, its condition is ignored. A feed with no other condition then lists every product, so edit or remove the feed.
-
-#### What counts as a change
-
-| What happened | Does it count? |
-| --- | --- |
-| An image was added to the product, taken off it or moved to another position | Yes, from the moment the product is published. How old the image file is makes no difference. |
-| An image was deleted from the account | In the cloud drive, you can't delete an image that a product uses. Taking it off the product and publishing the product counts. If an inbox with **Delete files** on deletes it during a sync, that counts at once on a published product, without publishing it again. |
-| A product was published for the first time | Yes, for every asset attribute that holds images. |
-| The file of an image was replaced | Yes, at once on a published product, without publishing it again. |
-| The name or file name of an image was changed | Yes, at once on a published product, without publishing it again. |
-| The settings of an [image variant](/en/assets/asset-variants.html) were changed | No. To send all images again, remove the **Last updated** condition until the receiving system has imported the feed once, then add it back. Don't do it right after the change: the stored images are cleared in the background, and until then a request can still [return the old image](/en/assets/asset-variants.html#change-an-image-variant). |
-| Something else about the product changed, such as a price or a text | No. |
-
-If the images of one product variant changed, the condition keeps every row of that product. The other conditions of your filter can still leave rows out.
-
-#### Set up two feeds
-
-Use one feed for the product data of all products, and one for the changed images:
-
-| Feed | Filter | Columns |
-| --- | --- | --- |
-| All products | None, or your usual filter | Everything except the images |
-| Changed images | Your usual filter, and the asset attribute's **Last updated** within the period | The column that identifies the product, and the images |
-
-[Choose the period](#choose-the-period) says how long it has to be.
-
-**A product that starts to match your usual filter later isn't in the changed-images feed,** unless its images changed within the period too. With a filter on a season attribute, for example, a product joins the all-products feed when its season changes, but its images aren't sent until they change. To send them right away, remove the **Last updated** condition until the receiving system has imported the changed-images feed once, then add it back.
-
-**If your images are in more than one asset attribute, create a changed-images feed for each.** Two **Last updated** conditions in one feed keep only the products whose images changed in both attributes, because the condition doesn't work in an OR group.
-
-**Give each changed-images feed its own file name,** such as `changed-images.csv`: see [Use the feed for updates](#use-the-feed-for-updates).
-
-To move a receiving system over from one feed with everything, keep that feed as the all-products feed:
-
-1. Check that the receiving system keeps its images when a feed has no image column, and when a product is missing from the changed-images feed.
-2. Create the changed-images feed, run the channel, and have the receiving system import the feed on a schedule.
-3. Let the receiving system import the all-products feed, still with all images, once more. An import from before November 18, 2026, isn't enough: heavendata records image changes only since November 17, 2026.
-4. Remove the image column from the all-products feed. If **Add attributes the mapping doesn't use** is on under **Edit file settings**, turn it off and map the attributes you need, or the feed still contains the images.
+**To export only recent changes, use a condition with Within the last,** for example on **Last updated**. [Export only recent changes](/en/channels/recent-changes.html) explains how to export the records that are new or changed, or only the products whose images changed, and how long the period has to be.
 
 ## Mapping
 
@@ -289,7 +164,7 @@ Besides **Attributes**, the source list offers these fields for a product feed.
 | Prices and availability | Prices | `prices` |
 | Prices and availability | Delivery windows | `deliverywindows` |
 
-What each key holds is in [record keys](/en/reference/record-keys.html#product-keys).
+What each key holds is in [record keys](/en/reference/record-keys.html#product-keys). Which of the fields an import can fill is in [Fields an import can set](/en/import/import-fields.html).
 
 A custom entity feed offers **Record ID**, **Custom entity key**, **Created** and **Last updated** besides its attributes. What each key holds, including the keys a record carries that the source list does not offer, is in [record keys](/en/reference/record-keys.html).
 
@@ -297,29 +172,28 @@ A custom entity feed offers **Record ID**, **Custom entity key**, **Created** an
 
 **Variant configuration** and **Language code** are not offered as sources. No exported record contains them, so a column mapped from either was always empty. A feed that still maps one keeps the column, and its mapping row shows *This field is no longer available, so this column stays empty. Remove the row or map another field.*
 
-### Option lists in a feed
+### Option lists and Country lists in a feed
 
-**A new feed writes the codes of an [Option list](/en/concepts/option-lists.html) attribute.** A feed created before December 15, 2026 writes what the attribute's **Export** tab sets, until you choose another setting. So does its copy when you **Duplicate** the channel. To write labels or yes/no columns instead:
-
-1. Open the feed under **Feeds** and choose **Edit file settings** in its header.
-2. On the **Option lists** tab, choose a setting under **Options in this feed**: **Each attribute's own setting**, **Code**, **Code and label**, **Label** or **One yes/no column per option**. [What an export writes](/en/concepts/option-lists.html#what-an-export-writes) shows an example of each. To decide, see [When to use each attribute's own setting](#when-to-use-each-attributes-own-setting).
-3. Choose **Done**, and save the channel.
-
-The setting applies to every Option list attribute that you map as a whole, such as **Color** rather than **Color (code)**, or that **Add attributes the mapping doesn't use** adds. It doesn't change a column whose pipeline has a node after the **Source field**. Nor does it change an Option list of a referenced record, such as **Brand > Color**: the feed always writes its codes, in one column. A feed that uses **Transpose** ignores it, and writes the columns its transpose settings name.
-
-To write only one column of an attribute, whatever the setting says, pick the column itself in the mapping. For an attribute *Color*, the source list offers **Color (code)** and **Color (label, en-US)** for each language, or **Color (label)** if the attribute isn't translatable.
-
-### Country lists in a feed
-
-**A new feed writes the ISO codes of a [Country list](/en/concepts/country-lists.html) attribute,** such as `DE`. A feed created before December 15, 2026 writes what the attribute's **Export** tab sets, until you choose another setting. So does its copy when you **Duplicate** the channel. To write names or yes/no columns instead:
+**A new feed writes the codes of an [Option list](/en/concepts/option-lists.html) or [Country list](/en/concepts/country-lists.html) attribute,** such as `navy` or `DE`. A feed created before December 15, 2026 writes what the attribute's **Export** tab sets, until you choose another setting. So does its copy when you **Duplicate** the channel. To write labels, names or yes/no columns instead:
 
 1. Open the feed under **Feeds** and choose **Edit file settings** in its header.
-2. On the **Country lists** tab, choose a setting under **Countries in this feed**: **Each attribute's own setting**, **Code**, **Code and name**, **Name** or **One yes/no column per country**. [What an export writes](/en/concepts/country-lists.html#what-an-export-writes) shows an example of each. To decide, see [When to use each attribute's own setting](#when-to-use-each-attributes-own-setting).
+2. Open the tab for the type of attribute, and choose a setting. To decide, see [When to use each attribute's own setting](#when-to-use-each-attributes-own-setting).
+
+   | Tab | Setting | Choices |
+   | --- | --- | --- |
+   | **Option lists** | **Options in this feed** | **Each attribute's own setting**, **Code**, **Code and label**, **Label** or **One yes/no column per option**: see [examples](/en/concepts/option-lists.html#what-an-export-writes) |
+   | **Country lists** | **Countries in this feed** | **Each attribute's own setting**, **Code**, **Code and name**, **Name** or **One yes/no column per country**: see [examples](/en/concepts/country-lists.html#what-an-export-writes) |
+
 3. Choose **Done**, and save the channel.
 
-The setting applies to every Country list attribute that you map as a whole, such as **Markets** rather than **Markets (code)**, or that **Add attributes the mapping doesn't use** adds. It doesn't change a column whose pipeline has a node after the **Source field**. Nor does it change a Country list of a referenced record, such as **Brand > Markets**: the feed always writes its codes, in one column. A feed that uses **Transpose** ignores it, and writes the columns its transpose settings name.
+A setting applies to every attribute of its type that you map as a whole, such as **Color** rather than **Color (code)**, or that **Add attributes the mapping doesn't use** adds. It doesn't change a column whose pipeline has a node after the **Source field**. Nor does it change an Option list or Country list of a referenced record, such as **Brand > Color**: the feed always writes its codes, in one column. A feed that uses **Transpose** ignores both settings, and writes the columns its transpose settings name.
 
-To write only one column of an attribute, whatever the setting says, pick the column itself in the mapping: **Markets (code)**, or **Markets (name, en-US)** for the names in a language.
+To write only one column of an attribute, whatever the setting says, pick the column itself in the mapping:
+
+| Attribute | Columns the source list offers |
+| --- | --- |
+| An Option list, *Color* | **Color (code)**, and **Color (label, en-US)** for each language, or **Color (label)** if the attribute isn't translatable |
+| A Country list, *Markets* | **Markets (code)**, and **Markets (name, en-US)** for each language |
 
 ### When to use each attribute's own setting
 
@@ -385,42 +259,11 @@ To add the node:
 | 50 | 39.90 | No, or no value | 50 |
 | 50 | None | Yes | 50 |
 
-### Which fields an import can set
-
-When you import through a [data source](/en/import/data-sources.html), the mapping works the other way round: the fields are targets rather than sources. **An import can set your custom attributes and the fields below; everything else is read-only.**
-
-| Field | Key | What the import does with it |
-| --- | --- | --- |
-| Categories | `categories` | Sets the categories the product is in, given as [category keys](/en/concepts/categories.html). |
-| Tags | `tags` | Replaces the product's [tags](/en/concepts/tags.html), given as [tag names](/en/import/import-products.html#columns-that-hold-tag-names). |
-| Prices | `prices` | Sets the product variant's prices, and finds or creates their [price lists](/en/concepts/price-lists.html#how-an-import-finds-a-price-list). |
-| Delivery windows | `deliverywindows` | Sets the product variant's delivery windows. |
-| Variant configuration | `variantspaceid` | Chooses the [variant configuration](/en/concepts/product-variants.html) of a **new** product, and with it the product type. The value is a product type's [key](/en/concepts/product-types.html#a-product-types-key) or ID, or a variant configuration's ID; [how the import chooses](#how-an-import-chooses-the-variant-configuration) is below. |
-| Language code | `meta.languagecode` | Names the language of the row's values in columns mapped to a translatable attribute without a language. If no column is mapped to it, or the file lacks the column, they are in [your account's default language](/en/concepts/languages.html#values-without-a-language-in-an-import), or in its only language. |
-
-**Product ID**, **Variant ID**, **Parent variant ID**, **Created**, **Last updated**, **Product type key** and **Product type name** are read-only, so they are never offered as import targets. To choose the product type of new products, set the dataset's **Default product type**, or map **Variant configuration** to choose it row by row. A custom entity import can set its custom attributes only.
-
-#### How an import chooses the variant configuration
-
-**Only a row that creates a product uses the value in Variant configuration.** A row that updates a product, or adds a product variant to one, ignores it. If several rows of a file make up one new product, the row that creates it decides.
-
-A variant configuration fits a row if the row has a valid value for every attribute it splits by.
-
-| The value | The new product gets |
-| --- | --- |
-| A product type's key or ID | The variant configuration of that product type that fits the row. If several fit, the one that splits by the most attributes. |
-| A variant configuration's ID | That variant configuration if it fits the row. Otherwise, another one of the same product type, chosen as above. |
-
-A row that would create a product is skipped if no variant configuration of the product type fits, or if the value is empty or is none of these.
-
-**If the dataset doesn't map Variant configuration,** new products get the variant configuration chosen in its **Default product type** or, where that one doesn't fit the row, another one of the same product type, chosen as above. Without a default, a row that would create a product is skipped. If the dataset does map the field, the default applies only where the file has no such column, or an XML or JSON record leaves the field out. An empty cell doesn't get it.
-
-**To look up the IDs,** use the [heavendata API](/en/api.html): it returns each product type with its ID and the IDs of the variant configurations that split its products. It returns no ID for **No product variants**.
-
 ## Output
 
 ### File content
-Machines need a fixed format to be able to read a feed. When creating a feed, you need to specify which format the other system expects.
+
+Choose the format the receiving system expects in the channel's **Format** step: CSV, Excel or JSON. For a format of your own, such as XML or HTML, create a [template channel](/en/channels/templates.html) instead.
 
 #### Comma separated values (CSV)
 A text file. Its first row holds the column names, unless you turn off **Column names as first row**, followed by one line for each product variant, and one for a product that has no product variants.
@@ -445,15 +288,12 @@ Choose Excel if people work with the file by hand, for example when the channel 
 #### JSON
 This will create a JSON array with one JSON object for each product variant, and one for a product that has no product variants. An attribute that holds several items, such as **Assets**, has no value once all of them are removed. A column mapped straight from it is then `null`, not an empty list.
 
-#### Custom template
-A format of your own, such as XML or HTML, is not chosen here. Create a [template channel](/en/channels/templates.html) from the **Template product feed** card instead. Its own templates write the output.
-
 ## Publishing methods
 A channel's publishing method, chosen in its **Publishing** step, sets how its feeds reach the other system.
 
 | Publishing method | Description
 | --- | ---
-| HTTP pull | We will provide a URL. The other system simply reads this URL and imports the products. This is the most common option. 
+| HTTP pull | We will provide a URL. The other system simply reads this URL and imports the products.
 | FTP server | We store the generated feed on the heavendata FTP server. Other systems can sign in to this server using the username and password you provide to read the products. The username is required, and some are refused — see [choosing a username](/en/import/ftp-pull.html#choosing-a-username).
 | File transfer | We save the generated file on external file servers. If a delivery can't reach the server, the run's step says why, and what to do next — see [when a run can't reach a server](/en/troubleshooting/background-jobs.html#when-a-run-cant-reach-a-server).
 | Email | We send the generated file by email

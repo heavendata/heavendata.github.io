@@ -115,7 +115,7 @@ Every other attribute a ready-made product type creates holds one value for all 
 
 ## A product type's key
 
-The **Key** identifies a product type outside the app: a data source's import can name the product type of a new product by it ([which fields an import can set](/en/channels/setup-custom-product-feed.html#which-fields-an-import-can-set)), a channel can export it as [Product type key](/en/reference/record-keys.html#product-keys), and the heavendata API finds a product type by it. How a new product type gets its key depends on how you create it:
+The **Key** identifies a product type outside the app: a data source's import can name the product type of a new product by it ([which fields an import can set](/en/import/import-fields.html)), a channel can export it as [Product type key](/en/reference/record-keys.html#product-keys), and the heavendata API finds a product type by it. How a new product type gets its key depends on how you create it:
 
 - **From a blank one,** the key follows the name as you type, until you change the key yourself. It is lowercase and keeps the letters a to z and digits; each run of other characters between them, such as spaces, `&` or `ö`, becomes one `_`: *Fishing rods* gets `fishing_rods`.
 - **From a ready-made one,** the key comes with it, such as `tops-and-shirts`, and stays the same when you change the name.

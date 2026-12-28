@@ -269,7 +269,7 @@ If the message starts with *Couldn't load more products.* and is shown below the
 
 ## What moves Last updated
 
-In the product list, **Last updated** is the date of the latest saved data. For the date a product feed uses, see [What moves a product's Last updated](/en/channels/setup-custom-product-feed.html#what-moves-a-products-last-updated).
+In the product list, **Last updated** is the date of the latest saved data. For the date a product feed uses, see [What moves a product's Last updated](/en/channels/recent-changes.html#what-moves-a-products-last-updated).
 
 | What happened | Does Last updated move? |
 | --- | --- |

@@ -2,7 +2,7 @@
 title: "Export settings and prices"
 description: "Send your attributes, attribute sections, languages, image variants, categories, price lists and product variant prices to another system as a feed, or download them once. Every field of each file."
 sidebar:
-  order: 2
+  order: 3
 ---
 
 You can export your account's settings and prices as well as its products, in two ways:

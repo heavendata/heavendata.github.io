@@ -1,14 +1,15 @@
 ---
 title: "Manage channels"
-description: "Duplicate a channel, copy it to another account, delete and restore it, and go back to an earlier version."
+description: "Duplicate a channel, copy it to another account, delete and restore it, go back to an earlier version, and see when a feed was last fetched."
 sidebar:
-  order: 3
+  order: 4
 ---
 
 You can [duplicate a channel](#duplicate-a-channel),
 [copy it to another account](#copy-a-channel-to-another-account),
-[delete and restore it](#deleting-and-restoring-a-channel), and
-[go back to an earlier version](#versions) of it. To create a channel, see
+[delete and restore it](#deleting-and-restoring-a-channel),
+[go back to an earlier version](#versions) of it, and see
+[when a feed was last fetched](#when-a-feed-was-last-fetched). To create a channel, see
 [Custom product feeds](/en/channels/setup-custom-product-feed.html).
 
 ## Duplicate a channel
@@ -42,10 +43,6 @@ same file names. If it should deliver somewhere else, change the **Host name**, 
 in the same account or in another one. To copy a channel within one account,
 [**Duplicate**](#duplicate-a-channel) is quicker, because it needs no file.
 
-**A channel that publishes by File transfer or Email delivers to the same place as the original,**
-under the same file names. If it should deliver somewhere else, change that in step 5, before you run
-or enable the channel.
-
 To download a channel, you need the
 [**View channels** permission](/en/organization-settings/user-management.html#permissions-for-channels-and-data-sources).
 To import one, you need **View channels** and **Edit channels** in the account you import into.
@@ -57,8 +54,8 @@ To import one, you need **View channels** and **Edit channels** in the account y
 4. Choose **Upload files**, select the file, and choose **Import**. You can add several files and
    import them together.
 5. Open the new channel with **Edit** in its menu. Under **Publishing**, enter the password or access
-   key, and change the **Host name**, **Path** or **Recipients** if the channel should deliver
-   somewhere else. Then check [what the channel refers to](#what-the-other-account-needs).
+   key. A **File transfer** or **Email** channel still delivers where the original does, so change the
+   **Host name**, **Path** or **Recipients** if it should deliver somewhere else. Then check [what the channel refers to](#what-the-other-account-needs).
 6. Choose **Save**, then turn on **Enabled** in the channel's row.
 
 **The file contains no password and no access key.** It does contain everything else in the
@@ -70,13 +67,9 @@ CSV file, which can't be imported.
 
 ### What the imported channel has
 
-**An imported channel is set up like a [duplicate](#duplicate-a-channel):** its name ends in *copy*, it is
-disabled, its password or access key is empty, and an **HTTP pull** channel has a new feed URL.
-Feeds, filters, templates, the schedule and the email recipients are the same as the original's.
-
-The one difference is the username of a channel that publishes by **FTP server**. It stays the same, so
-the import is refused while the original uses it: see
-[Import a channel that publishes by FTP server](#import-a-channel-that-publishes-by-ftp-server).
+**An imported channel is set up like a [duplicate](#duplicate-a-channel), with one difference:** a channel
+that publishes by **FTP server** keeps its username, so the import is refused while the original uses it.
+See [Import a channel that publishes by FTP server](#import-a-channel-that-publishes-by-ftp-server).
 
 ### What the other account needs
 
@@ -234,7 +227,7 @@ in the channel editor, and the channel runs on the restored version's schedule.
 | **Passwords** | The channel keeps the password it has now, except in the cases below. A restore can't bring an old password back. |
 | **A version with a different publishing method** | If the version delivers by another publishing method than the channel does now — **File transfer** where the channel now uses **FTP server**, say — that method has no password after the restore. The dialog says so; if the method uses a password, enter it under **Publishing** before the channel runs. |
 | **A File transfer version with a different host name** | It has no password after the restore. The dialog says so; enter the password under **Publishing** before the channel runs. Why: [a saved password is only sent to the host it was entered for](/en/channels/setup-custom-product-feed.html#changing-the-host-name-or-password-of-a-file-transfer). |
-| **An HTTP pull version with a different authentication method** | If the version and the channel both use **HTTP pull** but with different authentication methods — a username and password in one, an access key in the other, or none now — the version comes back without its password or access key — an enabled version with a username and password is refused instead (next row). The dialog does not warn about this case. Enter it again under **Publishing**. |
+| **An HTTP pull version with a different authentication method** | If the version and the channel both use **HTTP pull** but with different authentication methods — a username and password in one, an access key in the other, or none now — the version comes back without its password or access key, and the dialog doesn't warn about it. Enter it again under **Publishing**. The next row is the exception. |
 | **An enabled HTTP pull version that signs in with a username and password** | If the channel has no password for it now — because it uses another publishing method or another authentication method — the restore is refused: an enabled channel is never saved without that password. The channel stays as it is; edit it by hand, and enter the password under **Publishing**. |
 | **A version that cannot run** | It is restored as disabled — see [Saving a channel before Publishing is complete](/en/channels.html#saving-a-channel-before-publishing-is-complete). A message says what to fill in, for example *Version restored as disabled. Enter a host name under Publishing to enable this channel.* |
 
@@ -246,7 +239,33 @@ If a restore fails, the channel is unchanged, and the message says why:
 | *Couldn't restore the version. Its username for the heavendata FTP server is already in use. …* | The version publishes by **FTP server** with a username another channel uses now. Edit the channel by hand, with another username. |
 | *Couldn't restore the version. It no longer exists. Reload the page.* | The version is no longer kept, or the channel was deleted in the meantime. Reload the page. If it then says that the channel was deleted, [restore the channel](#restore-a-deleted-channel) first. |
 | *Couldn't restore the version. The channel was deleted. …* | The channel was deleted while the dialog was open. [Restore the channel](#restore-a-deleted-channel) first, then the version. The channel comes back disabled, but restoring a version that was enabled enables it again, so its schedule starts. |
-| Any other message starting *Couldn't restore the version.* | For example, the version is enabled and signs in to **HTTP pull** with a username and password the channel has no password for (above). Edit the channel by hand. |
+| Any other message starting *Couldn't restore the version.* | Edit the channel by hand. One cause is an enabled **HTTP pull** version whose password the channel doesn't have, as in the table above. |
 
 If two people save the same channel at once, the last save wins, a restore included. Both
 earlier states are kept as versions.
+
+## When a feed was last fetched
+
+**A channel's Dashboard shows when another system last fetched each feed**, so you can check
+that the receiving system still reads it. It is a line under the feed's URL, shown only on a
+channel that publishes by **HTTP pull**.
+
+| The line says | What it means |
+|---|---|
+| *Last fetched 9 hours ago* | The last fetch of the feed's file. Point at the line for the date and time. |
+| *No fetch recorded since ‹date›* | No fetch is recorded since that date; an earlier one isn't known. Recording began on November 19, 2026, and a fetch is kept for 90 days. |
+
+| Request to the feed's URL | Counts as a fetch? |
+|---|---|
+| A complete download of the file, or of a part of it | Yes |
+| A request answered with `304 Not Modified`, because the system already has the current file | Yes |
+| A download that was broken off | No |
+| A `HEAD` request, which asks only for the file's headers | No |
+| A refused request, for example with a wrong password | No |
+
+**Every reader counts, you included.** Opening the feed's URL yourself moves the time, and so does
+a second system that reads the same feed. The dashboard doesn't show who fetched it.
+
+Fetches are recorded per file name. If you rename a feed's file, the line starts again without a
+fetch. A feed with a date placeholder in its file name, such as `products_{yyyyMMdd}.csv`, shows the last fetch
+of the file that its latest run wrote.

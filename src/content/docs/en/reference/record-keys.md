@@ -48,7 +48,7 @@ A product feed writes one row per product variant, and one row for a product tha
 | `meta.rootid` | Product ID | Identifiers | The ID of the product the row belongs to. The same on every row of one product. |
 | `meta.parentid` | Parent variant ID | Identifiers | The ID of the level above this row in the product's variants — the product itself, or an intermediate level for a product with several variant levels. Not on the product's top level. |
 | `meta.created` | Created | Dates | When the product was published for the first time, or for the first time since it was last unpublished. The same on every row of one product. |
-| `meta.updated` | Last updated | Dates | When the published product last changed: see [what counts as a change](/en/channels/setup-custom-product-feed.html#what-moves-a-products-last-updated). The same on every row of one product. |
+| `meta.updated` | Last updated | Dates | When the published product last changed: see [what counts as a change](/en/channels/recent-changes.html#what-moves-a-products-last-updated). The same on every row of one product. |
 | `meta.producttype.key` | Product type key | Classification | The key of the product's product type, for example `shirt`. |
 | `meta.producttype.name` | Product type name | Classification | The display name of the product's product type, for example `Shirt`. |
 | `categories` | *Not offered* | — | The categories the row is in, as a list of objects with `key`, `name`, `sort_index`, `parent_key` and `path`. Always present, and an empty list when there are none. How to read it in a template: [Categories](/en/channels/templates/data.html#categories). |
@@ -62,7 +62,7 @@ A product feed writes one row per product variant, and one row for a product tha
 
 A column mapped from a key a row does not carry is empty on that row.
 
-Two further fields appear on the Mapping step of an **import** but are not in an exported record: **Variant configuration** and **Language code**. See [which fields an import can set](/en/channels/setup-custom-product-feed.html#which-fields-an-import-can-set).
+Two further fields appear on the Mapping step of an **import** but are not in an exported record: **Variant configuration** and **Language code**. See [which fields an import can set](/en/import/import-fields.html).
 
 ## Prices
 
