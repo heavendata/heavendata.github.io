@@ -116,8 +116,8 @@ you aren't one either: you work there as its partner.
 1. On the **Customers** page, open the **⋯** menu of the customer and select **Open Organization
    settings**.
 2. [Add a user](/en/organization-settings/user-management.html#adding-users) as you would in
-   your own organization. For at least one of them, choose **Organization administrator** under
-   **Permissions**; otherwise they start with only the permissions you tick.
+   your own organization. Choose **Organization administrator** under **Permissions** for at least one
+   of them. A user with **Limited permissions** starts with only what you tick.
 3. Wait until that person has accepted the invitation. Only then does the customer have an
    organization administrator of its own.
 

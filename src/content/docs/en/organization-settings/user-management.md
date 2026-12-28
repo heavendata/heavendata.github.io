@@ -7,9 +7,8 @@ sidebar:
 
 You add users to your organization in [Organization settings](/en/organization-settings.html):
 invite anyone by email, or add them at once when your organization has verified
-their [email domain](#email-domains). On the same page you decide
-[what the user may do](#limited-permissions-or-organization-administrator), so nobody gets more
-than you chose. You can also
+their [email domain](#email-domains). As you invite or add them, you decide
+[what they may do](#limited-permissions-or-organization-administrator). You can also
 [require two-factor authentication](#require-two-factor-authentication) for every user, and
 [decide whether users may stay signed in](#allow-users-to-stay-signed-in).
 Each user chooses the [language heavendata is shown in](#user-interface-language) for themselves.
@@ -38,11 +37,10 @@ What else you can do with a user depends on how they joined:
 3. Select **New user** at the top right. **Team** > **Invitations** has the
    same button.
 4. Enter the user's **Email**, **Given name** and **Family name**.
-5. Choose what the user may do. Nothing is given yet: select the user's **User groups**, or tick
-   single permissions in the section of each account. To work in an account, the user needs
-   **Open the account** there. If you are an organization administrator yourself, you can choose
-   **Organization administrator** instead of **Limited permissions**, which gives the user
-   everything. See
+5. Choose what the user may do. Nothing is given yet: select the
+   [user groups](#give-permissions-through-a-user-group) whose permissions they get, or tick single
+   permissions for each account and for **Organization settings**. To work in an account, the user
+   needs its permission **Open the account**. See
    [Limited permissions or organization administrator](#limited-permissions-or-organization-administrator).
 6. Select the button at the bottom of the page. What it reads depends on the address:
 
@@ -61,29 +59,19 @@ If the address can't be invited or added, the page says why under **Email**:
 | **‹email› is already a user of your organization. To change their permissions, open their page under Users.** | Select the user under **Team** > **Users** and [change their permissions](#change-a-users-permissions) there. |
 | **‹email› already has an invitation to your organization. Delete it under Invitations first to send a new one.** | Under **Team** > **Invitations**, open the **⋯** menu of the invitation, select **Delete** and confirm. Then invite the user again. An invitation the user declined counts too. |
 
-### See or replace a sent invitation
-
-Until the user accepts, select the invitation under **Team** > **Invitations** to see the
-permissions it gives. You can't change them there. To give something else:
-
-- **Before the user accepts**, delete the invitation in its **⋯** menu and send a new one.
-- **After the user has accepted**, [change the user's permissions](#change-a-users-permissions).
-
-If you delete a user group or an account before the user accepts, they get the rest of what the
-invitation gives.
-
 ## Limited permissions or organization administrator
 
-Every user has one of the two. An organization administrator chooses under **Permissions** when
-[adding the user](#adding-users), and can change it later on the user's page. If you aren't an
-organization administrator, you don't see this choice: every user you add is limited.
+Every user either has limited permissions or is an organization administrator. If you are an
+organization administrator, you choose which under **Permissions** when you
+[add the user](#adding-users), and can change it later on the user's page. If you aren't, you don't
+see this choice: every user you add is limited.
 
 | Choice | What the user may do |
 | --- | --- |
 | **Limited permissions** | Only what you give them, directly or through user groups, in each account and in Organization settings. A new user starts here, with nothing given. |
 | **Organization administrator** | Everything, on all accounts and in Organization settings, including deleting the organization. |
 
-With **Limited permissions**, the page has these sections:
+With **Limited permissions**, **New user** and the user's page have these sections:
 
 - **User groups**: select the groups whose permissions the user gets.
 - **One section for each account**, with the account's name. **Select all** ticks every permission
@@ -93,8 +81,8 @@ With **Limited permissions**, the page has these sections:
 
 A user has every permission given to them directly or through any of their user groups. A permission
 that comes from a user group is ticked, can't be cleared, and names the group below it, such as
-**Given through the user group "Editors".** To take it away, clear the user group, or
-[change what the group gives](#give-permissions-through-a-user-group).
+**Given through the user group "Editors".** To take it away, clear the group's checkbox under
+**User groups**, or [change what the group gives](#give-permissions-through-a-user-group).
 
 ### Change a user's permissions
 
@@ -107,8 +95,21 @@ that comes from a user group is ticked, can't be cleared, and names the group be
 A permission you take away stops working within 3 minutes, even while the user is signed in.
 
 **Making a user an organization administrator clears their user groups and permissions.** If you
-limit them again later, nothing is selected, so choose their permissions before you save. You can't
-limit or remove the last organization administrator: make another user one first.
+switch back to **Limited permissions** later, nothing is selected, so choose their permissions
+before you save.
+
+You can't limit or remove the last organization administrator: make another user one first.
+
+### See or replace a sent invitation
+
+Until the user accepts, select the invitation under **Team** > **Invitations** to see the
+permissions it gives. You can't change them there. To give something else:
+
+- **Before the user accepts**, delete the invitation in its **⋯** menu and send a new one.
+- **After the user has accepted**, [change the user's permissions](#change-a-users-permissions).
+
+If you delete a user group or an account before the user accepts, they get the rest of what the
+invitation gives.
 
 ### Give permissions through a user group
 
@@ -136,13 +137,6 @@ Organization settings:
 - **Only an organization administrator** can make another user an organization administrator, or
   change, remove or delete one.
 
-### If a user can't open an account
-
-A user without **Open the account** sees this when they try: **You can't open the account
-"‹account›". To work in this account, you need the permission Open the account. Ask an
-administrator of "‹organization›" to give you the permission.** Give them the permission on
-[their page](#change-a-users-permissions), and ask them to reload.
-
 ## What permissions allow
 
 Permissions are given per account, and separately for
@@ -158,6 +152,13 @@ Permissions are given per account, and separately for
   left out, not shown grayed out; the few exceptions are named below. heavendata also refuses
   the change itself, so leaving out the button isn't the only protection.
 - **An organization administrator** may do everything below without any of these permissions.
+
+### If a user can't open an account
+
+A user without **Open the account** sees this when they try: **You can't open the account
+"‹account›". To work in this account, you need the permission Open the account. Ask an
+administrator of "‹organization›" to give you the permission.** Give them the permission on
+[their page](#change-a-users-permissions), and ask them to reload.
 
 ### Permissions for products
 
@@ -193,7 +194,7 @@ and **Copy values between attributes** is shown but can't be selected.
 | **Edit data sources** | Create a data source with **New data source** or from a file with **Import**, edit one, including **Test connection** in its editor, turn it on or off with **Enabled**, run it with **Run now**, **Run selected datasets** or **Upload and import**, and choose who gets [failure notifications](/en/troubleshooting/failure-notifications.html). |
 | **Delete data sources** | Delete a data source. |
 
-Without the **Edit** permission, the **Enabled** switch in the lists shows whether the channel or
+Without the **Edit** permission, the **Enabled** toggle in the lists shows whether the channel or
 data source is on, but can't be changed.
 
 **Edit data sources** also lets the user create, change, publish and delete products through the
@@ -252,13 +253,14 @@ organization. Give **Open Organization settings** along with any of the others.
 | **Edit organization details** | Change the organization's name and address with **Edit organization**. |
 | **Manage email domains** | Add and verify [email domains](#email-domains). |
 | **View users** | See the lists under **Team** > **Users** and **Team** > **Partners**. |
-| **Manage users** | See the list of users, [add users](#adding-users), change their permissions, remove them, and see and delete invitations. With **View users** too, also invite, change and remove [partners](/en/organization-settings/give-a-partner-access.html). |
+| **Manage users** | See the list of users, [add users](#adding-users), change their permissions, remove them, and see and delete invitations. With **View users** too, also invite, change and remove [partners](/en/organization-settings/give-a-partner-access.html); the users of a partner can't do that, whatever permissions it has. |
 | **Manage user groups** | Create, rename and delete [user groups](#give-permissions-through-a-user-group), and change what they give. |
 | **View invoices and transactions** | See the organization's invoices under **Transactions**. |
 | **Manage billing and payment settings** | Change the payment method and tax ID under **Settings** > **Billing**. |
 
-**Delete organization** isn't enough to delete the organization: only an organization administrator
-can [do that](/en/organization-settings/delete-account-or-organization.html#delete-an-organization).
+Only an organization administrator can
+[delete the organization](/en/organization-settings/delete-account-or-organization.html#delete-an-organization),
+even if another user has the permission **Delete organization**.
 
 ## User interface language
 

@@ -23,7 +23,7 @@ see [Exporting products](/en/products/product-list.html#exporting-products) — 
 | | Delete an account | Delete an organization |
 | --- | --- | --- |
 | Covers | One account and its product data | The organization and every one of its accounts, with its users' access, user groups and billing details |
-| Who may delete it | A user who may manage accounts and that account's settings | An administrator of the organization |
+| Who may delete it | An administrator of the organization | An administrator of the organization |
 | Who can cancel the deletion | The same users | The same users |
 | Where | **Accounts**, then the account | **Dashboard** |
 | You confirm by | Selecting **Delete account** again | Typing the organization's name |

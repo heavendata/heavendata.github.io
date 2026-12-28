@@ -19,8 +19,10 @@ If you are the partner, see
 
 To invite, change or remove a partner, you need to be an organization administrator, or have the
 permissions **Open Organization settings**, **View users** and **Manage users**. With those
-permissions alone, you can give a partner only what you have yourself, you aren't offered
-**Organization administrator** for it, and you can't change or remove a partner that is one.
+permissions alone, you can give a partner
+[only what you have yourself](/en/organization-settings/user-management.html#you-can-give-only-what-you-have).
+You aren't offered **Organization administrator** for it, and you can't change or remove a partner
+that is one.
 
 ### If the partner's people are your users already
 
@@ -44,10 +46,10 @@ of the partner.
    person can accept the invitation, and only for an organization they administer.
 4. Add a **Message (optional)**. The invitation email quotes it.
 5. Choose [what the partner's users may do](#what-the-partner-may-do). Nothing is given yet: tick
-   the permissions they need in the section of each account, starting with **Open the account**.
+   the permissions they need for each account.
 6. Select **Invite partner**.
 
-The partner's users have these permissions as soon as it accepts. The partner is now on the **Partners** list under the invited email address, with the status
+The partner is now on the **Partners** list under the invited email address, with the status
 **Invited**. Once it accepts, the list shows the organization's name and the status
 **Active**.
 
@@ -63,17 +65,17 @@ a new one.
 
 | The page says | What to do |
 | --- | --- |
-| **Couldn't invite the partner. You can't invite your own organization. Enter the email address of a user of another organization.** | The address belongs to one of your own users. Enter the address of an administrator of the partner who isn't a user of your organization. If they all are, [remove one as a user](#if-the-partners-people-are-your-users-already) first, then invite them. |
+| **Couldn't invite the partner. You can't invite your own organization. Enter the email address of a user of another organization.** | The address belongs to one of your own users. Enter the address of an administrator of the partner who isn't a user of your organization. If they all are, [remove one who joined by invitation](#if-the-partners-people-are-your-users-already) first, then invite them. |
 | **Couldn't invite the partner. ‹email› already has an invitation from you. Withdraw it first to send a new one.** | Withdraw the earlier invitation on the **Partners** list, then invite again. |
 
 ## What the partner may do
 
 An organization administrator chooses one of two options under **Permissions**, in the invitation or
-later on the partner's page. Anyone else who may invite partners always gives limited permissions.
+later on the partner's page.
 
 | Choice | What the partner's users may do |
 | --- | --- |
-| **Limited permissions** | Only what you tick. Each of your accounts has its own section, and **Organization settings** has one for your organization. |
+| **Limited permissions** | Only what you tick. There is one section for each of your accounts, and one named **Organization settings**. |
 | **Organization administrator** | Everything, on all your accounts and in Organization settings, including deleting your organization. |
 
 With **Limited permissions**, the partner's users need **Open the account** in each account they
@@ -93,8 +95,8 @@ Once the partner has accepted, you can change what it may do:
 If the list shows **No permissions yet** under the partner's name, its users can't do anything in
 your accounts until you give it permissions here.
 
-Making a partner an organization administrator clears its single permissions. If you limit it again
-later, nothing is selected, so choose its permissions before you save.
+Making a partner an organization administrator clears its single permissions. If you switch
+back to **Limited permissions** later, nothing is selected, so choose its permissions before you save.
 
 A permission you take away stops working for the partner's users within 3 minutes, even while
 they are signed in.
