@@ -345,6 +345,73 @@ read — the message says that instead:
 Either way the mapping you have already done is left alone: loading fields replaces the
 list of columns the file offers, not what you have mapped them to.
 
+## Merging rows into one record
+
+Some files spread one product over several rows, for example one row per image:
+
+```csv
+sku;name;image
+LAMP-1;Desk lamp;https://img.example.com/lamp-1-front.jpg
+LAMP-1;Desk lamp;https://img.example.com/lamp-1-side.jpg
+LAMP-2;Floor lamp;https://img.example.com/lamp-2.jpg
+```
+
+Without merging, each row is imported on its own, and the last `LAMP-1` row replaces the image
+of the first. With **Aggregate by field** set to the SKU, the two rows are merged into one
+record before the import, and `LAMP-1` gets both images.
+
+**Rows are merged only when they have the same value in the field**, with the same
+capitalization: `LAMP-1` and `lamp-1` stay two records. A row with no value in the field is not
+merged with any other row. It is imported as a record of its own.
+
+### What to map in a dataset that merges rows
+
+A merged record holds the values of all its rows, each different value once. Map only the field
+you merge by and attributes that can hold several values:
+
+| Attribute type | What the merged record writes |
+| --- | --- |
+| **Assets** | The files of all its rows, in the order of the file. If one of the rows has an empty cell, the attribute is left as it was |
+| **Option list**, **Country list** | The options or countries of all its rows |
+| **Object reference** | The references of all its rows |
+
+Import every other attribute with a dataset that doesn't merge rows. In one that does, a text is
+stored in square brackets, such as `[Desk lamp]`, and a number, a **Yes/no** value or an amount of
+money is not imported. This also applies to a value that only one row has. Merged rows don't
+create products from the dataset's **Default product type** either, so create the products with
+the other dataset.
+
+Two datasets can read the same file. For the file above:
+
+| Dataset | Aggregate by field | Mapping |
+| --- | --- | --- |
+| First: `lamps.csv` | Empty | `sku` to the SKU, `name` to the name |
+| Second: `lamps.csv` | The SKU | `sku` to the SKU, `image` to the images |
+
+A run imports the datasets in their order: the first creates and updates the products, the
+second adds the images to them.
+
+### Setting the field
+
+1. In the data source's **Datasets**, edit the dataset with the pencil button.
+2. On the **Mapping** tab, map a column to the field you want to merge by, usually the
+   [identifier attribute](/en/import/import-products.html#before-you-start-the-identifier-attribute).
+3. On the **General** tab, under **Aggregation**, choose that field in **Aggregate by field**. In a
+   custom entity dataset, enter its key instead, such as `data.code`.
+4. Close the window with the ✕ at its top right, and choose **Save**, or **Create** for a new data
+   source.
+
+To stop merging rows, empty **Aggregate by field** and save.
+
+**A field that no mapping fills is refused**, because no row would have a value in it. The line
+under the field says:
+
+> No mapping fills this field, so no rows would be merged: choose a field a mapping fills, or map
+> a column to this one under Mapping.
+
+You can't save the data source until the field is filled by a mapping or empty. The heavendata API
+refuses such a dataset too, and names the field `aggregateByField`.
+
 ## Running a data source
 
 An **SFTP pull** or **HTTP pull** source runs on its schedule, and an **FTP push** source
