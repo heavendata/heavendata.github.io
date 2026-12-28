@@ -162,7 +162,11 @@ Tick records in the list, and buttons for them appear above it, beside the numbe
 
 **Records have no draft, so channels get the changes at once.** Neither a bulk edit nor a delete can be undone.
 
-**Before a bulk edit,** [export the ticked records](#export-records) if you may need the old values back. If the custom entity has an [identifier attribute](#general), importing that file puts the old values back on the records.
+**Before a bulk edit,** [export the ticked records](#export-records) if you may need the old values back. If the custom entity has an [identifier attribute](#general), importing that file with **Import** on the list puts the old values back. It also overwrites other changes made to the records since the export. Three kinds of attributes need care:
+
+- **Translatable attributes:** export to **Excel**. A CSV file [fills a missing language with its fallback language's value](#what-the-file-contains), and importing it would save that value.
+- **Option lists and Country lists:** choose **Code** in the [export window](#what-the-file-contains). With yes/no columns, an import can't empty an attribute that held nothing before the bulk edit.
+- **Object reference (products):** don't map this column in the import. A row with a product in it isn't imported, so the import can't put these references back.
 
 To change values on the ticked records:
 
@@ -301,7 +305,7 @@ A deleted record is removed from every product and record that uses it, and a de
 
 | You delete | A record in use in a required field |
 | --- | --- |
-| [The records you tick](#delete-the-records-you-tick) | Is kept, and the others are deleted |
+| [The records you tick](#delete-the-records-you-tick) | Is kept, and the others are deleted. A record used there only by records deleted in the same run is deleted with them |
 | [One record from its row, or every record](#delete-one-record-or-every-record) | Is deleted if you confirm a second question, which [isn't always asked](#delete-one-record-or-every-record) |
 | [Records through a data source](#records-a-data-source-deletes) | Is kept, and the others are deleted |
 
@@ -333,7 +337,7 @@ A record that nothing uses in a required field is deleted after one confirmation
 | Other records | empties that field on those records | `Deleting it also empties that field on those records. This can't be undone.` |
 | Both | does both | `Deleting it also unpublishes those products and empties that field on those records. This can't be undone.` |
 
-The second question comes only when everything that uses the record in a required field is a published product or another record. When something else uses it there, or the app cannot say what does, it asks nothing more: it says it couldn't delete the record and what to replace first, and nothing is deleted.
+With **Delete all records**, records of the custom entity that use each other don't count, because all of them are deleted. The second question comes only when everything that uses the record in a required field is a published product or another record. When something else uses it there, or the app cannot say what does, it asks nothing more: it says it couldn't delete the record and what to replace first, and nothing is deleted.
 
 **Cancel** at either question leaves everything as it was. After a confirmed delete that unpublished products, the message says how many, for example `"Acme" deleted and 2 products unpublished`. The unpublished products stay in the product list; publish them again once their required field has a value.
 
