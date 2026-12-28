@@ -387,7 +387,7 @@ A row that would create a product is skipped if no variant configuration of the 
 Machines need a fixed format to be able to read a feed. When creating a feed, you need to specify which format the other system expects.
 
 #### Comma separated values (CSV)
-A text file. Its first row holds the column names, followed by one line for each product variant, and one for a product that has no product variants.
+A text file. Its first row holds the column names, unless you turn off **Column names as first row**, followed by one line for each product variant, and one for a product that has no product variants.
 
 **Decimal separator**, on the channel's **Format** step, sets how the file writes the decimals of a number, whether a cell holds one number or several. It is `.` unless you change it:
 
