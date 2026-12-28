@@ -1,6 +1,6 @@
 ---
 title: "User management"
-description: "Invite or add users to your organization, decide what each may do as you invite them, directly or through user groups, see what every permission allows, choose your user interface language, verify an email domain, require two-factor authentication, and decide whether users may stay signed in."
+description: "Invite or add users to your organization, decide what each may do as you invite them, directly or through user groups, see what permissions allow, choose your user interface language, verify an email domain, require two-factor authentication, and decide whether users may stay signed in."
 sidebar:
   order: 2
 ---
@@ -38,10 +38,11 @@ What else you can do with a user depends on how they joined:
 3. Select **New user** at the top right. **Team** > **Invitations** has the
    same button.
 4. Enter the user's **Email**, **Given name** and **Family name**.
-5. Under **Permissions**, choose what the user may do. **Limited permissions** is selected, with
-   nothing given yet: select the user's **User groups**, or tick single permissions in the section
-   of each account. To work in an account, the user needs **Open the account** there. To give the
-   user everything, choose **Organization administrator** instead. See
+5. Choose what the user may do. Nothing is given yet: select the user's **User groups**, or tick
+   single permissions in the section of each account. To work in an account, the user needs
+   **Open the account** there. If you are an organization administrator yourself, you can choose
+   **Organization administrator** instead of **Limited permissions**, which gives the user
+   everything. See
    [Limited permissions or organization administrator](#limited-permissions-or-organization-administrator).
 6. Select the button at the bottom of the page. What it reads depends on the address:
 
@@ -62,8 +63,8 @@ If the address can't be invited or added, the page says why under **Email**:
 
 ### See or replace a sent invitation
 
-Select an invitation under **Team** > **Invitations** to see the permissions it gives. You can't
-change them there. To give something else:
+Until the user accepts, select the invitation under **Team** > **Invitations** to see the
+permissions it gives. You can't change them there. To give something else:
 
 - **Before the user accepts**, delete the invitation in its **⋯** menu and send a new one.
 - **After the user has accepted**, [change the user's permissions](#change-a-users-permissions).
@@ -73,8 +74,9 @@ invitation gives.
 
 ## Limited permissions or organization administrator
 
-Every user is one of the two. You choose it under **Permissions** when you
-[add the user](#adding-users), and can change it later on the user's page.
+Every user has one of the two. An organization administrator chooses under **Permissions** when
+[adding the user](#adding-users), and can change it later on the user's page. If you aren't an
+organization administrator, you don't see this choice: every user you add is limited.
 
 | Choice | What the user may do |
 | --- | --- |
@@ -85,8 +87,7 @@ With **Limited permissions**, the page has these sections:
 
 - **User groups**: select the groups whose permissions the user gets.
 - **One section for each account**, with the account's name. **Select all** ticks every permission
-  of the account that you can give. What each one does is listed under
-  [What permissions allow](#what-permissions-allow).
+  of the account that you can give. See [What permissions allow](#what-permissions-allow).
 - **Organization settings**: what the user may do outside the accounts, such as managing users.
   See [Permissions for Organization settings](#permissions-for-organization-settings).
 
@@ -99,14 +100,15 @@ that comes from a user group is ticked, can't be cleared, and names the group be
 
 1. [Open Organization settings](/en/organization-settings.html#open-organization-settings).
 2. Select **Team** > **Users**, then the user.
-3. Change the choice, the user groups or the permissions.
+3. Change the user groups or the permissions, or choose between **Limited permissions** and
+   **Organization administrator**.
 4. Select **Save**.
 
 A permission you take away stops working within 3 minutes, even while the user is signed in.
 
 **Making a user an organization administrator clears their user groups and permissions.** If you
-limit them again later, nothing is selected, so choose their permissions before you save. An
-organization always keeps at least one organization administrator.
+limit them again later, nothing is selected, so choose their permissions before you save. You can't
+limit or remove the last organization administrator: make another user one first.
 
 ### Give permissions through a user group
 
@@ -242,19 +244,21 @@ Merging or deleting a tag changes every product that has it, so give **Manage ta
 ### Permissions for Organization settings
 
 These are in the **Organization settings** section, below the accounts. They apply to the whole
-organization. To use any of the others, a user also needs **Open Organization settings**.
+organization. Give **Open Organization settings** along with any of the others.
 
 | Permission | Lets the user |
 | --- | --- |
 | **Open Organization settings** | Open [Organization settings](/en/organization-settings.html) and see its **Dashboard**. |
 | **Edit organization details** | Change the organization's name and address with **Edit organization**. |
 | **Manage email domains** | Add and verify [email domains](#email-domains). |
-| **Delete organization** | [Delete the organization](/en/organization-settings/delete-account-or-organization.html#delete-an-organization) with all its accounts. |
 | **View users** | See the lists under **Team** > **Users** and **Team** > **Partners**. |
 | **Manage users** | See the list of users, [add users](#adding-users), change their permissions, remove them, and see and delete invitations. With **View users** too, also invite, change and remove [partners](/en/organization-settings/give-a-partner-access.html). |
 | **Manage user groups** | Create, rename and delete [user groups](#give-permissions-through-a-user-group), and change what they give. |
 | **View invoices and transactions** | See the organization's invoices under **Transactions**. |
 | **Manage billing and payment settings** | Change the payment method and tax ID under **Settings** > **Billing**. |
+
+**Delete organization** isn't enough to delete the organization: only an organization administrator
+can [do that](/en/organization-settings/delete-account-or-organization.html#delete-an-organization).
 
 ## User interface language
 

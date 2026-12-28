@@ -19,8 +19,8 @@ If you are the partner, see
 
 To invite, change or remove a partner, you need to be an organization administrator, or have the
 permissions **Open Organization settings**, **View users** and **Manage users**. With those
-permissions you can give a partner only what you have yourself, and can't make it an organization
-administrator, or change or remove a partner that is one.
+permissions alone, you can give a partner only what you have yourself, you aren't offered
+**Organization administrator** for it, and you can't change or remove a partner that is one.
 
 ### If the partner's people are your users already
 
@@ -29,7 +29,7 @@ partner's. To have them work in your accounts through the partner instead, open 
 under **Team** > **Users** and select **Remove from organization**:
 
 - **The administrator you invite**: before you send the invitation, because one of your own users
-  can't be invited. They can't open your accounts again until they have accepted.
+  can't be invited. They lose access to your accounts until they have accepted.
 - **Everyone else**: once the partner is active and has its permissions.
 
 A user you added in one of your verified email domains has **Delete user** instead, which deletes
@@ -43,9 +43,8 @@ of the partner.
 3. Enter the **Email** of an organization administrator of the partner. Only this
    person can accept the invitation, and only for an organization they administer.
 4. Add a **Message (optional)**. The invitation email quotes it.
-5. Under **Permissions**, choose [what the partner's users may do](#what-the-partner-may-do).
-   **Limited permissions** is selected, with nothing given yet: tick the permissions they need in
-   the section of each account, starting with **Open the account**.
+5. Choose [what the partner's users may do](#what-the-partner-may-do). Nothing is given yet: tick
+   the permissions they need in the section of each account, starting with **Open the account**.
 6. Select **Invite partner**.
 
 The partner's users have these permissions as soon as it accepts. The partner is now on the **Partners** list under the invited email address, with the status
@@ -69,7 +68,8 @@ a new one.
 
 ## What the partner may do
 
-You choose it under **Permissions**, in the invitation or later on the partner's page:
+An organization administrator chooses one of two options under **Permissions**, in the invitation or
+later on the partner's page. Anyone else who may invite partners always gives limited permissions.
 
 | Choice | What the partner's users may do |
 | --- | --- |
@@ -86,7 +86,8 @@ organization. What each permission allows is listed in
 Once the partner has accepted, you can change what it may do:
 
 1. Select **Team** > **Partners**, then the partner.
-2. Tick or clear permissions, or change the choice.
+2. Tick or clear permissions, or choose between **Limited permissions** and **Organization
+   administrator**.
 3. Select **Save**.
 
 If the list shows **No permissions yet** under the partner's name, its users can't do anything in
