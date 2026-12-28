@@ -150,7 +150,7 @@ another address. Short links and many share links redirect, so they don't work.
 The new file takes the place of the old one, which isn't kept. Links to the file keep working and open
 the new file. The name you see in the cloud drive stays the same.
 
-The new file can be of another file type. The file name, which a download is saved under, then gets the
+The new file can be of another file type. The file name, which new links to the file end in, then gets the
 new ending: `logo.jpg` replaced by a PNG becomes `logo.png`. If no image variants are made of the new
 file type, such as SVG, the links to the file's image variants stop working. See
 [Image variants](/en/assets/asset-variants.html) for the file types they are made of.
