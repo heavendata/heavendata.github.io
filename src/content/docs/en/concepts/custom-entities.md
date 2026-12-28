@@ -250,16 +250,14 @@ Exporting needs the same permission as exporting products. If you don't see **Ex
 
 #### Columns an import file needs
 
-Which columns the file must have, and which rows are refused for a missing value, depends on the custom entity's [General](#general) settings:
+Which columns the file must have, and which rows are refused for a missing value, depends on the custom entity's [General](#general) settings. The table applies to **Import** on the list and to a data source without **Match by**. For a data source that matches records by another attribute, see [Matching custom entity records](/en/import/data-sources.html#matching-custom-entity-records).
 
 |The custom entity has… |The file needs a column for… |These rows are not imported |
 --- | --- | ---
-|An identifier attribute | The identifier attribute, always. The label attribute, for rows that create a record. | A row whose identifier is empty — it is never matched to an existing record. A row that creates a record and has no value for the label attribute.
+|An identifier attribute | The identifier attribute. The label attribute, for rows that create a record. | A row whose identifier is empty — it is never matched to an existing record. A row that creates a record and has no value for the label attribute.
 |No identifier attribute | The label attribute. Every row creates a new record. | A row that has no value for the label attribute.
 
 A row that updates an existing record keeps the record's name when the file has no column for the label attribute.
-
-A data source can match records by an attribute other than the identifier attribute. A row that updates a record then needs no column for the identifier attribute — see [Matching custom entity records](/en/import/data-sources.html#matching-custom-entity-records).
 
 The **Map columns** step of the import warns while a column the file needs is not mapped. If no row could be imported — the identifier attribute is not mapped, or the label attribute is not mapped and the custom entity has no identifier attribute — **Next** stays on **Map columns** and says which attribute to map a column to. The import starts only from the **Review** step that follows, which says what the import will do; its button is named after the custom entity, for example **Import Manufacturers**. Each row that is refused for a missing value is listed in the import log with the attribute and what to add.
 

@@ -459,15 +459,15 @@ such as the SKU, or by their [article number](/en/import/import-products.html#ro
 2. On the **Mapping** tab, map a column to the attribute you want to match by. If the attribute is
    translatable, map the column to its field for the language of the file, such as
    **Title (de-DE)**.
-3. On the **General** tab, choose the attribute in **Match by**.
+3. On the **General** tab, choose the attribute in **Match by**. Attributes that link to other
+   records aren't in the list.
 4. If the attribute is translatable, choose the same language in **Language**, which appears beside
    **Match by**. If your account has only one language, it is filled in.
 5. Close the window with the ✕ at its top right, and choose **Save**, or **Create** for a new data
    source.
 
 **Choose an attribute whose value is different for every record.** If several records have the same
-value, a row updates only one of them, and you can't choose which. Attributes that link to other
-records aren't in the list.
+value, a row updates only one of them, and you can't choose which.
 
 To match by no other attribute, choose the first option in the list. What it says depends on the
 custom entity:
@@ -479,6 +479,10 @@ custom entity:
 
 A dataset with **Default operation** set to **Delete records in the file** doesn't use **Match by**.
 It finds the records to delete by their identifier.
+
+In the heavendata API, the setting is `matchBy`. It takes the attribute's key, such as
+`data.color_code`, and for a translatable attribute also a dot and the language code, such as
+`data.title.de-DE`.
 
 ### Which record a row updates
 
@@ -492,7 +496,7 @@ With **Match by** set to an attribute other than the identifier attribute:
 | --- | --- |
 | Is the value of an existing record | The row updates that record. The file needs no column for the identifier attribute, but if you map one, its cell can't be empty. |
 | Isn't the value of any record | With **Create new records and update existing ones**, the row creates a record. It then needs [the values every new record needs](/en/concepts/custom-entities.html#columns-an-import-file-needs), such as the identifier. With **Update existing records only**, the row changes nothing: the log file lists it as skipped, or as an error if it lacks one of those values. |
-| Is the same as in an earlier row | The row is skipped, or updates the same record again if it is further down in the file. Keep one row for each record. |
+| Is the same as in an earlier row | If the two rows are close together in the file, the later one is skipped. If they are far apart, it updates the same record again. Keep one row for each record. |
 | Is empty, or missing in the chosen language | The row isn't imported. |
 
 For a row without a value, the log file names the attribute by its key:
@@ -500,10 +504,11 @@ For a row without a value, the log file names the attribute by its key:
 > Couldn't import the record. This record has no value for "data.color_code", which Match by is set
 > to. Add one in the file and import again.
 
-**Such a row doesn't protect its record from the actions under Records not in the file.** If the
-dataset deletes the records that aren't in the file, it also deletes the record the row was meant for,
-unless the row has the record's identifier. If no row of the file reaches a record, the actions don't
-run.
+**Such a row doesn't protect its record from the actions on the dataset's Records not in the file
+tab.** If the dataset
+[deletes the records that aren't in the file](/en/concepts/custom-entities.html#records-a-data-source-deletes),
+it also deletes the record the row was meant for, unless the row has the record's identifier. If every
+row of the file is refused this way and none has an identifier, the actions don't run.
 
 ### When Match by no longer works
 
@@ -516,16 +521,14 @@ line under it says why:
 | **Language** | No language is chosen for a translatable attribute, or the language isn't one of your account's |
 
 You can't save the data source until you correct it. Until then, an import refuses every row that
-would create or update a record, and the log file gives the reason for each. Because no row reaches a
-record, the actions under **Records not in the file** don't run either.
+would create or update a record, and the log file gives the reason for each. The actions for records
+not in the file don't run either.
 
 If the line under **Match by** says *Couldn't load the attributes.*, the setting itself isn't the
 problem. Choose **Try again** under it.
 
-In the heavendata API, the setting is `matchBy`. It takes the attribute's key, such as
-`data.color_code`, and for a translatable attribute also a dot and the language code, such as
-`data.title.de-DE`. The API saves a key that doesn't work without an error, and the import then
-refuses the rows.
+The heavendata API saves a `matchBy` that can't work without an error, and the import then refuses the
+rows.
 
 ## Running a data source
 
