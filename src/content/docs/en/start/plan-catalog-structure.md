@@ -19,7 +19,7 @@ Think of the languages and markets you plan to sell in, not only the ones your d
 | One language for now, perhaps more later | Add that language, and make the attributes whose values will need a translation **Translatable** from the start. They take a second language later without being replaced. |
 | One language for good | Add that language. |
 
-Add your languages before you create the first ready-made product type: it then creates Name and Description [translatable](/en/concepts/product-types.html#whether-name-and-description-are-translatable). [Standard setup](./setup-options.html#standard-setup) creates both as not translatable.
+Add your languages before you create the first ready-made product type: it then creates Name and Description [translatable](/en/concepts/product-types.html#whether-name-and-description-are-translatable). [Standard setup](./setup-options.html#standard-setup) in a new account creates both as not translatable.
 
 ## Decide the product types
 
@@ -74,7 +74,7 @@ An [attribute](/en/concepts/attributes.html) holds one fact about a product. Giv
 | --- | --- |
 | One of a fixed set, such as a material, a fit or a target gender | [**Option list**](/en/concepts/option-lists.html), with **Maximum count** set to 1 where only one can be right |
 | Text that differs from product to product, such as a name | **Text** |
-| A description with formatting | **HTML formatted text** |
+| A description with formatting | **HTML formatted text**. A ready-made product type creates *Description* as **Text**: while it is marked **New**, you can delete it from the page and add your own with the [role](/en/concepts/attribute-roles.html#other-roles) `product.description`, which later ready-made product types reuse. |
 | A yes-or-no fact | **Yes/no** |
 | A count, such as stock | **Integer number** (choose **Number with decimals** for the new attribute, then change **Type** on its **Settings** tab) |
 | One measurement, such as a weight | **Number with decimals** or **Integer number**, with a [unit](/en/concepts/measurements.html) |
@@ -87,9 +87,13 @@ An [attribute](/en/concepts/attributes.html) holds one fact about a product. Giv
 
 **Look twice before you choose Text.** People type *navy*, *Navy* and *dark blue* for one color, so a filter shows three values for it, and each has to be translated on its own. An Option list defines each value once, with its translations.
 
-**A ready-made product type creates such attributes, *Color* and *Fabric* among them, as Text** with values to pick from, which also accepts any other value. If you want an Option list instead, [delete the attribute from the page](/en/concepts/product-types.html#choose-its-attributes) before you choose **Create** and add your own with **New attribute**. For an attribute that a variant configuration splits by, change the variant configuration first.
+**A ready-made product type creates such attributes, *Color* and *Fabric* among them, as Text** with values to pick from, which also accepts any other value. To have an Option list instead, replace the attribute on the product type's page before you choose **Create**:
 
-If products will split by the attribute, choose one of the types [that can split a product](/en/concepts/product-variants.html#which-attributes-can-split-a-product): an Option list, or a Text or number attribute that isn't translatable.
+- **If the attribute is marked New,** [delete it from the page](/en/concepts/product-types.html#choose-its-attributes) and add your own with **New attribute**. An attribute without **New** is already in your account, for example *Color* after Standard setup. Its type is fixed, and you would have to [replace it](/en/concepts/attributes.html#change-attribute-type-or-translatable-settings-later).
+- **If a variant configuration splits by it,** as *Color, then size* does by *Color*, delete that variant configuration first. Then [set up a new one](/en/concepts/product-variants.html#set-up-a-variant-configuration) that splits by your attribute, and drag each attribute, such as the SKU, to its level again.
+- **On every later ready-made product type that brings the attribute,** delete the one marked **New** again and choose a requirement level on your own. The ready-made one is not recognized as the same attribute, so you would end up with two.
+
+If products will split by the attribute, choose one of the types [that can split a product](/en/concepts/product-variants.html#which-attributes-can-split-a-product): an Option list, or a Text or number attribute that isn't translatable. With an Option list, add every option before you import: an import never creates one, and a new product whose color isn't an option [isn't split by color](/en/import/import-products.html#products-split-by-an-option-list), or its row isn't imported.
 
 ### Translatable or not
 
@@ -103,7 +107,7 @@ On an Option list, **Translatable** gives each option a label per language. It i
 
 For a value a product should have but can go out without, choose the [requirement level](/en/concepts/product-types.html#requirement-levels) **Recommended**. The product editor marks the field, and publishing is never blocked.
 
-Set the level on the product type's page. **Required** in the attribute's own window applies to [every product type that includes the attribute](/en/concepts/attributes.html#required-attributes).
+Set the level on the product type's page, or on **Common attributes** for a [common attribute](/en/concepts/common-attributes.html), where it applies to every product type. **Required** in the attribute's own window applies to [every product type that includes the attribute](/en/concepts/attributes.html#required-attributes).
 
 ## An example
 
@@ -119,6 +123,6 @@ Name and Description are translatable. Only the SKU is required.
 
 ## Next steps
 
-1. Create the product types: from the [ready-made list](./first-steps.html#create-a-product-type-from-the-ready-made-list), or [from a blank one](/en/concepts/product-types.html#create-a-product-type-from-a-blank-one).
+1. Create the product types: from the [ready-made list](./first-steps.html#create-a-product-type-from-the-ready-made-list), or [from a blank one](/en/concepts/product-types.html#create-a-product-type-from-a-blank-one). If you create the SKU, article number, name and image attributes by hand, give them their [required roles](/en/concepts/attribute-roles.html#required-roles): without the role `system.basecode` on the article number, an import makes each new SKU a product of its own.
 2. [Add one product by hand](./first-steps.html#add-your-first-product) and check that every value has its place.
 3. [Import your products](/en/import/import-products.html).
