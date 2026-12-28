@@ -82,7 +82,7 @@ Take the option off everything that holds it, then delete it or change its code.
 
 If **Maximum count** is 1, use **Replace options** in place of steps 2 and 3, also with **Apply changes to published products**. Keep **List product variants** on: with product rows selected, **Replace options** gives every product variant of a product the new option, also those that held another one.
 
-**If the attribute splits products into [product variants](./product-variants.html),** don't use **Remove options**: the product variants would lose the option that tells them apart. Use **Replace options** with an option that no other product variant of the same product has, or delete these product variants.
+**If the attribute splits products into [product variants](./product-variants.html#split-by-an-option-list),** **Remove options** can't take the last option of a product variant. The bulk edit then changes no attribute of that product, and the run's [log file](/en/products/bulk-edit.html#check-the-result) names the product variant. Delete the product variant, or give it another option first, one that no other product variant of the same product has. Use **Add options** to do so, or **Replace options** if **Maximum count** is 1. The bulk edit doesn't check whether two product variants end up with the same options: if a jacket comes in *Red + Blue* and in *Blue*, removing *Red* leaves it with *Blue* twice.
 
 **If the list finds nothing, but the app still says that products hold the option,** only their published version holds it. Filter **Status** by **Modified** and publish the products whose saved changes no longer have the option.
 

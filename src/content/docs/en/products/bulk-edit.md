@@ -40,7 +40,7 @@ The [identifier attribute](/en/concepts/attribute-roles.html) isn't offered, bec
 
 **An attribute that several product variants share changes for all of them,** also for those you didn't select, for example a name set on the product. Each [variant configuration](/en/concepts/product-variants.html#choose-which-attributes-each-level-holds) sets which attributes are shared.
 
-**Don't change an attribute that splits products into [product variants](/en/concepts/product-variants.html), such as a color or a size, for a whole selection.** The bulk edit doesn't warn you: **Set value** or **Replace options** gives all the selected product variants the same value, and **Clear value** or **Remove options** can leave them without one. You can then no longer tell the product variants of a product apart by it.
+**Don't change an attribute that splits products into [product variants](/en/concepts/product-variants.html), such as a color or a size, for a whole selection.** The bulk edit doesn't warn you: **Set value** or **Replace options** gives all the selected product variants the same value, and **Clear value** can leave them without one. You can then no longer tell the product variants of a product apart by it. **Remove options** can't take the last option of such an attribute from a product variant: the bulk edit then changes no attribute of that product, and the [log file](#check-the-result) names the product variant. It can still leave two product variants with the same options. To take an option off all products, follow [Delete an option or change its code](/en/concepts/option-lists.html#delete-an-option-or-change-its-code).
 
 ## Choose what happens to the value
 
