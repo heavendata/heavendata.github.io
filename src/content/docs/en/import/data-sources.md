@@ -491,7 +491,7 @@ With **Match by** set to an attribute other than the identifier attribute:
 | The row's value for the attribute | What happens |
 | --- | --- |
 | Is the value of an existing record | The row updates that record. The file needs no column for the identifier attribute, but if you map one, its cell can't be empty. |
-| Isn't the value of any record | With **Create new records and update existing ones**, the row creates a record. It then needs [the values every new record needs](/en/concepts/custom-entities.html#columns-an-import-file-needs), such as the identifier. With **Update existing records only**, it is skipped. |
+| Isn't the value of any record | With **Create new records and update existing ones**, the row creates a record. It then needs [the values every new record needs](/en/concepts/custom-entities.html#columns-an-import-file-needs), such as the identifier. With **Update existing records only**, the row changes nothing: the log file lists it as skipped, or as an error if it lacks one of those values. |
 | Is the same as in an earlier row | The row is skipped, or updates the same record again if it is further down in the file. Keep one row for each record. |
 | Is empty, or missing in the chosen language | The row isn't imported. |
 
@@ -505,22 +505,22 @@ dataset deletes the records that aren't in the file, it also deletes the record 
 unless the row has the record's identifier. If no row of the file reaches a record, the actions don't
 run.
 
-### When Match by is marked in red
+### When Match by no longer works
 
-A **Match by** that no longer works is marked in red when you open the dataset, and the line under it
-says why. You can't save the data source until you choose another attribute or language. This happens
-when:
+When you open a dataset whose **Match by** can't work, the field to correct is marked in red, and the
+line under it says why:
 
-- the attribute was deleted, or isn't an attribute of the custom entity;
-- the attribute links to other records;
-- the attribute is translatable and no language is chosen;
-- the chosen language is no longer one of your account's languages.
+| Marked in red | The reason |
+| --- | --- |
+| **Match by** | The attribute was deleted, isn't an attribute of the custom entity, or links to other records |
+| **Language** | No language is chosen for a translatable attribute, or the language isn't one of your account's |
 
-Until you correct it, an import refuses every row that would create or update a record, and doesn't
-run the actions under **Records not in the file**. The log file gives the same reason for each row.
+You can't save the data source until you correct it. Until then, an import refuses every row that
+would create or update a record, and the log file gives the reason for each. Because no row reaches a
+record, the actions under **Records not in the file** don't run either.
 
-If the line says *Couldn't load the attributes.* instead, the setting itself isn't the problem: choose
-**Try again** beside it.
+If the line under **Match by** says *Couldn't load the attributes.*, the setting itself isn't the
+problem. Choose **Try again** under it.
 
 In the heavendata API, the setting is `matchBy`. It takes the attribute's key, such as
 `data.color_code`, and for a translatable attribute also a dot and the language code, such as
