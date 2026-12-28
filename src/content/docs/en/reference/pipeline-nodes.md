@@ -16,8 +16,8 @@ A pipeline starts with a **source**: a **Source field**, which reads a field of 
 | Where | The field's arrow |
 | --- | --- |
 | A channel's feed | On each row of the feed, between the source and the output column |
-| A data source | The dataset's **Mapping** tab, at the left of a mapped field. It is disabled until the row has a field to map into |
-| An import from the product list | The **Map columns** step, at the left of each row |
+| A data source | The dataset's **Mapping** tab, between the column and the field of each row. It is disabled until the row has a field to map into |
+| An import from the product list | The **Map columns** step, between the column and the field of each row |
 | [Copy values between attributes](/en/products/copy-values-between-attributes.html) | The **Map fields** step, between the two fields of each row. It is disabled until the row has a field to copy into |
 
 **A [bulk edit](/en/products/bulk-edit.html#transform-values) of products uses the same nodes**, to change values the products already have. Choose **Transform value** for an attribute, then add nodes with **Add node**, or open the pipeline with **Edit pipeline**. A bulk edit can't start with a [**Static value**](/en/products/bulk-edit.html#combine-several-attributes) in the pipeline, and **Empty value** [doesn't clear the attribute](/en/products/bulk-edit.html#when-a-product-keeps-its-value). In **JavaScript** and **Text template**, `record` holds [only the attributes the pipeline reads](/en/products/bulk-edit.html#combine-several-attributes), not the whole product.
@@ -187,7 +187,7 @@ Upper and lower case count as the same, and numbers count as numbers: in ascendi
 
 | Where | The field |
 | --- | --- |
-| An import | Is cleared |
+| An import into an **Assets** attribute | Is cleared |
 | A channel's feed | Is empty |
 | [Copy values between attributes](/en/products/copy-values-between-attributes.html#change-values-on-the-way) | Keeps its value |
 | A [bulk edit](/en/products/bulk-edit.html#when-a-product-keeps-its-value) | Is cleared if it is an **Assets** attribute, and otherwise keeps its value |

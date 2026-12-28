@@ -67,7 +67,7 @@ If the values of a column do not fit the field it is suggested for, the row says
 
 > The import misreads or rejects the value in 3 of the 10 rows checked for this field. Select Edit pipeline to change the conversion, or map the column to another field.
 
-The warning does not stop the import. Change the conversion with the button at the left of the row, or map the column elsewhere. A row for **Categories** or **Tags** has a warning of its own: see [category keys](#columns-that-hold-category-keys) and [tag names](#columns-that-hold-tag-names). Every node a conversion can use is listed in [Field processing pipeline nodes](/en/reference/pipeline-nodes.html).
+The warning does not stop the import. Change the conversion with the arrow between the column and the field, or map the column elsewhere. A row for **Categories** or **Tags** has a warning of its own: see [category keys](#columns-that-hold-category-keys) and [tag names](#columns-that-hold-tag-names). Every node a conversion can use is listed in [Field processing pipeline nodes](/en/reference/pipeline-nodes.html).
 
 Suggestions take a moment on a large file. The step shows *Getting mapping suggestions…* while it waits, and **Next** waits too. If the language model failed or could not answer in time, a note above the rows says how many columns it could not suggest for — map those yourself, or select **Auto map** to ask again.
 
@@ -373,7 +373,7 @@ SHIRT-2;Photo missing
 
 **For Tags, the import doesn't split a cell at the Value separator** as it does for **Categories**. It reads `Summer campaign|Photo missing` as the name of one tag, and doesn't import the row. To import a file like this one, add a node that splits the cell:
 
-1. On **Map columns**, select **Edit pipeline** at the left of the row for **Tags**.
+1. On **Map columns**, select the arrow (**Edit pipeline**) between the column and **Tags**.
 2. Point at the **Source field** node, select the **+** after it and choose **Split text into list**.
 3. In **Value separator**, enter the character your file puts between the names, here `|`. It starts as a comma. Use a character that none of your tag names contains.
 4. Close the window.
@@ -418,7 +418,7 @@ sku;images
 SHIRT-1;"https://img.example.com/care.pdf|https://img.example.com/front.jpg|https://img.example.com/back.jpg|https://img.example.com/detail.jpg"
 ```
 
-1. On **Map columns**, map the column to your **Assets** attribute and select **Edit pipeline** at the left of its row.
+1. On **Map columns**, map the column to your **Assets** attribute and select the arrow (**Edit pipeline**) between the two.
 2. Point at the **Source field** node, select the **+** after it and choose **Filter assets by file type**.
 3. Leave **Assets to keep** on **Only the file types chosen**, and choose **JPEG (.jpg)** under **File types**.
 4. Point at the new node, select the **+** after it and choose **Keep first items**.
@@ -427,7 +427,7 @@ SHIRT-1;"https://img.example.com/care.pdf|https://img.example.com/front.jpg|http
 
 The product gets `front.jpg` and `back.jpg`. The order of the nodes matters: with **Keep first items** first, the PDF would count as one of the two.
 
-**The file type comes from the ending of the URL**, because the file isn't downloaded yet. A URL without a known ending, such as `https://img.example.com/image?id=5`, is left out here. To keep such URLs, choose **All except the file types chosen** and pick the types you don't want.
+**The file type comes from the ending of the URL**, because the file isn't downloaded yet. A URL without a known ending, such as `https://img.example.com/shirt-front`, is left out here. To keep such URLs, choose **All except the file types chosen** and pick the types you don't want.
 
 **If no file is left, the import removes the files the attribute held**, as an empty cell does. To import all files of the cell in that case, select **Keep all assets if none would be left** in **Filter assets by file type**.
 

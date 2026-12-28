@@ -57,7 +57,7 @@ A custom attribute is read by its attribute code, as in `record.get('color')`.
 | Return | The node gives |
 | --- | --- |
 | A string, a number, `true` or `false`, a `Date` | That value |
-| A value per language that the script received, as `input` or from `record` | That value. A script can pass one on, but can't build one |
+| A value per language that the script received, as `input` or from `record` | That value, unless it holds [assets](#assets). A script can pass one on, but can't build one |
 | An array of these | A list. An `undefined` item is left out; a `null` item is an **Empty value** in the list |
 | `undefined`, or no `return` | **No output** — an import leaves the stored value unchanged |
 | `null` | **Empty value** — an import clears the stored value |
@@ -110,7 +110,7 @@ When a script fails, the message says why. A run's log file shows it with the va
 
 ## When a script fails
 
-**The field is left out of the record**, as for any node that can't build a value — see [when a node can't build a value](/en/reference/pipeline-nodes.html#when-a-node-cant-build-a-value). The nodes after the JavaScript node don't run, so a field is never built from what was left after a failed script. The one exception is *Couldn't use the script's result*: the node after it gets that error as its input, and the field is left out where that node can't do anything with it.
+**The field is left out of the record**, as for any node that can't build a value — see [when a node can't build a value](/en/reference/pipeline-nodes.html#when-a-node-cant-build-a-value). The nodes after the JavaScript node don't run, so a field is never built from what was left after a failed script. The one exception is *Couldn't use the script's result*: the node after it gets that error as its input, and the field is left out where that node can't do anything with it. If only an item of a list can't be used, a JSON feed writes an error object in place of that item.
 
 The log file has an entry per value for a script that failed while it ran, with the message from the table above — and **one entry per field** for a script that couldn't be loaded, with the number of records it affected, such as *Affected 1200 records.* — the script failed the same way for every one of them.
 
