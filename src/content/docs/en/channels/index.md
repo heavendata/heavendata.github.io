@@ -92,15 +92,22 @@ before you leave.
 | **Enabled** | Off |
 | **Password** or **Access key** under **Publishing** | Empty. Enter it before you enable the copy: with **HTTP pull**, a copy that needs a username and password can't be enabled without the password. With an access key, or with **File transfer** or **FTP server**, it can, and nothing warns you that the key or password is missing. |
 | **Username** of a channel that publishes by **FTP server** | Empty. The copy can't be created without one, and it can't be a username that is already in use. |
-| Everything else, such as feeds, filters, templates, the schedule and recipients | The same as the original's |
+| Everything else, such as feeds, filters, templates, the schedule and recipients | The same as the original's, except for If/then/else nodes (see below) |
 
 **A copy that publishes by File transfer or Email delivers to the same place as the original,** under the
 same file names. If it should deliver somewhere else, change the **Host name**, **Path** or
 **Recipients** under **Publishing** before you enable it.
 
-**If a feed has an If/then/else node, choose the node's inputs again in the copy.** The copy loses them,
-and **Create** is refused until every such node is complete: open the feed, choose **Edit pipeline**, and
-fix the errors marked in red.
+A copy that publishes by **HTTP pull** has its own feed URL. Systems that fetch the original's feed
+keep fetching the original.
+
+**If a feed has an If/then/else node, set the node up again in the copy.** The copy loses the node's
+conditions and its chosen inputs, and **Create** is refused until every such node is complete. Look the
+conditions up in the original, then:
+
+1. Open the feed, and choose **Edit pipeline** on the field that has the error.
+2. Select the **If/then/else** node, and enter its conditions again.
+3. Where an output is set to **Input value**, choose the input again.
 
 ## Deleting and restoring a channel
 
