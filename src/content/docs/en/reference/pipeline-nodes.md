@@ -185,14 +185,14 @@ Upper and lower case count as the same, and numbers count as numbers: in ascendi
 
 **An asset whose type isn't known** is left out with **Only the file types chosen**, and kept with **All except the file types chosen**.
 
-**If no asset is left**, the node gives an empty list. If no other node follows, or only **Keep first items**, **Sort assets** or another **Filter assets by file type**, this happens to the field:
+**If no asset is left**, the node gives an empty list. If no other node follows, or only nodes that pass the empty list on, such as **Keep first items**, **Sort assets** or another **Filter assets by file type**, this happens to the field:
 
 | Where | The field |
 | --- | --- |
 | An import into an **Assets** attribute | Is cleared |
 | A channel's feed | Is empty |
 | [Copy values between attributes](/en/products/copy-values-between-attributes.html#change-values-on-the-way) | Keeps its value |
-| A [bulk edit](/en/products/bulk-edit.html#when-a-product-keeps-its-value) | Is cleared if it is an **Assets** attribute, and otherwise keeps its value |
+| A [bulk edit](/en/products/bulk-edit.html#when-an-assets-attribute-is-cleared) | Is cleared if it is an **Assets** attribute, and otherwise keeps its value |
 
 For example, a bulk edit that keeps only **PNG** clears the attribute of a product whose only image is a JPEG. To prevent that, select **Keep all assets if none would be left**: the node then passes on its list unchanged.
 

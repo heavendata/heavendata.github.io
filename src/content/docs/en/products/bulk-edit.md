@@ -77,26 +77,26 @@ You can add several nodes. They run from top to bottom, each on the result of th
 
 ### Sort, shorten and filter images
 
-In an **Assets** attribute, three nodes change which files a product has, and in which order:
+In an **Assets** attribute, three nodes change which assets a product has, and in which order:
 
 | Node | What it does |
 | --- | --- |
-| **Sort assets** | Sorts the files by **File name** or **Name**, so that `shirt_01.jpg` comes before `shirt_02.jpg` |
-| **Keep first items** | Keeps the first files, such as the first 3, and removes the others |
-| **Filter assets by file type** | Keeps only the file types you choose, or all the others |
+| **Sort assets** | Sorts the assets by **File name** or **Name**, so that `shirt_01.jpg` comes before `shirt_02.jpg` |
+| **Keep first items** | Keeps the first assets, such as the first 3, and removes the others |
+| **Filter assets by file type** | Keeps only the assets of the file types you choose, or all the others |
 
 For example, to keep the first 3 JPEG images of every product, in the order of their file names:
 
 1. Add the attribute that holds the images and choose **Transform value**.
 2. Click **Add node** and choose **Filter assets by file type**. Under **File types**, choose **JPEG (.jpg)**.
-3. Decide what happens to a product without a JPEG. By default, its attribute [is cleared](#when-the-attribute-is-cleared). To keep its images instead, open **Options** and select **Keep all assets if none would be left**.
+3. Decide what happens to a product without a JPEG. By default, its attribute [is cleared](#when-an-assets-attribute-is-cleared). If you select **Keep all assets if none would be left**, the filter passes on all its images, and the next two nodes sort them and keep the first 3.
 4. Add the node **Sort assets**. It sorts by file name in ascending order unless you change it.
 5. Add the node **Keep first items** and enter `3` under **Number of items to keep**.
 6. Click the button that counts your selection.
 
-The order of the nodes matters: with **Keep first items** at the top, a JPEG in fourth place would be lost before the filter sees it.
+The order of the nodes matters: with **Keep first items** at the top, a JPEG in fourth place would be removed before the filter runs.
 
-The files that are removed from the products stay in your [assets](/en/assets.html). [Lists of assets](/en/reference/pipeline-nodes.html#lists-of-assets) explains how the nodes sort and how they tell a file's type.
+The assets removed from a product stay in [Assets](/en/assets.html), but the bulk edit can't put them back on the product: [export the products first](#change-values-on-many-products). [Lists of assets](/en/reference/pipeline-nodes.html#lists-of-assets) explains how the nodes sort, and how they tell an asset's file type.
 
 ### When a product keeps its value
 
@@ -113,13 +113,18 @@ In a translatable attribute, this is decided for each language: one language can
 
 A node setting such as **Empty value** doesn't clear the attribute here, unlike in an import. To remove a value, use **Clear value**.
 
-### When the attribute is cleared
+### When an Assets attribute is cleared
 
-**A transformation clears a value in one case only:** the attribute is an **Assets** attribute, and **Filter assets by file type** leaves no file in it. For example, a filter that keeps only **PNG** clears the attribute of a product whose only image is a JPEG. The log file doesn't list these products.
+**A transformation clears an attribute in one case only:** it is an **Assets** attribute, and **Filter assets by file type** leaves no asset. For example, a filter that keeps only **PNG** clears the attribute of a product whose only image is a JPEG.
 
-- The attribute is also cleared if **Sort assets**, **Keep first items** or another **Filter assets by file type** follows the filter.
-- In a translatable attribute, only the languages without a file left are cleared.
-- To prevent it, select **Keep all assets if none would be left** in the node. The product then keeps all its files.
+- The attribute is also cleared if the nodes after the filter only pass the empty list on, as **Sort assets**, **Keep first items** and another **Filter assets by file type** do.
+- In a translatable attribute, only the languages without an asset left are cleared.
+- If the filter reads another attribute through a **Source field**, the row's own attribute is cleared, whatever it holds.
+- With [**Apply changes to published products**](#change-published-products-too) selected, the published value is cleared too.
+
+To prevent this, select **Keep all assets if none would be left** in every **Filter assets by file type** of the row. The filter then passes on all its assets, and the nodes after it can still remove some.
+
+A cleared product counts as changed in the result, and the log file doesn't say that it was cleared. To find such products afterwards, [filter the product list](/en/products/product-list.html#what-a-condition-matches) for products without assets in this attribute. The filter also finds those that had none before.
 
 ### Combine several attributes
 
