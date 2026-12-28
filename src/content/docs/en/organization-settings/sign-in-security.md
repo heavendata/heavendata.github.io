@@ -325,10 +325,9 @@ again: see
 [Sign in again without losing your changes](/en/start/sign-up.html#sign-in-again-without-losing-your-changes).
 
 If you have two-factor authentication on, setting, changing or resetting your password, or
-removing Google or Microsoft, also makes every browser ask for the code again at the next
-sign-in, even where you ticked **Trust this browser for 30 days**. Removing a passkey doesn't:
-to make every browser ask again too,
-[sign out of all other browsers](#sign-out-of-all-other-browsers) before you remove it.
+removing Google, Microsoft or a passkey, also makes every browser, this one too, ask for the
+code at your next sign-in with your password, Google or Microsoft, even where you ticked
+**Trust this browser for 30 days**.
 
 ## Emails about your sign-in
 
