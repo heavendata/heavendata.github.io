@@ -339,7 +339,7 @@ Products | **All products**; **Filtered products (n)** — the products the list
 Data | **Published data** — only published products, with the values that are published; or **Latest saved data** — every product that isn't archived, with its saved changes, including those that aren't published yet.
 Format | **Excel workbook** or **CSV file**.
 
-**With Visible product attributes, the Tags column is exported empty.** If you import the file again, don't map this column: an empty cell [removes all of a product's tags](/en/import/import-products.html#columns-that-hold-tag-names).
+**If the list shows the Tags column, an export with Visible product attributes writes it empty.** If you import the file again, don't map this column: an empty cell [removes all of a product's tags](/en/import/import-products.html#columns-that-hold-tag-names).
 
 **Filtered products (n)** applies the list's filter in your working language, as the list does. The working language does not limit which languages the file contains.
 
