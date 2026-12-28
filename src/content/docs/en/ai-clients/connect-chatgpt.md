@@ -110,14 +110,16 @@ For example:
 For many tasks that ChatGPT can't do, or can do only in part, it can look up where in heavendata you do
 them. It can tell you:
 
-- **The page**, such as **Integrations** > **Channels**, with a link if you're allowed to open it.
-- **What you're missing**, if you aren't allowed to open the page: the permission it needs, or that only an
-  administrator of your organization can open it. Ask an administrator for the permission, or have someone who can open
-  the page do the task.
+- **The page**, such as **Integrations** > **Channels**, with a link if you're allowed to open it. Doing the
+  task there can need a further permission: with **View channels** you can open the page, but only with
+  **Edit channels** can you set up a channel.
+- **Who can open the page**, if you aren't allowed to: the permission it needs, or that only an administrator can
+  open it. Ask an administrator of the organization the account belongs to for the permission, or have someone who
+  has it do the task.
 - **The documentation page** about the task, if there is one.
 
-For a page in **Organization settings**, such as **Users**, ChatGPT can name the page, but it has no link to it and
-can't check whether you're allowed to open it. Open **Organization settings** from the user menu in the app.
+For a page in **Organization settings**, such as **Team** > **Users**, ChatGPT can name the page, but it has no link to
+it and can't check whether you're allowed to open it. Open **Organization settings** from the user menu in the app.
 
 Looking up the page changes nothing in heavendata. You do the task yourself on the page.
 
