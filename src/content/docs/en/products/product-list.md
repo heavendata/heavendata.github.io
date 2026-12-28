@@ -174,7 +174,7 @@ The field list is grouped. Besides **Attributes**, which holds your custom attri
 
 A **Variant ID** or **Product ID** is entered in full, in the form `3f2b91c4-7a10-4d8e-9c55-0b1e6a2d8f77`.
 
-**At the moment, you can't pick a value for Variant configuration or for an Object reference attribute.** Clicking one closes **Filter** without adding the condition. Instead of a variant configuration, you can filter on **Product type**, which finds the products of all its variant configurations.
+**At the moment, you can't pick a value for Variant configuration or for an Object reference attribute.** Clicking one closes **Filter** without adding the condition. **Is empty** and **Is not empty** do work on an Object reference attribute. Instead of a variant configuration, you can filter on **Product type**, which finds the products of all its variant configurations.
 
 Prices in price lists and delivery windows cannot be filtered on.
 
@@ -215,13 +215,15 @@ The column shows the countries' names in your working language, each with its co
 
 Click the filter icon in a column header and define the filter in the menu that opens. A column header filter applies to that one column; to combine conditions, or to filter on a field that is not shown as a column, use **Filter** instead.
 
-**Some columns have no filter in their header.** Use **Filter** in the toolbar for them:
+**Some columns have no filter in their header:**
 
-| Column | What to choose in [Filter](#filter) |
+| Column | How to filter on it |
 | --- | --- |
-| **Created**, **Last updated**, **Categories**, a **Date** attribute | The field of the same name |
-| A **Measurement set** attribute | One of its measurements, such as *Package size › Height*. A column that shows a single measurement does have a filter in its header. |
-| **Variant configuration**, an **Object reference** attribute | A value can't be picked at the moment; see [Filter](#filter). |
+| **Created**, **Last updated** | Choose the field in [Filter](#filter). To find the products of one day, combine **Greater or equal** that day and **Lower than** the day after. **Equals** doesn't find them, because it compares the time too. |
+| **Categories**, a **Date** attribute | Choose the field in [Filter](#filter). |
+| A **Measurement set** attribute | Show one of its measurements, such as *Package size › Height*, as a [column](#choosing-columns) and use the filter in that column's header. |
+| **Variant configuration** | Filter on **Product type** instead; see [Filter](#filter). |
+| An **Object reference** attribute | In [Filter](#filter), only **Is empty** and **Is not empty** work at the moment. |
 
 ### What a condition matches
 
@@ -327,7 +329,7 @@ When you change the list while it shows a product view, for example by adding a 
 Option | Choices
 --- | ---
 What to export | **Product data**, or [**Product variant prices**](#exporting-prices).
-Columns | **All product attributes**, or **Visible product attributes (n)** — only the attributes and fields shown as columns in the list, without **Categories** and **Variant configuration**.
+Columns | **All product attributes**, or **Visible product attributes (n)** — only the attributes and fields shown as columns in the list, without **Status**, **Categories** and **Variant configuration**.
 Products | **All products**; **Filtered products (n)** — the products the list matches with its search, categories and filters applied; or **Selected products (n)** — the rows you selected. While **List product variants** is on, the last option reads **Selected product variants (n)**, and the export holds the product variants you selected.
 Data | **Published data** — only published products, with the values that are published; or **Latest saved data** — every product that isn't archived, with its saved changes, including those that aren't published yet.
 Format | **Excel workbook** or **CSV file**.
