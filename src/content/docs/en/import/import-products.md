@@ -336,7 +336,7 @@ A value that belongs to a color or a product variant the row didn't reach is lef
 Two combinations publish less, and the log has a warning:
 
 - **Publish new products** with **Apply changes to published products**: a row that creates a product variant publishes nothing, not even a new name.
-- **Apply changes to published products** with **Publish modified products**, which only a data source can combine: a row that names an existing product variant without a SKU publishes nothing.
+- **Apply changes to published products** with **Publish modified products**, which only a data source can combine: if the dataset may create products, a row that names an existing product variant without a SKU publishes nothing.
 
 ### Adding the SKUs later
 
