@@ -136,7 +136,9 @@ A Country list offers several fields under **Fields to import into**. For the at
 
 If the file separates countries by another character than `|`, set it as the **Value separator** under **Data format** in the import's [Map columns step](/en/import/import-products.html#2--map-columns). Letter case makes no difference: `de` is stored as `DE`, and `deutschland` finds Germany.
 
-**A file with country names needs the field of their language.** Map a column that holds *Deutschland* to **Markets (name, de-DE)**, not to **Markets**, which takes only codes. A name copied from the app can differ from the one an import knows, because the app uses your browser's spelling. If an import doesn't find a name, use the country's code, or the name an export writes.
+**A file with country names needs the field of their language.** A column that holds *Deutschland* belongs on **Markets (name, de-DE)**, not on **Markets**, which takes only codes. In an import you start yourself, the **Map columns** step suggests the field for names if the names of a language match more of the column's values than the codes do. It checks about the first 200 rows. Choose the field yourself in a [data source](/en/import/data-sources.html), whose mapping goes by the column's name only, and where the suggestion is tagged **Earlier import**, because that repeats the field from your last import.
+
+A name copied from the app can differ from the one an import knows, because the app uses your browser's spelling. If an import doesn't find a name, use the country's code, or the name an export writes.
 
 ### When a file has several of these columns
 

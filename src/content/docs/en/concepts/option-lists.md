@@ -162,6 +162,13 @@ An Option list offers several fields under **Fields to import into**. For the at
 
 Letter case makes no difference: `RED` finds the option `red`.
 
+**A column named like the attribute can hold labels instead of codes.** In an import you start yourself, the **Map columns** step compares the column's values in about the first 200 rows with the list's codes and labels. If the labels of a language match more of the values than the codes do, the step suggests the field for these labels: a column *Color* with the values *Rot* and *Dunkelblau* is suggested for **Color (label, de-DE)**. If they match equally many, it suggests the codes field.
+
+Choose the labels field yourself in these cases:
+
+- **The suggestion is tagged Earlier import.** It repeats the field that the column had in your last import, even if this file holds labels where the last one held codes.
+- **You map a [data source](/en/import/data-sources.html).** Its mapping goes by the column's name only.
+
 ### When a file has several of these columns
 
 - **If the codes are mapped, they decide.** The label columns are then ignored. In a file with codes and labels, change the codes, or leave the codes column unmapped to import the labels.
