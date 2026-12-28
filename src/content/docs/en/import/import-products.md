@@ -445,15 +445,11 @@ The files the cell lists replace the files the attribute held, and an empty cell
 
 This works the same in an import from a [data source](/en/import/data-sources.html) and in an import of [custom entity records](/en/concepts/custom-entities.html#import-records).
 
-**The import drops the query of a URL that starts with a protocol**, the part from `?` on. A URL that needs its query can therefore bring in the wrong file without a warning.
-
 | The cell holds | What the import does |
 | --- | --- |
 | A URL that starts with `https://`, `http://`, `ftp://` or `sftp://` | Downloads the file. If the server needs a sign-in, see [Files on a server that needs a sign-in](#files-on-a-server-that-needs-a-sign-in). |
 | A URL without its protocol, such as `img.example.com/shirt.jpg` | Downloads the file with the protocol of the [remote server](#files-on-a-server-that-needs-a-sign-in) set up for that host, or over HTTP if there is none. |
 | The URL heavendata gives a file of the same account, as an export writes it | Uses that file without downloading it. So you can export products, then remove, reorder or add image URLs in the file, and import it again. |
-| A URL with a protocol and a query, such as `https://img.example.com/image?id=5` | Leaves out the `?` and everything after it: for `image?id=5` and `image?id=6` alike, it downloads `https://img.example.com/image`. Use URLs that work without a query. |
-| A URL with a protocol and a `+` in its path, such as `https://img.example.com/a+b.jpg` | Reads the `+` as a space, and so looks for another file, `a b.jpg`. Write the `+` as `%2B`: `https://img.example.com/a%2Bb.jpg`. |
 | A path or file name without a host, such as `/images/shirt.jpg` | Can't download it, even with a remote server set up. Write the host in front of the path. |
 
 **An image or document that hasn't changed isn't downloaded again.** The import remembers which URL a file came from. When a later import meets the same URL, it asks the server whether the image or document has changed since, and keeps the one it has if the server says no. An HTTP server that doesn't answer that question sends it again on every import. A data source that runs on its own skips a [data file that hasn't changed](/en/import/data-sources.html#unchanged-files), and so the URLs in it.
