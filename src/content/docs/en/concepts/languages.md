@@ -8,6 +8,8 @@ Your account's languages are the languages a translatable attribute can hold a v
 
 **Set up your languages before you create your first ready-made product type.** With a default language, or only one language, it creates the attributes Name and Description [translatable](./product-types.html#whether-name-and-description-are-translatable).
 
+**When you add a second language, turn on Default language for one of the two.** With several languages and no default, an import can't store a value [without a language](#values-without-a-language-in-an-import), so a file with a single *Name* column that worked with one language no longer brings in the names.
+
 ## The Languages list
 
 **Settings → Languages** lists your account's languages, sorted by name. **New language** adds one; a row's menu has **Edit** and **Delete**.
