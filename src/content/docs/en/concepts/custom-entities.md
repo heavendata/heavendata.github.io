@@ -150,9 +150,9 @@ In the sidebar, every custom entity is listed by its name under **Catalog**, bel
 
 ### Change many records at once
 
-Tick records in the list, and the actions for them appear above it, beside the number of records ticked:
+Tick records in the list, and buttons for them appear above it, beside the number of records ticked. Among them are:
 
-| Action | What it does | Permission |
+| Button | What it does | Permission |
 | --- | --- | --- |
 | **Bulk edit** | Sets, clears or transforms attribute values on all the ticked records | **Edit products** |
 | **Delete** | [Deletes the ticked records](#delete-the-records-you-tick) | **Delete products** |
@@ -160,7 +160,7 @@ Tick records in the list, and the actions for them appear above it, beside the n
 - **To tick every record,** select the checkbox in the list's header row. It ticks all the records the filter matches, also those further down that the list hasn't loaded yet. You can then clear the ones to leave out.
 - **Changing the filter clears all ticks,** so set the filter first.
 
-**Records have no draft, so channels get the changes at once.** There is no publishing step in between, and neither action can be undone. If you may need the old values back, [export the ticked records](#export-records) first.
+**Records have no draft, so channels get the changes at once.** There is no publishing step in between, and neither a bulk edit nor a delete can be undone. If you may need the old values back, [export the ticked records](#export-records) first. If the custom entity has an [identifier attribute](#general), importing that file puts the old values back on the records.
 
 To change values on the ticked records:
 
@@ -171,7 +171,7 @@ To change values on the ticked records:
 
 It works like the bulk edit of products. [Bulk edit custom entity records](/en/products/bulk-edit.html#bulk-edit-custom-entity-records) says what differs, such as what happens to required attributes.
 
-**To give each record a value of its own, use a spreadsheet instead:** [export the records](#export-records), edit the file and [import it](#import-records). This needs an [identifier attribute](#general), because without one the import creates new records.
+**To give each record a value of its own, use a spreadsheet instead:** [export the records](#export-records), edit the file and import it with **Import** on the list. This needs an [identifier attribute](#general) too, because without one **Import** creates a new record from every row.
 
 ### Add files to a record
 
