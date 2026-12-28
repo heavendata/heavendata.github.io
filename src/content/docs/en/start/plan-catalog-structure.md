@@ -5,7 +5,7 @@ sidebar:
   order: 1.5
 ---
 
-Plan your catalog structure in this order: the languages you will sell in, one product type for each set of attributes your products need, how each kind of product splits into product variants, and then the attributes. Do it before the first import, because an attribute's type can't be changed once the attribute is saved, and for most types neither can whether it is translatable.
+Plan your catalog structure in this order: the languages you will sell in, one product type for each set of attributes your products need, how each kind of product splits into product variants, and then the attributes. Do it before the first import, because you can't change an attribute's type after you save it. Nor can you change whether it is **Translatable**, except on an Option list.
 
 A finished plan says, for each product type: its name, which products it covers, how they split into product variants or that they don't, and the attributes it needs beyond those every product has. [An example](#an-example) is at the end of this page.
 
@@ -19,7 +19,7 @@ Think of the languages and markets you plan to sell in, not only the ones your d
 | One language for now, perhaps more later | Add that language, and make the attributes whose values will need a translation **Translatable** from the start. They take a second language later without being replaced. |
 | One language for good | Add that language. |
 
-Add your languages before you create the first ready-made product type: it then creates Name and Description [translatable](/en/concepts/product-types.html#whether-name-and-description-are-translatable). Standard setup creates both [for one language only](./setup-options.html#standard-setup).
+Add your languages before you create the first ready-made product type: it then creates Name and Description [translatable](/en/concepts/product-types.html#whether-name-and-description-are-translatable). [Standard setup](./setup-options.html#standard-setup) creates both as not translatable.
 
 ## Decide the product types
 
@@ -39,12 +39,12 @@ Start from a list of what you sell, such as your product groups or your shop's c
 
 - **When in doubt, choose fewer.** With every product type you add, there is one more that an import has to name correctly.
 - **Stop merging when most attributes would apply to only some of the products.** A missing value and a value that doesn't apply then look the same, and you can no longer see what is missing.
-- **Use the ready-made product types as a guide.** Kinds of product that [one ready-made product type](./ready-made-product-types.html) covers can share it. Creating one also saves you from setting up its attributes by hand, but check [their types](#which-type) before you choose **Create**.
+- **Use the ready-made product types as a guide.** Kinds of product that [one ready-made product type](./ready-made-product-types.html) covers can share it.
 - **Categories, brands, suppliers and seasons are not product types.** They say where a product is filed, who makes it or when it is sold. Keep them as [categories](/en/concepts/categories.html), attributes or [custom entities](/en/concepts/custom-entities.html).
 
 ## Decide what is a product variant
 
-[Product variants](/en/concepts/product-variants.html) are the versions of one product, each with its own SKU, such as the sizes of a shirt. You enter what they share once, and your shop can show the versions together.
+[Product variants](/en/concepts/product-variants.html) are the versions of one product, each with its own SKU, such as the sizes of a shirt. You enter what they share once, and your shop can show the versions together. If you made each size a product of its own, you would enter the same images and texts for every size, and your shop couldn't tell that the sizes belong together.
 
 1. **If your ERP or shop already has article numbers and SKUs, use its grouping.** Each article number becomes one product and each SKU one product variant: `ABC` is the product, and `ABC-BL-S` its product variant in blue, size S.
 2. **If not, picture the product page in your shop.** The SKUs a shopper should see together on that page are one product.
@@ -62,7 +62,7 @@ A product type's [variant configuration](/en/concepts/product-variants.html#set-
 | --- | --- | --- |
 | The same for every version | **Whole product** | Name, material |
 | Different for each color | The color level | Images |
-| Different for each SKU | The last level | SKU, GTIN, stock, price |
+| Different for each SKU | The last level | SKU, GTIN, stock, a money attribute such as an MSRP |
 
 ## Decide the attributes
 
@@ -76,7 +76,7 @@ An [attribute](/en/concepts/attributes.html) holds one fact about a product. Giv
 | Text that differs from product to product, such as a name | **Text** |
 | A description with formatting | **HTML formatted text** |
 | A yes-or-no fact | **Yes/no** |
-| A count, such as stock | **Integer number**: choose **Number with decimals** when you create the attribute, then change **Type** on its **Settings** tab |
+| A count, such as stock | **Integer number** (choose **Number with decimals** for the new attribute, then change **Type** on its **Settings** tab) |
 | One measurement, such as a weight | **Number with decimals** or **Integer number**, with a [unit](/en/concepts/measurements.html) |
 | Dimensions, such as length × width × height | [**Measurement set**](/en/concepts/measurements.html) |
 | An amount of money, such as an MSRP | [**Money**](/en/concepts/money-attributes.html). For several prices per product variant, see [Money attributes and prices](/en/concepts/money-attributes.html#money-attributes-and-prices). |
@@ -105,25 +105,15 @@ For a value a product should have but can go out without, choose the [requiremen
 
 Set the level on the product type's page. **Required** in the attribute's own window applies to [every product type that includes the attribute](/en/concepts/attributes.html#required-attributes).
 
-## Common mistakes
-
-| Mistake | What happens |
-| --- | --- |
-| A product type for each category or brand | The same attributes are set up again and again, and every import has more product types to tell apart. |
-| One product type for everything | Most attributes don't apply to most products, so you can't see what is missing. |
-| Each size as a product of its own | Images and texts are entered once per size, and your shop can't tell that the sizes belong together. |
-| Every attribute required | Nothing can be published until everything is filled in. |
-| Text for values from a fixed set | One value is spelled in several ways, and filters show each spelling. |
-
 ## An example
 
-A shop sells women's shirts, men's shirts, sneakers, sandals and televisions, in English and German. Its five categories become three product types:
+A shop sells women's shirts, men's shirts, sneakers, sandals and televisions, in English and German. Its five categories become three product types, each made from the ready-made one of the same name:
 
 | Product type | Covers | Splits into product variants by | Attributes of its own |
 | --- | --- | --- | --- |
-| *Tops & shirts* | Women's and men's shirts | Color, then size | Target gender, fabric, neckline, sleeve length |
-| *Shoes* | Sneakers and sandals | Color, then shoe size | Target gender, shoe size, material |
-| *Televisions* | Televisions | Screen size, if the shop shows all sizes on one page; otherwise no product variants | Screen size, operating system |
+| *Tops & shirts* | Women's and men's shirts | Color, then size | Size, target gender, fabric, neckline, sleeve length type |
+| *Shoes* | Sneakers and sandals | Color, then shoe size | Shoe size, target gender, footwear material |
+| *TVs, monitors & projectors* | Televisions | Screen size, if the shop shows all sizes on one page; otherwise no product variants | Screen size, and an operating system attribute the shop adds itself |
 
 Name and Description are translatable. Only the SKU is required.
 

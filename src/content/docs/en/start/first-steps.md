@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-A new account looks empty until it has a product type. This guide takes you from there to your first product: you create one product type from the ready-made list, look at what it created, add a product by hand, publish it and show its data in the product list. If you chose [Standard setup](./setup-options.html#standard-setup), your account already has the product type *General products* and you can start at [Add your first product](#add-your-first-product).
+A new account looks empty until it has a product type. This guide takes you from there to your first product: you create one product type from the ready-made list, look at what it created, add a product by hand, publish it and show its data in the product list. To decide first which product types you need and what goes into them, read [Plan your catalog structure](./plan-catalog-structure.html). If you chose [Standard setup](./setup-options.html#standard-setup), your account already has the product type *General products* and you can start at [Add your first product](#add-your-first-product).
 
 ## How product data is structured
 
@@ -15,8 +15,6 @@ heavendata stores product data in a structure you define. Two things make it up:
 - **Product types** say which attributes a kind of product has, and how its product variants are organized. Every product has exactly one product type. *Name* belongs to every kind of product; *Screen size* belongs to televisions and not to shoes, so it goes on the product type for televisions only.
 
 You can build a product type from a blank one under **Settings → Product types**, and create its attributes and sections on the same page. The faster way is a ready-made product type, which brings its attributes and sections with it. The list, in groups from fashion to vehicle accessories, is on [Ready-made product types](./ready-made-product-types.html).
-
-To decide which product types you need and what goes into them, read [Plan your catalog structure](./plan-catalog-structure.html) first.
 
 ## Create a product type from the ready-made list
 
