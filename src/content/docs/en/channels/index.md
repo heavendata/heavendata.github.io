@@ -73,31 +73,34 @@ of the file that its latest run wrote.
 ## Duplicate a channel
 
 **Duplicate opens a copy of the channel that isn't created yet.** The copy exists once you choose
-**Create**. The original doesn't change.
-
-You need the
+**Create**, and the original doesn't change. You need the
 [**Edit channels** permission](/en/organization-settings/user-management.html#permissions-for-channels-and-data-sources).
 
 1. In the **Channels** list, open the channel's menu and choose **Duplicate**. The channel
    editor opens on the copy.
-2. Change what should differ, and enter what the copy leaves empty (see the table).
+2. Under **Publishing**, enter what the copy leaves empty (see the table), and change anything else
+   that should differ.
 3. Choose **Create**. You return to the **Channels** list, with the copy in it.
-4. To run the copy, turn on **Enabled** in its row.
+4. To run the copy on its schedule, turn on **Enabled** in its row.
 
-If you leave the copy without changing anything, no channel is created. If you did change something,
-you are asked whether to create it.
+If you leave the copy without changing anything, no channel is created. After a change, the app asks
+before you leave.
 
 | Setting | In the copy |
 |---|---|
 | **Name** | The original's name followed by *copy*, for example *Winter catalog copy* |
 | **Enabled** | Off |
-| **Feeds, format, templates and publishing** | The same as the original's, except for the two rows below |
-| **Passwords** | Empty |
-| **Username** of a channel that publishes by **FTP server** | Empty. Enter one that no other channel or data source uses; the copy can't be created without it. |
+| **Password** or **Access key** under **Publishing** | Empty. Enter it before you enable the copy: with **HTTP pull**, a copy that needs a username and password can't be enabled without the password. With **File transfer** or **FTP server** it can, and nothing warns you that the password is missing. |
+| **Username** of a channel that publishes by **FTP server** | Empty. The copy can't be created without one, and it can't be a username that is already in use. |
+| Everything else, such as feeds, filters, templates, the schedule and recipients | The same as the original's |
 
-**A copy that publishes by File transfer or Email delivers to the same place as the original.** Change
-the folder, file name or recipients under **Publishing** before you enable it, if it should deliver
-somewhere else.
+**A copy that publishes by File transfer or Email delivers to the same place as the original,** under the
+same file names. If it should deliver somewhere else, change the **Host name**, **Path** or
+**Recipients** under **Publishing** before you enable it.
+
+**If a feed has an If/then/else node, choose the node's inputs again in the copy.** The copy loses them,
+and **Create** is refused until every such node is complete: open the feed, choose **Edit pipeline**, and
+fix the errors marked in red.
 
 ## Deleting and restoring a channel
 
