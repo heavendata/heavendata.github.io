@@ -495,7 +495,7 @@ With **Match by** set to an attribute other than the identifier attribute:
 | The row's value for the attribute | What happens |
 | --- | --- |
 | Is the value of an existing record | The row updates that record. The file needs no column for the identifier attribute, but if you map one, its cell can't be empty. |
-| Isn't the value of any record | With **Create new records and update existing ones**, the row creates a record. It then needs [the values every new record needs](/en/concepts/custom-entities.html#columns-an-import-file-needs), such as the identifier. With **Update existing records only**, the row changes nothing: the log file lists it as skipped, or as an error if it lacks one of those values. |
+| Isn't the value of any record | With **Create new records and update existing ones**, the row creates a record, even if another record already has the row's identifier. It then needs [the values every new record needs](/en/concepts/custom-entities.html#columns-an-import-file-needs), such as the identifier. With **Update existing records only**, the row changes nothing: the log file lists it as skipped, or as an error if it lacks one of those values. |
 | Is the same as in an earlier row | If the two rows are close together in the file, the later one is skipped. If they are far apart, it updates the same record again. Keep one row for each record. |
 | Is empty, or missing in the chosen language | The row isn't imported. |
 
@@ -523,6 +523,9 @@ line under it says why:
 You can't save the data source until you correct it. Until then, an import refuses every row that
 would create or update a record, and the log file gives the reason for each. The actions for records
 not in the file don't run either.
+
+With **Default operation** set to **Delete records in the file**, the import doesn't use **Match by**. It
+still deletes the records in the file, and the actions for records not in the file still run.
 
 If the line under **Match by** says *Couldn't load the attributes.*, the setting itself isn't the
 problem. Choose **Try again** under it.
