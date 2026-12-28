@@ -86,9 +86,9 @@ A column you do not map is not imported, so **leave a column unmapped to leave t
 
 **Tags** come from a column of tag names — see [Columns that hold tag names](#columns-that-hold-tag-names).
 
-**Option lists** can be filled from option codes, from labels in each language, or from one yes/no column per option. For a column named like the attribute, the step suggests the codes or the labels, [whichever match more of its values](/en/concepts/option-lists.html#which-columns-you-can-map). An import adds no options to the list, so add new ones to the attribute first. See [Import values into an Option list](/en/concepts/option-lists.html#import-values-into-an-option-list).
+**Option lists** can be filled from option codes, from labels in each language, or from one yes/no column per option. The step chooses between them [by the column's values](#columns-that-hold-codes-labels-or-names). An import adds no options to the list, so add new ones to the attribute first. See [Import values into an Option list](/en/concepts/option-lists.html#import-values-into-an-option-list).
 
-**Country lists** can be filled from ISO codes such as `DE`, from names in each language, or from one yes/no column per country. A column of names, such as *Deutschland*, belongs on the field for names in that language, **Markets (name, de-DE)**. The step suggests that field if [the names match more of the column's values than the codes do](/en/concepts/country-lists.html#which-columns-you-can-map). A value that isn't a country, or a country the attribute doesn't offer, leaves the product's countries as they are. An empty codes cell removes them all. See [Import countries](/en/concepts/country-lists.html#import-countries).
+**Country lists** can be filled from ISO codes such as `DE`, from names in each language, or from one yes/no column per country. A column of names, such as *Deutschland*, belongs on the field for names in that language, **Markets (name, de-DE)**. The step [suggests it](#columns-that-hold-codes-labels-or-names) if the names match the values best. A value that isn't a country, or a country the attribute doesn't offer, leaves the product's countries as they are. An empty codes cell removes them all. See [Import countries](/en/concepts/country-lists.html#import-countries).
 
 **Translations:** a translatable attribute *Name* is offered as **Name** and, for each language of your account, as **Name (en-US)**, **Name (de-DE)** and so on. A translatable Option list is offered as **Color** for the codes and **Color (label, en-US)** for the labels in a language instead. Which field to choose depends on the file:
 
@@ -341,6 +341,19 @@ The run's log file names the problem with the value. In the second case, if **Cr
 **In a row with an existing SKU, another color changes the color itself.** It doesn't move the product variant: if the row of red in M says `blue`, red becomes blue for every size. The import doesn't check whether the product already has blue, so the product can end up with blue twice.
 
 **An empty cell removes the color.** In a row with an existing SKU, an empty codes cell, or label cells that are all empty, take the color away for every size in it. To leave the color alone, don't map its columns.
+
+## Columns that hold codes, labels or names
+
+A column named like an Option list or a Country list, such as *Color*, can hold the list's codes, or its labels or country names in one language. The **Map columns** step compares the column's values in about the first 200 rows of the file with all of them. It suggests the field for a language's labels or names if they match more of the values than the codes do, and otherwise the field for the codes.
+
+**Check the suggested field in these cases,** and choose the field for the labels or names yourself if it is wrong:
+
+| Case | Why the suggestion can be wrong |
+| --- | --- |
+| The suggestion is tagged **Earlier import** | It repeats the field from your last import, even if that column held codes and this one holds labels. |
+| A cell holds several values, separated by another character than `\|` | The step makes its suggestions before you can set the **Value separator** under **Data format**. To get new ones, set the separator, then select **Clear all mappings** and **Auto map**. This also empties the rows you mapped yourself. |
+
+The mapping of a [data source](/en/import/data-sources.html) goes by the column's name only. Such a column is mapped to the codes there, so choose the field for the labels or names yourself.
 
 ## Columns that hold category keys
 
