@@ -46,7 +46,9 @@ The file's format is detected for you. While it is read, the step says *Reading 
 
 If the step can't read one of these rows, or the whole file, it shows **Errors** instead of the preview, and **Next** stays disabled.
 
-**If a row can't be read,** **Errors** shows what is wrong with it, its **Row** and **Line** numbers, the **Columns found** and **Columns expected**, and the **Row as read**. Reading stops at the first such row: fix it and upload the file again to see whether there are others. This step doesn't check the rows after the first 200 or so.
+**If the preview is empty although your file has rows,** the file format settings don't fit the file. The step shows no **Errors** then, and you can still select **Next**, so correct the settings first. This is the usual case for an XML file in a format of its own: the names of its elements aren't detected. Under **File format**, choose the kind of XML file you have. For **Generic XML file (beta)**, also enter the **Record element name** and the **Field configurations**. Then select **Apply**.
+
+**If a row can't be read,** **Errors** names it and shows its **Row** and **Line** numbers, the **Columns found** and **Columns expected**, and the **Row as read**. If the message gives no number of columns, only that the row couldn't be parsed, look for a stray quotation mark in the row. Reading stops at the first such row: fix it and upload the file again to see whether there are others. This step doesn't check the rows after the first 200 or so.
 
 **If the file can't be read in the format shown under File format,** **Errors** shows only this:
 
