@@ -343,7 +343,7 @@ With **Delete all records**, records of the custom entity that use each other do
 
 **Cancel** at either question leaves everything as it was. After a confirmed delete of one record that unpublished products, the message says how many, for example `"Acme" deleted and 2 products unpublished`. The unpublished products stay in the product list; publish them again once their required field has a value.
 
-**Delete all records runs in the background.** Once you have confirmed, the window shows the job, and you can close it and keep working. If you leave it open, it shows the result at the end, for example `Deleted 1,240 records.` or `Deleted 1,240 records and unpublished 2 products.` If you closed the window, find the job under **Active jobs** in the header or, with the permission **View background jobs**, under **Settings → Background jobs**. It is named `Delete all records in ‹name›`.
+**Delete all records runs in the background.** Once you have confirmed, the window shows the job, and you can close it and keep working. If you leave it open, it shows the result at the end, for example `Deleted 1,240 records.` or `Deleted 1,240 records and unpublished 2 products.` If you closed the window, click **Active jobs** in the header and select the job, named `Delete all records in ‹name›`. If it is no longer listed there, find it under **Settings → Background jobs**, which needs the permission **View background jobs**.
 
 ### Reset the catalog and keep your records
 
@@ -359,4 +359,4 @@ With **Delete all records**, records of the custom entity that use each other do
 1. Select **Reset catalog**, type your account key and select **Reset catalog permanently**.
 2. If a record uses products in a required field, the app asks once more: `Reset the catalog?` **Reset catalog** resets it and empties that field on those records.
 
-The reset runs in the background. The page shows the job, and you can leave the page and keep working. If you left it, find the job, named `Reset catalog`, under **Active jobs** or **Settings → Background jobs**.
+The reset runs in the background. The page shows the job, and you can leave the page and keep working. If you left it, click **Active jobs** in the header and select the job, named `Reset catalog`. If it is no longer listed there, find it under **Settings → Background jobs**.
