@@ -164,9 +164,9 @@ The changes made until then are kept. What to do depends on your mappings:
 
 To copy values between attributes of many records of a [custom entity](/en/concepts/custom-entities.html), open its list, [tick the records](/en/concepts/custom-entities.html#change-many-records-at-once) and click **Copy values between attributes** above the list. You map fields as for products, and [what is copied](#what-is-copied), [translatable attributes](#translatable-attributes) and [nodes](#change-values-on-the-way) work the same. These things differ:
 
-- **Only the ticked records are changed.** The button shows only while records are ticked, so nothing is copied when you tick none. The checkbox in the list's header row ticks all records the filter matches.
+- **Only the ticked records are changed.** The button shows only while records are ticked, so there is no copy with nothing selected.
 - **Channels get the changes at once.** Records have no draft and no published version, and no product variants, so there is no **Copy options** step, and the permission **Edit products** is enough. The copy can't be undone: [export the records first](/en/concepts/custom-entities.html#change-many-records-at-once) if you may need the old values back.
-- **A required attribute can't be emptied.** The copy never clears an attribute: if the field you copy from is empty in a record, the field you copy into keeps its value there.
+- **The copy never empties an attribute,** required or not: if the field you copy from is empty in a record, the field you copy into keeps its value there.
 - **A record that already lacks a required value stays as it is,** with all its values, unless the same copy gives it every required value it lacks. Add the missing values on the record's page, then copy again with only this record ticked.
 
-The [result](#check-the-result) counts records, and the log file is `custom-entity-copy-values-log.txt`. It names each record in which a value couldn't be copied and says why. If a record was left unchanged as a whole, its line names the record instead of a field.
+The [result](#check-the-result) counts records, and the log file is `custom-entity-copy-values-log.txt`. It names each record in which a value couldn't be copied and says why. If a record was left unchanged as a whole, its line names no field, but the text names the required attributes the record lacks. [If the run stops partway](#if-the-run-stops-partway) applies to records too.

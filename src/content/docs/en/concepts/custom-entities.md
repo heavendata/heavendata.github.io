@@ -167,8 +167,8 @@ Tick records in the list, and buttons for them appear above it, beside the numbe
 
 - **Translatable attributes:** export to **Excel**. A CSV file [fills a missing language with its fallback language's value](#what-the-file-contains), and importing it would save that value. An import can't empty a language: if the change gave a text to a language that was empty, delete the text on the record's page.
 - **Yes/no attributes:** export to **Excel**. Importing a CSV file sets an attribute that was empty to No.
-- **Option lists and Country lists:** choose **Code** in the [export window](#what-the-file-contains). With yes/no columns, an import can't empty an attribute that held nothing before the change.
-- **Object reference (products):** clear the mapping of this column in the import, which suggests it. A row with a product in it isn't imported, so the import can't put these references back.
+- **Option lists and Country lists:** choose **Code** in the [export window](#what-the-file-contains). With yes/no columns instead, an import can't empty an attribute that held nothing before the change.
+- **Object reference (products):** the import suggests a mapping for this column. Clear it. A row with a product in it isn't imported, so the import can't put these references back.
 
 To set, clear or transform values on the ticked records:
 
