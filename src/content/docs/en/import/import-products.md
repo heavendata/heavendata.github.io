@@ -330,10 +330,13 @@ A value that belongs to a color or a product variant the row didn't reach is lef
 | Option | What the row publishes |
 | --- | --- |
 | **Publish new products** | Nothing. The identifier attribute is always **Required**, so what the row creates can't be published until it has a SKU. The log has a warning. |
-| **Apply changes to published products** | Its changes, on the product variants that are already published. A row that creates a product variant publishes nothing, not even a changed name. |
+| **Apply changes to published products** | Its changes, on the product variants that are already published. If the row creates a product variant, that one stays unpublished, and its other changes, such as a new name, still reach the published ones. |
 | **Publish modified products** | The product variant it names, if that has a SKU and the import may create products. A row that names only the product or a color publishes nothing, and neither does a row for a product without product variants. |
 
-On a data source, you can tick the last two together. A row that names an existing product variant without a SKU then publishes nothing, and the log has a warning.
+Two combinations publish less, and the log has a warning:
+
+- **Publish new products** with **Apply changes to published products**: a row that creates a product variant publishes nothing, not even a new name.
+- **Apply changes to published products** with **Publish modified products**, which only a data source can combine: a row that names an existing product variant without a SKU publishes nothing.
 
 ### Adding the SKUs later
 
