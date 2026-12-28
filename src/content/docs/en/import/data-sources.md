@@ -70,6 +70,10 @@ it again in the save that enables it. Disabling the source later works different
 server still accepts uploads, but does not import them —
 [when the data source is disabled](/en/import/ftp-pull.html#when-the-data-source-is-disabled).
 
+**To change the username, save the source with Enabled checked.** If you save the new
+username while the source is disabled, the server keeps the old one until the next save
+with **Enabled** checked, and no other channel or data source can take the old one until then.
+
 ## Publish settings
 
 Publish settings decide what an import makes visible in the published catalog. A data

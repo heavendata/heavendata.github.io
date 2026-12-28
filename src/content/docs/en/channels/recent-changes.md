@@ -2,7 +2,7 @@
 title: "Export only recent changes"
 description: "Give a feed only the records that changed in the last hours or days, or only the products whose images changed."
 sidebar:
-  order: 2
+  order: 3
 ---
 
 **To export only recent changes, add a condition with Within the last to the feed's filter.** You can
@@ -104,10 +104,16 @@ If you delete the asset attribute, its condition is ignored. A feed with no othe
 | A product was published for the first time | Yes, for every asset attribute that holds images. |
 | The file of an image was replaced | Yes, at once on a published product, without publishing it again. |
 | The name or file name of an image was changed | Yes, at once on a published product, without publishing it again. |
-| The settings of an [image variant](/en/assets/asset-variants.html) were changed | No. To send all images again, remove the **Last updated** condition until the receiving system has imported the feed once, then add it back. Don't do it right after the change: the stored images are cleared in the background, and until then a request can still [return the old image](/en/assets/asset-variants.html#change-an-image-variant). |
+| The settings of an [image variant](/en/assets/asset-variants.html) were changed | No. To send the new files, [send all images again](#send-all-images-again), but not right after the change: the stored images are cleared in the background, and until then a request can still [return the old image](/en/assets/asset-variants.html#change-an-image-variant). |
 | Something else about the product changed, such as a price or a text | No. |
 
 If the images of one product variant changed, the condition keeps every row of that product. The other conditions of your filter can still leave rows out.
+
+### Send all images again
+
+1. Remove the **Last updated** condition from the feed's filter, save the channel and choose **Run now**.
+2. Let the receiving system import the feed once.
+3. Add the condition back, and save the channel.
 
 ### Set up two feeds
 
@@ -120,7 +126,7 @@ Use one feed for the product data of all products, and one for the changed image
 
 [Choose the period](#choose-the-period) says how long it has to be.
 
-**A product that starts to match your usual filter later isn't in the changed-images feed,** unless its images changed within the period too. With a filter on a season attribute, for example, a product joins the all-products feed when its season changes, but its images aren't sent until they change. To send them right away, remove the **Last updated** condition until the receiving system has imported the changed-images feed once, then add it back.
+**A product that starts to match your usual filter later isn't in the changed-images feed,** unless its images changed within the period too. With a filter on a season attribute, for example, a product joins the all-products feed when its season changes, but its images aren't sent until they change. To send them right away, [send all images again](#send-all-images-again).
 
 **If your images are in more than one asset attribute, create a changed-images feed for each.** Two **Last updated** conditions in one feed keep only the products whose images changed in both attributes, because the condition doesn't work in an OR group.
 

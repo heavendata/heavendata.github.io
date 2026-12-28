@@ -116,7 +116,7 @@ If the attribute offers every country, this writes 249 columns, ordered by code.
 | [Product export](/en/products/product-list.html#exporting-products) and [custom entity export](./custom-entities.html#export-records) | **Countries in this export**, on the **Country lists** tab of the export window | **Each attribute's own setting** |
 | A [feed of a channel](/en/channels/setup-custom-product-feed.html#option-lists-and-country-lists-in-a-feed) | **Countries in this feed**, on the **Country lists** tab of **Edit file settings** | **Code** in a new feed |
 
-The choice applies to the Country list attributes of that export or feed. In a feed, [some columns keep a format of their own](/en/channels/setup-custom-product-feed.html#option-lists-and-country-lists-in-a-feed). To write code and name together in one column of a feed, or to give one column its own separator, use the node [**Option list to text**](/en/channels/setup-custom-product-feed.html#write-one-option-list-or-country-list-its-own-way).
+The choice applies to the Country list attributes of that export or feed. In a feed, [some columns keep a format of their own](/en/channels/setup-custom-product-feed.html#option-lists-and-country-lists-in-a-feed). To write code and name together in one column of a feed, or to give one column its own separator, use the node [**Option list to text**](/en/channels/change-a-column.html#write-one-option-list-or-country-list-its-own-way).
 
 ## Import countries
 

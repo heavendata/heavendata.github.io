@@ -143,7 +143,7 @@ sku;color.red;color.navy;color.sand
 | [Product export](/en/products/product-list.html#exporting-products) and [custom entity export](./custom-entities.html#export-records) | **Options in this export**, on the **Option lists** tab of the export window | **Each attribute's own setting** |
 | A [feed of a channel](/en/channels/setup-custom-product-feed.html#option-lists-and-country-lists-in-a-feed) | **Options in this feed**, on the **Option lists** tab of **Edit file settings** | **Code** in a new feed |
 
-The choice applies to the Option list attributes of that export or feed. In a feed, [some columns keep a format of their own](/en/channels/setup-custom-product-feed.html#option-lists-and-country-lists-in-a-feed). To write code and label together in one column of a feed, or to give one column its own separator, use the node [**Option list to text**](/en/channels/setup-custom-product-feed.html#write-one-option-list-or-country-list-its-own-way).
+The choice applies to the Option list attributes of that export or feed. In a feed, [some columns keep a format of their own](/en/channels/setup-custom-product-feed.html#option-lists-and-country-lists-in-a-feed). To write code and label together in one column of a feed, or to give one column its own separator, use the node [**Option list to text**](/en/channels/change-a-column.html#write-one-option-list-or-country-list-its-own-way).
 
 ## Import values into an Option list
 

@@ -2,7 +2,7 @@
 title: "Manage channels"
 description: "Duplicate a channel, copy it to another account, delete and restore it, go back to an earlier version, and see when a feed was last fetched."
 sidebar:
-  order: 4
+  order: 5
 ---
 
 You can [duplicate a channel](#duplicate-a-channel),
@@ -156,8 +156,8 @@ among the changes of the last save.
 **A restore is refused if the channel's FTP username has been taken** since you deleted it.
 The message above the list says *Its username for the heavendata FTP server is already in
 use.* If one of your own channels or data sources uses that username, give that one another
-username and restore the channel again. When you change a data source's username, save it
-while it is enabled: saved disabled, it keeps the old one. If none of yours uses it, contact support: usernames are
+username and restore the channel again. A data source gives its old
+username up only when it is [saved enabled](/en/import/data-sources.html#setting-up-an-ftp-push-source). If none of yours uses it, contact support: usernames are
 unique across all heavendata accounts.
 
 ## Versions
@@ -224,12 +224,13 @@ in the channel editor, and the channel runs on the restored version's schedule.
 
 | What happens to… | When you restore |
 |---|---|
+| **Enabled** | The channel takes it from the version, too. Restoring a version that was enabled turns a disabled channel back on, so its schedule starts; restoring one that was disabled turns the channel off. |
 | **Passwords** | The channel keeps the password it has now, except in the cases below. A restore can't bring an old password back. |
 | **A version with a different publishing method** | If the version delivers by another publishing method than the channel does now — **File transfer** where the channel now uses **FTP server**, say — that method has no password after the restore. The dialog says so; if the method uses a password, enter it under **Publishing** before the channel runs. |
 | **A File transfer version with a different host name** | It has no password after the restore. The dialog says so; enter the password under **Publishing** before the channel runs. Why: [a saved password is only sent to the host it was entered for](/en/channels/setup-custom-product-feed.html#changing-the-host-name-or-password-of-a-file-transfer). |
 | **An HTTP pull version with a different authentication method** | If the version and the channel both use **HTTP pull** but with different authentication methods — a username and password in one, an access key in the other, or none now — the version comes back without its password or access key, and the dialog doesn't warn about it. Enter it again under **Publishing**. The next row is the exception. |
 | **An enabled HTTP pull version that signs in with a username and password** | If the channel has no password for it now — because it uses another publishing method or another authentication method — the restore is refused: an enabled channel is never saved without that password. The channel stays as it is; edit it by hand, and enter the password under **Publishing**. |
-| **A version that cannot run** | It is restored as disabled — see [Saving a channel before Publishing is complete](/en/channels.html#saving-a-channel-before-publishing-is-complete). A message says what to fill in, for example *Version restored as disabled. Enter a host name under Publishing to enable this channel.* |
+| **A version that cannot run** | It is restored as disabled — see [Saving a channel before Publishing is complete](/en/channels/setup-custom-product-feed.html#saving-a-channel-before-publishing-is-complete). A message says what to fill in, for example *Version restored as disabled. Enter a host name under Publishing to enable this channel.* |
 
 If a restore fails, the channel is unchanged, and the message says why:
 
@@ -238,7 +239,7 @@ If a restore fails, the channel is unchanged, and the message says why:
 | *Couldn't restore the version. Some of its settings are no longer valid, so the channel is unchanged. Edit the channel to set them by hand.* | The version no longer passes today's checks — for example, a filter condition in it is incomplete. You can still compare it; copy the settings you need into the channel by hand. |
 | *Couldn't restore the version. Its username for the heavendata FTP server is already in use. …* | The version publishes by **FTP server** with a username another channel uses now. Edit the channel by hand, with another username. |
 | *Couldn't restore the version. It no longer exists. Reload the page.* | The version is no longer kept, or the channel was deleted in the meantime. Reload the page. If it then says that the channel was deleted, [restore the channel](#restore-a-deleted-channel) first. |
-| *Couldn't restore the version. The channel was deleted. …* | The channel was deleted while the dialog was open. [Restore the channel](#restore-a-deleted-channel) first, then the version. The channel comes back disabled, but restoring a version that was enabled enables it again, so its schedule starts. |
+| *Couldn't restore the version. The channel was deleted. …* | The channel was deleted while the dialog was open. [Restore the channel](#restore-a-deleted-channel) first, then the version. |
 | Any other message starting *Couldn't restore the version.* | Edit the channel by hand. One cause is an enabled **HTTP pull** version whose password the channel doesn't have, as in the table above. |
 
 If two people save the same channel at once, the last save wins, a restore included. Both

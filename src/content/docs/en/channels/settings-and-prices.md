@@ -2,7 +2,7 @@
 title: "Export settings and prices"
 description: "Send your attributes, attribute sections, languages, image variants, categories, price lists and product variant prices to another system as a feed, or download them once. Every field of each file."
 sidebar:
-  order: 3
+  order: 4
 ---
 
 You can export your account's settings and prices as well as its products, in two ways:
@@ -170,5 +170,5 @@ To export prices together with the other data of a product, map **Prices** in a 
 ## Related articles
 
 - [Custom product feeds](/en/channels/setup-custom-product-feed.html): the steps of a channel in detail
-- [Saving a channel before Publishing is complete](/en/channels.html#saving-a-channel-before-publishing-is-complete)
+- [Saving a channel before Publishing is complete](/en/channels/setup-custom-product-feed.html#saving-a-channel-before-publishing-is-complete)
 - [Record keys](/en/reference/record-keys.html): the keys of an exported product or custom entity record

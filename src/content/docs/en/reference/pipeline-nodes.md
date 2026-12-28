@@ -227,7 +227,7 @@ An empty text stays empty, whatever **Output if no match** is. To replace the ma
 
 ### If/then/else
 
-**If/then/else** checks conditions on its inputs. It gives the **Then output** if they match, and the **Otherwise output** if they don't. For the steps, see the example [Write the sale price while a product is on sale](/en/channels/setup-custom-product-feed.html#write-the-sale-price-while-a-product-is-on-sale).
+**If/then/else** checks conditions on its inputs. It gives the **Then output** if they match, and the **Otherwise output** if they don't. For the steps, see the example [Write the sale price while a product is on sale](/en/channels/change-a-column.html#write-the-sale-price-while-a-product-is-on-sale).
 
 **Connect every field that a condition or an output needs** to the node, with **Add source**. The node can't read any other field of the record. Its settings name each input by its field and the node it comes from, such as *"Stock" (Source field)*.
 
@@ -395,7 +395,7 @@ To keep the HTML and only tidy it, use **Clean up HTML** instead.
 
 ### Option list to text
 
-**Option list to text** writes the value of an [Option list](/en/concepts/option-lists.html) or [Country list](/en/concepts/country-lists.html) attribute as one text. Use it to write one field of a feed in its own format, language or separator, whatever the attribute's or the feed's setting for Option lists and Country lists is. For the steps, see [Write one Option list or Country list its own way](/en/channels/setup-custom-product-feed.html#write-one-option-list-or-country-list-its-own-way).
+**Option list to text** writes the value of an [Option list](/en/concepts/option-lists.html) or [Country list](/en/concepts/country-lists.html) attribute as one text. Use it to write one field of a feed in its own format, language or separator, whatever the attribute's or the feed's setting for Option lists and Country lists is. For the steps, see [Write one Option list or Country list its own way](/en/channels/change-a-column.html#write-one-option-list-or-country-list-its-own-way).
 
 **Where it is offered:** in a channel's feed, in [Copy values between attributes](/en/products/copy-values-between-attributes.html#change-values-on-the-way) and in a bulk edit's [**Transform value**](/en/products/bulk-edit.html#transform-values). Imports and data sources don't offer it, because a file's column has no options to look up.
 
@@ -444,7 +444,7 @@ If a feed's run can't write the text, the record [has no value for the field](#w
 
 ### Date to text
 
-**Date to text** writes a date as text in its own format. Use it to write one column of a feed differently from the feed's other dates: see [Write one date its own way](/en/channels/setup-custom-product-feed.html#write-one-date-its-own-way).
+**Date to text** writes a date as text in its own format. Use it to write one column of a feed differently from the feed's other dates: see [Write one date its own way](/en/channels/change-a-column.html#write-one-date-its-own-way).
 
 For December 14, 2026, 13:45, it writes:
 
@@ -488,7 +488,7 @@ If the node can't use a pattern, such as `'today'`, which contains no part of a 
 | An Excel feed | A date cell |
 | A JSON feed | `{"_type":"localdatetime","value":"2026-12-17T00:00:00.000"}`, without the offset that a **Date** attribute has there |
 
-To write the date in another format, add **Date to text** after the node. For the steps in a feed, see [Write one date its own way](/en/channels/setup-custom-product-feed.html#write-one-date-its-own-way).
+To write the date in another format, add **Date to text** after the node. For the steps in a feed, see [Write one date its own way](/en/channels/change-a-column.html#write-one-date-its-own-way).
 
 ### What Date to text and Shift date read
 

@@ -9,11 +9,16 @@ writes the file and delivers it to other systems. To duplicate, copy, delete or 
 
 ## Create a channel
 
-* Click "Channels" in the sidebar
-* Click "New channel" on the right
-* Click "Create" on the "Feed" card
-* Configure the channel as described below
-* Click "Create". When you open the channel again to change it, this button reads "Save"
+1. Open **Channels** and choose **New channel**.
+2. On the **Feed** card, choose **Create**.
+3. Under [**General**](#general), enter a **Name** and set when the channel runs.
+4. Under [**Feeds**](#feeds), choose **New feed**, then **Product data**.
+5. Open the feed with **Edit**, and choose its columns in the [mapping](#mapping). To leave products out, add a [filter](#filter).
+6. Under [**Format**](#file-content), choose CSV, Excel or JSON.
+7. Under [**Publishing**](#publishing-methods), choose how the other system gets the file.
+8. Choose **Create**. When you open the channel again to change it, this button reads **Save**.
+
+To write the first file right away, open the channel and choose **Run now** in the **More actions** menu (⋯).
 
 ## General
 
@@ -22,7 +27,7 @@ The **General** step names the channel, turns it on, and sets when it runs on it
 | Field | What it sets |
 | --- | --- |
 | **Name** | The channel's name in the channels list and in its run history. |
-| **Enabled** | Whether the channel runs on its schedule. You can still run a disabled channel by hand, once its [**Publishing** step is complete](/en/channels.html#saving-a-channel-before-publishing-is-complete). heavendata disables the channel [when its runs keep failing](#when-its-runs-keep-failing). |
+| **Enabled** | Whether the channel runs on its schedule. You can still run a disabled channel by hand, once its [**Publishing** step is complete](#saving-a-channel-before-publishing-is-complete). heavendata disables the channel [when its runs keep failing](#when-its-runs-keep-failing). |
 | **Frequency** | How often the channel runs: **Never (manual only)**, **Daily** or **Hourly**. |
 | **Days** | The days it runs on, one checkbox for each day from **Mon** to **Sun**. |
 | **Run at a set time** | Whether you choose the time yourself. |
@@ -140,16 +145,7 @@ To remove a row and everything it writes from the feed, select the trash icon (*
 
 ### Which fields you can map
 
-A feed can write a product's other **fields** as well as your own attributes. Every entry in the source list is a field, and two kinds of field have names of their own:
-
-| Kind | What it is | Examples |
-| --- | --- | --- |
-| **Custom attribute** | A field you define yourself, under **Settings → Attributes & sections**. Listed under **Attributes**. | Name, SKU, color |
-| **System field** | A field the platform records for its own bookkeeping. | Variant ID, Created, Last updated |
-
-The rest — the product type, prices, delivery windows — are neither: they are part of what a product is, so they are simply fields.
-
-Besides **Attributes**, the source list offers these fields for a product feed.
+A product feed can write your own attributes, listed under **Attributes** in the source list, and these fields:
 
 | Group | Field | Key |
 | --- | --- | --- |
@@ -203,61 +199,9 @@ To write only one column of an attribute, whatever the setting says, pick the co
 
 **Choose Each attribute's own setting if the feed should change with its attributes,** or if its attributes need different settings. Each run then writes the columns that **Options in exports** or **Countries in exports** sets on each attribute's **Export** tab at that time.
 
-**If a program saves the feed through the [heavendata API](/en/api.html),** it has to send `optionsInThisFeed` and `countriesInThisFeed` each time it sends the feed. A field it leaves out goes back to **Each attribute's own setting**, even if you chose another one in the app.
+### Change a value on its way to a column
 
-### Write one Option list or Country list its own way
-
-**To give one column its own format, use the node [Option list to text](/en/reference/pipeline-nodes.html#option-list-to-text).** It writes the value of an Option list or Country list as one text: labels or names, codes, or both, such as `navy (Dark blue)`. Often a simpler setting is enough:
-
-| To set the format for | Use |
-| --- | --- |
-| Every export and feed that uses the attribute's own setting | **Options in exports** or **Countries in exports**, on the attribute's **Export** tab |
-| All Option lists or all Country lists in one feed | **Options in this feed** or **Countries in this feed**, under **Edit file settings** |
-| One column of codes, or of labels or names in one language | That column in the mapping, such as **Color (code)** or **Color (label, en-US)** |
-| One column with code and label together, or with a separator of its own | The node **Option list to text** |
-
-To add the node:
-
-1. In the feed's mapping, map the attribute, for example *Color*, to the output column.
-2. Click the arrow between the source and the output column (**Edit pipeline**).
-3. Point at the **Source field**, click the **+** after it, and choose **Option list to text**.
-4. Select the node, and set its **Format**, **Language** and **Value separator**.
-5. Close the pipeline and save the channel.
-
-### Write one date its own way
-
-**To write one date column in a format of its own, use the node [Date to text](/en/reference/pipeline-nodes.html#date-to-text).** The **Date format** on a CSV channel's **Format** step applies to all dates of the file, and an Excel or JSON feed has no such setting. In this example, a *Release date* of December 14, 2026 is written as `14.12.2026`, and the other dates stay as they are:
-
-1. In the feed's mapping, map *Release date* to the output column.
-2. Click the arrow between the source and the output column (**Edit pipeline**).
-3. Point at the **Source field**, click the **+** after it, and choose **Date to text**.
-4. Select the node, choose **Custom pattern** as its **Date format**, and enter `dd.MM.yyyy` as the **Pattern**.
-5. Close the pipeline and save the channel.
-
-**To move the date as well,** add the node [**Shift date**](/en/reference/pipeline-nodes.html#shift-date) between the **Source field** and **Date to text**. With `3` under **Days**, the column gets `17.12.2026`.
-
-**In an Excel feed, the column then holds text cells, not date cells.** If the date comes from a text attribute, see [What Date to text and Shift date read](/en/reference/pipeline-nodes.html#what-date-to-text-and-shift-date-read).
-
-### Write the sale price while a product is on sale
-
-**To write one field or another, depending on a condition, use the node [If/then/else](/en/reference/pipeline-nodes.html#ifthenelse).** In this example, one output column gets the sale price while a product is on sale, and otherwise the price. The products have three attributes: *Price*, *Sale price*, and *On sale*, a yes/no attribute.
-
-1. In the feed's mapping, map *Price* to the output column.
-2. Click the arrow between the source and the output column (**Edit pipeline**).
-3. Point at the **Source field**, click the **+** after it, and choose **If/then/else**.
-4. Click **Add source** beside the **Source field**, and choose **Source field**. In its settings, choose *Sale price*. Add *On sale* in the same way.
-5. Select the **If/then/else** node. In its condition, choose *"On sale" (Source field)* and turn on **Value**.
-6. Under **Then output**, keep **Input value**, and choose *"Sale price" (Source field)* as the **Input**.
-7. Under **Otherwise output**, choose **Input value**, and *"Price" (Source field)* as the **Input**.
-8. Close the pipeline and save the channel.
-
-**A product that is on sale but has no sale price gets an empty column.** To write its price instead, click **Add condition** in the node and add *"Sale price" (Source field)* **Greater than** `0`. Both conditions then have to match:
-
-| *Price* | *Sale price* | *On sale* | The column gets |
-| --- | --- | --- | --- |
-| 50 | 39.90 | Yes | 39.9 |
-| 50 | 39.90 | No, or no value | 50 |
-| 50 | None | Yes | 50 |
+A mapping row can change the value before it is written, with a field processing pipeline: write one date or one Option list in a format of its own, or choose between two fields by a condition. For the steps, see [Change a column with a pipeline](/en/channels/change-a-column.html).
 
 ## Output
 
@@ -282,6 +226,19 @@ These values keep a separator of their own:
 - A number written by a [**Number to text**](/en/reference/pipeline-nodes.html) or [**Measurements to text**](/en/reference/measurement-nodes.html) node has the separator set in the node.
 - A number inside the text of a [**Text template**](/en/reference/pipeline-nodes.html) or [**JavaScript**](/en/reference/javascript-node.html) node is written with a decimal point, unless your template or script writes it another way.
 
+**Value separator** stands between the values of an attribute that holds several, such as an Option list with more than one option. It is `|` unless you change it: choose `.`, `,`, `|` or `;`, or type your own. Choose a character that none of the values contains, because the file doesn't mark one that does.
+
+**Date format** sets how the file writes its dates. December 14, 2026, 13:45 is written as:
+
+| Date format | In the file |
+| --- | --- |
+| **Date and time with offset** (the default) | `2026-12-14T13:45:00+00:00` |
+| **Date with offset** | `2026-12-14+00:00` |
+| **RFC 1123 date and time** | `Mon, 14 Dec 2026 13:45:00 GMT` |
+| **Custom format**, with the **Pattern** `dd.MM.yyyy` | `14.12.2026` |
+
+The letters of a pattern are listed below the **Pattern** field. To write only one column's dates in another format, see [Write one date its own way](/en/channels/change-a-column.html#write-one-date-its-own-way).
+
 #### Excel
 Choose Excel if people work with the file by hand, for example when the channel sends it to another department by **Email**.
 
@@ -293,10 +250,34 @@ A channel's publishing method, chosen in its **Publishing** step, sets how its f
 
 | Publishing method | Description
 | --- | ---
-| HTTP pull | heavendata provides a URL. The other system reads this URL and imports the products.
+| HTTP pull | heavendata provides a URL. The other system reads this URL and imports the products. Anyone who knows the URL can read the feed, unless you [protect it](#protect-an-http-pull-feed).
 | FTP server | heavendata stores the generated feed on the heavendata FTP server. Other systems can sign in to this server using the username and password you provide to read the products. The username is required, and some are refused — see [choosing a username](/en/import/ftp-pull.html#choosing-a-username).
 | File transfer | heavendata saves the generated file on external file servers. If a delivery can't reach the server, the run's step says why, and what to do next — see [when a run can't reach a server](/en/troubleshooting/background-jobs.html#when-a-run-cant-reach-a-server).
 | Email | heavendata sends the generated file by email
+
+### Protect an HTTP pull feed
+
+**To let only systems with a username and password fetch the feeds of a channel:**
+
+1. Under **Publishing**, with **HTTP pull** chosen, change **No authentication (everyone has access)** to **HTTP basic auth (username and password)**.
+2. Enter a **Username** and a **Password** of your choice.
+3. Save the channel, then choose **Run now** in its **More actions** menu (⋯). **A change of the protection, username or password applies to a feed's file from the next run on.** Until then, the last file stays as open as it was.
+4. Enter the same username and password in the system that fetches the feed. A request without them, or with wrong ones, is answered with `401 Unauthorized`.
+
+The username and password apply to every feed of the channel. To give two systems their own, create a channel for each.
+
+**Don't choose API key (URL parameter).** A feed with an access key can't be fetched at the moment, not even with the key: every request is answered with `403 Forbidden`.
+
+### Saving a channel before Publishing is complete
+
+You can save a channel before its **Publishing** step has everything the channel needs to deliver. It is then saved disabled: it doesn't run on its schedule, and it can be neither enabled nor run by hand.
+
+| Publishing method | The channel can be enabled once it has |
+| --- | --- |
+| **File transfer** | a host name, and for SFTP a username |
+| **Email** | a **Subject**, and at least one address under **Recipients**, one address per line. Addresses typed on one line, separated by commas, semicolons or spaces, keep the channel disabled. |
+
+**HTTP pull with a username and password is stricter.** Without a username, the channel can't be saved. Without a password, it can only be saved with **Enabled** turned off.
 
 ### Changing the host name or password of a file transfer
 

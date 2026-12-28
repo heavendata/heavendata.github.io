@@ -153,6 +153,12 @@ It gets the scopes it asks for. The API reference's
 [Authentication](https://api.heavendata.app/#description/authentication) section also
 says how a program stays signed in for longer than an hour.
 
+## Save a channel's feeds
+
+**Send `optionsInThisFeed` and `countriesInThisFeed` each time you send a feed of products or custom entity records.** They
+set how the feed writes [Option lists and Country lists](/en/channels/setup-custom-product-feed.html#option-lists-and-country-lists-in-a-feed).
+A field you leave out goes back to **Each attribute's own setting**, even if someone chose another one in the app.
+
 ## Limits and further reading
 
 Each API client, and each person, can make **600 calls a minute** in an account. Calls

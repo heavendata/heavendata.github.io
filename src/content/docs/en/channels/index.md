@@ -37,15 +37,3 @@ How a feed writes [Option list](/en/concepts/option-lists.html) and [Country lis
 [Manage channels](/en/channels/manage-channels.html) explains how to duplicate a channel, copy it to
 another account, delete and restore it, go back to an earlier version, and see when a feed was last
 fetched.
-
-## Saving a channel before Publishing is complete
-
-A channel that publishes by **File transfer** or **Email** can be saved before its
-**Publishing** step is complete. Until the step has what the channel needs to deliver,
-the channel is saved disabled: it does not run on its schedule, and it can be neither
-enabled nor run by hand.
-
-| Publishing | The channel can be enabled once it has |
-|---|---|
-| **File transfer** | a host name, and for SFTP a username |
-| **Email** | a **Subject**, and at least one address under **Recipients**, one address per line. Addresses typed on one line, separated by commas, semicolons or spaces, keep the channel disabled. |
