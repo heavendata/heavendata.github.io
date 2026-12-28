@@ -432,7 +432,7 @@ The product gets `front.jpg` and `back.jpg`. The order of the nodes matters: wit
 
 **If no file is left, the import removes the files the attribute held**, as an empty cell does. To prevent that, select **Keep all assets if none would be left** in **Filter assets by file type**: the filter then passes on all files of the cell. **Keep first items** still keeps only the first two of them, whatever their type.
 
-To put the files in order by file name, add **Sort assets**. Before **Keep first items**, it also decides which files are kept; after it, it changes only their order. [Lists of assets](/en/reference/pipeline-nodes.html#lists-of-assets) describes all three nodes. On a data source, add the nodes on the dataset's **Mapping** tab.
+To put the files in order by file name, add **Sort assets**. Before **Keep first items**, it also decides which files are kept; after it, it changes only their order. [Lists of assets](/en/reference/pipeline-nodes.html#lists-of-assets) describes all three nodes. On a data source, add the nodes on the dataset's **Mapping** tab; the **Value separator** is in the data source's own settings, under **Data format**.
 
 ### When a file can't be downloaded
 
