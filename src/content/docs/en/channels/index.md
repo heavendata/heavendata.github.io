@@ -72,42 +72,39 @@ of the file that its latest run wrote.
 
 ## Duplicate a channel
 
-**Duplicate opens a copy of the channel that isn't created yet.** The copy exists once you choose
-**Create**, and the original doesn't change. You need the
+**Duplicate opens a copy of the channel in the channel editor. The copy is created when you choose
+Create,** and the original doesn't change. You need the
 [**Edit channels** permission](/en/organization-settings/user-management.html#permissions-for-channels-and-data-sources).
-
-1. In the **Channels** list, open the channel's menu and choose **Duplicate**. The channel
-   editor opens on the copy.
-2. Under **Publishing**, enter what the copy leaves empty (see the table), and change anything else
-   that should differ.
-3. Choose **Create**. You return to the **Channels** list, with the copy in it.
-4. To run the copy on its schedule, turn on **Enabled** in its row.
-
-If you leave the copy without changing anything, no channel is created. After a change, the app asks
-before you leave.
 
 | Setting | In the copy |
 |---|---|
 | **Name** | The original's name followed by *copy*, for example *Winter catalog copy* |
 | **Enabled** | Off |
-| **Password** or **Access key** under **Publishing** | Empty. Enter it before you enable the copy: with **HTTP pull**, a copy that needs a username and password can't be enabled without the password. With an access key, or with **File transfer** or **FTP server**, it can, and nothing warns you that the key or password is missing. |
+| **Password** or **Access key** under **Publishing** | Empty. Enter it before you enable the copy. Only an **HTTP pull** copy that signs in with a username and password can't be enabled without it. With an access key, **File transfer** or **FTP server**, the copy can be enabled, and nothing warns you that the key or password is missing. |
 | **Username** of a channel that publishes by **FTP server** | Empty. The copy can't be created without one, and it can't be a username that is already in use. |
-| Everything else, such as feeds, filters, templates, the schedule and recipients | The same as the original's, except for If/then/else nodes (see below) |
+| **Feed URL** of a channel that publishes by **HTTP pull** | New. Systems that fetch the original's feed keep fetching the original. |
+| **If/then/else** nodes in a feed's pipelines | Their conditions and chosen inputs are lost: [set them up again](#set-up-ifthenelse-nodes-again) |
+| Everything else, such as feeds, filters, templates, the schedule and recipients | The same as the original's |
 
 **A copy that publishes by File transfer or Email delivers to the same place as the original,** under the
 same file names. If it should deliver somewhere else, change the **Host name**, **Path** or
 **Recipients** under **Publishing** before you enable it.
 
-A copy that publishes by **HTTP pull** has its own feed URL. Systems that fetch the original's feed
-keep fetching the original.
+1. In the **Channels** list, open the channel's menu and choose **Duplicate**.
+2. Under **Publishing**, enter what the copy leaves empty, and change anything else that should
+   differ.
+3. Choose **Create**. You return to the **Channels** list, with the copy in it.
+4. To run the copy on its schedule, turn on **Enabled** in its row.
 
-**If a feed has an If/then/else node, set the node up again in the copy.** The copy loses the node's
-conditions and its chosen inputs, and **Create** is refused until every such node is complete. Look the
-conditions up in the original, then:
+### Set up If/then/else nodes again
 
-1. Open the feed, and choose **Edit pipeline** on the field that has the error.
-2. Select the **If/then/else** node, and enter its conditions again.
-3. Where an output is set to **Input value**, choose the input again.
+**Create is refused until every If/then/else node in the copy is complete.** The copy doesn't show the
+lost conditions, so open the original in a second browser tab to look them up.
+
+1. In the copy, choose **Create**. The editor opens a feed with an incomplete node and marks the field.
+2. Choose **Edit pipeline** on that field, and select the **If/then/else** node.
+3. Enter its conditions again. Where an output is set to **Input value**, choose the input again.
+4. Choose **Create** again.
 
 ## Deleting and restoring a channel
 
