@@ -73,7 +73,7 @@ The columns for dates, the product ID, categories, tags and variant configuratio
 
 **Created, Last updated, Product ID and Tags belong to the whole product.** With **List product variants** on, every product variant of a product shows the same dates, product ID and tags, even if only one of them changed.
 
-To filter on **Created**, **Last updated**, **Categories** or **Variant configuration**, use [Filter](#filter) in the toolbar: their columns have no filter in the header.
+**Created**, **Last updated**, **Categories** and **Variant configuration** have no filter in the column header. To filter on one of the first three, use [Filter](#filter) in the toolbar.
 
 ## Selecting products
 
@@ -174,6 +174,8 @@ The field list is grouped. Besides **Attributes**, which holds your custom attri
 
 A **Variant ID** or **Product ID** is entered in full, in the form `3f2b91c4-7a10-4d8e-9c55-0b1e6a2d8f77`.
 
+**In Filter, you can't pick a variant configuration or a referenced record at the moment.** A click in the window where you choose it closes **Filter**, and no condition is added. For a variant configuration, filter on its **Product type** instead.
+
 Prices and delivery windows cannot be filtered on.
 
 ### Filter by tags
@@ -213,7 +215,7 @@ The column shows the countries' names in your working language, each with its co
 
 Click the filter icon in a column header and define the filter in the menu that opens. A column header filter applies to that one column; to combine conditions, or to filter on a field that is not shown as a column, use **Filter** instead.
 
-**Some columns have no filter in their header:** **Created**, **Last updated**, **Categories**, **Variant configuration**, and the columns of your **Date**, **Object reference** and **Measurement set** attributes. Use [Filter](#filter) in the toolbar for them. The column of a single measurement, such as *Package size › Height*, has a filter in its header.
+**Some columns have no filter in their header:** **Created**, **Last updated**, **Categories**, **Variant configuration**, and the columns of your **Date**, **Object reference** and **Measurement set** attributes. Use [Filter](#filter) in the toolbar for the dates, the categories and each measurement of a set, such as *Package size › Height*. The column of a single measurement also has a filter in its header.
 
 ### What a condition matches
 
