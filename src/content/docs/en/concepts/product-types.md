@@ -61,7 +61,7 @@ These steps are for an attribute marked **New**. One without **New** is already 
 
 **An Option list you create for a *Color* or a *Fabric* is not reused by later ready-made product types.** Each of them that has a *Color* or *Fabric* brings its own again, marked **New**. Repeat these steps there, but in step 3 choose a [requirement level](#requirement-levels) on your Option list instead of adding another.
 
-**In a section that holds a [common attribute](./common-attributes.html), you can't delete or add attributes on this page,** so steps 2 and 3 don't work there. Swap the attributes you want to change before you make an attribute in the same section common. On a later ready-made product type, set the one marked **New** to **Not included** instead of deleting it, and choose a requirement level on your own. **Create** still creates the other one in your account, but this product type doesn't include it.
+**In a section that holds a [common attribute](./common-attributes.html), attributes can't be added or deleted on this page,** so steps 2 and 3 don't work in that section. Swap the attributes you want to change before you make an attribute in the same section common. On a ready-made product type you create after that, do step 1, then set its *Color* to **Not included** and choose a requirement level on your own, and go on with step 4. **Create** still creates that *Color* in your account, so later ready-made product types reuse it: there it is included and not marked **New**. Set it to **Not included** there too.
 
 ### Create it
 
