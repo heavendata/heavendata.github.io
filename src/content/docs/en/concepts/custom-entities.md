@@ -183,7 +183,7 @@ It works like the bulk edit of products. [Bulk edit custom entity records](/en/p
 
 ### Add files to a record
 
-To add files to a record, drop them onto the field of an **Assets** attribute on the record's page, or pick them with the field's **Upload files** button. The custom entity needs such an [attribute](#attributes), for example one named **Logo** on Manufacturers. A file uploads as soon as you add it, but adding, reordering and removing files take effect only when you choose **Save**, or **Create** on a new record. The files are kept with the record and aren't listed in the cloud drive.
+To add files to a record, put them into the field of an **Assets** attribute on the record's page. The custom entity needs such an [attribute](#attributes), for example one named **Logo** on Manufacturers. A file uploads as soon as you add it, but adding, reordering and removing files take effect only when you choose **Save**, or **Create** on a new record. The files are kept with the record and aren't listed in the cloud drive.
 
 | To | Do this |
 | --- | --- |
