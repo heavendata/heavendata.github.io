@@ -31,7 +31,7 @@ You can ask [Claude](/en/ai-clients/connect-claude.html#replace-a-file) or [Chat
 - **The URL of the file itself** gives the new file, even if it is of another file type. For example, a URL that ends in `logo.jpg` gives a PNG after a PNG has replaced the JPEG.
 - **The URLs of its image variants** give images made from the new file. If the new file type has no image variants, such as SVG, these URLs stop returning an image until you replace the file with one of a [supported type](#supported-file-types).
 
-A receiving system can't see from the URL that the file is a new one. In a template, [`asset.updated`](/en/channels/templates/assets.html#assetupdated) gives a date that moves when the file is replaced.
+The URLs already in use don't show a receiving system that the file is a new one. In a template, [`asset.updated`](/en/channels/templates/assets.html#assetupdated) gives a date that moves when the file is replaced.
 
 ## Image variant settings
 
