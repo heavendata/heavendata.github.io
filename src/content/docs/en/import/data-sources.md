@@ -441,6 +441,92 @@ In a custom entity dataset, it asks you to enter the key of a field a mapping fi
 save the data source until a mapping fills the field or you empty **Aggregate by field**. The
 heavendata API refuses such a dataset too, and names the field `aggregateByField`.
 
+## Matching custom entity records
+
+A dataset for a [custom entity](/en/concepts/custom-entities.html) updates the record that has the
+same value as the row in the custom entity's
+[identifier attribute](/en/concepts/custom-entities.html#general). When the file doesn't have that
+value, choose another attribute in **Match by**, such as the number your supplier uses for the
+record.
+
+Only custom entity datasets have **Match by**. A product dataset finds products by their
+[identifier attribute](/en/import/import-products.html#before-you-start-the-identifier-attribute),
+such as the SKU, or by their [article number](/en/import/import-products.html#rows-without-a-sku).
+
+### Setting Match by
+
+1. In the data source's **Datasets**, edit the custom entity dataset with the pencil button.
+2. On the **Mapping** tab, map a column to the attribute you want to match by. If the attribute is
+   translatable, map the column to its field for the language of the file, such as
+   **Title (de-DE)**.
+3. On the **General** tab, choose the attribute in **Match by**.
+4. If the attribute is translatable, choose the same language in **Language**, which appears beside
+   **Match by**. If your account has only one language, it is filled in.
+5. Close the window with the ✕ at its top right, and choose **Save**, or **Create** for a new data
+   source.
+
+**Choose an attribute whose value is different for every record.** If several records have the same
+value, a row updates only one of them, and you can't choose which. Attributes that link to other
+records aren't in the list.
+
+To match by no other attribute, choose the first option in the list. What it says depends on the
+custom entity:
+
+| First option | Shown when the custom entity | What a row does |
+| --- | --- | --- |
+| **Use the identifier attribute** | Has an identifier attribute | Updates the record with the same identifier |
+| **No attribute** | Has no identifier attribute | Never updates an existing record |
+
+A dataset with **Default operation** set to **Delete records in the file** doesn't use **Match by**.
+It finds the records to delete by their identifier.
+
+### Which record a row updates
+
+A text matches only when it is the same, with the same capitalization: `Summer` doesn't find
+`summer`. For a translatable attribute, only the text in the chosen language is compared. The file
+doesn't need the other languages, and the record keeps its texts in them.
+
+With **Match by** set to an attribute other than the identifier attribute:
+
+| The row's value for the attribute | What happens |
+| --- | --- |
+| Is the value of an existing record | The row updates that record. The file needs no column for the identifier attribute, but if you map one, its cell can't be empty. |
+| Isn't the value of any record | With **Create new records and update existing ones**, the row creates a record. It then needs [the values every new record needs](/en/concepts/custom-entities.html#columns-an-import-file-needs), such as the identifier. With **Update existing records only**, it is skipped. |
+| Is the same as in an earlier row | The row is skipped, or updates the same record again if it is further down in the file. Keep one row for each record. |
+| Is empty, or missing in the chosen language | The row isn't imported. |
+
+For a row without a value, the log file names the attribute by its key:
+
+> Couldn't import the record. This record has no value for "data.color_code", which Match by is set
+> to. Add one in the file and import again.
+
+**Such a row doesn't protect its record from the actions under Records not in the file.** If the
+dataset deletes the records that aren't in the file, it also deletes the record the row was meant for,
+unless the row has the record's identifier. If no row of the file reaches a record, the actions don't
+run.
+
+### When Match by is marked in red
+
+A **Match by** that no longer works is marked in red when you open the dataset, and the line under it
+says why. You can't save the data source until you choose another attribute or language. This happens
+when:
+
+- the attribute was deleted, or isn't an attribute of the custom entity;
+- the attribute links to other records;
+- the attribute is translatable and no language is chosen;
+- the chosen language is no longer one of your account's languages.
+
+Until you correct it, an import refuses every row that would create or update a record, and doesn't
+run the actions under **Records not in the file**. The log file gives the same reason for each row.
+
+If the line says *Couldn't load the attributes.* instead, the setting itself isn't the problem: choose
+**Try again** beside it.
+
+In the heavendata API, the setting is `matchBy`. It takes the attribute's key, such as
+`data.color_code`, and for a translatable attribute also a dot and the language code, such as
+`data.title.de-DE`. The API saves a key that doesn't work without an error, and the import then
+refuses the rows.
+
 ## Running a data source
 
 An **SFTP pull** or **HTTP pull** source runs on its schedule, and an **FTP push** source

@@ -96,7 +96,7 @@ Open **Settings → Custom entities** and select a custom entity. To create one,
 |Name | The custom entity's name in the app.
 |Key  | The key used in URLs and technical export formats.
 |Label attribute | The attribute whose value is shown as the record's name in lists, links and references. Every record needs a value for it, so its **Required** setting is always on.
-|Identifier attribute | The attribute an import matches existing records on, unless a data source's **Match by** names another. Optional for the custom entity: without one, **Import** on the list creates a new record from every row. When it has one, every record needs a value for it, so its **Required** setting is always on.
+|Identifier attribute | The attribute an import matches existing records on, unless a data source's [**Match by**](/en/import/data-sources.html#matching-custom-entity-records) names another. Optional for the custom entity: without one, **Import** on the list creates a new record from every row. When it has one, every record needs a value for it, so its **Required** setting is always on.
 |Picture attribute | Optional. The **Assets** attribute whose first file is shown as the record's picture [where people pick records](#how-people-pick-records).
 |Subtitle attribute | Optional. The **Text** attribute whose value is shown under the record's name where people pick records. It can be **Translatable**: each person sees the value in their [working language](./languages.html#working-language), or in its [fallback language](./languages.html#fallback-languages).
 
@@ -258,6 +258,8 @@ Which columns the file must have, and which rows are refused for a missing value
 |No identifier attribute | The label attribute. Every row creates a new record. | A row that has no value for the label attribute.
 
 A row that updates an existing record keeps the record's name when the file has no column for the label attribute.
+
+A data source can match records by an attribute other than the identifier attribute. A row that updates a record then needs no column for the identifier attribute — see [Matching custom entity records](/en/import/data-sources.html#matching-custom-entity-records).
 
 The **Map columns** step of the import warns while a column the file needs is not mapped. If no row could be imported — the identifier attribute is not mapped, or the label attribute is not mapped and the custom entity has no identifier attribute — **Next** stays on **Map columns** and says which attribute to map a column to. The import starts only from the **Review** step that follows, which says what the import will do; its button is named after the custom entity, for example **Import Manufacturers**. Each row that is refused for a missing value is listed in the import log with the attribute and what to add.
 
