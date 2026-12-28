@@ -283,7 +283,7 @@ In the product list, **Last updated** is the date of the latest saved data. For 
 | An attribute the product had a value for was deleted | Yes |
 | The product, or some of its product variants, was archived or unarchived | Yes |
 | A tag was added to the product or removed from it, also by merging or deleting the tag | Yes |
-| A category or a tag was renamed | No |
+| A category, price list or tag was renamed | No |
 
 After a linked record or product got a new name or identifier, the next publish or import of the product moves the date once more, even if nothing else changed.
 

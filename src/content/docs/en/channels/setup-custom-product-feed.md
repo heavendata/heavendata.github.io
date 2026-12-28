@@ -98,7 +98,7 @@ A filter is built the same way as the product list's: conditions on fields, comb
 
 **To export exactly the products your team has tagged,** add a condition on the field **Tags**. The [conditions](/en/products/product-list.html#filter-by-tags) are those of the product list: **Includes any of**, **Includes all of**, **Includes none of** and **Is empty**.
 
-A tag you add to a published product, or remove from it, counts from the channel's next run. You don't have to publish the product again. The change also [moves the product's Last updated](#what-moves-a-products-last-updated), so a condition **Last updated**, **Within the last** keeps the product too.
+A tag you add to a published product, or remove from it, counts from the channel's next run. You don't have to publish the product again. The change also [moves the product's Last updated](#what-moves-a-products-last-updated), so it counts for [a condition on recent changes](#only-what-changed-recently).
 
 **Before you delete a tag, check the filters that use it:** the feed can end up with no products, or with all of them. See [Delete a tag](/en/concepts/tags.html#delete-a-tag).
 
@@ -123,7 +123,7 @@ The condition is offered in the filter of every product feed and custom entity f
 
 | Field | What the condition keeps |
 | --- | --- |
-| **Last updated** | Records changed within the period. For a product, [what counts as a change](#what-moves-a-products-last-updated) is below. |
+| **Last updated** | Records changed within the period. What counts as a change is below, for [a product](#what-moves-a-products-last-updated) and for [a custom entity record](#what-moves-a-records-last-updated). |
 | **Created** | Records created within the period. In a product feed, that is when the product was published for the first time, or for the first time since it was last unpublished. |
 | A **Date** attribute of your own, such as a release date | Records whose date lies within the period, **or in the future**. In a product feed, a [translatable](#conditions-on-a-translatable-attribute) **Date** attribute makes the run fail. |
 
@@ -141,7 +141,7 @@ To export only the products whose images changed, use the asset attribute's own 
 
 #### What moves a product's Last updated
 
-A product feed contains published products, so the date is the published product's. A custom entity record has no published version: its **Last updated** moves when a save or an import changes the record, and also when the file of an asset in it is replaced, the asset's name or file name is changed, a record it links to is deleted or gets a new name or identifier, or a product it links to is unpublished or is published with a new name or identifier.
+A product feed contains published products, so the date is the published product's.
 
 | What happened | Does it count? |
 | --- | --- |
@@ -155,10 +155,19 @@ A product feed contains published products, so the date is the published product
 | Another product that the product links to got a new name or identifier | The same, from the moment that other product is published. |
 | Another product that the product links to was unpublished | Yes, at once, without publishing the product again. |
 | An attribute the product had a value for was deleted | Yes, without publishing the product again. |
-| A tag was added to the product or taken off it, also by merging or deleting the tag | Yes, at once, without publishing the product again. |
+| A tag was added to the product or removed from it, also by merging or deleting the tag | Yes, at once, without publishing the product again. |
 | A category, price list or tag was renamed | No. |
 
-**An import of your whole catalog puts only the products it changes into the feed.** You can import all products every night with a publish setting on, and the feed stays small.
+**An import of your whole catalog puts only the products it changes into the feed,** and once more those that link to a record or product with a new name or identifier. You can import all products every night with a publish setting on, and the feed stays small.
+
+#### What moves a record's Last updated
+
+A custom entity record has no published version. Its **Last updated** moves when:
+
+- a save or an import changes the record
+- the file of an asset in it is replaced, or the asset's name or file name is changed
+- a record it links to is deleted, or gets a new name or identifier
+- a product it links to is unpublished, or is published with a new name or identifier
 
 #### Use the feed for updates
 
