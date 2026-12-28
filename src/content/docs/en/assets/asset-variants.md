@@ -6,19 +6,30 @@ sidebar:
 ---
 An image variant is an image made from an asset to set its dimensions, file format and background. A channel links to it by its key. It is made when an image is first requested under its key, and the result is reused for later requests.
 
-Image variants are made for PNG, JPEG, GIF, TIFF, WebP, BMP, PSD, AVIF and JXL images, and for PDF and Illustrator files. A PDF or Illustrator file is rendered to an image from its first page. Any other file, such as an SVG image, has no image variant. The images can come from asset attributes or from the cloud drive.
-
-To create one, go to **Settings** > **Assets** > **Image variants** and select **New image variant**. Enter a **Name** and a [**Key**](#the-key-in-the-asset-url), then fill in the [image variant settings](#image-variant-settings).
+To create an image variant, go to **Settings** > **Assets** > **Image variants** and select **New image variant**. Enter a **Name** and a [**Key**](#the-key-in-the-asset-url), then fill in the [image variant settings](#image-variant-settings).
 
 **Export**, in the **More actions** menu (⋯) of the same page, writes all, the filtered or the selected image variants to an Excel or a CSV file. The same data is available as a feed: see [Export settings and prices](/en/channels/settings-and-prices.html#image-variants).
 
+## Supported file types
+
+Image variants are made only of these files: JPEG, PNG, GIF, TIFF, WebP, AVIF, JPEG XL, BMP and PSD images, PDFs, and Illustrator (`.ai`) files. A PDF or Illustrator file is rendered to an image from its first page. Any other file, such as an SVG, HEIC or EPS file, has no image variant. The images can come from asset attributes or from the cloud drive.
+
 ## The key in the asset URL
 
-You specify which image variant to use by providing the key as part of the asset URL: the public address of an asset is made of your account, the key and the asset ID. A file name can follow the asset ID, but it is ignored. The URL does not change when you change the settings of an image variant. Open an asset in the cloud drive and select **Details** > **URLs** to see its URL for each image variant.
+You specify which image variant to use by providing the key as part of the asset URL: the public address of an asset is made of your account, the key and the asset ID. The URL does not change when you change the settings of an image variant. Open an asset in the cloud drive and select **Details** > **URLs** to see its URL for each image variant.
+
+A file name can follow the asset ID, and heavendata ignores it: the account, the key and the asset ID alone find the file. A receiving system may need a file name of a certain pattern, so your channel can end the URL in any file name. In a template, you set it with [`asset.url`](/en/channels/templates/assets.html#asseturl).
 
 A key can contain only the letters a to z and A to Z, digits and the characters `_`, `-` and `.`, and no two image variants can have the same key. If you enter any other character, such as a percent sign (%) or `ö`, the app says so under **Key**, and nothing is saved.
 
 Don't change the key of an image variant, or delete it, while a channel uses it. The stored images under the old key are removed in the background, and once that is done, every address that holds the old key stops returning an image.
+
+### When a file is replaced
+
+Replacing a file, for example with [Claude](/en/ai-clients/connect-claude.html#replace-a-file) or [ChatGPT](/en/ai-clients/connect-chatgpt.html#replace-a-file), doesn't change its asset ID, so the URLs you already use still lead to it:
+
+- **The URL of the file itself** gives the new file, even if it is of another file type. For example, a URL that ends in `logo.jpg` gives a PNG after a PNG has replaced the JPEG.
+- **The URLs of its image variants** give images made from the new file. If image variants aren't made of the new file type, such as SVG, these URLs stop returning an image until you replace the file with one of a [supported type](#supported-file-types).
 
 ## Image variant settings
 
