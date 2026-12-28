@@ -38,7 +38,9 @@ someone to your organization, see
 ## User groups
 
 A user group gives the same permissions to several users at once. You find an
-organization's user groups in Organization settings under **Team** > **User groups**.
+organization's user groups in Organization settings under **Team** > **User groups**. To set one
+up, see
+[Give permissions through a user group](/en/organization-settings/user-management.html#give-permissions-through-a-user-group).
 
 ## See, change or clear an account's company website
 

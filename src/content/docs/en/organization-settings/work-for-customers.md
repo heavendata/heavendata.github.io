@@ -33,8 +33,9 @@ been sent to the email address you sign in with. No colleague can accept it for 
    **Organization**. All its users get access.
 3. Select **Accept**, or **Decline** if you don't want the access.
 
-The **Customers** page of your organization opens and lists the new customer. If an account
-doesn't open yet, ask the customer to set your permissions.
+The **Customers** page of your organization opens and lists the new customer. Your users have the
+permissions the customer chose in the invitation. If an account doesn't open, ask the customer for
+the permission **Open the account** on it.
 
 If you can't accept, the page says why:
 
@@ -115,10 +116,10 @@ you aren't one either: you work there as its partner.
 1. On the **Customers** page, open the **⋯** menu of the customer and select **Open Organization
    settings**.
 2. [Add a user](/en/organization-settings/user-management.html#adding-users) as you would in
-   your own organization.
-3. Once they have accepted the invitation, select them under **Team** > **Users** and check that
-   **Organization administrator** is on for at least one of them. If it isn't, turn it on and
-   select **Save**.
+   your own organization. For at least one of them, choose **Organization administrator** under
+   **Permissions**; otherwise they start with only the permissions you tick.
+3. Wait until that person has accepted the invitation. Only then does the customer have an
+   organization administrator of its own.
 
 ## Hand over control
 

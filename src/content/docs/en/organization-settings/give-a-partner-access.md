@@ -1,6 +1,6 @@
 ---
 title: "Give a partner access"
-description: "Let an agency, a reseller or another company work in your heavendata accounts: invite it as a partner, set what its users may do, see who controls the access, and remove it."
+description: "Let an agency, a reseller or another company work in your heavendata accounts: invite it as a partner, choose what its users may do in the invitation, see who controls the access, and remove it."
 sidebar:
   order: 3
 ---
@@ -18,7 +18,9 @@ If you are the partner, see
 ## What you need
 
 To invite, change or remove a partner, you need to be an organization administrator, or have the
-permissions **Use administration console**, **Browse users directory** and **Manage users**.
+permissions **Open Organization settings**, **View users** and **Manage users**. With those
+permissions you can give a partner only what you have yourself, and can't make it an organization
+administrator, or change or remove a partner that is one.
 
 ### If the partner's people are your users already
 
@@ -27,8 +29,7 @@ partner's. To have them work in your accounts through the partner instead, open 
 under **Team** > **Users** and select **Remove from organization**:
 
 - **The administrator you invite**: before you send the invitation, because one of your own users
-  can't be invited. They can't open your accounts again until the partner has accepted and you
-  have set its permissions.
+  can't be invited. They can't open your accounts again until they have accepted.
 - **Everyone else**: once the partner is active and has its permissions.
 
 A user you added in one of your verified email domains has **Delete user** instead, which deletes
@@ -39,15 +40,15 @@ of the partner.
 
 1. [Open Organization settings](/en/organization-settings.html#open-organization-settings).
 2. In the menu bar, select **Team** > **Partners**, then **New partner**.
-3. Enter the **Email address** of an organization administrator of the partner. Only this
+3. Enter the **Email** of an organization administrator of the partner. Only this
    person can accept the invitation, and only for an organization they administer.
 4. Add a **Message (optional)**. The invitation email quotes it.
-5. Leave **Organization administrator** off to choose the partner's permissions after it
-   accepts. Turn it on to give the partner's users all permissions on all your accounts and
-   in Organization settings from the start.
+5. Under **Permissions**, choose [what the partner's users may do](#what-the-partner-may-do).
+   **Limited permissions** is selected, with nothing given yet: tick the permissions they need in
+   the section of each account, starting with **Open the account**.
 6. Select **Invite partner**.
 
-The partner is now on the **Partners** list under the invited email address, with the status
+The partner's users have these permissions as soon as it accepts. The partner is now on the **Partners** list under the invited email address, with the status
 **Invited**. Once it accepts, the list shows the organization's name and the status
 **Active**.
 
@@ -57,31 +58,42 @@ leaves it at once.
 To take back an invitation nobody has accepted yet, open the **⋯** menu of its row, select
 **Withdraw invitation** and confirm. The link in the email stops working.
 
+Select an invited partner on the list to see the permissions its invitation gives. You can't change
+them until the partner accepts. To give something else before that, withdraw the invitation and send
+a new one.
+
 | The page says | What to do |
 | --- | --- |
 | **Couldn't invite the partner. You can't invite your own organization. Enter the email address of a user of another organization.** | The address belongs to one of your own users. Enter the address of an administrator of the partner who isn't a user of your organization. If they all are, [remove one as a user](#if-the-partners-people-are-your-users-already) first, then invite them. |
 | **Couldn't invite the partner. ‹email› already has an invitation from you. Withdraw it first to send a new one.** | Withdraw the earlier invitation on the **Partners** list, then invite again. |
 
-## Set what the partner may do
+## What the partner may do
 
-A partner you invited without **Organization administrator** can do nothing at first: the list
-shows **No permissions yet** under its name. Set its permissions once it has accepted:
+You choose it under **Permissions**, in the invitation or later on the partner's page:
 
-1. Select **Team** > **Partners**, then the partner.
-2. Under **Account**, set each permission the partner's users need to **Allow**. Each of your
-   accounts has its own section. To open an account at all, they need **Start application** on
-   it.
-3. To let them into your Organization settings too, set **Use administration console** to
-   **Allow** under **Organization**, and the other permissions they need there.
-4. Select **Save**.
+| Choice | What the partner's users may do |
+| --- | --- |
+| **Limited permissions** | Only what you tick. Each of your accounts has its own section, and **Organization settings** has one for your organization. |
+| **Organization administrator** | Everything, on all your accounts and in Organization settings, including deleting your organization. |
 
-A permission left at **Not set**, or set to **Deny**, isn't given. What the
-permissions on an account allow is listed in
+With **Limited permissions**, the partner's users need **Open the account** in each account they
+should work in, and **Open Organization settings** only if they should help manage your
+organization. What each permission allows is listed in
 [User management](/en/organization-settings/user-management.html#what-permissions-allow).
 
-To give the partner all permissions instead, turn on **Organization administrator** on the same
-page and select **Save**. That deletes the permissions you set one
-by one, so if you turn it off again later, set them anew.
+### Change the partner's permissions
+
+Once the partner has accepted, you can change what it may do:
+
+1. Select **Team** > **Partners**, then the partner.
+2. Tick or clear permissions, or change the choice.
+3. Select **Save**.
+
+If the list shows **No permissions yet** under the partner's name, its users can't do anything in
+your accounts until you give it permissions here.
+
+Making a partner an organization administrator clears its single permissions. If you limit it again
+later, nothing is selected, so choose its permissions before you save.
 
 A permission you take away stops working for the partner's users within 3 minutes, even while
 they are signed in.

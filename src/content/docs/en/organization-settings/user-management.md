@@ -1,14 +1,15 @@
 ---
 title: "User management"
-description: "Invite or add users to your organization, give them permissions for products, the cloud drive, channels, data sources and settings, choose your user interface language, verify an email domain, require two-factor authentication, and decide whether users may stay signed in."
+description: "Invite or add users to your organization, decide what each may do as you invite them, directly or through user groups, see what every permission allows, choose your user interface language, verify an email domain, require two-factor authentication, and decide whether users may stay signed in."
 sidebar:
   order: 2
 ---
 
 You add users to your organization in [Organization settings](/en/organization-settings.html):
 invite anyone by email, or add them at once when your organization has verified
-their [email domain](#email-domains), and decide
-[what each user may do](#what-permissions-allow) in each account. You can also
+their [email domain](#email-domains). On the same page you decide
+[what the user may do](#limited-permissions-or-organization-administrator), so nobody gets more
+than you chose. You can also
 [require two-factor authentication](#require-two-factor-authentication) for every user, and
 [decide whether users may stay signed in](#allow-users-to-stay-signed-in).
 Each user chooses the [language heavendata is shown in](#user-interface-language) for themselves.
@@ -16,9 +17,9 @@ Each user chooses the [language heavendata is shown in](#user-interface-language
 ## Users
 
 Each user is one person who signs in to heavendata, and can belong to more than one
-organization. Select a user under **Team** > **Users** to give them permissions on
-your accounts, directly or through a user group, or to make them an
-**Organization administrator**.
+organization. The list under **Team** > **Users** shows each user as **Administrator** or
+**Limited** in its **Permissions** column. Select a user to see and
+[change what they may do](#change-a-users-permissions).
 
 The people of an agency, a reseller or another company don't have to be added one by one: [give
 the company access as a partner](/en/organization-settings/give-a-partner-access.html) instead.
@@ -37,19 +38,114 @@ What else you can do with a user depends on how they joined:
 3. Select **New user** at the top right. **Team** > **Invitations** has the
    same button.
 4. Enter the user's **Email**, **Given name** and **Family name**.
-5. Select the button at the bottom of the page. What it reads depends on the address:
+5. Under **Permissions**, choose what the user may do. **Limited permissions** is selected, with
+   nothing given yet: select the user's **User groups**, or tick single permissions in the section
+   of each account. To work in an account, the user needs **Open the account** there. To give the
+   user everything, choose **Organization administrator** instead. See
+   [Limited permissions or organization administrator](#limited-permissions-or-organization-administrator).
+6. Select the button at the bottom of the page. What it reads depends on the address:
 
 | The address ends in | The button reads | What happens |
 | --- | --- | --- |
-| Any domain that isn't one of your verified email domains | **Invite user** | We email the user an invitation to join your organization. You can add a message of your own to it first, under **Invitation message (optional)**. You then see the **Invitations** page, which shows each invitation's status: **Waiting for response**, **Accepted** or **Declined**. Once the user accepts, they're on the users list. |
+| Any domain that isn't one of your verified email domains | **Invite user** | We email the user an invitation to join your organization. You can add a message of your own to it first, under **Invitation message (optional)**. You then see the **Invitations** page, which shows each invitation's status: **Waiting for response**, **Accepted** or **Declined**. Once the user accepts, they're on the users list, with the permissions you chose. |
 | One of your verified email domains | **Add user** | You can also set the user's [**User interface language**](#user-interface-language) and **Preferred language**. The user is added at once, without an invitation, and we send them no email — so tell them yourself. They sign in for the first time through **Forgot your password?** on the sign-in page. If the address already has a heavendata login, that user is only added to your organization, as an accepted invitation would add them. |
 
 **Cancel**, or the Back button at the top of the page, asks before it discards what
 you typed.
 
+If the address can't be invited or added, the page says why under **Email**:
+
+| The page says | What to do |
+| --- | --- |
+| **‹email› is already a user of your organization. To change their permissions, open their page under Users.** | Select the user under **Team** > **Users** and [change their permissions](#change-a-users-permissions) there. |
+| **‹email› already has an invitation to your organization. Delete it under Invitations first to send a new one.** | Under **Team** > **Invitations**, open the **⋯** menu of the invitation, select **Delete** and confirm. Then invite the user again. An invitation the user declined counts too. |
+
+### See or replace a sent invitation
+
+Select an invitation under **Team** > **Invitations** to see the permissions it gives. You can't
+change them there. To give something else:
+
+- **Before the user accepts**, delete the invitation in its **⋯** menu and send a new one.
+- **After the user has accepted**, [change the user's permissions](#change-a-users-permissions).
+
+If you delete a user group or an account before the user accepts, they get the rest of what the
+invitation gives.
+
+## Limited permissions or organization administrator
+
+Every user is one of the two. You choose it under **Permissions** when you
+[add the user](#adding-users), and can change it later on the user's page.
+
+| Choice | What the user may do |
+| --- | --- |
+| **Limited permissions** | Only what you give them, directly or through user groups, in each account and in Organization settings. A new user starts here, with nothing given. |
+| **Organization administrator** | Everything, on all accounts and in Organization settings, including deleting the organization. |
+
+With **Limited permissions**, the page has these sections:
+
+- **User groups**: select the groups whose permissions the user gets.
+- **One section for each account**, with the account's name. **Select all** ticks every permission
+  of the account that you can give. What each one does is listed under
+  [What permissions allow](#what-permissions-allow).
+- **Organization settings**: what the user may do outside the accounts, such as managing users.
+  See [Permissions for Organization settings](#permissions-for-organization-settings).
+
+A user has every permission given to them directly or through any of their user groups. A permission
+that comes from a user group is ticked, can't be cleared, and names the group below it, such as
+**Given through the user group "Editors".** To take it away, clear the user group, or
+[change what the group gives](#give-permissions-through-a-user-group).
+
+### Change a user's permissions
+
+1. [Open Organization settings](/en/organization-settings.html#open-organization-settings).
+2. Select **Team** > **Users**, then the user.
+3. Change the choice, the user groups or the permissions.
+4. Select **Save**.
+
+A permission you take away stops working within 3 minutes, even while the user is signed in.
+
+**Making a user an organization administrator clears their user groups and permissions.** If you
+limit them again later, nothing is selected, so choose their permissions before you save. An
+organization always keeps at least one organization administrator.
+
+### Give permissions through a user group
+
+A [user group](/en/organization-settings/overview.html#user-groups) gives the same permissions to
+several users. When you change what it gives, that applies to all of them.
+
+1. [Open Organization settings](/en/organization-settings.html#open-organization-settings).
+2. In the menu bar, select **Team** > **User groups**, then **New user group**.
+3. Enter the **User group name** and select **Create**. The group's permissions open.
+4. Tick what the group gives in each account and in Organization settings, and select **Save**.
+5. Select the group under **User groups** when you add a user, or on the page of a user you have.
+
+To change what a group gives, select it under **Team** > **User groups**.
+
+### You can give only what you have
+
+An organization administrator can give any permission. Every other user who may manage users, user
+groups or partners can give only the permissions they have themselves, on the same account or in
+Organization settings:
+
+- **The page lists only what you can give.** Other permissions, and user groups that give any of
+  them, are left out, unless the user already has them. A note at the top of the page says so.
+- **You can take away a permission you don't have**, but you can't give it back. The page warns you
+  before you save.
+- **Only an organization administrator** can make another user an organization administrator, or
+  change, remove or delete one.
+
+### If a user can't open an account
+
+A user without **Open the account** sees this when they try: **You can't open the account
+"‹account›". To work in this account, you need the permission Open the account. Ask an
+administrator of "‹organization›" to give you the permission.** Give them the permission on
+[their page](#change-a-users-permissions), and ask them to reload.
+
 ## What permissions allow
 
-Permissions are given per account, to a user or to a [user group](/en/organization-settings/overview.html#user-groups).
+Permissions are given per account, and separately for
+[Organization settings](#permissions-for-organization-settings), to a user or to a
+[user group](#give-permissions-through-a-user-group).
 
 - **To work in an account at all**, a user needs **Open the account**.
 - **Each permission stands on its own.** Editing, publishing, deleting, importing or exporting
@@ -142,6 +238,23 @@ Adding [tags](/en/concepts/tags.html) to products and removing them takes **Edit
 tags. A user with both permissions can also create a tag while adding tags to a product.
 
 Merging or deleting a tag changes every product that has it, so give **Manage tags** only to the people who look after your tags.
+
+### Permissions for Organization settings
+
+These are in the **Organization settings** section, below the accounts. They apply to the whole
+organization. To use any of the others, a user also needs **Open Organization settings**.
+
+| Permission | Lets the user |
+| --- | --- |
+| **Open Organization settings** | Open [Organization settings](/en/organization-settings.html) and see its **Dashboard**. |
+| **Edit organization details** | Change the organization's name and address with **Edit organization**. |
+| **Manage email domains** | Add and verify [email domains](#email-domains). |
+| **Delete organization** | [Delete the organization](/en/organization-settings/delete-account-or-organization.html#delete-an-organization) with all its accounts. |
+| **View users** | See the lists under **Team** > **Users** and **Team** > **Partners**. |
+| **Manage users** | See the list of users, [add users](#adding-users), change their permissions, remove them, and see and delete invitations. With **View users** too, also invite, change and remove [partners](/en/organization-settings/give-a-partner-access.html). |
+| **Manage user groups** | Create, rename and delete [user groups](#give-permissions-through-a-user-group), and change what they give. |
+| **View invoices and transactions** | See the organization's invoices under **Transactions**. |
+| **Manage billing and payment settings** | Change the payment method and tax ID under **Settings** > **Billing**. |
 
 ## User interface language
 
