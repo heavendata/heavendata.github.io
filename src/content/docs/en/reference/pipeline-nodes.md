@@ -269,13 +269,13 @@ For December 14, 2026, 13:45, it writes:
 - **Upper and lower case matter in a pattern:** `MM` is the month, `mm` the minutes. The letters are the same as in an import's [Date format](/en/import/import-products.html#date-format).
 - **The names of months and weekdays are in English,** whatever your account's languages are.
 - **The offset is always `+00:00`.** The node has no time zone setting, and writes the date and time of a **Date** attribute as they are stored.
-- **The result is text.** A CSV channel's **Date format** doesn't change it, and an Excel or JSON feed gets a text, not a date.
+- **The result is text:** a CSV channel's **Date format** doesn't change it, and an Excel feed gets a text cell, not a date cell.
 
 If the node can't use a pattern, such as `'today'`, which contains no part of a date, its settings say so under **Pattern**. You can't save a channel or data source until you correct it.
 
 ### Shift date
 
-**Shift date** adds months, weeks, days and hours to a date. A negative number moves the date earlier. The node's card says what it does, such as *Subtracts 2 weeks*. The node adds the months first, then the weeks, the days and the hours:
+**Shift date** adds months, weeks, days and hours to a date. A negative number moves the date earlier. The node adds the months first, then the weeks, the days and the hours:
 
 | Date | Settings | Result |
 | --- | --- | --- |
@@ -287,17 +287,26 @@ If the node can't use a pattern, such as `'today'`, which contains no part of a 
 
 **A month is a calendar month.** If the new month is too short to have the day, the result is its last day. To move a date by a year, enter 12 months.
 
-**The result is a date.** An import can store it in a **Date** attribute. In a CSV feed it is written in the channel's **Date format**, and in an Excel feed as a date cell. A JSON feed writes `{"_type":"localdatetime","value":"2026-12-17T00:00:00.000"}`, without the offset that a **Date** attribute has there. To write it in another format, add **Date to text** after it.
+**The result is a date:**
 
-### What the date nodes read
+| Where | What is written |
+| --- | --- |
+| An import into a **Date** attribute | The date |
+| A CSV feed | The date in the channel's **Date format** |
+| An Excel feed | A date cell |
+| A JSON feed | `{"_type":"localdatetime","value":"2026-12-17T00:00:00.000"}`, without the offset that a **Date** attribute has there |
 
-**Date to text** and **Shift date** take a **Date** attribute or a text that holds a date:
+To write the date in another format, add **Date to text** after the node. For the steps in a feed, see [Write one date its own way](/en/channels/setup-custom-product-feed.html#write-one-date-its-own-way).
+
+### What Date to text and Shift date read
+
+**Date to text** and **Shift date** read their input like this:
 
 | The input | How it is read |
 | --- | --- |
 | A **Date** attribute, a date from another node, or an Excel cell formatted as a date | As it is |
 | Text in an import's file | With the import's [Date format](/en/import/import-products.html#date-format) |
-| A text attribute, in a feed, in [Copy values between attributes](/en/products/copy-values-between-attributes.html) or in a bulk edit | As an ISO date, such as `2026-12-14`. Another format is read with the month before the day, so `03.04.2026` is March 4. If the text isn't in ISO format, add **Text to date** first and choose its format there |
+| A text attribute, in a feed, in [Copy values between attributes](/en/products/copy-values-between-attributes.html) or in a bulk edit | As an ISO date, such as `2026-12-14`. For any other format, add **Text to date** first: without it, `03.04.2026` is read as March 4 |
 | Text with an offset, such as `2026-12-14T00:30:00+01:00` | Converted to UTC, which can change the day: here to December 13, 23:30 |
 | A number | As seconds since January 1, 1970. So an Excel date in a cell formatted as a number becomes a date in 1970: format the cell as a date |
 | A list, or a translatable attribute | Each item, or each language, on its own. An item that isn't a date is left out. In a bulk edit, the attribute then [keeps its whole list](/en/products/bulk-edit.html#when-a-product-keeps-its-value) |
@@ -400,6 +409,8 @@ A node that can't build a value leaves **that field** out of the record. The res
 - **Calculate**, with **Output if the values can't be calculated** left at **No output**, divides by 0, gets a result that is too large, or has a formula that gets a list with several values or has no result for the record's values. A mistake in the formula itself leaves the field out whatever you choose there. A [missing number](#missing-numbers-in-calculate) is not one of these cases;
 - a node gets another node's error as its input, and can't do anything with it;
 - a node gets a value of a type it can't take. A feed's log entry begins *Couldn't use a value because a node can't take it. Check the source data and the node's settings.*; an import's says *This value couldn't be converted for this field. Check the value in the file and the field's mapping, and import again.*
+
+A value that **Date to text** or **Shift date** can't read as a date is not one of these cases: see [What Date to text and Shift date read](#what-date-to-text-and-shift-date-read).
 
 The run's step counts them. An import's step ends, for example, *products.csv: imported — 4,812 records created; 12 values that the field processing pipeline couldn't build — see the log file*. A feed's step reads *Created feed "‹feed›" with warnings. 1,200 records written, 12 values that the field processing pipeline couldn't build — see the log file for details*.
 
