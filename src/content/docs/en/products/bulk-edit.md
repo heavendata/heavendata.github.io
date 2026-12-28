@@ -117,14 +117,14 @@ A node setting such as **Empty value** doesn't clear the attribute here, unlike 
 
 **A transformation clears an attribute in one case only:** it is an **Assets** attribute, and **Filter assets by file type** leaves no asset. For example, a filter that keeps only **PNG** clears the attribute of a product whose only image is a JPEG.
 
-- The attribute is also cleared if the nodes after the filter only pass the empty list on, as **Sort assets**, **Keep first items** and another **Filter assets by file type** do.
+- The attribute is also cleared if only **Sort assets**, **Keep first items**, another **Filter assets by file type** or an **If/then/else** that gives the list on unchanged follow the filter. After any other node, the attribute keeps its value.
 - In a translatable attribute, only the languages without an asset left are cleared.
 - If the filter reads another attribute through a **Source field**, the row's own attribute is cleared, whatever it holds.
 - With [**Apply changes to published products**](#change-published-products-too) selected, the published value is cleared too.
 
 To prevent this, select **Keep all assets if none would be left** in every **Filter assets by file type** of the row. The filter then passes on all its assets, and the nodes after it can still remove some.
 
-A cleared product counts as changed in the result, and the log file doesn't say that it was cleared. To find such products afterwards, [filter the product list](/en/products/product-list.html#what-a-condition-matches) for products without assets in this attribute. The filter also finds those that had none before.
+A cleared product counts as changed in the result, and the log file doesn't say that it was cleared. To find such products afterwards, open **Filter** on the product list, choose the attribute, then **Count** under **Property**, and **Equals** `0`. This also finds the products that had no assets before. For a translatable attribute, it checks only your [working language](/en/concepts/languages.html#working-language).
 
 ### Combine several attributes
 

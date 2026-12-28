@@ -185,7 +185,7 @@ Upper and lower case count as the same, and numbers count as numbers: in ascendi
 
 **An asset whose type isn't known** is left out with **Only the file types chosen**, and kept with **All except the file types chosen**.
 
-**If no asset is left**, the node gives an empty list. If no other node follows, or only nodes that pass the empty list on, such as **Keep first items**, **Sort assets** or another **Filter assets by file type**, this happens to the field:
+**If no asset is left**, the node gives an empty list. If no other node follows, or only **Keep first items**, **Sort assets** or another **Filter assets by file type**, this happens to the field:
 
 | Where | The field |
 | --- | --- |
