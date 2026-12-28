@@ -178,7 +178,7 @@ could be imported are created, and choosing **Import** again sends only the ones
 | Message | What to do |
 |---|---|
 | *Its username for the heavendata FTP server is already in use. …* | See [Import a channel that publishes by FTP server](#import-a-channel-that-publishes-by-ftp-server). |
-| *A condition in "If/then/else" has no operator that can compare text. Choose an operator.* | The condition uses a comparison that doesn't work on text, such as *greater than*, on an attribute this account doesn't have, or has with a type that is compared as text. The import needs an attribute with the same code and type: once the account has it, import the file again. |
+| *A condition in "If/then/else" has no operator that can compare text. Choose an operator.* The message can also name another type, such as *numbers* or *lists*, or say that the condition has no value to compare with. | This account doesn't have the attribute that the condition compares, or has it with another type. The import needs an attribute with the same code and type: once the account has it, import the file again. |
 | *Couldn't import the file. It has no channels. Choose another file.* | Choose a file that was saved with **Download** in a channel's menu. |
 | *Couldn't import the file. It can't be read as JSON. Choose another file.* | The file is damaged or isn't a `.json` file. Download the channel again. |
 
