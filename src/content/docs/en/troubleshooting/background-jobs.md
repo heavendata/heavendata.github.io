@@ -121,7 +121,7 @@ If a run failed, the step that failed is the one to read first: its message name
 
 ### Reading a log file
 
-A step lists its own log files under **Log files** inside the step. **Log files** below the steps lists every log file of the run, the steps' files included. An export's log files are listed only there, except that a **File transfer** step that couldn't connect to the server lists its own too. Select a file, or its **View**, and it opens in a window titled *Log file "‹name›"*, one entry per row:
+A step that has log files of its own lists them under **Log files** inside the step. **Log files** below the steps lists every log file of the run, the steps' files included. An export's log files are listed only there, except that a **File transfer** step that couldn't connect to the server lists its own too. Select a file, or its **View**, and it opens in a window titled *Log file "‹name›"*, one entry per row:
 
 | Column | What it shows |
 | --- | --- |
@@ -157,7 +157,7 @@ What an import's entries mean for your data:
 
 Both apply while **Strict input data checks** is on for the CSV file, as it is by default. With it off, a row with too many or too few columns is imported, its values matched to the columns in order, and a stray quotation mark does not stop the dataset.
 
-**Which file is which.** An import's step has one log file per dataset, named after the dataset's file with `.log.json` added — `products.csv.log.json`. The import's own steps, which belong to no dataset, share `run.log.json`. An export has one per feed, named after the file that feed writes, also ending in `.log.json`. A delivery by **File transfer** writes `ftp-publisher.log.json`, listed with the run's own files.
+**Which file is which.** An import's step has one log file per dataset, named after the dataset's file with `.log.json` added — `products.csv.log.json`. The import's own steps, which belong to no dataset, share `run.log.json`. An export has one per feed, named after the file that feed writes, also ending in `.log.json`. A delivery by **File transfer** writes `ftp-publisher.log.json`.
 
 **A file ending in `.log` instead is plain text.** It opens as its lines, with no columns; the severity filters and **Search** still work on it, and **Download** saves it as it is.
 
