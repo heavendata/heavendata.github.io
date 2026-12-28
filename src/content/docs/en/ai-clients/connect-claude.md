@@ -139,7 +139,7 @@ them. It can tell you:
   **Edit channels** can you set up a channel.
 - **Who can open the page**, if you aren't allowed to: the permission it needs, or that only an administrator can
   open it. Ask an administrator of the organization the account belongs to for the permission, or have someone who
-  has it do the task.
+  can open the page do the task.
 - **The documentation page** about the task, if there is one.
 
 For a page in **Organization settings**, such as **Team** > **Users**, Claude can name the page, but it has no link to
