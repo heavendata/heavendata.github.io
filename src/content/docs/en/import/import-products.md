@@ -88,8 +88,8 @@ The icon at the start of each tag shows how sure the suggestion is — a green c
 An empty column can still be mapped in these cases. Clear the mapping to keep the values your products already have:
 
 - **An earlier mapping reads several columns**, and at least one of them holds a value.
-- **The step couldn't get suggestions.** It then maps by the column's name only, and the rows it mapped have no tag.
-- **You map a [data source](/en/import/data-sources.html).** Its mapping goes by the column's name only.
+- **The step got no suggestions at all.** It then maps by the column's name only, and the rows it mapped have no tag. If only the language model failed, as a note above the rows says, the empty column stays unmapped.
+- **You use Auto map in the mapping of a [data source](/en/import/data-sources.html).** It goes by the column's name only.
 
 If the values of a column do not fit the field it is suggested for, the row says so:
 
