@@ -95,6 +95,86 @@ same file names. If it should deliver somewhere else, change the **Host name**, 
 3. Choose **Create**. You return to the **Channels** list, with the copy in it.
 4. To run the copy on its schedule, turn on **Enabled** in its row.
 
+## Copy a channel to another account
+
+**Download saves a channel's settings as a file, and Import creates a new channel from that file,**
+in the same account or in another one. To copy a channel within one account,
+[**Duplicate**](#duplicate-a-channel) is quicker: it opens the copy in the editor before it is created.
+
+1. In the **Channels** list, open the channel's menu and choose **Download**. Your browser saves the
+   file `channels.json`.
+2. Open the other account, and go to **Channels**.
+3. Choose **Import** in the **More actions** menu (⋯) at the top.
+4. Choose **Upload files**, select the file, and choose **Import**. You can add several files and
+   import them together.
+5. Open the new channel with **Edit** in its menu. Enter what the import leaves empty under
+   **Publishing**, and check [what the channel refers to](#what-the-other-account-needs).
+6. Choose **Save**, then turn on **Enabled** in the channel's row.
+
+To download a channel, you need the **View channels** permission. To import one, you need
+[**Edit channels**](/en/organization-settings/user-management.html#permissions-for-channels-and-data-sources)
+in the account you import into.
+
+**The file contains no password and no access key.** It does contain everything else in the
+channel, such as host names, usernames, email recipients and templates, so share it only with people
+who may see those.
+
+**Export** in the same **More actions** menu does something else: it saves the list of channels as a
+CSV file, which can't be imported.
+
+### What the imported channel has
+
+| Setting | In the imported channel |
+|---|---|
+| **Name** | The original's name followed by *copy* |
+| **Enabled** | Off |
+| **Password** or **Access key** under **Publishing** | Empty. Enter it before you enable the channel. As with a [duplicate](#duplicate-a-channel), you may not be warned that it is missing. |
+| **Username** of a channel that publishes by **FTP server** | The same as the original's, so the import is refused while the original uses it. See [Import a channel that publishes by FTP server](#import-a-channel-that-publishes-by-ftp-server). |
+| **Feed URL** of a channel that publishes by **HTTP pull** | New |
+| Everything else, such as feeds, filters, templates, the schedule and recipients | The same as the original's |
+
+**A channel that publishes by File transfer or Email delivers to the same place as the original,**
+under the same file names. If it should deliver somewhere else, change the **Host name**, **Path** or
+**Recipients** under **Publishing** before you run or enable it.
+
+### What the other account needs
+
+**The import doesn't check whether the other account has what the channel refers to.** Such a channel is
+imported without a message, and its runs can complete with missing or wrong data. Check these before you
+enable it:
+
+| The channel uses | In an account that doesn't have it | What to do |
+|---|---|---|
+| An attribute in **Mapping** | The column is empty. | Create the attribute with the same code, or map another one. |
+| An attribute in a filter | The condition is ignored, so a feed with no other condition contains every product. | Create the attribute with the same code, or change the filter. |
+| A category, product type or tag in a filter | The condition never finds the original's category, product type or tag, even if the other account has one with the same name. A condition that selects by it finds no products; one that excludes it, such as **Includes none of**, excludes nothing. | Choose the value again in the filter. |
+| A custom entity as a feed | The file has no records. | Create the custom entity with the same key. |
+
+### Import a channel that publishes by FTP server
+
+**A username for the heavendata FTP server can be used only once across all heavendata accounts.** While
+the original channel exists, importing its file is refused, in the same account and in any other:
+*Its username for the heavendata FTP server is already in use.*
+
+To import the channel under another username:
+
+1. In the original's account, [duplicate the channel](#duplicate-a-channel), and enter the
+   new username under **Publishing**.
+2. Choose **Download** in the duplicate's menu.
+3. [Delete the duplicate](#deleting-and-restoring-a-channel). This frees the new username.
+4. Import the file, and enter a password under **Publishing** in the imported channel.
+
+### If an import fails
+
+The dialog stays open and names each channel it couldn't import, with the reason. The channels that
+could be imported are created, and choosing **Import** again sends only the ones that failed.
+
+| Message | What to do |
+|---|---|
+| *Its username for the heavendata FTP server is already in use. …* | See [Import a channel that publishes by FTP server](#import-a-channel-that-publishes-by-ftp-server). |
+| *Couldn't import the file. It has no channels. Choose another file.* | Choose a file that was saved with **Download** in a channel's menu. |
+| *Couldn't import the file. It can't be read as JSON. Choose another file.* | The file is damaged or isn't a `.json` file. Download the channel again. |
+
 ## Deleting and restoring a channel
 
 **Deleting a channel stops it but keeps it**, with its settings, passwords and versions, so
