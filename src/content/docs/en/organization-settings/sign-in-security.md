@@ -289,8 +289,9 @@ Do this when you've lost a laptop or phone, or see a browser you don't recognize
    another browser is listed: if there's none, sign in to heavendata in a second browser first.
 2. On the next page, select **Sign out of ‹number› other browsers**.
 
-This browser stays signed in, and so do AI clients you allowed in it. Everywhere else you're
-signed out within the hour, and so are AI clients you allowed there. If you
+This browser stays signed in, and so do AI clients you allowed in it since you last signed in
+here. Everywhere else you're signed out within the hour. So are all your other AI clients, even
+one you allowed in this browser before you last signed in here. If you
 have two-factor authentication on, your next sign-in with your password, Google or Microsoft
 asks for a code in every browser, this one too, even where you ticked **Trust this browser for
 30 days**. Another browser where you ticked it less than 30 minutes ago can still skip the code
