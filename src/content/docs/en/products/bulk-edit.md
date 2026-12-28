@@ -75,6 +75,29 @@ For example, to change *Polyester* to *Recycled polyester* in every material tex
 
 You can add several nodes. They run from top to bottom, each on the result of the one before. To change the order, drag a node by its handle, or open its **More actions** and choose **Move up** or **Move down**.
 
+### Sort, shorten and filter images
+
+In an **Assets** attribute, three nodes change which files a product has, and in which order:
+
+| Node | What it does |
+| --- | --- |
+| **Sort assets** | Sorts the files by **File name** or **Name**, so that `shirt_01.jpg` comes before `shirt_02.jpg` |
+| **Keep first items** | Keeps the first files, such as the first 3, and removes the others |
+| **Filter assets by file type** | Keeps only the file types you choose, or all the others |
+
+For example, to keep the first 3 JPEG images of every product, in the order of their file names:
+
+1. Add the attribute that holds the images and choose **Transform value**.
+2. Click **Add node** and choose **Filter assets by file type**. Under **File types**, choose **JPEG (.jpg)**.
+3. Decide what happens to a product without a JPEG. By default, its attribute [is cleared](#when-the-attribute-is-cleared). To keep its images instead, open **Options** and select **Keep all assets if none would be left**.
+4. Add the node **Sort assets**. It sorts by file name in ascending order unless you change it.
+5. Add the node **Keep first items** and enter `3` under **Number of items to keep**.
+6. Click the button that counts your selection.
+
+The order of the nodes matters: with **Keep first items** at the top, a JPEG in fourth place would be lost before the filter sees it.
+
+The files that are removed from the products stay in your [assets](/en/assets.html). [Lists of assets](/en/reference/pipeline-nodes.html#lists-of-assets) explains how the nodes sort and how they tell a file's type.
+
 ### When a product keeps its value
 
 | What happens | The attribute | In the log file |
@@ -88,7 +111,15 @@ You can add several nodes. They run from top to bottom, each on the result of th
 
 In a translatable attribute, this is decided for each language: one language can keep its value while the others change. The product's other attributes in the bulk edit change either way.
 
-**A transformation never clears a value, with one exception.** If **Filter assets by file type** leaves no file in an **Assets** attribute, the attribute is cleared. To prevent that, select **Keep all assets if none would be left** in the node. A node setting such as **Empty value** doesn't clear the attribute here, unlike in an import. To remove a value, use **Clear value**.
+A node setting such as **Empty value** doesn't clear the attribute here, unlike in an import. To remove a value, use **Clear value**.
+
+### When the attribute is cleared
+
+**A transformation clears a value in one case only:** the attribute is an **Assets** attribute, and **Filter assets by file type** leaves no file in it. For example, a filter that keeps only **PNG** clears the attribute of a product whose only image is a JPEG. The log file doesn't list these products.
+
+- The attribute is also cleared if **Sort assets**, **Keep first items** or another **Filter assets by file type** follows the filter.
+- In a translatable attribute, only the languages without a file left are cleared.
+- To prevent it, select **Keep all assets if none would be left** in the node. The product then keeps all its files.
 
 ### Combine several attributes
 
