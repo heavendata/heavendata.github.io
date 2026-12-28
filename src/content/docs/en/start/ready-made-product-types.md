@@ -56,7 +56,7 @@ A ready-made product type creates each of these attributes as a **Number with de
 | Wattage | Watts (W) |
 | Pack size | None: the number of items in one pack |
 
-You enter only the number, and an import converts a value that names another unit: `0.75 l` in a column mapped to *Volume* is stored as `750` ([import and export](/en/concepts/measurements.html#import-and-export)). To work in another unit, [change the attribute's unit](/en/concepts/measurements.html#changing-a-unit) before you enter values, because a later change converts none of them.
+You enter only the number, and an import converts a value that names another unit: `75 cl` in a column mapped to *Volume* is stored as `750` ([import and export](/en/concepts/measurements.html#import-and-export)). To work in another unit, [change the attribute's unit](/en/concepts/measurements.html#changing-a-unit) before you enter values, because a later change converts none of them.
 
 **Attributes created before December 18, 2026 stay as they are**, and a ready-made product type you create now reuses them. Net weight, Length, Width and Height from before that date are numbers without a unit; you can [give them one](/en/concepts/measurements.html#give-a-number-attribute-a-unit). The other attributes in the table are text with values to pick from; to have numbers instead, [replace the attribute](/en/concepts/attributes.html#change-attribute-type-or-translatable-settings-later), which is possible only while no variant configuration splits by it.
 
