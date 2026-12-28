@@ -68,13 +68,13 @@ On a loaded record:
 | `cert._meta.identifier` | Identifier of the record |
 | `cert._id.entityid` | ID of the record |
 
-An attribute without a value is **absent** from the record, as on a product: `{{ if cert.my_attribute_code }}` skips it, and a loop over it writes nothing. This includes a number that was deleted and an asset attribute whose files were all removed.
-
-**Text is different.** A record saved in the app can hold an empty text where a text was deleted or never filled in, and an empty text counts as true in an `if`. Check a text with `{{ if cert.my_text && cert.my_text != '' }}`. Read a translatable text with `i18n.t` first, then check that the result is not `''`.
-
 `_meta.name` and `_meta.identifier` always match the reference's own `target_name` and `target_identifier`, so a loop over `export.load_custom_entities` does not need to carry the reference alongside it.
 
 Every key a custom entity record carries, and why a template writes `_meta.` where the Mapping step shows `meta.`, is listed in [record keys](/en/reference/record-keys.html).
+
+An attribute without a value is **absent** from the record, as on a product: `{{ if cert.my_attribute_code }}` skips it, and a loop over it writes nothing. This includes a number that was deleted and an asset attribute whose files were all removed.
+
+**A text can be empty instead of absent.** A custom entity record saved in the app can hold an empty text where a text was deleted or never filled in, and an empty text [counts as true](/en/channels/templates/language.html#what-counts-as-false). Check a text with `{{ if cert.my_text && cert.my_text != '' }}`. For a translatable text, check [the result of `i18n.t`](/en/channels/templates/translations.html) instead.
 
 A wrong attribute code, an attribute that is not a reference attribute, or a reference to something other than a custom entity (a product reference, for example) is reported in the run's log files — see [background jobs](/en/troubleshooting/background-jobs.html).
 
@@ -100,7 +100,7 @@ For a product linked to *Do not wring*, *Do not bleach* and *Machine wash, 30 °
 ```
 
 - **`array.sort`** orders the records by their number in `care_label_position`. Without it, they come in the order they were linked. Give every record of your own a position: a record without one comes first.
-- **The loop** collects one attribute's text from each record. Its `if` leaves out the records that have no text there: the first check covers a text that is absent, the second one that is empty. For another market, replace each `us_text` with its attribute, such as `australia_text`. Most of the texts in `japan_text` end with a full stop of their own, so join them with another separator, such as `' / '`.
+- **The loop** collects one attribute's text from each record. Its `if` leaves out the records whose text is absent or empty. For another market, replace each `us_text` with its attribute, such as `australia_text`. Most of the texts in `japan_text` end with a full stop of their own, so join them with another separator, such as `' / '`.
 - **The last `if`** writes no `<care>` element for a product without care instructions, or whose care instructions have no text for that market.
 
 To write the care symbols you uploaded, loop over the same sorted records. A symbol attribute is an [asset attribute](/en/channels/templates/assets.html), so take its first file:
@@ -114,7 +114,7 @@ To write the care symbols you uploaded, loop over the same sorted records. A sym
 {{ end }}
 ```
 
-The inner `if` skips a record whose symbol you haven't uploaded, or have removed.
+The `if` skips a record whose symbol you haven't uploaded, or have removed.
 
 ### Example: a product's collections
 
@@ -149,9 +149,8 @@ For a product in the collection *Riviera*, which has two lookbook images, it wri
 ```
 
 - **A product in several collections** gets one `<collection>` element for each, in the order they were linked. A product in none gets no element.
-- **`i18n.t`** reads the description in one language, because the attribute is translatable. Replace `en-US` with a language of your channel: a code that [finds nothing](/en/channels/templates/translations.html#which-code-finds-what) writes no `<text>`, and no error.
-- **`c.main_image[0]`** is the only file of **Main image**. **Lookbook** holds any number of files, so the template loops over it.
-- **Keep the `if` around the main image.** Without it, a collection that has no main image stops the run. The loop over **Lookbook** needs none: without images, it writes nothing.
+- **`i18n.t`** reads the description in one language, because the attribute is translatable. Replace `en-US` with a language of your channel: a code that [finds nothing](/en/channels/templates/translations.html#which-code-finds-what) writes no `<text>` and reports no error.
+- **Main image** holds one file, so the template takes `[0]` inside an `if`. Without the `if`, a collection that has no main image stops the run. **Lookbook** holds any number of files, so the template loops over it, which needs no `if`.
 
 ## Reading one linked record you already have a reference for
 
