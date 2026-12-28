@@ -294,7 +294,8 @@ Do this when you've lost a laptop or phone, or see a browser you don't recognize
 This browser stays signed in. Everywhere else you're signed out within the hour. If you
 have two-factor authentication on, your next sign-in with your password, Google or Microsoft
 asks for a code in every browser, this one too, even where you ticked **Trust this browser for
-30 days**.
+30 days**. Another browser where you ticked it less than 30 minutes ago can still skip the code
+until those 30 minutes are over.
 
 If someone else may know your password, [change it](#change-your-password) as well. If a lost
 device holds a passkey, [remove the passkey](#remove-a-passkey) too.
@@ -320,16 +321,15 @@ details can't stay signed in. To sign out elsewhere without changing how you sig
 | Add Google, Microsoft or a passkey, rename a passkey, create new recovery codes | Not signed out | Not signed out |
 | Set a first password | You may be asked to sign in again | Not signed out |
 
+Setting, changing or resetting your password also ends **Trust this browser for 30 days** in
+every browser, this one too. So does removing Google, Microsoft or a passkey. If you have
+two-factor authentication on, your next sign-in with your password, Google or Microsoft then
+asks for the code again. A browser where you ticked it less than 30 minutes ago can still skip
+the code until those 30 minutes are over.
+
 If a page open in another browser has unsaved changes, it keeps them and asks you to sign in
 again: see
 [Sign in again without losing your changes](/en/start/sign-up.html#sign-in-again-without-losing-your-changes).
-
-If you have two-factor authentication on, setting, changing or resetting your password, or
-removing Google, Microsoft or a passkey, also makes every browser, this one too, ask for the
-code at your next sign-in with your password, Google or Microsoft, even where you ticked
-**Trust this browser for 30 days**. A browser where you ticked it less than 30 minutes ago can
-still skip the code until those 30 minutes are over, also after you
-[sign out of all other browsers](#sign-out-of-all-other-browsers).
 
 ## Emails about your sign-in
 
