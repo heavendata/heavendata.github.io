@@ -156,7 +156,7 @@ Into a **number** with a unit, an import converts only a value whose unit it can
 
 | In a | A measurement set is written as |
 | --- | --- |
-| CSV or Excel feed | The text `20 x 10 x 5 cm`: a decimal point, no thousands separator, the unit once at the end. A measurement left empty keeps its place: `20 x  x 5 cm`. |
+| CSV or Excel feed | The text `20 x 10 x 5 cm`: always a decimal point, whatever **Decimal separator** a channel's CSV format sets, no thousands separator, the unit once at the end. A measurement left empty keeps its place: `20 x  x 5 cm`. |
 | JSON feed | An object with one member per measurement code: `{"_type": "dictionary", "length": 20, "width": 10, "height": 5}`. A measurement left empty is left out. |
 | Template channel | An object, and the text above when printed whole — see [Measurement sets in a template](/en/channels/templates/data.html#measurement-sets) |
 | Field pipeline | Each measurement is also its own source field, such as *Package size › Height*: a number in the set's unit. Use it to send length, width and height as separate columns. |

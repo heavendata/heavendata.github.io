@@ -389,6 +389,15 @@ Machines need a fixed format to be able to read a feed. When creating a feed, yo
 #### Comma separated values (CSV)
 That's the most common format. It's just a text file where the first row contains the attribute names and then we'll write one line for each product variant, and one for a product that has no product variants.
 
+**Decimal separator**, on the channel's **Format** step, sets how the file writes the decimals of a number, whether a cell holds one number or several. It is `.` unless you change it:
+
+| Decimal separator | 12.5 is written as |
+| --- | --- |
+| `.` | `12.5` |
+| `,` | `12,5` |
+
+It doesn't change a [measurement set](/en/concepts/measurements.html#import-and-export), which always has a decimal point, or a number that a [**Number to text**](/en/reference/pipeline-nodes.html) node writes, which has the node's own separator.
+
 #### Excel
 Used if this channel is intended for manual processing. E.g. combine it with the **Email** transfer to send updates to other departments.
 

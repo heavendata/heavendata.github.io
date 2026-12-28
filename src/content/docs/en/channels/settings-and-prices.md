@@ -70,6 +70,7 @@ The file has every field, whichever columns the list shows.
 | Value | In CSV | In Excel | In JSON |
 | --- | --- | --- | --- |
 | Yes or no | `1` or `0` | `TRUE` or `FALSE` | `true` or `false` |
+| A number with decimals, such as `price` | `89.90`, or `89,90` if you set the channel's **Decimal separator** to `,` | A number cell | A number |
 | Several values, such as `roles` | Joined by the value separator, `\|` unless you change it | Joined by `\|` | A list |
 | A text in several languages, such as `label` | One column for each language of your account, such as `label.en-US` and `label.de-DE`. A missing text is filled from the [fallback language](/en/concepts/languages.html#fallback-languages) | One column for each language. A missing text stays empty | An object with one entry for each language that has a text, and `_type` with the value `i18nvalue`. `null` if no language has a text |
 | Date and time, in UTC | `2026-12-01T00:00:00+00:00`, unless you change the date format | A date cell | An object whose `value` is the date and time: `{"_type":"datetime","value":"2026-12-01T00:00:00.000+00:00"}` |

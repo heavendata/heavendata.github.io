@@ -44,7 +44,13 @@ The file's format is detected for you. While it is read, the step says *Reading 
 
 **Check the preview before you go on.** Under **Preview**, the step shows about the first 200 rows of the file as they were read, before anything is imported. If columns are shifted or a value runs across two columns, the file format settings are wrong — fix them here. If a row cannot be read at all, the step shows **Errors** instead of the preview, with that row's **Row** and **Line** numbers, the **Columns found** and **Columns expected**, and the **Row as read**. Reading stops at that row, so fix it and upload the file again to find any further ones.
 
-If the file cannot be read, the step says *Couldn't read the file* and why, and keeps your file format settings so you can change them and try again.
+If the file can't be read in the format shown under **File format**, the step shows this under **Errors** instead of the preview, and the numbers below it are all 0:
+
+> Couldn't read the file. It may be damaged, or not saved in the format it's read as. Check that the file opens, and that it's saved in that format.
+
+You see it, for example, if you change **File format** to **Excel file** for a CSV file. Choose the format the file is saved in and select **Apply**. If the format is right, the file is damaged: save it again from the program it comes from, and upload the new file.
+
+If reading the file fails before that, for example because an Excel file is damaged or the connection is lost, the step says *Couldn't read the file* and why, and keeps your file format settings so you can change them and try again.
 
 To start over with another file, remove this one with the **×** beside its name.
 
