@@ -61,14 +61,14 @@ A custom attribute is read by its attribute code, as in `record.get('color')`.
 | An array of these | A list. An `undefined` item is left out; a `null` item is an **Empty value** in the list |
 | `undefined`, or no `return` | **No output** — an import leaves the stored value unchanged |
 | `null` | **Empty value** — an import clears the stored value |
-| An asset, or a list with an asset in it | An error, even if the script only passes on what it received: see [Assets](#assets) |
+| An asset, or a list with an asset in it | An error: see [Assets](#assets) |
 | Any other object | An error: see [Couldn't use the script's result](#messages-about-a-failed-script) |
 
 When a script has nothing to give, return `undefined` to keep what is stored, and `null` only to clear it on purpose. To check which one a script gives, [test the node in the Preview](/en/reference/pipeline-nodes.html#test-a-node-in-the-preview): give it **No output** as its input and read **Output**.
 
 ### Assets
 
-**A script can't return assets.** It can read them, but it can't sort, filter or shorten the files of an **Assets** attribute. Use these nodes instead:
+**A script can't return assets**, not even the ones it received. The run then reports [*Couldn't use the script's result*](#messages-about-a-failed-script). To change the files of an **Assets** attribute, use these nodes instead:
 
 | To | Use |
 | --- | --- |
@@ -77,7 +77,7 @@ When a script has nothing to give, return `undefined` to keep what is stored, an
 | Keep or leave out file types, such as PDF | **Filter assets by file type** |
 | Take one file | **Pick item from list** |
 
-Their settings are on [Field processing pipeline nodes](/en/reference/pipeline-nodes.html#lists-of-assets).
+Their settings are in the [table of nodes](/en/reference/pipeline-nodes.html#nodes).
 
 In an import, a column of file URLs is text until the files are downloaded, so a script can change the URLs. A cell with several URLs reaches the script as one text.
 
@@ -105,7 +105,7 @@ When a script fails, the message says why. A run's log file shows it with the va
 | *Couldn't run the script. It took longer than 150 ms. Make it do less per value, or try again later.* | The call reached the time limit | Make the script do less. If it is close to the limit, a later run may pass |
 | *Couldn't run the script. It ran more than 100 statements. Make it do less per value.* | The call reached the statement limit | Loop over fewer items, or do the work in other nodes |
 | *Couldn't run the script. It used more than 1 MB of memory. Make it do less per value.* | The call reached the memory limit | Build smaller arrays and strings |
-| *Couldn't use the script's result. convert() returned a type a field can't hold. Return text, a number, true or false, a date, or a list of these.* | `convert` returned an object, or something else no field can hold | Return one of the types it names. In an import's log file, this one reads *This value couldn't be converted for this field. Check the value in the file and the field's mapping, and import again.* |
+| *Couldn't use the script's result. convert() returned a type a field can't hold. Return text, a number, true or false, a date, or a list of these.* | `convert` returned an object, an [asset](#assets), or something else no field can hold | Return one of the types it names. In an import's log file, this one reads *This value couldn't be converted for this field. Check the value in the file and the field's mapping, and import again.* |
 | *Couldn't run the script because of a problem on our side. Try again later, or contact support with reference ‹reference›.* | The fault is ours, not your script's | Run it again. If it happens again, contact support and quote the reference |
 
 ## When a script fails

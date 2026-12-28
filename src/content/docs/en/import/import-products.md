@@ -67,7 +67,7 @@ If the values of a column do not fit the field it is suggested for, the row says
 
 > The import misreads or rejects the value in 3 of the 10 rows checked for this field. Select Edit pipeline to change the conversion, or map the column to another field.
 
-The warning does not stop the import. Change the conversion with the arrow between the column and the field, or map the column elsewhere. A row for **Categories** or **Tags** has a warning of its own: see [category keys](#columns-that-hold-category-keys) and [tag names](#columns-that-hold-tag-names). Every node a conversion can use is listed in [Field processing pipeline nodes](/en/reference/pipeline-nodes.html).
+The warning does not stop the import. Change the conversion with the arrow between the column and the field, or map the column elsewhere. A row for **Categories** or **Tags** has a warning of its own: see [category keys](#columns-that-hold-category-keys) and [tag names](#columns-that-hold-tag-names). The nodes are described in [Field processing pipeline nodes](/en/reference/pipeline-nodes.html).
 
 Suggestions take a moment on a large file. The step shows *Getting mapping suggestions…* while it waits, and **Next** waits too. If the language model failed or could not answer in time, a note above the rows says how many columns it could not suggest for — map those yourself, or select **Auto map** to ask again.
 
@@ -418,20 +418,21 @@ sku;images
 SHIRT-1;"https://img.example.com/care.pdf|https://img.example.com/front.jpg|https://img.example.com/back.jpg|https://img.example.com/detail.jpg"
 ```
 
-1. On **Map columns**, map the column to your **Assets** attribute and select the arrow (**Edit pipeline**) between the two.
-2. Point at the **Source field** node, select the **+** after it and choose **Filter assets by file type**.
-3. Leave **Assets to keep** on **Only the file types chosen**, and choose **JPEG (.jpg)** under **File types**.
-4. Point at the new node, select the **+** after it and choose **Keep first items**.
-5. In **Number of items to keep**, enter `2`.
-6. Close the window.
+1. On **Map columns**, check that **Value separator**, under **Data format**, is the character between the URLs, here `|`. Otherwise the nodes read the whole cell as one URL.
+2. Map the column to your **Assets** attribute and select the arrow (**Edit pipeline**) between the two.
+3. Point at the **Source field** node, select the **+** after it and choose **Filter assets by file type**.
+4. Leave **Assets to keep** on **Only the file types chosen**, and choose **JPEG (.jpg)** under **File types**.
+5. Point at the new node, select the **+** after it and choose **Keep first items**.
+6. In **Number of items to keep**, enter `2`.
+7. Close the window.
 
 The product gets `front.jpg` and `back.jpg`. The order of the nodes matters: with **Keep first items** first, the PDF would count as one of the two.
 
-**The file type comes from the ending of the URL**, because the file isn't downloaded yet. A URL without a known ending, such as `https://img.example.com/shirt-front`, is left out here. To keep such URLs, choose **All except the file types chosen** and pick the types you don't want.
+**The file type comes from the ending of the URL**, because the file isn't downloaded yet. A URL without a known ending, such as `https://img.example.com/shirt-front`, is left out by this filter. To keep such URLs, choose **All except the file types chosen** and pick the types you don't want.
 
-**If no file is left, the import removes the files the attribute held**, as an empty cell does. To import all files of the cell in that case, select **Keep all assets if none would be left** in **Filter assets by file type**.
+**If no file is left, the import removes the files the attribute held**, as an empty cell does. To prevent that, select **Keep all assets if none would be left** in **Filter assets by file type**: the filter then passes on all files of the cell. **Keep first items** still keeps only the first two of them, whatever their type.
 
-To put the files in order by file name, add **Sort assets**. The settings of all three nodes are under [Lists of assets](/en/reference/pipeline-nodes.html#lists-of-assets). On a data source, add the nodes on the dataset's **Mapping** tab.
+To put the files in order by file name, add **Sort assets**. Before **Keep first items**, it also decides which files are kept; after it, it changes only their order. [Lists of assets](/en/reference/pipeline-nodes.html#lists-of-assets) describes all three nodes. On a data source, add the nodes on the dataset's **Mapping** tab.
 
 ### When a file can't be downloaded
 

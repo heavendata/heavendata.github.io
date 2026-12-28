@@ -153,13 +153,15 @@ If a feed's run can't write the text, the record [has no value for the field](#w
 
 ### Lists of assets
 
-**Keep first items**, **Sort assets** and **Filter assets by file type** shorten, sort and filter the files of an **Assets** attribute. Each one joins all its inputs into one list, in input order, and gives a list on, so you can put one after another. The order of the nodes matters: to get the first two JPEGs, filter first, then keep the first 2 items.
+**Keep first items**, **Sort assets** and **Filter assets by file type** shorten, sort and filter the files of an **Assets** attribute. **Keep first items** shortens any other list too. Each node gives a list on, so you can put one after another. The order of the nodes matters: to get the first two JPEGs, filter first, then keep the first 2 items.
 
-- The assets that a node leaves out aren't deleted. Only the list changes, and the files stay in your account.
+- The nodes delete no assets. Only the list changes.
 - In a translatable attribute, each language's list is handled on its own.
 - **No output** stays **No output**, and an empty list stays an empty list.
 
-**In an import, a cell with several URLs is a list for these three nodes**, split at the **Value separator** of the import's data format, if the field it is mapped to holds a list. For **Pick item from list** and **Join lists**, it is a list only if the field is an **Assets** attribute. For all other nodes, the cell is one text. An import downloads only the URLs that the last node gives on: see [Import only some of a column's files](/en/import/import-products.html#import-only-some-of-a-columns-files).
+#### A cell with several URLs
+
+**In an import, a cell with several URLs is a list for these three nodes**, split at the **Value separator** of the import's **Data format**, if the field it is mapped to holds a list. For **Pick item from list** and **Join lists**, it is a list only if the field is an **Assets** attribute. For all other nodes, the cell is one text. An import downloads only the URLs that the last node gives on: see [Import only some of a column's files](/en/import/import-products.html#import-only-some-of-a-columns-files).
 
 **The [Preview](#test-a-node-in-the-preview) doesn't split a text.** To test one of these nodes with several files, choose **List of texts** and enter one file name or URL per line.
 
@@ -183,7 +185,7 @@ Upper and lower case count as the same, and numbers count as numbers: in ascendi
 
 **An asset whose type isn't known** is left out with **Only the file types chosen**, and kept with **All except the file types chosen**.
 
-**If no asset is left**, the node gives an empty list. What that does depends on where the pipeline runs:
+**If no asset is left**, the node gives an empty list. If no other node follows, or only **Keep first items**, **Sort assets** or another **Filter assets by file type**, this happens to the field:
 
 | Where | The field |
 | --- | --- |
@@ -192,7 +194,7 @@ Upper and lower case count as the same, and numbers count as numbers: in ascendi
 | [Copy values between attributes](/en/products/copy-values-between-attributes.html#change-values-on-the-way) | Keeps its value |
 | A [bulk edit](/en/products/bulk-edit.html#when-a-product-keeps-its-value) | Is cleared if it is an **Assets** attribute, and otherwise keeps its value |
 
-This applies if the filter is the last node, or if only the nodes of this section follow it. For example, *Only the file types chosen* with **PNG** clears the attribute of a product whose only image is a JPEG. To prevent that, select **Keep all assets if none would be left**: the node then gives its whole list on, with the assets of the other types.
+For example, a bulk edit that keeps only **PNG** clears the attribute of a product whose only image is a JPEG. To prevent that, select **Keep all assets if none would be left**: the node then passes on its list unchanged.
 
 ### Value sources
 
