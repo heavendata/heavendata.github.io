@@ -42,15 +42,19 @@ Drop your file on the upload area, or select **Upload file** and choose it. One 
 
 The file's format is detected for you. While it is read, the step says *Reading the file…*. Once it is, **File format** shows what was detected — for a CSV file, for example, the character encoding, the field separator and which row holds the column names. Correct anything that is wrong and select **Apply** to read the file again.
 
-**Check the preview before you go on.** Under **Preview**, the step shows about the first 200 rows of the file as they were read, before anything is imported. If columns are shifted or a value runs across two columns, the file format settings are wrong — fix them here. If a row cannot be read at all, the step shows **Errors** instead of the preview, with that row's **Row** and **Line** numbers, the **Columns found** and **Columns expected**, and the **Row as read**. Reading stops at that row, so fix it and upload the file again to find any further ones. Rows after the first 200 or so are not checked in this step. **Next** stays disabled while the step shows **Errors**.
+**Check the preview before you go on.** Under **Preview**, the step shows about the first 200 rows of the file as they were read. If columns are shifted or a value runs across two columns, the file format settings are wrong — fix them here.
 
-If the file can't be read in the format shown under **File format**, the step shows only this under **Errors** instead of the preview, and **Next** stays disabled:
+If the step can't read one of these rows, or the whole file, it shows **Errors** instead of the preview, and **Next** stays disabled.
+
+**If a row can't be read,** **Errors** shows what is wrong with it, its **Row** and **Line** numbers, the **Columns found** and **Columns expected**, and the **Row as read**. Reading stops at the first such row: fix it and upload the file again to see whether there are others. This step doesn't check the rows after the first 200 or so.
+
+**If the file can't be read in the format shown under File format,** **Errors** shows only this:
 
 > Couldn't read the file. It may be damaged, or not saved in the format it's read as. Check that the file opens, and that it's saved in that format.
 
 You see it, for example, if you change **File format** to **Excel file** for a CSV file. Choose the format the file is saved in and select **Apply**. If the format is right, check its settings, such as **Work sheet** and **Start position** for an Excel file. If they are right too, the file may be damaged: save it again from the program it comes from, and upload the new file.
 
-If reading the file fails before that, for example because an Excel file is damaged or the connection is lost, the step shows a message above the file that starts with *Couldn't read the file* and says what to do next. File format settings you have applied are kept.
+**If the message is above the file instead,** without the heading **Errors**, the format could not be detected or the request failed, for example because an Excel file is damaged or the connection is lost. The message starts with *Couldn't read the file* and says what to do next. If you had applied file format settings, they are kept for the next try, and **Next** stays disabled here too.
 
 To start over with another file, remove this one with the **×** beside its name.
 
@@ -531,7 +535,7 @@ To try it before you import, open **⋯** on the **Remote servers** page, select
 Your file needs one column: the identifier of each product or product variant to delete. Any other columns are ignored.
 
 1. On the product list, select **Import** → **Products to delete**.
-2. **Upload** your file. Format detection, **File format**, the preview and **Errors** work as they do [for an import](#1--upload), except that while the file is read the step says *Upload a file to continue.* rather than *Reading the file…*. Check the preview before you go on.
+2. **Upload** your file. Format detection, **File format**, the preview and **Errors** work as they do [for an import](#1--upload). While the file is read, the step says *Upload a file to continue.* — wait, you don't need to upload it again. Then check the preview before you go on.
 3. On **Map columns**, map the column that holds the identifiers to the identifier attribute. If it isn't mapped already, select **Select a field** beside it. The only entry offered is the identifier attribute, shown with its key: `data.` followed by its code, for example `data.product_sku`. **Next** stays disabled until the column is mapped.
 4. On **Review**, read what will be deleted. The step names your file and the column it reads, and ends with a warning:
    > Deleted products and product variants are unpublished first, so channels stop getting them. This can't be undone.
