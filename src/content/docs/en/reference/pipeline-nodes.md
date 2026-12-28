@@ -37,7 +37,7 @@ These are two different results, and in an import they do opposite things:
 | **No output** | The field's stored value is **left unchanged** | The record has no value for the field |
 | **Empty value** | The field's stored value is **cleared** | The column is empty; a JSON feed writes `null` |
 
-Two nodes let you choose what they give when they have nothing to give: **Pick item from list**, under **Output if no item at this index**, and **Replace text**, under **Output if no match**. Both show the hint *In an import, No output leaves the field's stored value unchanged, and Empty value clears it.* [**If/then/else**](#ifthenelse) can give either one as its output. A **Source field** gives **No output** for a field the record doesn't have, unless **Return empty value if field is missing** is ticked.
+Three nodes let you choose what they give when they have nothing to give: **Pick item from list**, under **Output if no item at this index**, **Replace text**, under **Output if no match**, and [**Calculate**](#missing-numbers-in-calculate), under **Output if the values can't be calculated**. All three show the hint *In an import, No output leaves the field's stored value unchanged, and Empty value clears it.* [**If/then/else**](#ifthenelse) can give either one as its output. A **Source field** gives **No output** for a field the record doesn't have, unless **Return empty value if field is missing** is ticked.
 
 To see which of the two a node gives, before you import anything, [test it in the Preview](#test-a-node-in-the-preview).
 
@@ -90,22 +90,22 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 
 ### Missing numbers in Calculate
 
-By default, **Calculate** gives a result only if every input it uses is a number. If one of them isn't, the node gives **No output**: an import leaves the field's stored value unchanged, and in a feed the record has no value for the field.
+By default, **Calculate** gives a result only if every input it uses is a number. If one of them isn't, it gives [**No output**](#no-output-and-empty-value). With **Use formula**, it uses only the inputs that the formula names.
 
 For example, an import divides a supplier's *Stock* by 10. If a row has no stock, the product keeps the stock it has.
 
 These inputs count as missing:
 
 - **No output**, **Empty value**, empty text and an empty list
-- A text that can't be read as a number, such as `n/a`. A number with a unit, such as `12 kg`, is read as 12
-- A list with an item that isn't a number, in an operation such as **Add**
-- In a feed, or in [Copy values between attributes](/en/products/copy-values-between-attributes.html), a translatable attribute with all its languages. Choose the field of one language in the **Source field** instead, such as *Description (en-US)*
+- A text that can't be read as a number, such as `n/a`
+- With Add, Subtract, Multiply or Divide, a list with an item that isn't a number
+- In a feed, or in [Copy values between attributes](/en/products/copy-values-between-attributes.html), a translatable attribute with all its languages
 
-The number 0 is not missing: the node calculates with it.
+The number 0 is not missing, and a number with a unit, such as `12 kg`, is read as 12. To calculate with a translatable attribute, choose the field of one language in the **Source field**, such as *Description (en-US)*.
 
-**One missing number is enough**, even if you add several inputs: the node doesn't add up the others. With **Use formula**, only the inputs that the formula names count.
+**Two settings change the default.** **Use 0 for inputs that are missing, empty, or not a number** calculates with 0 instead. **Output if the values can't be calculated** gives **Empty value** or a number of your own instead of **No output**.
 
-**Calculate** writes no log entry for a missing number, neither in an import nor in a feed. To see what the node gives, [test it in the Preview](#test-a-node-in-the-preview) with the test input **No output**.
+**Calculate** writes no log entry for a missing number, in an import or a feed. For a bulk edit, see [When a product keeps its value](/en/products/bulk-edit.html#when-a-product-keeps-its-value).
 
 ### If/then/else
 
@@ -146,7 +146,7 @@ The type of an input decides its conditions:
 | An **Assets** or **Object reference** attribute | Empty or not | **Is empty**, **Is not empty**. The other conditions of a list are offered too, but they can't find a file or a record by its name: **Includes** never matches, and **Does not include** always does |
 | Anything else, such as a text attribute or most other nodes | Text | **Equals**, **Contains**, **Starts with**, **Ends with** and their opposites, **Is empty**, **Is not empty** |
 
-**In an import, every column of the file is compared as text.** To compare a column as a number, add the node **Calculate** between its **Source field** and **If/then/else**, and leave its settings as they are: it then gives the column's number unchanged.
+**In an import, every column of the file is compared as text.** To compare a column as a number, add the node **Calculate** between its **Source field** and **If/then/else**, and leave its settings as they are: it then gives the column's number unchanged, and **No output** for a cell [without a number](#missing-numbers-in-calculate).
 
 **In a feed, a field that isn't an attribute of the product itself takes only conditions that text has too**, such as **Equals**. Examples are *Created* and a field of a referenced record, such as *Brand > Founded*. The app offers number and date conditions for such a field, but you can't save the channel with one that text doesn't have, such as **Greater than**. To compare a number, add **Calculate** in between, as in an import.
 
@@ -325,7 +325,7 @@ Changing the node's settings keeps your test inputs, so you can switch **Output 
 A node that can't build a value leaves **that field** out of the record. The rest of the record is written, and the run goes on. In an import the value stored before stays; in a feed the record has no value for the field. That happens when:
 
 - a [JavaScript node's script fails](/en/reference/javascript-node.html#when-a-script-fails) — wherever it is in the pipeline, the nodes after it don't run. A script whose result can't be used is the exception: the node after it gets that error as its input, as below;
-- **Calculate** divides by 0, or its result is too large, with its default settings;
+- **Calculate** divides by 0, or its result is too large, with its default settings. A [missing number](#missing-numbers-in-calculate) isn't counted here;
 - a node gets another node's error as its input, and can't do anything with it;
 - a node gets a value of a type it can't take. A feed's log entry begins *Couldn't use a value because a node can't take it. Check the source data and the node's settings.*; an import's says *This value couldn't be converted for this field. Check the value in the file and the field's mapping, and import again.*
 
