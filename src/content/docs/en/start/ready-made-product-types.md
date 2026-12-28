@@ -11,6 +11,8 @@ There are 149 ready-made product types in 18 groups, listed below. Every one of 
 
 To create one, go to **Settings → Product types → New product type**, search or scroll to the card, select it and choose **Create**. The steps, what you can change before you create it and what a second product type reuses are on [Product types](/en/concepts/product-types.html#create-a-product-type-from-a-ready-made-one). After [Standard setup](/en/start/setup-options.html#standard-setup) your account already has one of them, *General products*.
 
+To decide how many product types your catalog needs, and which products can share one, see [Plan your catalog structure](./plan-catalog-structure.html).
+
 ## What every ready-made product type brings
 
 Every ready-made product type creates these 13 attributes in three sections, unless your account already has them. An attribute your account already has is reused, not created twice.

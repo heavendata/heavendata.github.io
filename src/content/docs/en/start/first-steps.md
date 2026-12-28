@@ -16,6 +16,8 @@ heavendata stores product data in a structure you define. Two things make it up:
 
 You can build a product type from a blank one under **Settings → Product types**, and create its attributes and sections on the same page. The faster way is a ready-made product type, which brings its attributes and sections with it. The list, in groups from fashion to vehicle accessories, is on [Ready-made product types](./ready-made-product-types.html).
 
+To decide which product types you need and what goes into them, read [Plan your catalog structure](./plan-catalog-structure.html) first.
+
 ## Create a product type from the ready-made list
 
 If you want product names and descriptions in more than one language, add your languages under **Settings → Languages** first and, if you add several, turn on **Default language** for one of them. The attributes *Name* and *Description* are then [created translatable](/en/concepts/product-types.html#whether-name-and-description-are-translatable). Once they are created, you can only change that by replacing the attribute.
