@@ -69,7 +69,7 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | **Add URL parameters** | Text | Adds parameters to a URL, such as `utm_source` for tracking | One row per parameter: **Name** (required) · **Value** (empty). **Add parameter** adds a row; at least one is required. See [Nodes for URLs](#nodes-for-urls) |
 | **Asset to public URL** | Assets | Gives the public URL of an asset's file | **Image variant**: *Original (key default)*, *Original (key original)*, then your [image variants](/en/assets/asset-variants.html) by name (*Original (key default)*). Both Original options give the same file under a different URL. |
 | **Build price** | Numbers | Makes one price from columns or fixed values, and finds or creates its [price list](/en/concepts/price-lists.html) | Nine fields, each a [value source](#value-sources): **Amount** (Constant value 0) · **Sale price** · **Currency code** · **Valid from** · **Valid until** · **Price list name** · **Price list external ID** · **Price list external ID system** (Constant value `erp`) · **Price list type**. **Amount**, **Currency code** and **Price list name** are required, and without all three it makes no price. An amount of 0 is a price. It needs at least one input connected, even when every field is a constant value. |
-| **Calculate** | Numbers | Adds, subtracts, multiplies or divides the inputs, or applies a formula. By default, it gives **No output** if a number is missing: see [Missing numbers in Calculate](#missing-numbers-in-calculate) | **Operation**: Add · Subtract · Multiply · Divide · Use formula (Add). **Value** (empty): one more number the operation applies, after the inputs. Leave it empty to calculate with the inputs alone. Subtract and Divide start from the first input; the line under **Operation** says what the node does with the inputs connected to it. With **Use formula**, **Formula** (empty; required): see [Formulas in Calculate](#formulas-in-calculate). **Output if the values can't be calculated**: No output · Empty value · Specific value (No output); **Output value** for Specific value. Under **Options**: **Use 0 for inputs that are missing, empty, or not a number** (off) |
+| **Calculate** | Numbers | Adds, subtracts, multiplies or divides the inputs, or applies a formula. By default, it gives **No output** if a number is missing: see [Missing numbers in Calculate](#missing-numbers-in-calculate) | **Operation**: Add · Subtract · Multiply · Divide · Use formula (Add). With Add, Subtract, Multiply and Divide, **Value** (empty): one more number the operation applies, after the inputs. Leave it empty to calculate with the inputs alone. Subtract and Divide start from the first input; the line under **Operation** says what the node does with the inputs connected to it. With **Use formula**, **Formula** (empty; required): see [Formulas in Calculate](#formulas-in-calculate). **Output if the values can't be calculated**: No output · Empty value · Specific value (No output); **Output value** for Specific value. Under **Options**: **Use 0 for inputs that are missing, empty, or not a number** (off) |
 | **Change text case** | Text | Changes the text's case | **Case** (Uppercase): Uppercase · Lowercase · Title Case · Sentence case · camel · PascalCase · snake · UP · kebab-case · Train-Case · SCREAMING-KEBAB-CASE · Capitalize Words · Capitalize first letter · Invert case · Altern |
 | **Clean up HTML** | Text | Tidies HTML markup | **Remove element attributes, such as class or style** (off). It keeps `src` and `alt`, so an image still shows. |
 | **Combine yes/no values** | Yes/no values | Gives one yes/no value from several | **Operation**: All inputs must be true · One or more inputs must be true · Exactly one input must be true (All inputs must be true). **Negate** (off) |
@@ -130,6 +130,8 @@ The number 0 is not missing, and a number with a unit, such as `12 kg`, is read 
 - **Use 0 for inputs that are missing, empty, or not a number** calculates with 0 instead.
 - **Output if the values can't be calculated** gives **Empty value** or a number of your own instead of **No output**. It also applies to a division by 0, to a result that is too large, and to a formula that has no result for the record's values, such as the square root of a negative number, or that gets a list with several values. It doesn't apply to a mistake in the formula itself. **Pick item from list** gives a formula one value of a list.
 
+**A formula can't test whether an input is missing.** If an input that it names is missing, the formula isn't calculated, even if the input stands only in the part of an `if` that isn't used. With **Use 0 for inputs that are missing, empty, or not a number**, `if(b > 0, b, a)` gives the sale price `b`, or the price `a` if there is no sale price. If both are missing, it gives 0.
+
 **In a bulk edit, a product whose read attributes are all empty [keeps its value](/en/products/bulk-edit.html#when-a-product-keeps-its-value)** with either setting, because the nodes don't run.
 
 **Calculate** writes no log entry for a missing number in an import or a feed.
@@ -141,7 +143,7 @@ With the **Operation** **Use formula**, **Calculate** works out what you write i
 **Each input has a letter:** `a` is the first input, `b` the second, and so on up to `z`. **Inputs in the formula**, above the box, lists each letter with its input, such as `a: "Price" (Source field)`. An input after the 26th has no letter, so a formula can't use it.
 
 - **A letter stays with its input.** When you add or delete an input, the app changes the letters in the formula where needed, so it still calculates with the same inputs.
-- **A letter without an input is marked in red**, with a message such as *"c" isn't an input of this node.* That also happens when you delete an input that the formula uses. Correct it before you go on: **Copy values between attributes** and the import from the product list don't stop you, and the field is then left as it is.
+- **A letter without an input is marked in red**, with a message such as *"c" isn't an input of this node.* That also happens when you delete an input that the formula uses. A feed, a dataset and a bulk edit can't be saved or started with it. **Copy values between attributes** and the import from the product list don't stop you: correct it yourself, or the field is left as it is.
 - **In a [bulk edit](/en/products/bulk-edit.html#transform-values), a node in the row of an attribute has one input**, `a`. To use another attribute, select **Edit pipeline** and connect it to the node.
 
 **How to write a formula:**
@@ -161,24 +163,26 @@ With the **Operation** **Use formula**, **Calculate** works out what you write i
 
 To raise a number to a power, use `Pow`, not `^`: with `^`, the formula gives a wrong number or none.
 
-[**Test the formula in the Preview**](#test-a-node-in-the-preview) before you run an import or a feed: the app checks the letters, but not whether a function exists or has the right values.
+[**Test the formula in the Preview**](#test-a-node-in-the-preview) before you run an import or a feed: the app checks the letters, but not whether a function exists or has the right values. A formula with such a mistake [leaves the field out](#when-a-node-cant-build-a-value).
 
 ### Functions in a formula
 
-These are the functions a formula in **Calculate** can use. Each needs exactly the values shown.
+These are the functions a formula in **Calculate** can use. Write them in **Formula**, with the **Operation** **Use formula**: `a` and `b` are the node's first and second inputs. Write a function's name exactly as it stands here, separate its values with commas, and write decimals with a point. [Formulas in Calculate](#formulas-in-calculate) lists the operators, such as `+` and `>`.
+
+Each function needs exactly the values shown; `ifs` and `in` take as many as you need.
 
 | Function | What it gives | Example |
 | --- | --- | --- |
 | `Round(number, decimals)` | The number rounded to 0 to 15 decimals. A half is rounded away from 0 | `Round(a, 2)`: 1.785 gives 1.79 |
 | `Ceiling(number)` | The number rounded up to a whole number | `Ceiling(a)`: 12.1 gives 13 |
-| `Floor(number)` | The number rounded down to a whole number: -12.5 gives -13 | `Floor(a)`: 12.9 gives 12 |
+| `Floor(number)` | The number rounded down to a whole number | `Floor(a)`: 12.9 gives 12, and -12.5 gives -13 |
 | `Truncate(number)` | The number without its decimals | `Truncate(a)`: -12.5 gives -12 |
 | `Min(number, number)` | The smaller of two numbers | `Min(a, b)`: 80 and 60 give 60 |
 | `Max(number, number)` | The larger of two numbers. For three, write `Max(Max(a, b), c)` | `Max(a, 0)`: -4 gives 0 |
 | `Abs(number)` | The number without its minus sign | `Abs(a)`: -5 gives 5 |
 | `Sign(number)` | -1 for a negative number, 0 for 0, 1 for a positive number | `Sign(a)`: -7 gives -1 |
-| `if(condition, then, otherwise)` | One of two numbers, depending on a condition | `if(a > 100, 0, 4.95)`: 80 gives 4.95 |
-| `ifs(condition, number, condition, number, …, otherwise)` | The number after the first condition that is true, or the last number if none is. With `>`, start with the highest limit | `ifs(a > 100, 0, a > 50, 2.95, 4.95)`: 80 gives 2.95 |
+| `if(condition, then, otherwise)` | One of two numbers, depending on a condition. It can't test for a [missing input](#missing-numbers-in-calculate) | `if(a > 100, 0, 4.95)`: 80 gives 4.95 |
+| `ifs(condition, number, condition, number, …, otherwise)` | The number that follows the first true condition, or the last number if none is. With `>`, start with the highest limit | `ifs(a > 100, 0, a > 50, 2.95, 4.95)`: 80 gives 2.95 |
 | `in(number, number, number, …)` | Whether the first number is one of the others. Use it as a condition | `if(in(a, 1, 2, 3), 1, 0)`: 2 gives 1 |
 | `Pow(number, power)` | The number raised to a power. Use only a whole number as the power: the decimals of another one can be ignored, so `Pow(a, 0.5)` gives 1. For a square root, use `Sqrt` | `Pow(a, 2)`: 3 gives 9 |
 | `Sqrt(number)` | The square root | `Sqrt(a)`: 9 gives 3 |
@@ -187,10 +191,8 @@ These are the functions a formula in **Calculate** can use. Each needs exactly t
 | `Log(number, base)` | The logarithm to a base | `Log(a, 2)`: 8 gives 3 |
 | `Log10(number)` | The logarithm to base 10 | `Log10(a)`: 100 gives 2 |
 | `Sin(angle)`, `Cos(angle)`, `Tan(angle)` | The sine, cosine or tangent of an angle in radians | `Cos(a)`: 0 gives 1 |
-| `Asin(number)`, `Acos(number)`, `Atan(number)`, `Atan2(y, x)` | The angle, in radians | `Acos(a)`: 1 gives 0 |
+| `Asin(number)`, `Acos(number)`, `Atan(number)`, `Atan2(y, x)` | The angle for a sine, cosine or tangent, in radians | `Acos(a)`: 1 gives 0 |
 | `IEEERemainder(number, divisor)` | The difference to the nearest multiple of the divisor, which can be negative. For the usual remainder, use `%` | `IEEERemainder(a, 3)`: 8 gives -1 |
-
-**A condition can't test whether an input is missing.** If an input that the formula names is [missing](#missing-numbers-in-calculate), the formula isn't calculated, even if the input stands only in the part of an `if` that isn't used. To calculate with 0 instead, tick **Use 0 for inputs that are missing, empty, or not a number**. With it, `if(b > 0, b, a)` gives the sale price `b`, or the price `a` if there is no sale price. If both are missing, it gives 0.
 
 ### Extract with regular expression
 
@@ -596,7 +598,7 @@ Changing the node's settings keeps your test inputs, so you can switch **Output 
 A node that can't build a value leaves **that field** out of the record. The rest of the record is written, and the run goes on. In an import the value stored before stays; in a feed the record has no value for the field. That happens when:
 
 - a [JavaScript node's script fails](/en/reference/javascript-node.html#when-a-script-fails) — wherever it is in the pipeline, the nodes after it don't run. A script whose result can't be used is the exception: the node after it gets that error as its input, as below;
-- **Calculate**, with **Output if the values can't be calculated** left at **No output**, divides by 0, gets a result that is too large, or has a formula that gets a list with several values or has no result for the record's values. A mistake in the formula itself leaves the field out whatever you choose there. A [missing number](#missing-numbers-in-calculate) is not one of these cases;
+- **Calculate** has a mistake in its formula, or it [can't calculate a result](#missing-numbers-in-calculate), such as for a division by 0, and **Output if the values can't be calculated** is left at **No output**. A [missing number](#missing-numbers-in-calculate) is not one of these cases;
 - a node gets another node's error as its input, and can't do anything with it;
 - a node gets a value of a type it can't take. A feed's log entry begins *Couldn't use a value because a node can't take it. Check the source data and the node's settings.*; an import's says *This value couldn't be converted for this field. Check the value in the file and the field's mapping, and import again.*
 
