@@ -121,7 +121,7 @@ If a run failed, the step that failed is the one to read first: its message name
 
 ### Reading a log file
 
-A step lists its own log files under **Log files** inside the step. **Log files** below the steps lists every log file of the run — the steps' files included — and is the only place an export's log files are listed. Select a file, or its **View**, and it opens in a window titled *Log file "‹name›"*, one entry per row:
+A step lists its own log files under **Log files** inside the step. **Log files** below the steps lists every log file of the run, the steps' files included. An export's log files are listed only there, except that a **File transfer** step that couldn't connect to the server lists its own too. Select a file, or its **View**, and it opens in a window titled *Log file "‹name›"*, one entry per row:
 
 | Column | What it shows |
 | --- | --- |
