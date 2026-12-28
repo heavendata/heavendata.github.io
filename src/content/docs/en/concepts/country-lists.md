@@ -130,7 +130,7 @@ A Country list offers several fields under **Fields to import into**. For the at
 
 | Field | What a cell holds | Column mapped automatically |
 | --- | --- | --- |
-| **Markets** | Codes, separated by `\|` | `markets`, if it holds codes |
+| **Markets** | Codes, separated by `\|` | `markets`, unless an import suggests a name field for it |
 | **Markets (name, de-DE)**, one per language | Names in that language, separated by `\|` | `markets._name.de-DE` |
 | **Markets (country DE)**, one per country to choose from | `no`, `n`, `0`, `false` or `-` removes the country from the product. Other words add it, **even `nein`**. The product's other countries stay. An empty cell changes nothing. | `markets.DE` |
 

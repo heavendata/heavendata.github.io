@@ -155,7 +155,7 @@ An Option list offers several fields under **Fields to import into**. For the at
 
 | Field | What a cell holds | Column mapped automatically |
 | --- | --- | --- |
-| **Color** | Codes, separated by `\|` | `color`, if it holds codes |
+| **Color** | Codes, separated by `\|` | `color`, unless an import suggests a label field for it |
 | **Color (label, en-US)**, one per language | Labels in that language, separated by `\|` | `color._label.en-US` |
 | **Color (label)**, if the attribute isn't translatable | Labels, separated by `\|` | `color._label` |
 | **Color (option red)**, one per option | Yes adds the option to the product, no removes it. The product's other options stay. An empty cell changes nothing. | `color.red` |
