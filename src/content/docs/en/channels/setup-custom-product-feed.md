@@ -198,7 +198,7 @@ If you delete the asset attribute, its condition is ignored. A feed with no othe
 | A product was published for the first time | Yes, for every asset attribute that holds images. |
 | The file of an image was replaced | Yes, at once on a published product, without publishing it again. |
 | The name or file name of an image was changed | Yes, at once on a published product, without publishing it again. |
-| The settings of an [image variant](/en/assets/asset-variants.html) were changed | No. To send all images again, remove the **Last updated** condition until the receiving system has imported the feed once, then add it back. Don't do it right after the change: the stored images are cleared in the background, and until then a request can still [return the old image](/en/assets/asset-variants.html#crop-position). |
+| The settings of an [image variant](/en/assets/asset-variants.html) were changed | No. To send all images again, remove the **Last updated** condition until the receiving system has imported the feed once, then add it back. Don't do it right after the change: the stored images are cleared in the background, and until then a request can still [return the old image](/en/assets/asset-variants.html#change-an-image-variant). |
 | Something else about the product changed, such as a price or a text | No. |
 
 If the images of one product variant changed, the condition keeps every row of that product. The other conditions of your filter can still leave rows out.

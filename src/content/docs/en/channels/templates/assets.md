@@ -53,12 +53,12 @@ The full public URL of an asset.
 ```
 
 :::caution[Only `'original'` keeps the file extension]
-With no image variant, `asset.url` gives the **`default`** image variant, not the uploaded original. Every image variant other than `'original'` may be stored in a different format, so its URL is built without an extension — `picture.png` becomes `…/picture`. If the system consuming your feed requires an image URL ending in `.png` or `.jpg`, either pass `'original'` or set the *filename* argument yourself.
+Without a *variant*, or with `'default'`, `asset.url` gives the URL of the uploaded file, as `'original'` does, but without the file extension: `picture.png` becomes `…/picture`. The URL of an image variant has no extension either, because the image may be in a different format. If the system consuming your feed requires an image URL ending in `.png` or `.jpg`, either pass `'original'` or set the *filename* argument yourself.
 :::
 
 | Argument | Description |
 | --- | --- |
-| *variant* | An [image variant](/en/assets/asset-variants.html) key, or `'original'`; omit for `default`. |
+| *variant* | An [image variant](/en/assets/asset-variants.html#the-key-in-the-asset-url) key, or `'original'` for the uploaded file; omit for `default`, which also gives the uploaded file. |
 | *filename* | Force a file name in the URL instead of the stored one. |
 | *sanitize* | `true` replaces characters that are not safe in a file name with underscores. |
 
