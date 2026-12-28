@@ -117,7 +117,7 @@ The field you map the column to, and **Language code**, decide the language of a
 | **Name** | Yes | The language the row's code stands for |
 | **Name** | No | The default language, or your account's only language |
 
-If a column is mapped to **Language code** but the file has no such column, or an XML or JSON record leaves the field out, the last row of the table applies: the value goes into the default language, or your account's only language.
+If a column is mapped to **Language code** but the file has no such column, or a record of an XML file leaves the element out, the last row of the table applies: the value goes into the default language, or your account's only language.
 
 A mapping can't hold both **Name** and **Name (en-US)**.
 
