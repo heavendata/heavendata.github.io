@@ -307,7 +307,7 @@ A deleted record is removed from every product and record that uses it, and a de
 
 | You delete | A record in use in a required field |
 | --- | --- |
-| [The records you tick](#delete-the-records-you-tick) | Is kept, and the others are deleted. A record used there only by records deleted in the same run is deleted with them |
+| [The records you tick](#delete-the-records-you-tick) | Is kept, and the others are deleted. A record used there only by records deleted at the same time is deleted with them |
 | [One record from its row, or every record](#delete-one-record-or-every-record) | Is deleted if you confirm a second question, which [isn't always asked](#delete-one-record-or-every-record) |
 | [Records through a data source](#records-a-data-source-deletes) | Is kept, and the others are deleted |
 
@@ -316,22 +316,24 @@ A deleted record is removed from every product and record that uses it, and a de
 1. In the custom entity's list, [tick the records](#change-many-records-at-once) and click **Delete** above the list.
 2. Confirm with the button that counts them, for example **Delete 3 records**.
 
-The records are deleted in the background, so you can close the window once the run has started. If you leave it open, it shows the result at the end, for example:
+The records are deleted in the background, so you can close the window once the job has started. If you leave it open, it shows the result at the end, for example:
 
 > Deleted 58 records. Couldn't delete 2 records. Open the job's log file to see which and why.
 
-To open the log file, click **View details** and choose `custom-entity-delete-log.txt` under **Log files**. It names each record that was kept and what uses it. Replace the record there and delete it again, or [delete it from its row](#delete-one-record-or-every-record), which asks whether to delete it anyway.
+To open the log file, click **View details** and choose `custom-entity-delete-log.txt` under **Log files**. It names each record that was kept and what uses it. Replace the record there and delete it again, or [delete it from its row](#delete-one-record-or-every-record), which can ask whether to delete it anyway.
 
-If you closed the window, find the run under **Active jobs** in the header or, with the permission **View background jobs**, under **Settings → Background jobs**. It is named `Delete records`.
+If you closed the window, click **Active jobs** in the header and select the job, named `Delete records`. If it is no longer listed there, find it under **Settings → Background jobs**, which needs the permission **View background jobs**.
 
 ### Delete one record or every record
 
-| To delete | Go to | First question | Then, if something uses it in a required field |
+| To delete | Go to | First question | Second question, if there is one |
 | --- | --- | --- | --- |
 | One record | The custom entity's list, ⋯ on the record's row → **Delete** | `Delete "‹name›"?` — **Delete record** | Asks again, with the same button |
-| Every record of a custom entity | **Settings > Custom entities**, ⋯ on the custom entity's row → **Delete all records** | `Delete all records in "‹name›"?` — **Delete all records** | Asks again, with *them* in place of *it* and the same button |
+| Every record of a custom entity | **Settings → Custom entities**, ⋯ on the custom entity's row → **Delete all records** | `Delete all records in "‹name›"?` — **Delete all records** | Asks again, with *them* in place of *it* and the same button |
 
-A record that nothing uses in a required field is deleted after one confirmation. When a published product or another record uses it in a required field, the app asks a second time, naming up to three of them — for example `"Shirt 42" and "Berlin store" use it in a required field.` — and saying what confirming also does:
+Deleting one record needs the permission **Delete products**. **Delete all records** needs **Manage product types**.
+
+A record that nothing uses in a required field is deleted after one confirmation. When only published products or other records use it in a required field, the app asks a second time, naming up to three of them — for example `"Shirt 42" and "Berlin store" use it in a required field.` — and saying what confirming also does:
 
 | What uses the record in a required field | Confirming also… | The second question ends |
 | --- | --- | --- |
@@ -339,24 +341,26 @@ A record that nothing uses in a required field is deleted after one confirmation
 | Other records | empties that field on those records | `Deleting it also empties that field on those records. This can't be undone.` |
 | Both | does both | `Deleting it also unpublishes those products and empties that field on those records. This can't be undone.` |
 
-With **Delete all records**, records of the custom entity that use each other don't count, because all of them are deleted. The second question comes only when everything that uses the record in a required field is a published product or another record. When something else uses it there, or the app cannot say what does, it asks nothing more: it says it couldn't delete the record and what to replace first, and nothing is deleted.
+With **Delete all records**, records of the custom entity that use each other don't count, because all of them are deleted. When something other than a published product or a record uses it in a required field, or the app cannot say what does, there is no second question: the app says it couldn't delete the record and what to replace first, and nothing is deleted.
 
-**Cancel** at either question leaves everything as it was. After a confirmed delete of one record that unpublished products, the message says how many, for example `"Acme" deleted and 2 products unpublished`. The unpublished products stay in the product list; publish them again once their required field has a value.
+**Cancel** at either question leaves everything as it was. If deleting one record unpublishes products, the message says how many, for example `"Acme" deleted and 2 products unpublished`. The unpublished products stay in the product list; publish them again once their required field has a value.
 
 **Delete all records runs in the background.** Once you have confirmed, the window shows the job, and you can close it and keep working. If you leave it open, it shows the result at the end, for example `Deleted 1,240 records.` or `Deleted 1,240 records and unpublished 2 products.` If you closed the window, click **Active jobs** in the header and select the job, named `Delete all records in ‹name›`. If it is no longer listed there, find it under **Settings → Background jobs**, which needs the permission **View background jobs**.
 
 ### Reset the catalog and keep your records
 
-**Reset catalog**, on **Settings > Overview → Reset account**, deletes your products and the structure they use, so you can start over. It can't be undone. Only an organization administrator can open **Reset account**.
+**Reset catalog**, on **Settings → Overview → Reset account**, deletes your products and the structure they use, so you can start over. It can't be undone. Only an organization administrator can open **Reset account**.
 
 | Deleted | Kept |
 | --- | --- |
 | Every product with its product variants and prices, archived products included | Custom entities and their records |
 | Every product type | Categories and price lists |
 | Every section with its attributes | All assets, including those of the deleted products |
-| | Channels and data sources. Channels stop getting the deleted products |
+| | Channels and data sources |
+
+Channels stop getting the deleted products.
 
 1. Select **Reset catalog**, type your account key and select **Reset catalog permanently**.
-2. If a record uses products in a required field, the app asks once more: `Reset the catalog?` **Reset catalog** resets it and empties that field on those records.
+2. If a record uses products in a required field, the app asks once more, `Reset the catalog?`. Choose **Reset catalog** to reset it, which also empties that field on those records.
 
 The reset runs in the background. The page shows the job, and you can leave the page and keep working. If you left it, click **Active jobs** in the header and select the job, named `Reset catalog`. If it is no longer listed there, find it under **Settings → Background jobs**.
