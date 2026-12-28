@@ -47,11 +47,10 @@ If *Color* is an [Option list](./option-lists.html), each color of a product hol
 
 ### Split by a number with a unit
 
-If *Volume* is a number attribute with the [unit](./measurements.html) milliliters, the app names each volume of a product by the number and the unit's symbol: *750 ml*. The number has a decimal point in every language, such as *12.5 ml*.
+If *Volume* is a number attribute with the [unit](./measurements.html) milliliters, the app shows each volume of a product by the number and the unit's symbol: *750 ml*. The number has a decimal point in every language, such as *12.5 ml*.
 
 - **The same amount in another unit is the same volume.** An import converts a value into the attribute's unit, so rows with `750 ml` and `75 cl` name the same volume.
 - **Changing the attribute's unit renames the volumes and converts nothing.** *750 ml* becomes *750 l* ([Changing a unit](./measurements.html#changing-a-unit)).
-- **An export's [Variant path](/en/reference/record-keys.html#product-keys) holds the number without its unit**, such as `750`.
 
 ## Set up a variant configuration
 
@@ -86,4 +85,4 @@ Each product variant is published on its own; see [Publish or unpublish product 
 
 ## Variant fields in an export
 
-An exported product row carries its variant structure as fields — **Variant dimensions**, **Variant path**, **Parent variant ID** and **Has product variants**. What each holds: [record keys](/en/reference/record-keys.html#product-keys).
+An exported product row carries its variant structure as fields — **Variant dimensions**, **Variant path**, **Parent variant ID** and **Has product variants**. For a number with a unit, **Variant path** leaves the unit out. What each holds: [record keys](/en/reference/record-keys.html#product-keys).

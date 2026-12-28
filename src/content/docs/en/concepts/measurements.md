@@ -122,7 +122,7 @@ The input then holds the converted numbers, which you see before you save.
 
 ## Where a unit shows
 
-Every screen writes a value with its unit's symbol after it: `1.5 kg`, `20 × 10 × 5 cm`. Except in the name of a product's level, the number is in the number format of your language. A measurement left empty shows as a dash: `20 × — × 5 cm`.
+Every screen writes a value with its unit's symbol after it: `1.5 kg`, `20 × 10 × 5 cm`. The number is in the number format of your language; on a product's levels it has a decimal point in every language. A measurement left empty shows as a dash: `20 × — × 5 cm`.
 
 | Where | What you see |
 | --- | --- |
@@ -130,7 +130,7 @@ Every screen writes a value with its unit's symbol after it: `1.5 kg`, `20 × 10
 | **Product list** | A number with a unit: header *Weight (kg)*, cells `1.5 kg`. A measurement set: one column with the whole value, `20 × 10 × 5 cm`. Under **Columns**, each measurement is also offered on its own, as *Package size › Height*, with the header *Height (cm)* |
 | **Custom entity** list | As in the product list; each measurement has its own column |
 | **Filter** panel | Each measurement is its own field, *Package size › Height*, with the number conditions; the unit's symbol shows after the value |
-| A product's **levels**, split by a number with a unit | The number, then the symbol: *750 ml*. The number has a decimal point in every language ([Split by a number with a unit](/en/concepts/product-variants.html#split-by-a-number-with-a-unit)) |
+| A product's **levels**, split by a number with a unit | The number, then the symbol: *750 ml* ([Split by a number with a unit](/en/concepts/product-variants.html#split-by-a-number-with-a-unit)) |
 | **Brand portal** | The value and its unit, in the product list and on a product's page. A measurement set is one column, without a column per measurement. |
 
 **A filter takes a number in the attribute's unit.** It converts nothing: to find packages taller than 10 cm, filter *Package size › Height* for more than `10`.
