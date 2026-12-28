@@ -359,27 +359,23 @@ LAMP-2;Floor lamp;https://img.example.com/lamp-2.jpg
 
 Without merging, each row is imported on its own, and the image of the last `LAMP-1` row replaces
 the image of the first. With **Aggregate by field** set to the SKU, the two rows are merged into
-one record before the import, and `LAMP-1` gets both images. The name needs
-[a dataset of its own](#two-datasets-for-one-file).
+one record before the import, and `LAMP-1` gets both images. The name can hold only one value, so
+[a second dataset](#two-datasets-for-one-file) imports it.
 
 **Rows are merged only when they have the same value in the field**, with the same
 capitalization: `LAMP-1` and `lamp-1` stay two records.
 
-**A row with no value in the field is never merged with another row.** It is treated like a row in
-a dataset that doesn't merge rows. If you merge by the
+**A row with no value in the field is never merged with another row.** If you merge by the
 [identifier attribute](/en/import/import-products.html#before-you-start-the-identifier-attribute),
-such a row has no identifier, so it isn't imported.
-
-**Don't map the article number in a product dataset that merges by the SKU**, not even to let
-[rows without a SKU](/en/import/import-products.html#rows-without-a-sku) find their product: the
-merged records would store it in square brackets, such as `[LINEN]`. Import rows without a SKU with a
-dataset that doesn't merge rows.
+such as the SKU, a row without a value for it isn't imported. Import
+[rows without a SKU](/en/import/import-products.html#rows-without-a-sku) with a dataset that
+doesn't merge rows.
 
 ### What to map in a dataset that merges rows
 
 Map only the field you merge by and attributes that can hold several values. Import every other
-attribute with a dataset that doesn't merge rows. A merged record holds the values of all its
-rows, each different value once:
+attribute with a dataset that doesn't merge rows, the article number included. A merged record
+holds the values of all its rows, each different value once:
 
 | Attribute type | What the merged record writes | When some of its rows have an empty cell |
 | --- | --- | --- |
@@ -393,12 +389,10 @@ For **Assets**, one URL that can't be downloaded also leaves the whole attribute
 the files of the other rows left out — see
 [When a file can't be downloaded](/en/import/import-products.html#when-a-file-cant-be-downloaded).
 
-In a dataset that merges rows, other attributes go wrong, even when only one row has the value:
+Other attributes aren't imported correctly, even when only one row has a value:
 
 - A text is stored in square brackets, such as `[Desk lamp]`.
 - A number, a **Yes/no** value or an amount of money isn't imported.
-- The **Default product type** isn't used, so a merged record that matches no product doesn't
-  create one.
 
 ### Two datasets for one file
 
@@ -411,10 +405,11 @@ the file name `lamps.csv`:
 | Second | The SKU | `sku` to the SKU, `image` to your **Assets** attribute |
 
 A run imports the datasets in the order the data source lists them: the first creates and updates
-the products, the second adds the images to them.
+the products, the second adds the images to them. The second can't create the products itself,
+because merged records don't use the dataset's **Default product type**.
 
 The two always run together. **Run selected datasets** and **Upload and import** list the file once
-for each dataset, but choosing it for one chooses it for both.
+for each dataset, but ticking it, or giving it a file, for one does the same for the other.
 
 **Only the log file of the second dataset is kept.** Each dataset has its own step with its own counts,
 but both log files have the same name, so the second replaces the first. When the step of the first
@@ -431,7 +426,7 @@ products** to add them to products that are already published — see
 2. On the **Mapping** tab, map a column to the field you want to merge by, usually the identifier
    attribute.
 3. On the **General** tab, under **Aggregation**, choose that field in **Aggregate by field**. In a
-   custom entity dataset, enter its key instead, such as `data.code`.
+   custom entity dataset, enter the field's key instead, such as `data.code`.
 4. Close the window with the ✕ at its top right, and choose **Save**, or **Create** for a new data
    source.
 
@@ -443,8 +438,8 @@ To stop merging rows, empty **Aggregate by field** and save.
 > a column to this one under Mapping.
 
 In a custom entity dataset, it asks you to enter the key of a field a mapping fills. You can't
-save the data source until a mapping fills the field or the field is empty. The heavendata API
-refuses such a dataset too, and names the field `aggregateByField`.
+save the data source until a mapping fills the field or you empty **Aggregate by field**. The
+heavendata API refuses such a dataset too, and names the field `aggregateByField`.
 
 ## Running a data source
 
@@ -677,7 +672,8 @@ import:
 
 > Choose the datasets to import. The others are not imported.
 
-The run imports only the datasets you tick. The others are left out of it, with no error
+The run imports only the datasets you tick. Datasets that read the same file are
+[ticked together](#two-datasets-for-one-file). The others are left out of it, with no error
 and no step of their own. Use it when one supplier file is late, or when a
 single file needs re-importing and the others are fine.
 
@@ -691,7 +687,7 @@ Leaving out a product dataset holds back the data source's actions for
 > Choose a file for each dataset you want to import. The others are not imported.
 
 Give a file to one dataset or to several; datasets you leave empty are not part of the
-run. This is the way to correct a supplier file yourself — fix it locally, upload it,
+run. Datasets that read the same file [get it together](#two-datasets-for-one-file). This is the way to correct a supplier file yourself — fix it locally, upload it,
 and it is imported with the same mapping and options as a scheduled run, without
 waiting for the supplier to send a new one.
 
@@ -736,7 +732,8 @@ own — a final status, and any error it hit — so a run of one dataset can sti
 than one step.
 
 A dataset's step names its file. When that file was read, the step also carries the
-dataset's counts, its own log file, and a copy of the file itself. A step for a dataset
+dataset's counts, its own log file, and a copy of the file itself. Datasets that read the same
+file [keep only one log file](#two-datasets-for-one-file). A step for a dataset
 whose file could not be fetched says why, and what to change — see
 [when a file could not be fetched](#when-a-file-could-not-be-fetched). One for a dataset
 the run never reached says only that.
