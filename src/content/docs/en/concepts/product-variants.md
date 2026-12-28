@@ -26,9 +26,24 @@ Both are set in a **variant configuration**, which belongs to a [product type](.
 
 ## Which attributes can split a product
 
-Option list attributes can split a product into product variants, and so can Text, Integer number and Number with decimals attributes that are not translatable. When you choose the attribute for a level, the list offers only those. Saving a product type checks the same rule: if a variant configuration splits by any other attribute, **Save** is refused and the message names the attribute, for example: *Couldn't save the product type. "Color" can't split products into product variants, because it is translatable. Choose another attribute.*
+| Attribute type | Can split a product |
+| --- | --- |
+| [Option list](./option-lists.html) | Yes, translatable or not |
+| Text, Integer number, Number with decimals | Yes, if the attribute is not translatable |
+| Every other type, such as Country list or Yes/no | No |
+
+When you choose the attribute for a level, the list offers only attributes that can split a product. Saving a product type checks the same rule: if a variant configuration splits by any other attribute, **Save** is refused and the message names the attribute, for example: *Couldn't save the product type. "Color" can't split products into product variants, because it is translatable. Choose another attribute.*
 
 An attribute a variant configuration splits by is always part of the product type: on the product type's page it cannot be set to **Not included** ([Requirement levels](./product-types.html#requirement-levels)).
+
+### Split by an Option list
+
+If *Color* is an [Option list](./option-lists.html), each color of a product holds one or more of the list's options. With the options *Red* and *Blue*, a jacket can come in *Red*, in *Blue* and in the two-colored *Red + Blue*, and these are three different colors.
+
+- **How many options a color can hold** is set by the attribute's [**Maximum count**](./option-lists.html#settings). A new color needs at least one.
+- **The order of the options makes no difference.** *Red + Blue* and *Blue + Red* are the same color. If a product already has that color, the product editor refuses to add it again.
+- **The app shows a color by its options' labels,** in the language you work in: *Red*, or *Red (red)* if the attribute [shows codes beside labels](./option-lists.html#settings). Several options are joined by ` + `, in the order of the attribute's **Options** tab.
+- **Import files can name a color by codes or labels.** See [Products split by an Option list](/en/import/import-products.html#products-split-by-an-option-list).
 
 ## Set up a variant configuration
 

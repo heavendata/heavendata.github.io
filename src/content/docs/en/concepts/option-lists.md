@@ -189,7 +189,7 @@ What happens to the rest of the row depends on what you import:
 | Products | The product keeps its options, and the row's other values are imported. | The same |
 | Custom entity records | **The row isn't imported.** | The record keeps its options, and the row's other values are imported. A new record isn't imported if the attribute is **Required**. |
 
-If the attribute splits products into [product variants](./product-variants.html), a row with an unknown option isn't imported when the import needs that option to find or create the product variant.
+If the attribute splits products into product variants, these problems can also keep the whole row from being imported, and yes/no columns can't name a product variant: see [Products split by an Option list](/en/import/import-products.html#products-split-by-an-option-list).
 
 ## Related articles
 

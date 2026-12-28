@@ -257,7 +257,7 @@ How much of the product the row can change depends on **Create new products**. O
 | Off | The values the product variants share, such as the name | Nothing. If no product has the article number, the row is skipped. |
 | On | Also the values of one color, or of one product variant, if the row names it | The product variant it names, if the product doesn't have it. If no product has the article number, a new product, as under [Import options](#3--import-options). |
 
-A row names a product variant by its values for the attributes that split the product, such as its color and its size. If the color is a text attribute, a misspelled color together with a size creates a product variant, so check these values before you turn the option on.
+A row names a product variant by its values for the attributes that split the product, such as its color and its size. If the color is a text attribute, a misspelled color together with a size creates a product variant, so check these values before you turn the option on. For a color that is an Option list, see [Products split by an Option list](#products-split-by-an-option-list).
 
 If the product has no product variants, the row changes all its values, whichever way the option is set. **If several products without product variants have the same article number, the row changes only one of them**, and the log has no warning. If they have SKUs, put the SKU in each row; if not, [add the SKUs](#adding-the-skus-later) first.
 
@@ -312,6 +312,29 @@ On a data source, you can tick the last two together. A row that names an existi
 To give a product variant its SKU with a later import, put the SKU, the article number and every value that splits the product in the row, and turn on **Create new products**. The import finds the product variant by those values and adds the SKU. With the option off, the row is skipped, because no product has that SKU yet.
 
 **For a product without product variants, add the SKU on the product's page instead.** An import row with a new SKU doesn't find it by the article number and creates a second product.
+
+## Products split by an Option list
+
+If an [Option list](/en/concepts/option-lists.html) such as *Color* splits a product into product variants, a row names the color by its options' codes or labels, as in [any column for an Option list](/en/concepts/option-lists.html#import-values-into-an-option-list). Separate several options with the **Value separator**, `|` by default. Their order makes no difference: `red|blue` and `blue|red` find the same color.
+
+**Yes/no columns, one per option, don't name a color.** A row that has only those can't create a product variant, so map the codes or the labels. In a row with the SKU of an existing product variant, they change the options of its color, for every size in that color.
+
+If a row's color can't be read, for example because `teal` is no option of the attribute or [two label columns name different options](/en/concepts/option-lists.html#a-cell-that-names-no-option), the result depends on what the row is for:
+
+| The row | What happens |
+| --- | --- |
+| Has the SKU of an existing product variant | The color stays as it is, and the row's other values are imported. |
+| Has a new SKU and the article number of a product split by color | The row isn't imported. |
+| Creates a new product | The product gets another variant configuration that fits, so it isn't split by color. If none fits, the row is skipped. See [Import options](#3--import-options). |
+| Has no SKU, but the article number of a product whose first level is the color | Only the values of the whole product are imported. See [Values the import leaves out](#values-the-import-leaves-out). |
+
+The run's log file names the problem with the value. In the second case, if **Create new products** is on, it also says: `This field splits the product into product variants, so every product variant needs a value for it.`
+
+**A new product that isn't split by color stays that way.** An import never changes the variant configuration of an existing product. Delete the product before you import the corrected file.
+
+**In a row with an existing SKU, another color changes the color itself.** It doesn't move the product variant: if the row of red in M says `blue`, red becomes blue for every size. The import doesn't check whether the product already has blue, so the product can end up with blue twice.
+
+**An empty cell removes the color.** In a row with an existing SKU, an empty codes cell, or label cells that are all empty, take the color away for every size in it. To leave the color alone, don't map its columns.
 
 ## Columns that hold category keys
 
