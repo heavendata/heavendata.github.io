@@ -30,7 +30,8 @@ with a `@gmail.com` address can be refused too.
    button works for one day. heavendata confirms your address, signs you in and opens
    **Create your account**.
 4. Check your **Given name** and **Family name**, or enter them, and choose a **Password** of
-   at least 15 characters.
+   at least 15 characters. You can use any characters, but
+   [a common password is refused](/en/organization-settings/sign-in-security.html#what-a-new-password-needs).
 5. Check the [company name, web address and company website](#company-name-web-address-and-company-website).
 6. Tick **I agree to the terms and conditions and have read the privacy policy.** and select
    **Create account**.
@@ -141,7 +142,8 @@ authenticator app, or a recovery code — see
 | The page says | What to do |
 | --- | --- |
 | **Couldn't sign in. Check your email address and password, or sign in the way you usually do, such as with Google, Microsoft or a passkey.** | Check both, look for the **Last used** mark, or use [Forgot your password?](/en/organization-settings/sign-in-security.html#forgot-your-password). |
-| **Locked out**, or **Couldn't verify the code. Too many wrong codes were entered. Try again in 5 minutes.** | Ten wrong passwords or codes in a row lock you out for 5 minutes. Wait, then try again. |
+| **Too many failed sign-in attempts**, or **Couldn't verify the code. Too many wrong codes were entered. Try again in 5 minutes.** | Ten wrong passwords or codes in a row stop you from signing in for 5 minutes, even with the right password. Wait, then try again. |
+| **Too many sign-in attempts** | Many sign-in attempts came from your network within a minute. Everyone on the network counts together, such as everyone in your office, so it can happen without a mistake of yours. Wait 1 minute, then try again. |
 | **Couldn't sign in with Google. Your email address isn't confirmed. Reset your password to confirm it.** (or Microsoft) | Use [Forgot your password?](/en/organization-settings/sign-in-security.html#forgot-your-password): resetting the password confirms your address. |
 | **Couldn't verify the code. Check that your device's time is correct, and enter the newest code.** | Enter the code your authenticator app shows now. |
 

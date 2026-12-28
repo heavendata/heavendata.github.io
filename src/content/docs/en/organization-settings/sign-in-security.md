@@ -199,13 +199,25 @@ It's your only way to sign in. Set a password or add a passkey first.**
 
 ## Passwords
 
+### What a new password needs
+
+**A new password needs at least 15 characters.** You can use any characters: it doesn't have
+to contain an uppercase letter, a number or a symbol. The rule is the same wherever you choose
+a password: when you sign up, accept an invitation, or set, change or reset your password.
+
+A password on a list of common passwords is refused, even when it's long enough. The message
+says that it's **too common, so it's easy to guess**. Choose another password.
+
+A password you already have keeps working, even if it's shorter, until you change it.
+
 ### Set a password
 
 If you signed up with Google or Microsoft, you have no password. To sign in with your email
 address too:
 
 1. On your Security page, under **Password**, select **Set password**.
-2. Enter a password of at least 6 characters and select **Set password**.
+2. Enter a [password of at least 15 characters](#what-a-new-password-needs) and select **Set
+   password**.
 
 The page then says **Password set**. Once you have a password, you can change it, but not
 remove it.
@@ -213,19 +225,21 @@ remove it.
 ### Change your password
 
 On your Security page, select **Change password**. Enter your **Current password**, then a
-**New password** of at least 6 characters with at least one uppercase letter, and the same
-again under **Repeat new password**. Select **Change password**.
+**New password** of [at least 15 characters](#what-a-new-password-needs), and the same again
+under **Repeat new password**. Select **Change password**.
 
 ### Forgot your password?
 
 1. On the sign-in page, select **Forgot your password?**.
 2. Enter your email address and select **Send email**.
 3. Open the email **Reset password** and follow its link.
-4. Enter your new password under **New password** and again under **Confirm password**,
-   and select **Save new password**.
+4. Enter a **New password** of [at least 15 characters](#what-a-new-password-needs), and the
+   same again under **Repeat new password**. Select **Reset password**.
 5. The page says **Password changed**. Select **Sign in** to sign in with the new password.
 
 If no email arrives within a few minutes, check the address and your spam folder.
+
+**The link in the email no longer works?** Request a new one: start again at step 1.
 
 ## Signed-in browsers
 
