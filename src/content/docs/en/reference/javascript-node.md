@@ -9,12 +9,12 @@ The **JavaScript** node runs a function you write on a field's value. Your scrip
 
 **To choose a value by a condition**, such as the sale price while a product is on sale and otherwise the price, use the node [If/then/else](/en/reference/pipeline-nodes.html#ifthenelse) instead of a script.
 
-**For these jobs on a text or a number, there are nodes too:**
+**These jobs on a text or a number have a node of their own:**
 
 | To | Use |
 | --- | --- |
 | Round a number, also to a price ending such as .99 | [**Round number**](/en/reference/pipeline-nodes.html#round-number) |
-| Get a part of a text with a regular expression | [**Extract with regular expression**](/en/reference/pipeline-nodes.html#nodes) |
+| Get a part of a text with a regular expression | [**Extract with regular expression**](/en/reference/pipeline-nodes.html#extract-with-regular-expression) |
 | Add leading zeros | [**Fill text to length**](/en/reference/pipeline-nodes.html#nodes) |
 | Split a text into a list | [**Split text into list**](/en/reference/pipeline-nodes.html#split-text-into-list) |
 | Remove HTML tags | [**HTML to text**](/en/reference/pipeline-nodes.html#html-to-text) |
