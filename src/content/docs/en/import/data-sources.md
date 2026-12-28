@@ -481,7 +481,7 @@ Two settings of a data source can delete products, and the second can unpublish 
 | Setting | What happens |
 | --- | --- |
 | A dataset's **Default operation**, set to **Delete products in the file** | Deletes the products and product variants whose identifiers the file lists |
-| The actions for **Products not in the file** or **Products not in any file** | Deletes or unpublishes the published product variants that no row matches. A product variant that isn't published is left alone |
+| The actions for **Products not in the file** or **Products not in any file** | Deletes or unpublishes the published product variants that no row matches — for a row without a SKU, see [which product variants it keeps](#product-variants-a-row-without-a-sku-keeps). A product variant that isn't published is left alone |
 
 The two are separate settings. A dataset that has both deletes the products its file lists and also
 runs its actions on the products the file doesn't list.
@@ -516,6 +516,38 @@ out an [unchanged file](#unchanged-files).
 
 For the records of a custom entity, see
 [records a data source deletes](/en/concepts/custom-entities.html#records-a-data-source-deletes).
+
+### Product variants a row without a SKU keeps
+
+The actions for **Products not in the file** and **Products not in any file** apply to one product
+variant at a time. A row with a SKU keeps the product variant that has the SKU. A
+[row without a SKU](/en/import/import-products.html#rows-without-a-sku) finds its product by the
+article number, and what it keeps depends on the dataset's **Default operation**:
+
+| **Default operation** | What a row without a SKU keeps |
+| --- | --- |
+| **Update existing products only** | Every product variant of the product, even if the row names a color or a size |
+| **Create new products and update existing ones** | Every product variant below what the row names: the whole product, one color in all its sizes, or a single product variant |
+
+**A more specific row for the same product takes precedence.** As soon as another row names one of
+the product's colors or product variants, the row for the whole product keeps nothing by itself: the
+actions apply to every product variant that the more specific rows leave out. In the same way, a row
+for one size of red ends what a row for red keeps.
+
+For example, the shirt `LINEN` is published in red in M and L, and in blue in M. The dataset creates
+new products and updates existing ones:
+
+| Rows for the shirt in the file | Kept | Not in the file |
+| --- | --- | --- |
+| `LINEN` | Red M, red L, blue M | None |
+| `LINEN` with the color red | Red M, red L | Blue M |
+| `LINEN`, and a row with the SKU of red M | Red M | Red L, blue M |
+
+So list a product in one way: one row with only its article number to keep all of it, or a row for
+every product variant to keep.
+
+For **Products not in any file**, the rows of all the data source's files count together: a row with
+a SKU in one file also limits what a row without a SKU in another file keeps.
 
 ### Archived products
 

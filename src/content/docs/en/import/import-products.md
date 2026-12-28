@@ -300,6 +300,8 @@ The `red`, `M` row holds the season because **an empty cell clears the value** w
 
 Importing the same file again creates nothing a second time: the row for blue in L then finds the product variant it created.
 
+On a data source that deletes, unpublishes or updates the products not in its files, a row without a SKU also decides which product variants are kept: see [product variants a row without a SKU keeps](/en/import/data-sources.html#product-variants-a-row-without-a-sku-keeps).
+
 ### Values the import leaves out
 
 A value that belongs to a color or a product variant the row didn't reach is left out, and the rest of the row is imported. The row counts as updated. The import's log has one warning for each such value, with its row and field — for the `green` row, on the color, the season and the weight:
