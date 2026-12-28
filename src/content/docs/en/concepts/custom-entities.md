@@ -166,7 +166,7 @@ Tick records in the list, and buttons for them appear above it, beside the numbe
 
 - **Translatable attributes:** export to **Excel**. A CSV file [fills a missing language with its fallback language's value](#what-the-file-contains), and importing it would save that value.
 - **Option lists and Country lists:** choose **Code** in the [export window](#what-the-file-contains). With yes/no columns, an import can't empty an attribute that held nothing before the bulk edit.
-- **Object reference (products):** don't map this column in the import. A row with a product in it isn't imported, so the import can't put these references back.
+- **Object reference (products):** clear the mapping of this column in the import, which suggests it. A row with a product in it isn't imported, so the import can't put these references back.
 
 To change values on the ticked records:
 
@@ -240,7 +240,7 @@ Column headers are the attribute **codes**, not the attribute names, so a file e
 
 The two formats differ on a translatable attribute, other than an Option list, that has no value in one language. **CSV** writes the value of that language's fallback language, so the cell is filled — unless the language has no fallback configured, in which case CSV leaves it empty too. **Excel** always leaves the cell empty. If you need to see which languages are genuinely untranslated, export to Excel.
 
-Reference attribute columns hold the same identifiers the import reads, so an exported file can be corrected and imported again as it is — see [Reference attribute columns in an import file](#reference-attribute-columns-in-an-import-file) for how those values are matched, and what happens when one of them matches nothing.
+Reference attribute columns hold the same identifiers the import reads, so an exported file can be corrected and imported again as it is, except for columns of [**Object reference (products)**](#change-many-records-at-once) attributes — see [Reference attribute columns in an import file](#reference-attribute-columns-in-an-import-file) for how those values are matched, and what happens when one of them matches nothing.
 
 Exporting needs the same permission as exporting products. If you don't see **Export**, ask an administrator for it.
 
