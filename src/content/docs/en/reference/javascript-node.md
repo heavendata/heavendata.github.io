@@ -38,7 +38,7 @@ A new node starts with a script that gives its input on unchanged — two commen
 | Text | a string |
 | A number | a number |
 | A yes/no value | `true` or `false` |
-| A date | a `Date` |
+| A date | a `Date`, in UTC: see [Dates](#dates) |
 | A list | an array, whole — so `input.map(…)` and `input.filter(…)` work. An empty item in it is `null` |
 | A value per language | an object; `input.get('en-US')` gives the text of one language |
 | A measurement set | an object with one number per measurement, by its code: `input.height` |
@@ -58,7 +58,7 @@ A custom attribute is read by its attribute code, as in `record.get('color')`.
 
 | Return | The node gives |
 | --- | --- |
-| A string, a number, `true` or `false`, a `Date` | That value |
+| A string, a number, `true` or `false`, a `Date` | That value. For a `Date`, see [Dates](#dates) |
 | A value per language that the script received, as `input` or from `record` | That value, unless it holds [assets](#assets). A script can pass one on, but can't build one |
 | An array of these | A list. An `undefined` item is left out; a `null` item is an **Empty value** in the list |
 | `undefined`, or no `return` | **No output** — an import leaves the stored value unchanged |
@@ -67,6 +67,25 @@ A custom attribute is read by its attribute code, as in `record.get('color')`.
 | Any other object | An error: see [Couldn't use the script's result](#messages-about-a-failed-script) |
 
 When a script has nothing to give, return `undefined` to keep what is stored, and `null` only to clear it on purpose. To check which one a script gives, [test the node in the Preview](/en/reference/pipeline-nodes.html#test-a-node-in-the-preview): give it **No output** as its input and read **Output**.
+
+### Dates
+
+**A script's time zone is UTC.** A **Date** attribute has no time zone, so its stored date and time reach the script as a time in UTC: May 1, 2026 is `2026-05-01T00:00:00.000Z`. `input.getDate()` and `input.getUTCDate()` both give `1`. A `Date` you return gives on the date and time it has in UTC.
+
+In an import, a date in a CSV file reaches the script as the text in the cell. To get a `Date`, add the node **Text to date** before the script, and choose the format the dates in the file are in. An Excel cell formatted as a date reaches the script as a `Date`.
+
+If the date only has to become text, use the node [Date to text](/en/reference/pipeline-nodes.html#date-to-text) instead of a script. To make it part of a longer text, write it with `toISOString()`:
+
+```js
+function convert(input, record) {
+  if (input === undefined) {
+    return undefined;
+  }
+  return 'Available from ' + input.toISOString().slice(0, 10);
+}
+```
+
+With May 1, 2026 as the input, it gives `Available from 2026-05-01`.
 
 ### Assets
 
@@ -122,7 +141,9 @@ How to open the log file is in [reading a log file](/en/troubleshooting/backgrou
 
 ### In the Preview
 
-The node's **Preview** runs the script on your test inputs, with the same limits, so a failing script shows there before it reaches an import or a feed. For a script that fails, **Output** reads *Couldn't preview the node. Try again, and contact support if it fails again.* — the reason is not shown there. To find it, read the script for the cases in the table above, or run the import or feed and read the message in its log file.
+The node's **Preview** runs the script on your test inputs, with the same limits, so a failing script shows there before it reaches an import or a feed. For a script that fails, **Output** says *Couldn't preview the node.*, then why, such as *The script stopped with an error on line 5.*, and what to do. The wording differs a little from the messages in the table above, which are the log file's.
+
+The Preview has no date among its test inputs: `2026-05-01` typed there reaches the script as text, so a script that calls a `Date` method fails.
 
 ## Related articles
 
