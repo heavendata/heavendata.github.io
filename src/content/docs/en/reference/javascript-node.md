@@ -72,7 +72,7 @@ When a script has nothing to give, return `undefined` to keep what is stored, an
 
 **A script's time zone is UTC.** A **Date** attribute has no time zone, so its stored date and time reach the script as a time in UTC: May 1, 2026 is `2026-05-01T00:00:00.000Z`. `input.getDate()` and `input.getUTCDate()` both give `1`. A `Date` you return gives on the date and time it has in UTC.
 
-In an import, a date in a CSV file reaches the script as the text in the cell. To get a `Date`, add the node **Text to date** before the script. An Excel cell formatted as a date reaches the script as a `Date`.
+In an import, a date in a CSV file reaches the script as the text in the cell. To get a `Date`, add the node **Text to date** before the script, and choose the format the dates in the file are in. An Excel cell formatted as a date reaches the script as a `Date`.
 
 If the date only has to become text, use the node [Date to text](/en/reference/pipeline-nodes.html#date-to-text) instead of a script. To make it part of a longer text, write it with `toISOString()`:
 
@@ -141,7 +141,7 @@ How to open the log file is in [reading a log file](/en/troubleshooting/backgrou
 
 ### In the Preview
 
-The node's **Preview** runs the script on your test inputs, with the same limits, so a failing script shows there before it reaches an import or a feed. For a script that fails, **Output** reads *Couldn't preview the node. Try again, and contact support if it fails again.* — the reason is not shown there. To find it, read the script for the cases in the table above, or run the import or feed and read the message in its log file.
+The node's **Preview** runs the script on your test inputs, with the same limits, so a failing script shows there before it reaches an import or a feed. For a script that fails, **Output** says *Couldn't preview the node.*, then why, such as *The script stopped with an error on line 5.*, and what to do. The wording differs a little from the messages in the table above, which are the log file's.
 
 The Preview has no date among its test inputs: `2026-05-01` typed there reaches the script as text, so a script that calls a `Date` method fails.
 
