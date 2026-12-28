@@ -14,7 +14,7 @@ The **JavaScript** node runs a function you write on a field's value. Your scrip
 | To | Use |
 | --- | --- |
 | Round a number, also to a price ending such as .99 | [**Round number**](/en/reference/pipeline-nodes.html#round-number) |
-| Take a part out of a text with a regular expression | [**Extract with regular expression**](/en/reference/pipeline-nodes.html#nodes) |
+| Get a part of a text with a regular expression | [**Extract with regular expression**](/en/reference/pipeline-nodes.html#nodes) |
 | Add leading zeros | [**Fill text to length**](/en/reference/pipeline-nodes.html#nodes) |
 | Split a text into a list | [**Split text into list**](/en/reference/pipeline-nodes.html#split-text-into-list) |
 | Remove HTML tags | [**HTML to text**](/en/reference/pipeline-nodes.html#html-to-text) |
