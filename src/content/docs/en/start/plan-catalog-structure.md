@@ -76,7 +76,7 @@ An [attribute](/en/concepts/attributes.html) holds one fact about a product. Giv
 | --- | --- |
 | One of a fixed set, such as a material, a fit or a target gender | [**Option list**](/en/concepts/option-lists.html), with **Maximum count** set to 1 where only one can be right |
 | Text that differs from product to product, such as a name | **Text** |
-| A description with formatting | **HTML formatted text**. A ready-made product type creates *Description* as **Text**; you can [swap it](/en/concepts/product-types.html#use-an-attribute-type-of-your-own). |
+| A description with formatting | **HTML formatted text**. A ready-made product type creates *Description* as **Text**; you can [swap it](/en/concepts/product-types.html#use-an-attribute-type-of-your-own) before you choose **Create**. |
 | A yes-or-no fact | **Yes/no** |
 | A count, such as stock | **Integer number**. **New attribute** doesn't list it: choose **Number with decimals**, then change **Type** on the **Settings** tab. |
 | One measurement, such as a weight | **Number with decimals** or **Integer number**, with a [unit](/en/concepts/measurements.html) |
@@ -89,7 +89,7 @@ An [attribute](/en/concepts/attributes.html) holds one fact about a product. Giv
 
 **Look twice before you choose Text.** People type *navy*, *Navy* and *dark blue* for one color, so a filter shows three values for it, and each has to be translated on its own. An Option list defines each value once, with its translations.
 
-**A ready-made product type creates many of its attributes, such as *Color* and *Fabric*, as Text** with values to pick from, and accepts any other value too. If you want an Option list instead, [swap the attribute](/en/concepts/product-types.html#use-an-attribute-type-of-your-own) before you choose **Create**, because its type is fixed afterwards.
+**A ready-made product type creates many of its attributes, such as *Color* and *Fabric*, as Text** with values to pick from. Such an attribute accepts any other value too. If you want an Option list instead, [swap the attribute](/en/concepts/product-types.html#use-an-attribute-type-of-your-own) before you choose **Create**, because its type is fixed afterwards.
 
 ### Translatable or not
 
