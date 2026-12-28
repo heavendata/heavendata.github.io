@@ -109,7 +109,7 @@ Some examples:
 | Write the availability | *Stock* **Greater than** `0` | Text `in stock` | Text `out of stock` |
 | Fill an empty short description | *Short description* **Is empty** | Input *Description* | Input *Short description* |
 | Ignore a supplier's `-` in an import | *Material* **Equals** `-` | **No output**, to leave the stored value unchanged, or **Empty value**, to clear it | Input *Material* |
-| Correct one spelling in a bulk edit | *Material* **Contains** `cott` | Text `Cotton` | Input *Material*, to keep all other values |
+| Use one name for a material in a bulk edit | *Material* **Contains** `cott` | Text `Cotton`, which replaces the whole value | Input *Material*, to keep the other materials |
 
 **For a third case, use a second If/then/else.** Connect it to the first one as an input, and choose it as the first one's **Otherwise output**.
 
@@ -119,11 +119,11 @@ The type of an input decides its conditions:
 
 | The input | Is compared as | Conditions |
 | --- | --- | --- |
-| A number or money attribute, or the node **Calculate** | A number | **Equals**, **Not equal**, **Greater than**, **Lower than** and so on, **Is empty** |
+| A number or money attribute, or the node **Calculate** or **Round number** | A number | **Equals**, **Not equal**, **Greater than**, **Lower than** and so on, **Is empty** |
 | A date attribute | A date | The same comparisons with a date you enter, **Is null**, **Is not null** |
 | A yes/no attribute, or the node **Text to yes/no** or **Combine yes/no values** | Yes or no | The switch **Value**: on for yes, off for no |
 | An Option list or Country list attribute | Its options or countries | **Includes any of**, **Includes all of**, **Includes none of**, **Is empty**, **Is not empty** |
-| Any other attribute that holds a list, such as **Assets** | A list | **Includes**, **Does not include**, **In**, **Not in**, **Is empty**, **Is not empty** |
+| Any other attribute that holds a list, such as **Assets**, or the node **Split text into list** | A list | **Includes**, **Does not include**, **In**, **Not in**, **Is empty**, **Is not empty** |
 | Anything else, such as a text attribute or most other nodes | Text | **Equals**, **Contains**, **Starts with**, **Ends with** and their opposites, **Is empty**, **Is not empty** |
 
 **In an import, every column of the file is compared as text.** To compare a column as a number, add the node **Calculate** between its **Source field** and **If/then/else**, and leave its settings as they are: it then gives the column's number unchanged.
@@ -132,7 +132,7 @@ A condition compares an input with a value you enter, not with another input or 
 
 #### What a condition matches
 
-The conditions match as they do in a [filter](/en/products/product-list.html#what-a-condition-matches):
+The conditions match as they do in a [filter](/en/products/product-list.html#what-a-condition-matches), except on [translatable fields](#translatable-fields):
 
 - Upper and lower case count as the same.
 - **A condition that excludes something also matches an input without a value.** *Material* **Not equal** `Cotton` matches a product without a material, and a yes/no input with **Value** off matches a product that has no value for it.
@@ -142,11 +142,11 @@ The conditions match as they do in a [filter](/en/products/product-list.html#wha
 
 #### Translatable fields
 
-**If a condition reads a translatable field, the node decides for each language on its own.** In the example with the short description, a product that has a short description in English only gets that one in English, and its *Description* in German. A language in which none of the node's inputs has a value gets no output.
+**If a condition reads a translatable field, the node decides for each language on its own.** In the example with the short description, a product that has a short description in English only gets that one in English, and its *Description* in German. A language gets no output if none of the fields that the conditions and outputs use has a value in it.
 
-**If no condition reads a translatable field, the node decides once,** and gives the output with all its languages.
+**The node decides once for all languages** if no condition reads a translatable field, or if the product has no value in any language for the translatable fields that the conditions read. It then gives the output with all its languages.
 
-**In a CSV or Excel feed, a column can stay empty if only one of the two outputs is translatable** and no condition reads a translatable field, for example *Description* if *On sale* is yes, and otherwise the text `n/a`. To avoid this, map one output column for each language, and choose the field of that language in the **Source field**, such as *Description (en-US)*.
+**In a CSV or Excel feed, a column can stay empty if only one of the two outputs is translatable** and no condition reads a translatable field, for example the text `n/a` if *On sale* is yes, and otherwise *Description*. To avoid this, map one output column for each language, and choose the field of that language in the **Source field**, such as *Description (en-US)*.
 
 ### Patterns in Join texts
 
