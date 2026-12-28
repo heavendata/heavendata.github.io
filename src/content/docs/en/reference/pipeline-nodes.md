@@ -268,14 +268,14 @@ For December 14, 2026, 13:45, it writes:
 
 - **Upper and lower case matter in a pattern:** `MM` is the month, `mm` the minutes. The letters are the same as in an import's [Date format](/en/import/import-products.html#date-format).
 - **The names of months and weekdays are in English,** whatever your account's languages are.
-- **The node doesn't convert between time zones.** It writes the date and time as they are stored, and the offset is always `+00:00`.
+- **The offset is always `+00:00`.** The node has no time zone setting, and writes the date and time of a **Date** attribute as they are stored.
 - **The result is text.** A CSV channel's **Date format** doesn't change it, and an Excel or JSON feed gets a text, not a date.
 
-If the node can't use a pattern, such as `'today'`, which contains no part of a date, you can't save the channel or data source until you correct it.
+If the node can't use a pattern, such as `'today'`, which contains no part of a date, its settings say so under **Pattern**. You can't save a channel or data source until you correct it.
 
 ### Shift date
 
-**Shift date** adds months, weeks, days and hours to a date. A negative number moves the date earlier. The node adds the months first, then the weeks, the days and the hours:
+**Shift date** adds months, weeks, days and hours to a date. A negative number moves the date earlier. The node's card says what it does, such as *Subtracts 2 weeks*. The node adds the months first, then the weeks, the days and the hours:
 
 | Date | Settings | Result |
 | --- | --- | --- |
@@ -295,14 +295,16 @@ If the node can't use a pattern, such as `'today'`, which contains no part of a 
 
 | The input | How it is read |
 | --- | --- |
-| A **Date** attribute, or a date from another node | As it is |
-| A column of an import's file | With the import's [Date format](/en/import/import-products.html#date-format) |
+| A **Date** attribute, a date from another node, or an Excel cell formatted as a date | As it is |
+| Text in an import's file | With the import's [Date format](/en/import/import-products.html#date-format) |
 | A text attribute, in a feed, in [Copy values between attributes](/en/products/copy-values-between-attributes.html) or in a bulk edit | As an ISO date, such as `2026-12-14`. Another format is read with the month before the day, so `03.04.2026` is March 4. If the text isn't in ISO format, add **Text to date** first and choose its format there |
-| A list, or a translatable attribute | Each item, or each language, on its own. What isn't a date is left out |
+| Text with an offset, such as `2026-12-14T00:30:00+01:00` | Converted to UTC, which can change the day: here to December 13, 23:30 |
+| A number | As seconds since January 1, 1970. So an Excel date in a cell formatted as a number becomes a date in 1970: format the cell as a date |
+| A list, or a translatable attribute | Each item, or each language, on its own. An item that isn't a date is left out. In a bulk edit, the attribute then [keeps its whole list](/en/products/bulk-edit.html#when-a-product-keeps-its-value) |
 
-**If the input isn't a date, the nodes give [No output](#no-output-and-empty-value)**, and so does **Shift date** if the result is outside the years 1 to 9999. In a feed the field is then empty, and an import or a copy leaves the stored value unchanged. The log file has no entry for it. A [bulk edit](/en/products/bulk-edit.html#when-a-product-keeps-its-value) also keeps the value, but its log file names it.
+**If the input can't be read as a date, the nodes give [No output](#no-output-and-empty-value)**, and so does **Shift date** if the result is outside the years 1 to 9999. In a feed the field is then empty, and an import or a copy leaves the stored value unchanged. The log file has no entry for it. A [bulk edit](/en/products/bulk-edit.html#when-a-product-keeps-its-value) also keeps the value, but its log file has an entry.
 
-**In an import, an empty cell of a CSV file doesn't clear the stored date** if one of these nodes reads it: the cell counts as **No output**. An empty cell of an Excel file does clear it.
+**In an import, an empty cell of a CSV file doesn't clear the stored value** if one of these nodes reads it: the node gives **No output**. An empty cell of an Excel file does clear it.
 
 ### Lists of assets
 
