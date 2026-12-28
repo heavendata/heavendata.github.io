@@ -16,7 +16,7 @@ A download always has every field. In a feed you choose the fields.
 
 | Export | One row for each | Download it under | Order of the rows |
 | --- | --- | --- | --- |
-| **Attributes** | [Custom attribute](/en/concepts/attributes.html) | **Settings → Attributes & sections**, then **Attributes list** in the **More actions** menu (⋯) | By section name, then in the order of the section |
+| **Attributes** | [Custom attribute](/en/concepts/attributes.html) | **Settings → Attributes & sections → Attributes list** | By section name, then in the order of the section |
 | **Attribute sections** | Attribute section | **Settings → Attributes & sections** | By name |
 | **Languages** | [Language of your account](/en/concepts/languages.html) | **Settings → Languages** | By language code |
 | **Image variants** | [Image variant](/en/assets/asset-variants.html) | **Settings → Assets → Image variants** | By name |
@@ -49,7 +49,7 @@ A [template channel](/en/channels/templates.html) can't read settings or product
 These steps are for the six exports under **Settings**. Product variant prices are downloaded from the product list instead: see [Exporting prices](/en/products/product-list.html#exporting-prices).
 
 1. Open the page from the [table above](#what-you-can-export). To export only some rows, set a filter or select them first.
-2. Choose **Export** in the **More actions** menu (⋯) at the top of the page.
+2. Choose **Export** in the **More actions** menu (⋯) in the header.
 3. Choose which rows to export:
 
    | Option | Exports |

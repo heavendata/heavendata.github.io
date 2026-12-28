@@ -146,7 +146,7 @@ The checkbox list shows in the product editor and on a custom entity record's pa
 
 ## Work with records
 
-In the sidebar, every custom entity is listed by its name under **Catalog**, below **Products**. Select one to open its records, and select **New ‹name›** — for example **New Manufacturers** — to add a record by hand. In the **More actions** menu (⋯) in the header, **Import** reads records from a file, and **Export** writes them to an Excel or a CSV file — see [Import records](#import-records) and [Export records](#export-records). To delete records, see [Delete records](#delete-records).
+In the sidebar, every custom entity is listed by its name under **Catalog**, below **Products**. Select one to open its records, and select **New ‹name›** in the header — for example **New Manufacturers** — to add a record by hand. **Import** and **Export** are in the **More actions** menu (⋯) beside it: see [Import records](#import-records) and [Export records](#export-records). To delete records, see [Delete records](#delete-records).
 
 ### Add files to a record
 
@@ -174,21 +174,21 @@ A record isn't saved while the field holds too few or too many files. For the la
 
 ### Export records
 
-**Export**, in the **More actions** menu (⋯) in the header of the entity's list, writes its records to an Excel or a CSV file. Use it to bulk-edit records in a spreadsheet and import them back, to hand the data to someone outside the PIM, or to copy an entity's records to another account.
+**Export**, in the **More actions** menu (⋯) in the header of the custom entity's list, writes its records to an Excel or a CSV file. Use it to edit many records in a spreadsheet and import them back, to hand the data to someone outside heavendata, or to copy a custom entity's records to another account.
 
 Choose which records to export:
 
 |Option |Exports |
 --- | ---
-|All | Every record of the entity.
+|All | Every record of the custom entity.
 |‹n› filtered | The records the list filter currently matches. Available once a filter is set and matches at least one record; until then it reads `Filtered` with no count.
 |‹n› selected | The records you ticked in the list. Available once at least one row is selected; until then it reads `Selected` with no count.
 
-The dialog starts on the narrowest option that applies — your selection if you have one, otherwise your filter, otherwise all records — and follows the list while it is open, so you can change the filter or the selection behind the dialog without reopening it. An option that does not apply is shown greyed out with a note saying what to do to enable it, rather than hidden.
+The window starts on the narrowest option that applies — your selection if you have one, otherwise your filter, otherwise all records — and follows the list while it is open, so you can change the filter or the selection behind the window without reopening it. An option that does not apply is shown grayed out with a note saying what to do to enable it, rather than hidden.
 
 Ticking rows works over any number of records: select all, then untick the few you do not want, and the export covers everything the filter matches except those.
 
-Choose **Excel** or **CSV** as the format, then select **Export**. The file is produced as a background job, so it is safe to close the dialog or leave the page — the job keeps running. The dialog shows the job's progress in place and offers **Download** when it finishes. You can also find the job later under **Settings > Background jobs**, named `Export ‹entity name›` — see [Background jobs](/en/troubleshooting/background-jobs.html). That list needs its own permission, so you may be able to export without being able to open it; download from the dialog if you are not sure.
+Choose **Excel** or **CSV** as the format, then select **Export**. The file is produced as a background job, so it is safe to close the window or leave the page — the job keeps running. The window shows the job's progress in place and offers **Download** when it finishes. You can also find the job later under **Settings > Background jobs**, named `Export ‹entity name›` — see [Background jobs](/en/troubleshooting/background-jobs.html). That list needs its own permission, so you may be able to export without being able to open it; download from the window if you are not sure.
 
 The file is named `‹account key›_‹entity key›`. The entity key is lower-cased and any character that is not a letter or a digit becomes `-`, so the key `sales_channel` gives `…_sales-channel`. The account key is used as it is.
 
@@ -213,7 +213,7 @@ The two formats differ on a translatable attribute, other than an Option list, t
 
 Reference attribute columns hold the same identifiers the import reads, so an exported file can be corrected and imported again as it is — see [Reference attribute columns in an import file](#reference-attribute-columns-in-an-import-file) for how those values are matched, and what happens when one of them matches nothing.
 
-Exporting needs the same permission as exporting products. If the menu has no **Export**, ask an administrator for it.
+Exporting needs the same permission as exporting products. If you don't see **Export**, ask an administrator for it.
 
 ### Import records
 

@@ -152,8 +152,8 @@ The search's entry in the API reference, and in the
 
 Mark the attribute **Indexed**:
 
-1. In the app, open **Settings** > **Attributes & sections**, choose **Attributes list** in the
-   **More actions** menu (⋯) in the header, and select **Edit attribute** (✎) on the attribute's row. For a custom entity's attribute, open the custom
+1. In the app, open **Settings** > **Attributes & sections** > **Attributes list** and select
+   **Edit attribute** (✎) on the attribute's row. For a custom entity's attribute, open the custom
    entity under **Settings** > **Custom entities** and edit the attribute there.
 2. On the **General** tab, turn on **Indexed**.
 3. Select **Save**. For a custom entity's attribute, select **Done**, then **Save** on the custom entity's

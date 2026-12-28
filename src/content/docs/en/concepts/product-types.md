@@ -22,7 +22,7 @@ If you want product names and descriptions in several languages, [set up your la
 1. In the sidebar, open **Settings → Product types** and choose **New product type**.
 2. The **New product type** page shows **Blank product type** first, then the ready-made product types as cards in their groups. Each card shows the name, how many attributes and variant configurations it brings, and the kinds of product it covers, such as *T-shirts, blouses, shirts, polo shirts*.
 3. Type into **Search product types** to filter. The search matches a product type's name, its group, and every kind of product it covers. A card that matches only by a covered product shows which one, as *Covers "Sneakers"*. One search often finds several cards: `sneaker` finds *Shoes* (*Covers "Sneakers"*) and *Socks & hosiery* (*Covers "Sneaker Socks"*). While a search is typed, *Blank product type* is hidden and the count beside the title shows how many cards match.
-4. Select the card. The product type's page opens with everything the ready-made product type brings, and nothing is created yet. To choose another card instead, select **Show pages above**, the icon before the page's title, and then **New product type**.
+4. Select the card. The product type's page opens with everything the ready-made product type brings, and nothing is created yet. To choose another card instead, choose **Cancel**.
 
 If nothing matches, the page says *No product types match "‹your search›"* and offers **Clear search**.
 
@@ -52,7 +52,7 @@ Reuse works by the attribute's [role](./attribute-roles.html#a-ready-made-produc
 
 Choose **Create**. The new attributes and sections are created, then the product type, and the message *Product type "Tops & shirts" created* confirms it. The **Product types** list opens with the new product type in it.
 
-**Cancel** returns to the **New product type** page without creating anything. Once you have changed something, it first asks *Discard "Tops & shirts"?*, with **Discard product type** and **Keep editing**. Leaving the page any other way after a change, by **Show pages above**, the sidebar or the browser's back button, asks *Create "Tops & shirts"?* instead: **Create** creates the product type and goes on, **Discard** leaves without creating it, and **Cancel** stays on the page.
+**Cancel** returns to the **New product type** page without creating anything. Once you have changed something, it first asks *Discard "Tops & shirts"?*, with **Discard product type** and **Keep editing**. Leaving the page any other way after a change, by the sidebar, the browser's back button or **Show pages above** (the icon before the page's title, which lists **Settings**, **Product types** and **New product type**), asks *Create "Tops & shirts"?* instead: **Create** creates the product type and goes on, **Discard** leaves without creating it, and **Cancel** stays on the page.
 
 What **Create** creates:
 

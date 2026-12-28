@@ -16,6 +16,8 @@ Export | Opens **Export products**; see [Exporting products](#exporting-products
 Import | Opens a menu: **Products** imports products from a file, **Products to delete** deletes the products a file lists. See [Import or delete products from a file](/en/import/import-products.html); for files that arrive regularly, use a [data source](/en/import/data-sources.html) instead.
 New product | Create a new product.
 
+While the list shows **Archived**, **Import** and **New product** are not there; see [Archived products in the list](#archived-products-in-the-list).
+
 ## List toolbar
 
 Element | Description
@@ -120,10 +122,10 @@ While **Archived** is chosen, a line above the list toolbar says *Only archived 
 
 Under **Archived**, search, filters, columns, sorting and **List product variants** work as usual, but on the archived products only. What differs:
 
-- **The products can't be changed.** Clicking a product opens it to view, if you have the permission **Edit products**.
+- **Clicking a product opens it to view,** if you have the permission **Edit products**.
 - **Actions offers Unarchive and Delete only.** Each needs its [permission](/en/products/archive-products.html).
 - **Filtering on Status doesn't help.** The list shows every archived product as **Archived**, but the filter counts it as **Draft**. **Published**, **Modified** and **Partially published** find nothing, also in a [product view](#product-views).
-- **The header has Export only.** **Import** and **New product** are not shown.
+- **Of the header's buttons, only Export is shown.**
 - **If a product is only partly archived,** the list shows its archived product variants here and the others under **Latest saved data**.
 
 If a search under **Latest saved data** doesn't find a product you know, look under **Archived** too.

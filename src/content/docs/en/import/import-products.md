@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-To import products from a file, open the [product list](/en/products/product-list.html) and select **Import** → **Products**. To delete the products a file lists, select **Import** → **Products to delete** instead — see [Delete products](#delete-products). Both walk one file through a few steps, end on a **Review** step that says what the job will do, and then run in the background.
+To import products from a file, open the [product list](/en/products/product-list.html) and select **Import** → **Products** in its header. To delete the products a file lists, select **Import** → **Products to delete** instead — see [Delete products](#delete-products). Both walk one file through a few steps, end on a **Review** step that says what the job will do, and then run in the background.
 
 Use these for a one-off file. For a file that arrives again and again — from a supplier, or every night — set up a [data source](/en/import/data-sources.html), which keeps its mapping and runs on a schedule; a supplier can upload the files to the [heavendata FTP server](/en/import/ftp-pull.html). To run a file through a data source's existing mapping instead, use **Upload and import** on the data source — see [running files you have to hand](/en/import/data-sources.html#running-files-you-have-to-hand).
 
@@ -14,7 +14,7 @@ Use these for a one-off file. For a file that arrives again and again — from a
 | Create products, or change products you already have | **Import** → **Products** | **Upload** · **Map columns** · **Import options** · **Review** | **Import products** |
 | Delete products | **Import** → **Products to delete** | **Upload** · **Map columns** · **Review** | **Delete products** |
 
-**Import** is a button in the header of the product list, at the top right between **Export** and **New product**. If you cannot see it, you lack the permission to import products — ask an administrator for it. That one permission covers both menu items, deleting included.
+If you don't see **Import**, check that the list shows **Latest saved data**, not **Archived**. Otherwise you lack the permission to import products — ask an administrator for it. That one permission covers both menu items, deleting included.
 
 Every step has the same footer: **Cancel** at the left, and the step's own button at the right — **Next** on every step before **Review** — with **Back** beside it from the second step on. Nothing is imported or deleted until you select the button on **Review**.
 

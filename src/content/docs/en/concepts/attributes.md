@@ -118,7 +118,7 @@ Labels are separate from **Translatable**: every attribute can have labels, whil
 
 A section's own page has no search. Every name and code is shown in full, however long, so your browser's find in page (Ctrl+F, or ⌘F on a Mac) finds an attribute in a long section by either.
 
-The **Attributes list** shows every attribute with its **Label**, **Code**, **Section**, **Type**, **Roles** and **Visibility**, and whether it is **Translatable**. To open it, go to **Settings → Attributes & sections** and choose **Attributes list** in the **More actions** menu (⋯) in the header. Select a row, or its ✎ **Edit attribute**, to change the attribute; select the name under **Section** to open its section.
+The **Attributes list** shows every attribute with its **Label**, **Code**, **Section**, **Type**, **Roles** and **Visibility**, and whether it is **Translatable**. To open it, choose **Attributes list** beside the page under **Settings → Attributes & sections**. Select a row, or its ✎ **Edit attribute**, to change the attribute; select the name under **Section** to open its section.
 
 **Export**, in the **More actions** menu (⋯) of the **Attributes list**, writes all, the filtered or the selected attributes to an Excel or a CSV file, with every field whichever columns the list shows. **Attributes & sections** exports the sections the same way. Both are also available as a feed: see [Export settings and prices](/en/channels/settings-and-prices.html).
 

@@ -13,7 +13,7 @@ You need the permission **Publish products**. To publish or unpublish many produ
 
 | From | How | What the window offers |
 | --- | --- | --- |
-| The product editor | Open ⋯ **More actions** and choose **Publish or unpublish product variants**, or select the status beside the product's name in the header. The product needs at least one product variant and can't be archived. | Publish, unpublish, and publish saved changes |
+| The product editor | Open ⋯ **More actions** and choose **Publish or unpublish product variants**, or select the status beside the product's name in the header. The product needs at least one product variant, and must not be archived. | Publish, unpublish, and publish saved changes |
 | The product list | Select the product's status in the **Status** column. | Publish and unpublish |
 
 The window lists the product's product variants. When the product is split more than once, for example by color and then by size, the sizes are grouped under each color.
