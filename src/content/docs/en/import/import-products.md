@@ -327,6 +327,17 @@ To give a product variant its SKU with a later import, put the SKU, the article 
 
 **For a product without product variants, add the SKU on the product's page instead.** An import row with a new SKU doesn't find it by the article number and creates a second product.
 
+## Rows whose SKU is refused
+
+If the identifier attribute has a [value format](/en/concepts/attributes.html#value-formats), the import can refuse a row's SKU, for example a mistyped GTIN. **Such a row isn't treated as a row without a SKU**, and it never creates a new product:
+
+| The refused SKU | What happens to the row |
+| --- | --- |
+| A product already has it, stored before you chose the format | It changes that product and leaves the SKU as it is. |
+| No product has it | It isn't imported, and the log file says why. Correct the SKU and import again. |
+
+One row with a SKU no product has is still imported, with **Create new products** on: a row with the article number of a product split by color can add a product variant in a color the product doesn't have yet. That product variant has no SKU, and the row's shared values, such as the name, change the product.
+
 ## Products split by an Option list
 
 If an [Option list](/en/concepts/option-lists.html) such as *Color* splits a product into product variants, a row names the color by its options' codes or labels, as in [any column for an Option list](/en/concepts/option-lists.html#import-values-into-an-option-list). Separate several options with the **Value separator**, `|` by default. Their order makes no difference: `red|blue` and `blue|red` find the same color.
