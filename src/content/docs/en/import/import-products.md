@@ -174,7 +174,7 @@ A custom format needs a pattern: until you enter one, **Next** stays disabled an
 
 | In the file | What happens |
 | --- | --- |
-| A date that does not match the format you chose | It is not read: the product is imported without that value, and the import's log names the value as not recognized as a date. |
+| A date that does not match the format you chose | It is not read: the product is imported without that value, and the run's log file names the value as not recognized as a date. |
 | A date written another way, while the Date format is still the default | It is still read where it can be, month before day — so choose a format whenever your file writes the day first. |
 | An Excel cell formatted as a date | It is read as the date it is, whatever the Date format says. |
 
@@ -297,9 +297,9 @@ On a data source with actions for **Products not in the file** or **Products not
 
 A row names a product variant by its values for the attributes that split the product, such as its color and its size. If the color is a text attribute, a misspelled color together with a size creates a product variant, so check these values before you turn the option on. For a color that is an Option list, see [Products split by an Option list](#products-split-by-an-option-list).
 
-If the product has no product variants, the row changes all its values, whichever way the option is set. **If several products without product variants have the same article number, the row changes only one of them**, and the log has no warning. If they have SKUs, put the SKU in each row; if not, [add the SKUs](#adding-the-skus-later) first.
+If the product has no product variants, the row changes all its values, whichever way the option is set. **If several products without product variants have the same article number, the row changes only one of them**, and the run's log file has no warning. If they have SKUs, put the SKU in each row; if not, [add the SKUs](#adding-the-skus-later) first.
 
-**For a new product, put the complete rows first.** If the first row of a new article number has no color or no size, the import can create a product without product variants, as [Import options](#3--import-options) explains. The rows after it then overwrite each other's values on that product, and the log has no warning.
+**For a new product, put the complete rows first.** If the first row of a new article number has no color or no size, the import can create a product without product variants, as [Import options](#3--import-options) explains. The rows after it then overwrite each other's values on that product, and the run's log file has no warning.
 
 For example, the shirt `LINEN` is split by color, then size. It exists in red in M and L, and in blue in M. The season is stored for each color and the weight for each size. `article` is mapped to the attribute with the base code role, and `color` and `size` to the attributes that split the shirt:
 
@@ -328,7 +328,7 @@ Importing the same file again creates nothing a second time: the row for blue in
 
 ### Values the import leaves out
 
-A value that belongs to a color or a product variant the row didn't reach is left out, and the rest of the row is imported. The row counts as updated. The import's log has one warning for each such value, with its row and field — for the `green` row, on the color, the season and the weight:
+A value that belongs to a color or a product variant the row didn't reach is left out, and the rest of the row is imported. The row counts as updated. The run's log file has one warning for each such value, with its row and field — for the `green` row, on the color, the season and the weight:
 
 | **Create new products** | The warning | What to do |
 | --- | --- | --- |
@@ -339,11 +339,11 @@ A value that belongs to a color or a product variant the row didn't reach is lef
 
 | Option | What the row publishes |
 | --- | --- |
-| **Publish new products** | Nothing. The identifier attribute is always **Required**, so what the row creates can't be published until it has a SKU. The log has a warning. |
+| **Publish new products** | Nothing. The identifier attribute is always **Required**, so what the row creates can't be published until it has a SKU. The run's log file has a warning. |
 | **Apply changes to published products** | Its changes, on the product variants that are already published. If the row creates a product variant, that one stays unpublished; the row's other changes, such as a new name, still reach the published product variants. With **Publish new products** or **Publish modified products** as well, see below the table. |
 | **Publish modified products** | The product variant it names, if that has a SKU and the import may create products. A row that names only the product or a color publishes nothing, and neither does a row for a product without product variants. |
 
-In two combinations, a row publishes less than the table says, and the log has a warning:
+In two combinations, a row publishes less than the table says, and the run's log file has a warning:
 
 - **Publish new products** with **Apply changes to published products**: a row that creates a product variant publishes nothing, not even a new name.
 - **Apply changes to published products** with **Publish modified products**, which only a data source can combine: with **Create new products** on, a row that names an existing product variant that has no SKU publishes nothing, not even a new name.
@@ -418,7 +418,7 @@ In a CSV file, put a cell with several keys in quotation marks, for the same rea
 
 **Don't map an empty column to Categories.** **Map columns** [suggests no field for it](#2--map-columns), and doesn't warn you if you map it to **Categories** yourself. A file exported from the product list with **Visible product attributes** before the end of December 2026 can hold an empty **Categories** column.
 
-**A row with a key that none of your categories has is not imported**, and the import's log names the key. The import doesn't create the category.
+**A row with a key that none of your categories has is not imported**, and the run's log file names the key. The import doesn't create the category.
 
 This works the same in an import from a [data source](/en/import/data-sources.html).
 
@@ -446,7 +446,7 @@ If your file has more than one name in a cell, [split the cell](#several-tags-in
 
 **Don't map an empty column to Tags.** **Map columns** [suggests no field for it](#2--map-columns), and doesn't tell you that it is empty if you map it to **Tags** yourself. A file exported from the product list with **Visible product attributes** can [hold such a column](/en/products/product-list.html#exporting-products).
 
-**The import doesn't create tags.** A row with a name that none of your tags has is not imported, and the import's log says so: *The tag "Sumer campaign" doesn't exist.* Create the tag under **Settings → Tags**, or correct the file, and import again. If the mapping to **Tags** was suggested, **Map columns** already warns you when it finds such names in the rows it checks. A mapping you made or changed yourself gets no warning.
+**The import doesn't create tags.** A row with a name that none of your tags has is not imported, and the run's log file says so: *The tag "Sumer campaign" doesn't exist.* Create the tag under **Settings → Tags**, or correct the file, and import again. If the mapping to **Tags** was suggested, **Map columns** already warns you when it finds such names in the rows it checks. A mapping you made or changed yourself gets no warning.
 
 The tags change at once, on a published product too, whichever publish option you choose.
 

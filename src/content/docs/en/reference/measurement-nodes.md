@@ -1,6 +1,6 @@
 ---
 title: "Measurement nodes"
-description: "The three field processing pipeline nodes for measurements — Text to measurements, Convert unit and Measurements to text: every setting, the presets and the pattern placeholders, what each node outputs, and the log warning a refused value leaves."
+description: "The three field processing pipeline nodes for measurements — Text to measurements, Convert unit and Measurements to text: every setting, the presets and the pattern placeholders, what each node outputs, and the warning a refused value leaves in the log file."
 sidebar:
   order: 6
 ---
@@ -119,7 +119,7 @@ A node's [Preview](/en/reference/pipeline-nodes.html#test-a-node-in-the-preview)
 
 ## When a value is refused
 
-A node that can't handle a value leaves **that field** out of the record, as any node does — see [when a node can't build a value](/en/reference/pipeline-nodes.html#when-a-node-cant-build-a-value). The run's log has one warning for the value. Each message begins *The record was imported without this field's value.* in an import, or *The record was exported without this field's value.* in a feed, and goes on as below.
+A node that can't handle a value leaves **that field** out of the record, as any node does — see [when a node can't build a value](/en/reference/pipeline-nodes.html#when-a-node-cant-build-a-value). The run's log file has one warning for the value. Each message begins *The record was imported without this field's value.* in an import, or *The record was exported without this field's value.* in a feed, and goes on as below.
 
 **Text to measurements** as the last node of a field with a unit, and an import into a field with a unit — as an import writes them:
 

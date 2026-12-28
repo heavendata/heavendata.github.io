@@ -261,7 +261,7 @@ Which columns the file must have, and which rows are refused for a missing value
 
 A row that updates an existing record keeps the record's name when the file has no column for the label attribute.
 
-The **Map columns** step of the import warns while a column the file needs is not mapped. If no row could be imported — the identifier attribute is not mapped, or the label attribute is not mapped and the custom entity has no identifier attribute — **Next** stays on **Map columns** and says which attribute to map a column to. The import starts only from the **Review** step that follows, which says what the import will do; its button is named after the custom entity, for example **Import Manufacturers**. Each row that is refused for a missing value is listed in the import log with the attribute and what to add.
+The **Map columns** step of the import warns while a column the file needs is not mapped. If no row could be imported — the identifier attribute is not mapped, or the label attribute is not mapped and the custom entity has no identifier attribute — **Next** stays on **Map columns** and says which attribute to map a column to. The import starts only from the **Review** step that follows, which says what the import will do; its button is named after the custom entity, for example **Import Manufacturers**. Each row that is refused for a missing value is listed in the run's log file with the attribute and what to add.
 
 #### Translatable columns in an import file
 
@@ -273,15 +273,15 @@ A reference attribute is imported by the **identifier** of the record it points 
 
 A row may reference records of the same entity that appear **earlier in the same file**, so an export of an entity that references itself — categories with a parent, for example — imports again as it is, as long as each referenced row comes before the rows that point to it.
 
-If an identifier matches no record of the referenced entity, the row is **not imported** and the import log names the attribute and the value. Fix the value, or create the missing record first, and import the row again.
+If an identifier matches no record of the referenced entity, the row is **not imported** and the run's log file names the attribute and the value. Fix the value, or create the missing record first, and import the row again.
 
 #### Asset attribute columns in an import file
 
 An **Assets** attribute is imported from file URLs: the import downloads each file and puts it on the record. Several URLs in one cell are separated by `|` (or by the **Value separator** set in the import's data format). The files the cell lists replace the files the record had in the attribute, and an empty cell removes them all.
 
-If a URL can't be downloaded, the record is imported, that attribute keeps the files it had, and the import log says why. [Columns that hold file URLs](/en/import/import-products.html#columns-that-hold-file-urls) covers which URLs work and what each warning means.
+If a URL can't be downloaded, the record is imported, that attribute keeps the files it had, and the run's log file says why. [Columns that hold file URLs](/en/import/import-products.html#columns-that-hold-file-urls) covers which URLs work and what each warning means.
 
-If the attribute is **Required**, a record can't be left without a file: the row is **not imported** when its cell is empty, or when a download fails and the record has no files in the attribute yet, as a new record never has. The import log names the attribute. A record that already has files there is still updated when a download fails, and keeps them.
+If the attribute is **Required**, a record can't be left without a file: the row is **not imported** when its cell is empty, or when a download fails and the record has no files in the attribute yet, as a new record never has. The run's log file names the attribute. A record that already has files there is still updated when a download fails, and keeps them.
 
 #### Option list columns in an import file
 

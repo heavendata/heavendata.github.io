@@ -133,7 +133,7 @@ A step that has log files of its own lists them under **Log files** inside the s
 | **Message** | What happened, and what to do about it |
 | **Time** | When it was written |
 
-A column no entry fills is left out. An export's log has no **Row**, for example: the records an export writes come from your catalog, not from a file.
+A column no entry fills is left out. An export's log file has no **Row**, for example: the records an export writes come from your catalog, not from a file.
 
 - **Errors**, **Warnings** and **Info**, above the list, each show how many entries the file has of that severity. Clear one to hide those entries.
 - **Search** keeps only the entries whose message, row, record, field or file contains what you type.
@@ -200,7 +200,7 @@ An import has one step for each dataset in the run, naming that dataset's file. 
 
 | What | How long it is kept |
 | --- | --- |
-| The run, its logs, and the download of the file a channel run created | 30 days |
+| The run, its log files, and the download of the file a channel run created | 30 days |
 | The import files the run read | 30 days, or the most recent 5,000 runs **of that data source** — whichever comes first |
 
 After that the run no longer appears in **Run history** or in **Background jobs**, and its files can no longer be downloaded or used to start the run again. Because the two clean-ups run on their own schedules, a run's files can go a few hours before the run itself does.

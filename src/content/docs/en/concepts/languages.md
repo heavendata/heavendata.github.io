@@ -123,7 +123,7 @@ The field you map the column to, and **Language code**, decide the language of a
 
 If a column is mapped to **Language code** but the file has no such column, or a record of an XML file leaves the element out, the last row of the table applies: the value goes into the default language, or your account's only language.
 
-**Don't map one column to Name and another to Name (en-US).** The import then takes only the columns with a language and leaves out the values for **Name**, without a line in the log. You can't choose both yourself, but the mapping suggested for a file you import yourself can hold both, so check it.
+**Don't map one column to Name and another to Name (en-US).** The import then takes only the columns with a language and leaves out the values for **Name**, without a line in the run's log file. You can't choose both yourself, but the mapping suggested for a file you import yourself can hold both, so check it.
 
 This applies to products and custom entity records, in a file you import yourself and in a [data source](/en/import/data-sources.html). A custom entity import has no **Language code** field, so a column mapped to **Name** always follows the last row of the table. A translatable **Option list** holds the same options in every language, so a column of codes needs no language, and a column of labels is mapped per language, such as **Color (label, en-US)**.
 
@@ -139,7 +139,7 @@ The import can't store the value in these cases:
 | Products | It is imported without the value. What the product had stays as it is. |
 | A custom entity | It isn't imported. A row whose cell for the attribute is empty is imported, and clears nothing. |
 
-The import's log names the row and the attribute, and says: *This field is translatable, so its value needs a language.* What to do depends on the mapping and on your account's languages:
+The run's log file names the row and the attribute, and says: *This field is translatable, so its value needs a language.* What to do depends on the mapping and on your account's languages:
 
 - If your account has no languages, add one under **Settings → Languages** first.
 - If a column is mapped to **Language code**, correct the code in the file or fill the empty cell. If your files always use that code, add it to the language's **Custom language codes** instead.
