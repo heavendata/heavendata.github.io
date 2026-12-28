@@ -37,7 +37,15 @@ These are two different results, and in an import they do opposite things:
 | **No output** | The field's stored value is **left unchanged** | The record has no value for the field |
 | **Empty value** | The field's stored value is **cleared** | The column is empty; a JSON feed writes `null` |
 
-Two nodes let you choose what they give when they have nothing to give: **Pick item from list**, under **Output if no item at this index**, and **Replace text**, under **Output if no match**. Both show the hint *In an import, No output leaves the field's stored value unchanged, and Empty value clears it.* [**If/then/else**](#ifthenelse) can give either one as its output. A **Source field** gives **No output** for a field the record doesn't have, unless **Return empty value if field is missing** is ticked.
+Some nodes let you choose what they give when they have nothing to give:
+
+| Node | Setting |
+| --- | --- |
+| **Pick item from list** | **Output if no item at this index** |
+| **Replace text**, **Extract with regular expression** | **Output if no match** |
+| [**Calculate**](#missing-numbers-in-calculate) | **Output if the values can't be calculated** |
+
+[**If/then/else**](#ifthenelse) can give either one as its output. A **Source field** gives **No output** for a field the record doesn't have, unless **Return empty value if field is missing** is ticked.
 
 To see which of the two a node gives, before you import anything, [test it in the Preview](#test-a-node-in-the-preview).
 
@@ -58,7 +66,7 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | --- | --- | --- | --- |
 | **Asset to public URL** | Assets | Gives the public URL of an asset's file | **Image variant**: *Original (key default)*, *Original (key original)*, then your [image variants](/en/assets/asset-variants.html) by name (*Original (key default)*). Both Original options give the same file under a different URL. |
 | **Build price** | Numbers | Makes one price from columns or fixed values, and finds or creates its [price list](/en/concepts/price-lists.html) | Nine fields, each a [value source](#value-sources): **Amount** (Constant value 0) · **Sale price** · **Currency code** · **Valid from** · **Valid until** · **Price list name** · **Price list external ID** · **Price list external ID system** (Constant value `erp`) · **Price list type**. **Amount**, **Currency code** and **Price list name** are required, and without all three it makes no price. An amount of 0 is a price. It needs at least one input connected, even when every field is a constant value. |
-| **Calculate** | Numbers | Adds, subtracts, multiplies or divides the inputs, or applies a formula | **Operation**: Add · Subtract · Multiply · Divide · Use formula (Add). **Value** (0): one more number the operation applies, after the inputs — the node sums itself up as *a + b + … + 0*. With Multiply or Divide, set **Value** to 1 to calculate with the inputs alone. With **Use formula**, **Formula**, in which the inputs are `a`, `b`, `c` and so on, in input order. Subtract and Divide start from the first input. |
+| **Calculate** | Numbers | Adds, subtracts, multiplies or divides the inputs, or applies a formula. By default, it gives **No output** if a number is missing: see [Missing numbers in Calculate](#missing-numbers-in-calculate) | **Operation**: Add · Subtract · Multiply · Divide · Use formula (Add). **Value** (empty): one more number the operation applies, after the inputs. Leave it empty to calculate with the inputs alone. With **Use formula**, **Formula**, in which the inputs are `a`, `b`, `c` and so on, in input order. Subtract and Divide start from the first input. **Output if the values can't be calculated**: No output · Empty value · Specific value (No output); **Output value** for Specific value. Under **Options**: **Use 0 for inputs that are missing, empty, or not a number** (off) |
 | **Change text case** | Text | Changes the text's case | **Case** (Uppercase): Uppercase · Lowercase · Title Case · Sentence case · camel · PascalCase · snake · UP · kebab-case · Train-Case · SCREAMING-KEBAB-CASE · Capitalize Words · Capitalize first letter · Invert case · Altern |
 | **Clean up HTML** | Text | Tidies HTML markup | **Remove element attributes, such as class or style** (off). It keeps `src` and `alt`, so an image still shows. |
 | **Combine yes/no values** | Yes/no values | Gives one yes/no value from several | **Operation**: All inputs must be true · One or more inputs must be true · Exactly one input must be true (All inputs must be true). **Negate** (off) |
@@ -87,6 +95,31 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | **Text to yes/no** | Text, Yes/no values | Tests the text against a condition and outputs one value if it holds and another if it doesn't | **Operator**: `= (equals)` · `!= (not equal)` · contains · does not contain · starts with · does not start with · ends with · does not end with · is empty · is not empty · matches regex (`= (equals)`) · **Value** (empty) · **Case sensitive** (off). Under **Output**: **True - condition matches** and **False - no match** |
 | **Trim whitespace** | Text | Removes whitespace at the start or end, or replaces duplicate whitespace with one space | **Remove whitespace at the start** (on) · **Remove whitespace at the end** (on) · **Replace duplicate whitespace with one space** (off) |
 | **Yes/no to text** | Text, Yes/no values | Writes a yes/no value as text | **Output if yes** (`1`) · **Output if no** (`0`) · **Output if empty** (`0`). An empty input gives the text of **Output if no**; **Output if empty** doesn't change that. |
+
+### Missing numbers in Calculate
+
+By default, **Calculate** gives a result only if every input it uses is a number. If one of them isn't, it gives [**No output**](#no-output-and-empty-value). With **Use formula**, it uses only the inputs that the formula names.
+
+For example, an import divides a supplier's *Stock* by 10, with the **Operation** Divide and the **Value** `10`. If a row has no stock, the product keeps the stock it has.
+
+These inputs count as missing:
+
+- **No output**, **Empty value**, empty text and an empty list
+- A text that can't be read as a number, such as `n/a`
+- With Add, Subtract, Multiply or Divide, a list with an item that isn't a number
+- A measurement set, and the output of [**Text to measurements**](/en/reference/measurement-nodes.html#text-to-measurements). In a feed, choose one measurement of the set in the **Source field** instead
+- In a feed, or in [Copy values between attributes](/en/products/copy-values-between-attributes.html), a translatable attribute with all its languages. Choose the field of one language in the **Source field** instead, such as *Description (en-US)*
+
+The number 0 is not missing, and a number with a unit, such as `12 kg`, is read as 12.
+
+**Two settings change the default:**
+
+- **Use 0 for inputs that are missing, empty, or not a number** calculates with 0 instead.
+- **Output if the values can't be calculated** gives **Empty value** or a number of your own instead of **No output**. It also applies to a division by 0, to a result that is too large, and to a formula that has no result for the record's values, such as the square root of a negative number, or that gets a list with several values. It doesn't apply to a mistake in the formula itself. **Pick item from list** gives a formula one value of a list.
+
+**In a bulk edit, a product whose read attributes are all empty [keeps its value](/en/products/bulk-edit.html#when-a-product-keeps-its-value)** with either setting, because the nodes don't run.
+
+**Calculate** writes no log entry for a missing number in an import or a feed.
 
 ### If/then/else
 
@@ -127,7 +160,7 @@ The type of an input decides its conditions:
 | An **Assets** or **Object reference** attribute | Empty or not | **Is empty**, **Is not empty**. The other conditions of a list are offered too, but they can't find a file or a record by its name: **Includes** never matches, and **Does not include** always does |
 | Anything else, such as a text attribute or most other nodes | Text | **Equals**, **Contains**, **Starts with**, **Ends with** and their opposites, **Is empty**, **Is not empty** |
 
-**In an import, every column of the file is compared as text.** To compare a column as a number, add the node **Calculate** between its **Source field** and **If/then/else**, and leave its settings as they are: it then gives the column's number unchanged.
+**In an import, every column of the file is compared as text.** To compare a column as a number, add the node **Calculate** between its **Source field** and **If/then/else**, and leave its settings as they are: it then gives the column's number unchanged, and **No output** for a cell [without a number](#missing-numbers-in-calculate).
 
 **In a feed, a field that isn't an attribute of the product itself takes only conditions that text has too**, such as **Equals**. Examples are *Created* and a field of a referenced record, such as *Brand > Founded*. The app offers number and date conditions for such a field, but you can't save the channel with one that text doesn't have, such as **Greater than**. To compare a number, add **Calculate** in between, as in an import.
 
@@ -306,6 +339,7 @@ Changing the node's settings keeps your test inputs, so you can switch **Output 
 A node that can't build a value leaves **that field** out of the record. The rest of the record is written, and the run goes on. In an import the value stored before stays; in a feed the record has no value for the field. That happens when:
 
 - a [JavaScript node's script fails](/en/reference/javascript-node.html#when-a-script-fails) — wherever it is in the pipeline, the nodes after it don't run. A script whose result can't be used is the exception: the node after it gets that error as its input, as below;
+- **Calculate**, with **Output if the values can't be calculated** left at **No output**, divides by 0, gets a result that is too large, or has a formula that gets a list with several values or has no result for the record's values. A mistake in the formula itself leaves the field out whatever you choose there. A [missing number](#missing-numbers-in-calculate) is not one of these cases;
 - a node gets another node's error as its input, and can't do anything with it;
 - a node gets a value of a type it can't take. A feed's log entry begins *Couldn't use a value because a node can't take it. Check the source data and the node's settings.*; an import's says *This value couldn't be converted for this field. Check the value in the file and the field's mapping, and import again.*
 
