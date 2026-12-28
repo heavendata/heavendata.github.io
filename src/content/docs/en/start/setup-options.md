@@ -10,7 +10,7 @@ After sign-up, heavendata asks how to set up your account and offers three optio
 | Option | What it does | Choose it when |
 | --- | --- | --- |
 | **Empty setup** | Creates nothing. You create every attribute, section and product type yourself. | You have a clear picture of your attributes and how they should be organized. |
-| **Standard setup** | Creates the product type *General products* with 14 attributes, then opens **New product type** so you can add ready-made product types for the kinds of product you sell. | You want to add or import products right away and grow the structure as you go. |
+| **Standard setup** | Creates the product type *General products* with 14 attributes, then opens **New product type** so you can add ready-made product types for the kinds of product you sell. | You want to add or import products right away and grow the structure as you go, with product names and descriptions [in one language](#standard-setup). |
 | **Managed setup** | Opens a contact page. You send us an email and our team sets the account up for you. | You want us to do the setup. |
 
 ## Empty setup
@@ -25,11 +25,11 @@ General products fits any kind of product. It brings [the 13 attributes every re
 
 From the **New product type** page, create a ready-made product type for each kind of product you sell: *Tops & shirts*, *Sofas & armchairs*, *Smartphones* and so on. Each one reuses the attributes General products already created and adds the ones its kind of product needs. The full list is on [Ready-made product types](./ready-made-product-types.html); the steps are on [Product types](/en/concepts/product-types.html#create-a-product-type-from-a-ready-made-one).
 
-The names are created in English or German, depending on your account's languages ([which language](/en/concepts/product-types.html#which-language-a-ready-made-product-type-is-created-in)). A new account has no languages yet, so Standard setup creates Name and Description with one value for all languages, and that can't be changed later. If you want them [translatable](/en/concepts/product-types.html#whether-name-and-description-are-translatable), choose **Empty setup** instead, add your languages under **Settings → Languages**, and then create *General products* from the **New product type** page.
+**Standard setup creates Name and Description for one language only.** A new account has no languages yet, so the names of the attributes are in English, and Name and Description hold one value for all languages. To have them [translatable](/en/concepts/product-types.html#whether-name-and-description-are-translatable), choose **Empty setup**, add your languages under **Settings → Languages**, and then create *General products* from the **New product type** page. After Standard setup, you can only change it by [replacing the attributes](/en/concepts/attributes.html#change-attribute-type-or-translatable-settings-later).
 
 Standard setup is refused with *Your catalog already has data. Delete product types and attributes first.* when the account already has an attribute or a section.
 
-Accounts set up before 21 October 2026 got the product type *Simple product* instead. Its attributes are reused by the ready-made product types in the same way.
+Accounts set up before October 21, 2026 got the product type *Simple product* instead. Its attributes are reused by the ready-made product types in the same way.
 
 ## Managed setup
 

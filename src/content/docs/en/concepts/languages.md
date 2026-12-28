@@ -6,6 +6,8 @@ sidebar:
 ---
 Your account's languages are the languages a translatable attribute can hold a value in. Manage them under **Settings → Languages**: each language has a [requirement level](#requirement-levels) and can have a [fallback language](#fallback-languages).
 
+**Set up your languages before you create your first ready-made product type.** With a default language, or only one language, it creates the attributes Name and Description [translatable](./product-types.html#whether-name-and-description-are-translatable).
+
 ## The Languages list
 
 **Settings → Languages** lists your account's languages, sorted by name. **New language** adds one; a row's menu has **Edit** and **Delete**.
@@ -28,7 +30,7 @@ A language's page groups its settings in three sections.
 | Section | Field | What it does |
 | --- | --- | --- |
 | **Language** | **Language** | The language itself, chosen from a list. It can't be changed after you save, because its translations are stored under it. To use another language, add a new language. |
-| **Language** | **Default language** | Values without a language are taken to be in this language, for example when an attribute is made translatable, or when [an import reads one](#values-without-a-language-in-an-import). One language at most is the default: turning it on for one language turns it off for the one that was the default before. Turning it off leaves your account with no default language. If your account has several languages, a ready-made product type creates Name and Description [translatable](./product-types.html#whether-name-and-description-are-translatable) only while one of them is the default. |
+| **Language** | **Default language** | Values without a language are taken to be in this language, for example when an attribute is made translatable, or when [an import reads one](#values-without-a-language-in-an-import). One language at most is the default: turning it on for one language turns it off for the one that was the default before. Turning it off leaves your account with no default language. |
 | **Missing translations** | **Fallback language** | Optional. The language whose value is used for this one where a translatable attribute has no value in it — see [Fallback languages](#fallback-languages). It is chosen from your account's languages. |
 | **Missing translations** | **Requirement level** | How strongly a value in this language is asked for: **Required**, **Recommended** or **Optional**. A new language starts as **Optional**. See [Requirement levels](#requirement-levels). |
 | **Imports** | **Custom language codes** | Optional. Codes your import files use for this language, if the accepted codes don't include them. Enter one per line. |

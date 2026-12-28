@@ -17,6 +17,8 @@ heavendata offers 149 ready-made product types in 18 groups, each with the attri
 
 ### Find it
 
+If you want product names and descriptions in several languages, [set up your languages](#whether-name-and-description-are-translatable) before you create the first one.
+
 1. In the sidebar, open **Settings → Product types** and choose **New product type**.
 2. The **New product type** page shows **Blank product type** first, then the ready-made product types as cards in their groups. Each card shows the name, how many attributes and variant configurations it brings, and the kinds of product it covers, such as *T-shirts, blouses, shirts, polo shirts*.
 3. Type into **Search product types** to filter. The search matches a product type's name, its group, and every kind of product it covers. A card that matches only by a covered product shows which one, as *Covers "Sneakers"*. One search often finds several cards: `sneaker` finds *Shoes* (*Covers "Sneakers"*) and *Socks & hosiery* (*Covers "Sneaker Socks"*). While a search is typed, *Blank product type* is hidden and the count beside the title shows how many cards match.
@@ -77,14 +79,14 @@ It depends on your account's [languages](./languages.html) when you create the p
 
 | Your account has | Name and Description are created |
 | --- | --- |
-| A default language, or exactly one language | **Translatable**: they hold one value per language. An import stores a value without a language [in the default language or the only one](./languages.html#values-without-a-language-in-an-import), so a file with a single *Name* column still works. |
+| A default language, or exactly one language | **Translatable**: they hold one value per language. A file with a single *Name* column [still imports](./languages.html#values-without-a-language-in-an-import). |
 | No language, or several and none is the default | Not translatable: they hold one value for all languages. |
 
 Every other attribute a ready-made product type creates holds one value for all languages.
 
 **Set up your languages before you create your first ready-made product type,** because **Translatable** can't be changed once the attribute is created. Add them under **Settings → Languages**, and if there are several, turn on **Default language** for one. To decide it yourself, select Name or Description on the product type's page while it is still marked **New**, and turn **Translatable** on or off on the **General** tab.
 
-**A Name or Description your account already has is reused as it is.** One that a ready-made product type created before December 20, 2026 is not translatable, unless **Translatable** was turned on by hand. To have it translatable, [replace the attribute](./attributes.html#change-attribute-type-or-translatable-settings-later). First make sure your account has a default language, or only one language: the import in step 6 stores the old values in it. In step 4, turn on **Translatable** and choose the [role](./attribute-roles.html) `product.name` for Name or `product.description` for Description, so that the next ready-made product type reuses it.
+**A Name or Description your account already has is reused as it is,** also after you add languages. The ones that [Standard setup](/en/start/setup-options.html#standard-setup) created in a new account are not translatable, and neither are those a ready-made product type created before December 20, 2026, unless **Translatable** was turned on by hand. To have them translatable, make sure your account has a default language, or only one language, and then [replace the attribute](./attributes.html#change-attribute-type-or-translatable-settings-later) with a translatable one that holds the same role.
 
 ## Create a product type from a blank one
 
