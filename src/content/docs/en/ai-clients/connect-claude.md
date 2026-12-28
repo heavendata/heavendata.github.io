@@ -169,8 +169,8 @@ them. It can tell you:
   do the task. If only an administrator can open the page, ask an administrator to do the task.
 - **The documentation page** about the task, if there is one.
 
-For a page in **Organization settings**, such as **Team** > **Users**, Claude gives only the page's name, without
-a link, and can't check whether you're allowed to open it. To get there,
+For a page in **Organization settings**, such as **Team** > **Users**, Claude can name the page, but it has no
+link to it and can't check whether you're allowed to open it. To get there,
 [open Organization settings](/en/organization-settings.html#open-organization-settings) from the user menu, for the
 organization the account belongs to.
 
