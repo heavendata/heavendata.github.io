@@ -146,7 +146,7 @@ Every screen writes a value with its unit's symbol after it: `1.5 kg`, `20 × 10
 | A measurement set in cm | `20 x 10 x 5 cm` or `200x100x50 mm` | `20`, `10`, `5` |
 | A measurement set in cm | `20 x 10` | Nothing — see below |
 
-Without a node in the field's pipeline, a measurement set's column is read as one text, `20 x 10 x 5 cm`, always with a decimal point. A value that can't be read, has a unit of another kind, or has the wrong count of numbers is not written: the rest of the row is imported, the value stored before stays, and the import's log has a warning that says why. For a value in three columns, a unit in its own column, or a decimal comma, add the [Text to measurements](/en/reference/measurement-nodes.html#text-to-measurements) node.
+Without a node in the field's pipeline, a measurement set's column is read as one text, `20 x 10 x 5 cm`, always with a decimal point. A measurement set's value that can't be read, has a unit of another kind, or has the wrong count of numbers is not written: the rest of the row is imported, the value stored before stays, and the import's log has a warning that says why. For a value in three columns, a unit in its own column, or a decimal comma, add the [Text to measurements](/en/reference/measurement-nodes.html#text-to-measurements) node.
 
 :::caution[A number attribute keeps the old reading when a unit can't be read]
 Into a **number** with a unit, an import converts only a value whose unit it can read and that measures the same kind of thing. Anything else is read as it was before units existed: the first number is stored, with no warning — `5 kg` into a cm attribute stores `5`. Check such a column before you import it, or use **Text to measurements**, which refuses it.
@@ -156,7 +156,7 @@ Into a **number** with a unit, an import converts only a value whose unit it can
 
 | In a | A measurement set is written as |
 | --- | --- |
-| CSV or Excel feed | The text `20 x 10 x 5 cm`: a decimal point, no thousands separator, the unit once at the end. A measurement left empty keeps its place: `20 x  x 5 cm`. |
+| CSV or Excel feed | The text `20 x 10 x 5 cm`: always a decimal point, whatever **Decimal separator** a channel's CSV format sets, no thousands separator, the unit once at the end. A measurement left empty keeps its place: `20 x  x 5 cm`. |
 | JSON feed | An object with one member per measurement code: `{"_type": "dictionary", "length": 20, "width": 10, "height": 5}`. A measurement left empty is left out. |
 | Template channel | An object, and the text above when printed whole — see [Measurement sets in a template](/en/channels/templates/data.html#measurement-sets) |
 | Field pipeline | Each measurement is also its own source field, such as *Package size › Height*: a number in the set's unit. Use it to send length, width and height as separate columns. |

@@ -387,7 +387,21 @@ A row that would create a product is skipped if no variant configuration of the 
 Machines need a fixed format to be able to read a feed. When creating a feed, you need to specify which format the other system expects.
 
 #### Comma separated values (CSV)
-That's the most common format. It's just a text file where the first row contains the attribute names and then we'll write one line for each product variant, and one for a product that has no product variants.
+A text file. Its first row holds the column names, unless you turn off **Column names as first row**, followed by one line for each product variant, and one for a product that has no product variants.
+
+**Decimal separator**, on the channel's **Format** step, sets how the file writes the decimals of a number, whether a cell holds one number or several. It is `.` unless you change it:
+
+| Decimal separator | 12.5 is written as |
+| --- | --- |
+| `.` | `12.5` |
+| `,` | `12,5` |
+
+These values keep a separator of their own:
+
+- A [measurement set](/en/concepts/measurements.html#import-and-export) is written with a decimal point.
+- A number in the [**Variant path**](/en/reference/record-keys.html#product-keys) is written with a decimal point.
+- A number written by a [**Number to text**](/en/reference/pipeline-nodes.html) or [**Measurements to text**](/en/reference/measurement-nodes.html) node has the separator set in the node.
+- A number inside the text of a [**Text template**](/en/reference/pipeline-nodes.html) or [**JavaScript**](/en/reference/javascript-node.html) node is written with a decimal point, unless your template or script writes it another way.
 
 #### Excel
 Used if this channel is intended for manual processing. E.g. combine it with the **Email** transfer to send updates to other departments.
