@@ -30,8 +30,8 @@ with a `@gmail.com` address can be refused too.
    button works for one day. heavendata confirms your address, signs you in and opens
    **Create your account**.
 4. Check your **Given name** and **Family name**, or enter them, and choose a **Password** of
-   at least 15 characters. It needs no uppercase letter, number or symbol, but
-   [a common password is refused](/en/organization-settings/sign-in-security.html#what-a-new-password-needs).
+   [at least 15 characters](/en/organization-settings/sign-in-security.html#what-a-new-password-needs)
+   that isn't a common one.
 5. Check the [company name, web address and company website](#company-name-web-address-and-company-website).
 6. Tick **I agree to the terms and conditions and have read the privacy policy.** and select
    **Create account**.
@@ -112,7 +112,7 @@ can skip, and then asks how to set it up — see
 | **Couldn't verify the sign-up. Try again, and contact support if it fails again.** | The bot check couldn't confirm you. Try again; if a puzzle appears, solve it. The page loads the bot check from Google: behind a firewall, allow the addresses in [Data center → Web addresses](/en/reference/data-center.html#web-addresses). |
 | **Couldn't create the account. Fix the fields marked in red and try again.** | Each marked field says what to change, for example **Enter a given name.**, **Enter a family name.**, **Enter a password.** or, under **Password**, **Enter at least 15 characters.** Everything you entered is kept. |
 | **This web address isn't available. Choose another web address.** | That web address is taken or reserved. Enter another under **Web address**. |
-| **This password is too common, so it's easy to guess. Choose another password.** | Choose a password that is harder to guess. |
+| **This password is too common, so it's easy to guess. Choose another password.** | Choose a password that is [harder to guess](/en/organization-settings/sign-in-security.html#what-a-new-password-needs). |
 | **Enter a website, such as example.com.** | Enter a domain name with a dot in it and no spaces under **Company website**, or leave the field empty. |
 | **Couldn't use your Google account. Google didn't share your email address. Sign in or sign up with your email address.** (or Microsoft) | Sign up with your email address instead. |
 | **Couldn't sign in with Google. You canceled the sign-in. Choose another way to sign in.** (or Microsoft), on the **Sign in** page | Select **Sign up** below the sign-in form and start again. |
@@ -142,8 +142,8 @@ authenticator app, or a recovery code — see
 | The page says | What to do |
 | --- | --- |
 | **Couldn't sign in. Check your email address and password, or sign in the way you usually do, such as with Google, Microsoft or a passkey.** | Check both, look for the **Last used** mark, or use [Forgot your password?](/en/organization-settings/sign-in-security.html#forgot-your-password). |
-| **Too many failed sign-in attempts**, or **Couldn't verify the code. Too many wrong codes were entered. Try again in 5 minutes.** | Ten wrong passwords or codes in a row stop you from signing in for 5 minutes, even with the right password. Wait, then try again. |
-| **Too many sign-in attempts** | Many sign-in attempts or password resets came from your network within a minute. Everyone on the network counts together, such as everyone in your office, so it can happen without a mistake of yours. Wait 1 minute, then try again. |
+| **Too many failed sign-in attempts**, or **Couldn't verify the code. Too many wrong codes were entered. Try again in 5 minutes.** | Ten wrong passwords or codes in a row stop you from signing in for 5 minutes, even with the right password or code. Wait, then try again. |
+| **Too many sign-in attempts** | Your network, such as your office, sent too many sign-in attempts or password resets within a minute. Everyone on it counts together. Wait 1 minute, then try again. |
 | **Couldn't sign in with Google. Your email address isn't confirmed. Reset your password to confirm it.** (or Microsoft) | Use [Forgot your password?](/en/organization-settings/sign-in-security.html#forgot-your-password): resetting the password confirms your address. |
 | **Couldn't verify the code. Check that your device's time is correct, and enter the newest code.** | Enter the code your authenticator app shows now. |
 

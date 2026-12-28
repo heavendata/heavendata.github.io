@@ -201,16 +201,16 @@ It's your only way to sign in. Set a password or add a passkey first.**
 
 ### What a new password needs
 
-**A new password needs at least 15 characters.** It doesn't have to contain an uppercase
-letter, a number or a symbol, and it can contain spaces, but not only spaces. The rule is the
-same wherever you choose a password: when you sign up, accept an invitation, or set, change or
-reset your password. When you accept an invitation or reset your password, it can have at most
-100 characters.
+**A new password needs at least 15 characters.** No uppercase letter, number or symbol is
+required. Spaces are allowed, as long as the password has other characters too. The minimum is
+the same wherever you choose a password: when you sign up, accept an invitation, or set, change
+or reset your password. When you accept an invitation or reset your password, there is also a
+maximum of 100 characters.
 
 A password on a list of common passwords is refused, even when it's long enough. The message
 says that it's **too common, so it's easy to guess**. Choose another password.
 
-A password you already have keeps working, even if it's shorter, until you change it.
+A password you already have keeps working, even if it's shorter than 15 characters, until you change it.
 
 ### Set a password
 
@@ -242,6 +242,9 @@ under **Repeat new password**. Select **Change password**.
 If no email arrives within a few minutes, check the address and your spam folder.
 
 **The link in the email no longer works?** Request a new one: start again at step 1.
+
+**The page says Too many sign-in attempts?** Wait 1 minute, then try again — see
+[Sign in](/en/start/sign-up.html#sign-in).
 
 ## Signed-in browsers
 
