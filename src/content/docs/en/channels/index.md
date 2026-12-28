@@ -22,17 +22,20 @@ A channel has one or more feeds, and each feed reads one kind of record. You cho
 
 ## Choosing the format
 
-**You decide how a channel formats its data when you create it,** by the card you choose under
-**New channel**:
+**The card you choose under New channel decides whether the channel writes CSV, Excel or JSON, or
+what its own templates write:**
 
 | Card | What the channel writes | Use it when |
 |---|---|---|
 | **Feed** | CSV, Excel or JSON, chosen in the **Format** step. You can shape each field with a [field processing pipeline](/en/reference/pipeline-nodes.html). | The receiving system takes a table or a JSON list. |
 | **Template product feed** or **Template "‹entity›" feed** | Whatever the channel's own templates write, such as XML. This is a [template channel](/en/channels/templates.html), and it has no **Format** step. | The output has to match an exact document structure that the other side specified. |
 
-For an [Option list](/en/concepts/option-lists.html) attribute, a feed in CSV, Excel or JSON writes codes, labels, both, or one yes/no column per option: you choose it [for the feed](/en/channels/setup-custom-product-feed.html#option-lists-in-a-feed). A template reads the [codes](/en/channels/templates/data.html#option-lists).
+How a feed writes [Option list](/en/concepts/option-lists.html) and [Country list](/en/concepts/country-lists.html) attributes is set for each feed: see [Option lists in a feed](/en/channels/setup-custom-product-feed.html#option-lists-in-a-feed) and [Country lists in a feed](/en/channels/setup-custom-product-feed.html#country-lists-in-a-feed). A template reads the codes of an [Option list](/en/channels/templates/data.html#option-lists) or a [Country list](/en/channels/templates/data.html#country-lists).
 
-A [Country list](/en/concepts/country-lists.html) attribute works the same way, with countries' names in place of labels: see [Country lists in a feed](/en/channels/setup-custom-product-feed.html#country-lists-in-a-feed), and [Country lists](/en/channels/templates/data.html#country-lists) for templates.
+## Manage your channels
+
+[Manage channels](/en/channels/manage-channels.html) explains how to duplicate a channel, copy it to
+another account, delete and restore it, and go back to an earlier version.
 
 ## Saving a channel before Publishing is complete
 
@@ -71,13 +74,3 @@ a second system that reads the same feed. The dashboard doesn't show who fetched
 Fetches are recorded per file name. If you rename a feed's file, the line starts again without a
 fetch. A feed with a date placeholder in its file name, such as `products_{yyyyMMdd}.csv`, shows the last fetch
 of the file that its latest run wrote.
-
-## Manage your channels
-
-[Manage channels](/en/channels/manage-channels.html) explains what you can do with a channel that
-exists:
-
-- [Duplicate a channel](/en/channels/manage-channels.html#duplicate-a-channel) in the same account
-- [Copy a channel to another account](/en/channels/manage-channels.html#copy-a-channel-to-another-account)
-- [Delete a channel, and restore it](/en/channels/manage-channels.html#deleting-and-restoring-a-channel)
-- [See earlier versions of a channel, and restore one](/en/channels/manage-channels.html#versions)

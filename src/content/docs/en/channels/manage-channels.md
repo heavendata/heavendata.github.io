@@ -5,16 +5,11 @@ sidebar:
   order: 3
 ---
 
-You can duplicate a channel, copy it to another account, delete and restore it, and go back to an
-earlier version of it. To create your first channel, see
+You can [duplicate a channel](#duplicate-a-channel),
+[copy it to another account](#copy-a-channel-to-another-account),
+[delete and restore it](#deleting-and-restoring-a-channel), and
+[go back to an earlier version](#versions) of it. To create a channel, see
 [Custom product feeds](/en/channels/setup-custom-product-feed.html).
-
-| To | See |
-|---|---|
-| Create a similar channel in the same account | [Duplicate a channel](#duplicate-a-channel) |
-| Use a channel's settings in another account | [Copy a channel to another account](#copy-a-channel-to-another-account) |
-| Remove a channel, or get a deleted one back | [Deleting and restoring a channel](#deleting-and-restoring-a-channel) |
-| See what a save changed, or undo it | [Versions](#versions) |
 
 ## Duplicate a channel
 
@@ -51,6 +46,10 @@ in the same account or in another one. To copy a channel within one account,
 under the same file names. If it should deliver somewhere else, change that in step 5, before you run
 or enable the channel.
 
+To download a channel, you need the
+[**View channels** permission](/en/organization-settings/user-management.html#permissions-for-channels-and-data-sources).
+To import one, you need **View channels** and **Edit channels** in the account you import into.
+
 1. In the **Channels** list, open the channel's menu and choose **Download**. Your browser saves the
    file `channels.json`.
 2. Open the other account, and go to **Channels**.
@@ -61,10 +60,6 @@ or enable the channel.
    key, and change the **Host name**, **Path** or **Recipients** if the channel should deliver
    somewhere else. Then check [what the channel refers to](#what-the-other-account-needs).
 6. Choose **Save**, then turn on **Enabled** in the channel's row.
-
-To download a channel, you need the
-[**View channels** permission](/en/organization-settings/user-management.html#permissions-for-channels-and-data-sources).
-To import one, you need **View channels** and **Edit channels** in the account you import into.
 
 **The file contains no password and no access key.** It does contain everything else in the
 channel, such as host names, usernames, email recipients and templates, so share it only with people
@@ -208,12 +203,12 @@ with the keys the channel keeps rather than the editor's labels. A removed line 
 `−`, an added line `+`, and a long run of unchanged lines is folded behind
 **Show ‹n› unchanged lines**.
 
-Restoring a [deleted channel](#restore-a-deleted-channel) that was enabled disables it without
-keeping a version, so that change shows among the changes of the last save.
-
 To see what restoring a version would replace, select its row and choose **Current version**
 under **Compare with**; **Previous version** goes back to what the save changed. The first
 row has no **Compare with**, because it is the current version.
+
+Restoring a [deleted channel](#restore-a-deleted-channel) that was enabled disables it without
+keeping a version, so that change shows among the changes of the last save.
 
 Instead of a comparison, the page says:
 

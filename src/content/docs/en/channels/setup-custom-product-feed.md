@@ -4,8 +4,8 @@ reviewed: false
 sidebar:
   order: 1
 ---
-Product feeds are text files that contain all or a filtered set of your products. Typically we'll provide a URL where other systems can find and read
-this feed and import your products from. This article describes how to create your own custom feeds and how to change them later.
+A product feed is a file that contains all or a filtered set of your products. Typically we'll provide a URL where other systems can find and read
+this feed and import your products from. This article describes how to create your own custom feeds. To duplicate a channel, copy it to another account, delete it or go back to an earlier version, see [Manage channels](/en/channels/manage-channels.html).
 
 ## Preconditions
 
@@ -26,7 +26,7 @@ The **General** step names the channel, turns it on, and sets when it runs on it
 | Field | What it sets |
 | --- | --- |
 | **Name** | The channel's name in the channels list and in its run history. |
-| **Enabled** | Whether the channel runs on its schedule. You can still run a disabled channel by hand, once its [**Publishing** step is complete](/en/channels.html#saving-a-channel-before-publishing-is-complete). heavendata turns it off [when its runs keep failing](#when-its-runs-keep-failing). |
+| **Enabled** | Whether the channel runs on its schedule. You can still run a disabled channel by hand, once its [**Publishing** step is complete](/en/channels.html#saving-a-channel-before-publishing-is-complete). heavendata disables the channel [when its runs keep failing](#when-its-runs-keep-failing). |
 | **Frequency** | How often the channel runs: **Never (manual only)**, **Daily** or **Hourly**. |
 | **Days** | The days it runs on, one checkbox for each day from **Mon** to **Sun**. |
 | **Run at a set time** | Whether you choose the time yourself. |
@@ -440,7 +440,7 @@ These values keep a separator of their own:
 - A number inside the text of a [**Text template**](/en/reference/pipeline-nodes.html) or [**JavaScript**](/en/reference/javascript-node.html) node is written with a decimal point, unless your template or script writes it another way.
 
 #### Excel
-Used if this channel is intended for manual processing. E.g. combine it with the **Email** publishing method to send updates to other departments.
+Choose Excel if people work with the file by hand, for example when the channel sends it to another department by **Email**.
 
 #### JSON
 This will create a JSON array with one JSON object for each product variant, and one for a product that has no product variants. An attribute that holds several items, such as **Assets**, has no value once all of them are removed. A column mapped straight from it is then `null`, not an empty list.
@@ -448,7 +448,7 @@ This will create a JSON array with one JSON object for each product variant, and
 #### Custom template
 A format of your own, such as XML or HTML, is not chosen here. Create a [template channel](/en/channels/templates.html) from the **Template product feed** card instead. Its own templates write the output.
 
-### Publishing methods
+## Publishing methods
 A channel's publishing method, chosen in its **Publishing** step, sets how its feeds reach the other system.
 
 | Publishing method | Description
@@ -458,7 +458,7 @@ A channel's publishing method, chosen in its **Publishing** step, sets how its f
 | File transfer | We save the generated file on external file servers. If a delivery can't reach the server, the run's step says why, and what to do next — see [when a run can't reach a server](/en/troubleshooting/background-jobs.html#when-a-run-cant-reach-a-server).
 | Email | We send the generated file by email
 
-#### Changing the host name or password of a file transfer
+### Changing the host name or password of a file transfer
 
 When you edit a channel that publishes by **File transfer**, the **Password** field under
 **Publishing** is empty, because a saved password is never shown.
