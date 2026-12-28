@@ -1,25 +1,29 @@
 ---
 title: "Fields an import can set"
-description: "Which product fields a data source's import can fill besides your attributes, and how it chooses the variant configuration of a new product."
+description: "Which product fields an import can fill besides your attributes, and how a data source chooses the variant configuration of a new product."
 sidebar:
   order: 4
 ---
 
-**A data source's import can set your custom attributes and the fields below; everything else is
-read-only.** You choose the field each column fills in the mapping of a [data source's](/en/import/data-sources.html) dataset.
+**An import can set your custom attributes and the fields below; everything else is read-only.** You
+choose the field each column fills when you
+[import a file from the product list](/en/import/import-products.html#2--map-columns), or in the mapping of a
+[data source's](/en/import/data-sources.html) dataset. Both offer the same fields.
 
 | Field | Key | What the import does with it |
 | --- | --- | --- |
 | Categories | `categories` | Sets the categories the product is in, given as [category keys](/en/concepts/categories.html). |
 | Tags | `tags` | Replaces the product's [tags](/en/concepts/tags.html), given as [tag names](/en/import/import-products.html#columns-that-hold-tag-names). |
-| Prices | `prices` | Sets the product variant's prices, and finds or creates their [price lists](/en/concepts/price-lists.html#how-an-import-finds-a-price-list). |
-| Delivery windows | `deliverywindows` | Sets the product variant's delivery windows. |
-| Variant configuration | `variantspaceid` | Chooses the [variant configuration](/en/concepts/product-variants.html) of a **new** product, and with it the product type. The value is a product type's [key](/en/concepts/product-types.html#a-product-types-key) or ID, or a variant configuration's ID; [how the import chooses](#how-an-import-chooses-the-variant-configuration) is below. |
+| Prices | `prices` | Sets the product variant's prices, and finds or creates their [price lists](/en/concepts/price-lists.html#how-an-import-finds-a-price-list). Plain text or a number mapped straight to the field is ignored: use the node [**Build price**](/en/reference/pipeline-nodes.html#nodes). |
+| Delivery windows | `deliverywindows` | Sets the product variant's delivery windows. Plain text mapped to the field is ignored. |
+| Variant configuration | `variantspaceid` | Chooses the [variant configuration](/en/concepts/product-variants.html) of a **new** product, and with it the product type. The value is a product type's [key](/en/concepts/product-types.html#a-product-types-key) or ID, or a variant configuration's ID; [how a data source chooses](#how-a-data-source-chooses-the-variant-configuration) is below. |
 | Language code | `meta.languagecode` | Names the language of the row's values in columns mapped to a translatable attribute without a language. If no column is mapped to it, or the file lacks the column, they are in [your account's default language](/en/concepts/languages.html#values-without-a-language-in-an-import), or in its only language. |
 
 **Product ID**, **Variant ID**, **Parent variant ID**, **Created**, **Last updated**, **Product type key** and **Product type name** are read-only, so they are never offered as import targets. To choose the product type of new products, set the dataset's **Default product type**, or map **Variant configuration** to choose it row by row. A custom entity import can set its custom attributes only.
 
-## How an import chooses the variant configuration
+## How a data source chooses the variant configuration
+
+For an import from the product list, see [Several product types in one file](/en/import/import-products.html#several-product-types-in-one-file).
 
 **Only a row that creates a product uses the value in Variant configuration.** A row that updates a product, or adds a product variant to one, ignores it. If several rows of a file make up one new product, the row that creates it decides.
 
@@ -32,6 +36,6 @@ A variant configuration fits a row if the row has a valid value for every attrib
 
 A row that would create a product is skipped if no variant configuration of the product type fits, or if the value is empty or is none of these.
 
-**If the dataset doesn't map Variant configuration,** new products get the variant configuration chosen in its **Default product type** or, where that one doesn't fit the row, another one of the same product type, chosen as above. Without a default, a row that would create a product is skipped. If the dataset does map the field, the default applies only where the file has no such column, or an XML or JSON record leaves the field out. An empty cell doesn't get it.
+**If the dataset doesn't map Variant configuration,** new products get the variant configuration chosen in its **Default product type** or, where that one doesn't fit the row, another one of the same product type, chosen as above. Without a default, a row that would create a product is skipped. If the dataset maps a column straight to the field, the default applies only where the file has no such column, or an XML or JSON record leaves the field out. An empty cell doesn't get it. If the mapping has a pipeline, a row also gets the default when the pipeline gives no value.
 
 **To look up the IDs,** use the [heavendata API](/en/api.html): it returns each product type with its ID and the IDs of the variant configurations that split its products. It returns no ID for **No product variants**.
