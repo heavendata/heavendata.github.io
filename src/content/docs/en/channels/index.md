@@ -111,9 +111,9 @@ in the same account or in another one. To copy a channel within one account,
    **Publishing**, and check [what the channel refers to](#what-the-other-account-needs).
 6. Choose **Save**, then turn on **Enabled** in the channel's row.
 
-To download a channel, you need the **View channels** permission. To import one, you need
-[**Edit channels**](/en/organization-settings/user-management.html#permissions-for-channels-and-data-sources)
-in the account you import into.
+To download a channel, you need the
+[**View channels** permission](/en/organization-settings/user-management.html#permissions-for-channels-and-data-sources).
+To import one, you need **View channels** and **Edit channels** in the account you import into.
 
 **The file contains no password and no access key.** It does contain everything else in the
 channel, such as host names, usernames, email recipients and templates, so share it only with people
@@ -139,16 +139,21 @@ under the same file names. If it should deliver somewhere else, change the **Hos
 
 ### What the other account needs
 
-**The import doesn't check whether the other account has what the channel refers to.** Such a channel is
-imported without a message, and its runs can complete with missing or wrong data. Check these before you
-enable it:
+**An import can succeed although the other account lacks something the channel refers to.** No message
+says so, and the channel's runs can complete with missing or wrong data. Check these before you enable
+the channel:
 
 | The channel uses | In an account that doesn't have it | What to do |
 |---|---|---|
 | An attribute in **Mapping** | The column is empty. | Create the attribute with the same code, or map another one. |
 | An attribute in a filter | The condition is ignored, so a feed with no other condition contains every product. | Create the attribute with the same code, or change the filter. |
-| A category, product type or tag in a filter | The condition never finds the original's category, product type or tag, even if the other account has one with the same name. A condition that selects by it finds no products; one that excludes it, such as **Includes none of**, excludes nothing. | Choose the value again in the filter. |
+| A category, product type or tag in a filter | The condition finds no products, even if the other account has a category, product type or tag with the same name. A condition that excludes a product type or tag, such as **Includes none of**, excludes nothing. | Choose the value again in the filter. |
 | A custom entity as a feed | The file has no records. | Create the custom entity with the same key. |
+| An image variant in **Mapping** | The column holds image URLs that answer `404 Not Found`. | Create the [image variant](/en/assets/asset-variants.html) with the same key, or choose another one. |
+
+One case is refused instead: an **If/then/else** node whose condition compares an attribute the other
+account doesn't have in a way that text can't be compared, such as *greater than*. Create the attribute
+with the same code and type, then import the file again.
 
 ### Import a channel that publishes by FTP server
 
@@ -172,6 +177,7 @@ could be imported are created, and choosing **Import** again sends only the ones
 | Message | What to do |
 |---|---|
 | *Its username for the heavendata FTP server is already in use. …* | See [Import a channel that publishes by FTP server](#import-a-channel-that-publishes-by-ftp-server). |
+| *The condition on … in "If/then/else" has no operator that can compare text. …* | The account has no attribute with the code the condition uses. See [What the other account needs](#what-the-other-account-needs). |
 | *Couldn't import the file. It has no channels. Choose another file.* | Choose a file that was saved with **Download** in a channel's menu. |
 | *Couldn't import the file. It can't be read as JSON. Choose another file.* | The file is damaged or isn't a `.json` file. Download the channel again. |
 
