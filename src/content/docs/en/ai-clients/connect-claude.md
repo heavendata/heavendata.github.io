@@ -138,12 +138,14 @@ them. It can tell you:
   task there can need a further permission: with **View channels** you can open the page, but only with
   **Edit channels** can you set up a channel.
 - **Who can open the page**, if you aren't allowed to: the permission it needs, or that only an administrator can
-  open it. Ask an administrator of the organization the account belongs to for the permission, or have someone who
-  can open the page do the task.
+  open it. In the first case, ask an administrator of the organization the account belongs to for every permission
+  the task needs, or have someone who has them do it. In the second, ask an administrator to do the task.
 - **The documentation page** about the task, if there is one.
 
 For a page in **Organization settings**, such as **Team** > **Users**, Claude can name the page, but it has no link to
-it and can't check whether you're allowed to open it. Open **Organization settings** from the user menu in the app.
+it and can't check whether you're allowed to open it. From the user menu in the app,
+[open Organization settings](/en/organization-settings.html#open-organization-settings) for the organization the
+account belongs to.
 
 Looking up the page changes nothing in heavendata. You do the task yourself on the page.
 
