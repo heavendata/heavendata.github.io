@@ -242,24 +242,24 @@ To move a receiving system over from one feed with everything, keep that feed as
 
 ## Mapping
 
-**A feed's mapping sets which columns the feed writes, and which field fills each one.** To open it, select **Edit** on the feed under **Feeds**. In each row, **Output columns** on the right names a column, and **Fields to export** on the left shows the field that fills it. Some rows write several columns: in a CSV or Excel feed, for example, a translatable attribute gets one for each language.
+**A feed's mapping sets which columns the feed writes, and which field fills each one.** To open it, select **Edit** on the feed under **Feeds**. In each row, **Fields to export** on the left shows the field, and **Output columns** on the right shows the name of the column it fills. A row can write several columns: in a CSV or Excel feed, for example, a translatable attribute gets one for each language.
 
-You can add columns in two ways, and use both in one feed. Leave **Auto** above the rows turned on, as it is when you open the mapping: it chooses the field for each column you add, by the column's name.
+You can add rows in two ways, and use both in one feed. Leave **Auto** above the rows turned on, as it is by default. It fills each new row with the field whose name or key matches the column's name. While it is off, new rows can stay without a field, even if you add them with **Add fields**.
 
 **To start from your fields:**
 
-1. Below the rows, select **Add fields**.
-2. In the list, select each field the feed should write. Each one adds a column, and the list stays open until you click outside it.
-3. Check that **Fields to export** shows the field you selected. If two fields have similar names or keys, it can show the other one. To change it, select it, then select the right field in the list.
-4. The new column is named after the field's key, such as `data.color`. An Excel feed leaves out `data.` and writes `color`. To change the name, select it, enter another one and choose **Rename**.
+1. Below the rows, select **Add fields**. The source list opens. Its search finds a field by its name or by its key.
+2. Select each field the feed should write. Each one adds a row, and the list stays open until you click outside it.
+3. Check that each new row shows the field you selected. If two fields have similar names or keys, **Auto** can fill in the other one. To change it, select it, then select the right field in the source list.
+4. A new column is named after the field's key, such as `data.color`. An Excel feed leaves out `data.` and writes `color`. To change the name, select it, enter another one and choose **Rename**.
 
 **To start from the column names,** for example because the system that reads the feed expects certain names:
 
-1. Below the rows, type a name into the box beside **Add column**. Separate several names with a semicolon, such as `sku; name; color`. You can also paste cells from one row of a spreadsheet, which are separated by tabs.
-2. Select **Add column**, or press Enter. With several names, the button shows their number, such as **Add 3 columns**.
-3. Check the field that **Auto** chose for each column. A column whose name matches no field shows **Select a field**: select it, then select the field in the list.
+1. Below the rows, type a name into the box beside **Add column**. Separate several names with a semicolon, such as `sku; name; color`. You can also paste cells from one row of a spreadsheet.
+2. Select **Add column**, or press Enter. For several names, the button reads, for example, **Add 3 columns**.
+3. Check the field that **Auto** filled in for each column. A row without a match shows **Select a field**: select it, then select the field in the source list.
 
-To take a column out of the feed, select the trash icon (**Remove row**) at the start of its row. Your changes apply once you save the channel.
+To remove a row and everything it writes from the feed, select the trash icon (**Remove row**) at its start. Your changes apply once you save the channel.
 
 ### Which fields you can map
 
@@ -272,7 +272,7 @@ A feed can write a product's other **fields** as well as your own attributes. Ev
 
 The rest — the product type, prices, delivery windows — are neither: they are part of what a product is, so they are simply fields.
 
-Besides **Attributes**, the source list offers these fields for a product feed. The list's search finds a field by its name or by its key.
+Besides **Attributes**, the source list offers these fields for a product feed.
 
 | Group | Field | Key |
 | --- | --- | --- |
