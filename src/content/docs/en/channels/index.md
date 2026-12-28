@@ -103,7 +103,7 @@ lost conditions, so open the original in a second browser tab to look them up.
 
 1. In the copy, choose **Create**. The editor opens a feed with an incomplete node and marks the field.
 2. Choose **Edit pipeline** on that field, and select the **If/then/else** node.
-3. Enter its conditions again. Where an output is set to **Input value**, choose the input again.
+3. Enter its conditions again. Where an output is set to **Input value**, choose the input again. Then close the window: it keeps your changes.
 4. Choose **Create** again.
 
 ## Deleting and restoring a channel
