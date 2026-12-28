@@ -22,7 +22,7 @@ Create,** and the original doesn't change. You need the
 |---|---|
 | **Name** | The original's name followed by *copy*, for example *Winter catalog copy* |
 | **Enabled** | Off |
-| **Password** or **Access key** under **Publishing** | Empty. You can usually enable the copy without it, and nothing warns you that it is missing, so enter it first. The one exception is an **HTTP pull** copy protected with a username and password: it can't be enabled until you enter the password. |
+| **Password** or **Access key** under **Publishing** | Empty. You can usually enable the copy without it, and nothing warns you that it is missing, so enter it first. The one exception is an **HTTP pull** copy protected with a username and password: it can't be enabled until you enter the password. A feed with an access key [can't be fetched at the moment](/en/channels/setup-custom-product-feed.html#protect-an-http-pull-feed). |
 | **Username** of a channel that publishes by **FTP server** | Empty. The copy can't be created without one, and it can't be a username that is already in use. |
 | **Feed URL** of a channel that publishes by **HTTP pull** | New. Systems that fetch the original's feed keep fetching the original. |
 | Everything else, such as feeds, filters, templates, the schedule and recipients | The same as the original's |
@@ -53,8 +53,8 @@ To import one, you need **View channels** and **Edit channels** in the account y
 3. Choose **Import** in the **More actions** menu (⋯) at the top.
 4. Choose **Upload files**, select the file, and choose **Import**. You can add several files and
    import them together.
-5. Open the new channel with **Edit** in its menu. Under **Publishing**, enter the password or access
-   key. A **File transfer** or **Email** channel still delivers where the original does, so change the
+5. Open the new channel with **Edit** in its menu. Under **Publishing**, enter the password. For a feed with an access key,
+   choose [a username and password](/en/channels/setup-custom-product-feed.html#protect-an-http-pull-feed) instead. A **File transfer** or **Email** channel still delivers where the original does, so change the
    **Host name**, **Path** or **Recipients** if it should deliver somewhere else. Then check [what the channel refers to](#what-the-other-account-needs).
 6. Choose **Save**, then turn on **Enabled** in the channel's row.
 
@@ -150,14 +150,12 @@ You need the **Edit channels** permission.
 2. Choose **Restore** in the channel's row.
 3. If the channel runs on a schedule, turn on **Enabled** to start the schedule again.
 
-Disabling the channel this way keeps no [version](#versions), so on the **Versions** page the change shows
-among the changes of the last save.
-
 **A restore is refused if the channel's FTP username has been taken** since you deleted it.
 The message above the list says *Its username for the heavendata FTP server is already in
 use.* If one of your own channels or data sources uses that username, give that one another
 username and restore the channel again. After you change a data source's
-username, the old one is free once the source is [saved enabled](/en/import/data-sources.html#setting-up-an-ftp-push-source). If none of yours uses it, contact support: usernames are
+username, the old one is free only once you
+[save the source with **Enabled** checked](/en/import/data-sources.html#setting-up-an-ftp-push-source). If none of yours uses it, contact support: usernames are
 unique across all heavendata accounts.
 
 ## Versions
@@ -179,6 +177,7 @@ left, after **Dashboard** and **Run history**. Only users with the
 | **How many** | Up to 500 earlier versions per channel, besides the current one. The save that would keep a 501st deletes the oldest. |
 | **Passwords** | Never kept: a version holds no password, and the page never shows one. So a save that changes only a password keeps no version. |
 | **Deleting the channel** | Keeps every version, for when you [restore the channel](#restore-a-deleted-channel). |
+| **Restoring the deleted channel** | Keeps nothing. That the restore disabled the channel shows among the changes of the last save. |
 
 ### The list
 
@@ -228,7 +227,7 @@ in the channel editor, and the channel runs on the restored version's schedule.
 | **Passwords** | The channel keeps the password it has now, except in the cases below. A restore can't bring an old password back. |
 | **A version with a different publishing method** | If the version delivers by another publishing method than the channel does now — **File transfer** where the channel now uses **FTP server**, say — that method has no password after the restore. The dialog says so; if the method uses a password, enter it under **Publishing** before the channel runs. |
 | **A File transfer version with a different host name** | It has no password after the restore. The dialog says so; enter the password under **Publishing** before the channel runs. Why: [a saved password is only sent to the host it was entered for](/en/channels/setup-custom-product-feed.html#changing-the-host-name-or-password-of-a-file-transfer). |
-| **An HTTP pull version with a different authentication method** | If the version and the channel both use **HTTP pull** but with different authentication methods — a username and password in one, an access key in the other, or none now — the version comes back without its password or access key, and the dialog doesn't warn about it. Enter it again under **Publishing**. The next row is the exception. |
+| **An HTTP pull version with a different authentication method** | If the version and the channel both use **HTTP pull** but with different authentication methods — a username and password in one, an access key or none in the other — the version comes back without its password or access key, and the dialog doesn't warn about it. Enter the password again under **Publishing**; a feed with an access key [can't be fetched at the moment](/en/channels/setup-custom-product-feed.html#protect-an-http-pull-feed). If the version is enabled and signs in with a username and password, the restore is refused instead, as the next row says. |
 | **An enabled HTTP pull version that signs in with a username and password** | If the channel has no password for it now — because it uses another publishing method or another authentication method — the restore is refused: an enabled channel is never saved without that password. The channel stays as it is; edit it by hand, and enter the password under **Publishing**. |
 | **A version that cannot run** | It is restored as disabled — see [Saving a channel before Publishing is complete](/en/channels/setup-custom-product-feed.html#saving-a-channel-before-publishing-is-complete). A message says what to fill in, for example *Version restored as disabled. Enter a host name under Publishing to enable this channel.* |
 

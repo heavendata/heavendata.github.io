@@ -17,8 +17,10 @@ A channel has one or more feeds, and each feed reads one kind of record. You cho
 | New feed | One record for each |
 |---|---|
 | **Product data** | Product variant, or product without product variants — see [Custom product feeds](/en/channels/setup-custom-product-feed.html) |
-| **Custom entity ‹name›** | [Record of the custom entity](/en/concepts/custom-entities.html) |
+| **Custom entity ‹name›** | [Record of the custom entity](/en/concepts/custom-entities.html). The fields are listed in [Which fields you can map](/en/channels/setup-custom-product-feed.html#which-fields-you-can-map) |
 | **Attributes**, **Attribute sections**, **Languages**, **Image variants**, **Categories**, **Price lists** or **Product variant prices** | Attribute, attribute section, language, image variant, category, price list or published price. The fields are listed in [Export settings and prices](/en/channels/settings-and-prices.html) |
+
+To send only what is new or changed, see [Export only recent changes](/en/channels/recent-changes.html).
 
 ## Choosing the format
 
@@ -27,7 +29,7 @@ what its own templates write:**
 
 | Card | What the channel writes | Use it when |
 |---|---|---|
-| **Feed** | CSV, Excel or JSON, chosen in the **Format** step. You can shape each field with a [field processing pipeline](/en/reference/pipeline-nodes.html). | The receiving system takes a table or a JSON list. |
+| **Feed** | CSV, Excel or JSON, chosen in the **Format** step. You can [change a column with a pipeline](/en/channels/change-a-column.html). | The receiving system takes a table or a JSON list. |
 | **Template product feed** or **Template "‹entity›" feed** | Whatever the channel's own templates write, such as XML. This is a [template channel](/en/channels/templates.html), and it has no **Format** step. | The output has to match an exact document structure that the other side specified. |
 
 How a feed writes [Option list](/en/concepts/option-lists.html) and [Country list](/en/concepts/country-lists.html) attributes is set for each feed: see [Option lists and Country lists in a feed](/en/channels/setup-custom-product-feed.html#option-lists-and-country-lists-in-a-feed). A template reads the codes of an [Option list](/en/channels/templates/data.html#option-lists) or a [Country list](/en/channels/templates/data.html#country-lists).

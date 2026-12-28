@@ -14,7 +14,7 @@ writes the file and delivers it to other systems. To duplicate, copy, delete or 
 3. Under [**General**](#general), enter a **Name** and set when the channel runs.
 4. Under [**Feeds**](#feeds), choose **New feed**, then **Product data**.
 5. Open the feed with **Edit**, and choose its columns in the [mapping](#mapping). To leave products out, add a [filter](#filter).
-6. Under [**Format**](#file-content), choose CSV, Excel or JSON.
+6. Under [**Format**](#format), choose CSV, Excel or JSON.
 7. Under [**Publishing**](#publishing-methods), choose how the other system gets the file.
 8. Choose **Create**. When you open the channel again to change it, this button reads **Save**.
 
@@ -116,7 +116,7 @@ On a translatable text attribute, a feed's filter selects a product or a custom 
 | *is empty* | The attribute has no value in any language. |
 | *is not empty* | The attribute has a value in at least one language. |
 
-**A translatable number, number range, money, date, yes/no or asset attribute is different.** In a product feed, the only condition that works on it is [**Last updated**](/en/channels/recent-changes.html#only-the-images-that-changed) of a translatable asset attribute, which counts a change in any language. Any other condition makes the run fail. A custom entity feed reads the condition in the account's default language only, and the run fails when the account has no default language.
+**A translatable number, number range, money, date, yes/no or asset attribute can't be used in a product feed's filter:** a condition on it makes the run fail. The one exception is [**Last updated**](/en/channels/recent-changes.html#only-the-images-that-changed) of an asset attribute, which counts a change in any language. A custom entity feed reads the condition in the account's default language only, and the run fails when the account has no default language.
 
 ### Only what changed recently
 
@@ -166,9 +166,9 @@ What each key holds is in [record keys](/en/reference/record-keys.html#product-k
 
 A custom entity feed offers **Record ID**, **Custom entity key**, **Created** and **Last updated** besides its attributes. What each key holds, including the keys a record carries that the source list does not offer, is in [record keys](/en/reference/record-keys.html).
 
-**A product feed doesn't offer the product's categories or tags as a source**; a template reads them as `_categories` and `_tags` — see [categories](/en/channels/templates/data.html#categories) and [tags](/en/channels/templates/data.html#tags) in a template. To send your category trees themselves, add a [**Categories** feed](/en/channels/settings-and-prices.html#categories).
+**To write a product's categories or tags, use a [template channel](/en/channels/templates.html).** A product feed doesn't offer them; a template reads them as `_categories` and `_tags` — see [categories](/en/channels/templates/data.html#categories) and [tags](/en/channels/templates/data.html#tags) in a template. To send your category trees themselves, add a [**Categories** feed](/en/channels/settings-and-prices.html#categories).
 
-**Variant configuration** and **Language code** are not offered as sources. A feed that still maps one keeps the column, and its mapping row shows *This field is no longer available, so this column stays empty. Remove the row or map another field.*
+**Variant configuration** and **Language code** are no longer offered. A feed that still maps one keeps the column, and its mapping row shows *This field is no longer available, so this column stays empty. Remove the row or map another field.*
 
 ### Option lists and Country lists in a feed
 
@@ -193,6 +193,8 @@ To write only one column of an attribute, whatever the setting says, pick the co
 | An Option list, *Color* | **Color (code)**, and **Color (label, en-US)** for each language, or **Color (label)** if the attribute isn't translatable |
 | A Country list, *Markets* | **Markets (code)**, and **Markets (name, en-US)** for each language |
 
+To write code and label together in one column, or to give one column a separator of its own, [add a node to the column](/en/channels/change-a-column.html#write-one-option-list-or-country-list-its-own-way).
+
 ### When to use each attribute's own setting
 
 **If another system reads the file, choose a setting other than Each attribute's own setting,** preferably **Code**. A change on an attribute's **Export** tab then doesn't change the feed's columns. **Code** always writes one column. Label and name columns can change with your account's languages, and yes/no columns with the attribute's options or countries to choose from. An Option list's label columns also change if you turn its [**Translatable**](/en/concepts/option-lists.html#labels-in-several-languages) on or off.
@@ -203,13 +205,11 @@ To write only one column of an attribute, whatever the setting says, pick the co
 
 A mapping row can change the value before it is written, with a field processing pipeline: write one date or one Option list in a format of its own, or choose between two fields by a condition. For the steps, see [Change a column with a pipeline](/en/channels/change-a-column.html).
 
-## Output
-
-### File content
+## Format
 
 Choose the format the receiving system expects in the channel's **Format** step: CSV, Excel or JSON. For a format of your own, such as XML or HTML, create a [template channel](/en/channels/templates.html) instead.
 
-#### Comma separated values (CSV)
+### Comma separated values (CSV)
 A text file. Its first row holds the column names, unless you turn off **Column names as first row**, followed by one line for each product variant, and one for a product that has no product variants.
 
 **Decimal separator**, on the channel's **Format** step, sets how the file writes the decimals of a number, whether a cell holds one number or several. It is `.` unless you change it:
@@ -226,7 +226,7 @@ These values keep a separator of their own:
 - A number written by a [**Number to text**](/en/reference/pipeline-nodes.html) or [**Measurements to text**](/en/reference/measurement-nodes.html) node has the separator set in the node.
 - A number inside the text of a [**Text template**](/en/reference/pipeline-nodes.html) or [**JavaScript**](/en/reference/javascript-node.html) node is written with a decimal point, unless your template or script writes it another way.
 
-**Value separator** stands between the values of an attribute that holds several, such as an Option list with more than one option. It is `|` unless you change it: choose `.`, `,`, `|` or `;`, or type your own. Choose a character that none of the values contains, because the file doesn't mark one that does.
+**Value separator** stands between the values of an attribute that holds several, such as an Option list with more than one option. It is `|` unless you change it: choose `.`, `,`, `|` or `;`, or type your own. Choose a character that appears in none of the values: a value that contains it looks like two values in the file.
 
 **Date format** sets how the file writes its dates. December 14, 2026, 13:45 is written as:
 
@@ -239,21 +239,21 @@ These values keep a separator of their own:
 
 The most common letters of a pattern are listed below the **Pattern** field. To write only one column's dates in another format, see [Write one date its own way](/en/channels/change-a-column.html#write-one-date-its-own-way).
 
-#### Excel
+### Excel
 Choose Excel if people work with the file by hand, for example when the channel sends it to another department by **Email**.
 
-#### JSON
-A JSON array with one JSON object for each product variant, and one for a product that has no product variants. An attribute that holds several items, such as **Assets**, has no value once all of them are removed. A column mapped straight from it is then `null`, not an empty list.
+### JSON
+A JSON array with one JSON object for each product variant, and one for a product that has no product variants. If all items of an attribute such as **Assets** are removed, its column is `null`, not an empty list `[]`, unless a node in the column's pipeline writes something else.
 
 ## Publishing methods
 A channel's publishing method, chosen in its **Publishing** step, sets how its feeds reach the other system.
 
 | Publishing method | Description
 | --- | ---
-| HTTP pull | heavendata provides a URL. The other system reads this URL and imports the products. Anyone who knows the URL can read the feed, unless you [protect it](#protect-an-http-pull-feed).
+| HTTP pull | heavendata provides a URL. The other system reads this URL and imports the products. The channel's **Dashboard** shows it once you open the saved channel. Anyone who knows the URL can read the feed, unless you [protect it](#protect-an-http-pull-feed).
 | FTP server | heavendata stores the generated feed on the heavendata FTP server. Other systems can sign in to this server using the username and password you provide to read the products. The username is required, and some are refused — see [choosing a username](/en/import/ftp-pull.html#choosing-a-username).
-| File transfer | heavendata saves the generated file on external file servers. If a delivery can't reach the server, the run's step says why, and what to do next — see [when a run can't reach a server](/en/troubleshooting/background-jobs.html#when-a-run-cant-reach-a-server).
-| Email | heavendata sends the generated file by email
+| File transfer | heavendata saves the generated file on your own or another external server, by FTP, FTPS or SFTP. If a delivery can't reach the server, the run's step says why, and what to do next — see [when a run can't reach a server](/en/troubleshooting/background-jobs.html#when-a-run-cant-reach-a-server).
+| Email | heavendata sends the generated file by email.
 
 ### Protect an HTTP pull feed
 
@@ -270,14 +270,15 @@ The username and password apply to every feed of the channel. To give two system
 
 ### Saving a channel before Publishing is complete
 
-You can save a channel before its **Publishing** step has everything the channel needs to deliver. It is then saved disabled: it doesn't run on its schedule, and it can be neither enabled nor run by hand.
+A channel that publishes by **File transfer** or **Email** can be saved before its **Publishing** step is complete. It is then saved disabled: it doesn't run on its schedule, and it can be neither enabled nor run by hand.
 
-| Publishing method | The channel can be enabled once it has |
-| --- | --- |
-| **File transfer** | a host name, and for SFTP a username |
-| **Email** | a **Subject**, and at least one address under **Recipients**, one address per line. Addresses typed on one line, separated by commas, semicolons or spaces, keep the channel disabled. |
-
-**HTTP pull with a username and password is stricter.** Without a username, the channel can't be saved. Without a password, it can only be saved with **Enabled** turned off.
+| Publishing method | To save the channel, enter | To enable it, also enter |
+| --- | --- | --- |
+| **File transfer** | Nothing | A host name, and for SFTP a username |
+| **Email** | Nothing | A **Subject**, and at least one address under **Recipients**, one address per line. Addresses typed on one line, separated by commas, semicolons or spaces, keep the channel disabled. |
+| **HTTP pull** without authentication | Nothing | Nothing |
+| **HTTP pull** with a username and password | The username | The password. Until you do, turn **Enabled** off, or the save is refused. |
+| **FTP server** | The username | Nothing, but other systems need the password to sign in |
 
 ### Changing the host name or password of a file transfer
 

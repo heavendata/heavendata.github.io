@@ -28,7 +28,7 @@ Then select the node to change its settings, close the pipeline and save the cha
 | To set the format for | Use |
 | --- | --- |
 | Every export and feed that uses the attribute's own setting | **Options in exports** or **Countries in exports**, on the attribute's **Export** tab |
-| All Option lists or all Country lists in one feed | **Options in this feed** or **Countries in this feed**, under **Edit file settings** |
+| All Option lists or all Country lists in one feed | **Options in this feed** or **Countries in this feed**, under **Edit file settings**: see [Option lists and Country lists in a feed](/en/channels/setup-custom-product-feed.html#option-lists-and-country-lists-in-a-feed) |
 | One column of codes, or of labels or names in one language | That column in the mapping, such as **Color (code)** or **Color (label, en-US)** |
 | One column with code and label together, or with a separator of its own | The node **Option list to text** |
 
@@ -50,19 +50,19 @@ Then select the node to change its settings, close the pipeline and save the cha
 
 ## Write the sale price while a product is on sale
 
-**To write one field or another, depending on a condition, use the node [If/then/else](/en/reference/pipeline-nodes.html#ifthenelse).** In this example, one output column gets the sale price while a product is on sale, and otherwise the price. The products have three attributes: *Price*, *Sale price*, and *On sale*, a yes/no attribute.
+**To write one field or another, depending on a condition, use the node [If/then/else](/en/reference/pipeline-nodes.html#ifthenelse).** In this example, one output column gets the sale price while a product is on sale, and otherwise the price. The products have three attributes: *Price*, *Sale price*, and *On sale*, a yes/no attribute. The steps are for prices kept in attributes, not in [price lists](/en/concepts/price-lists.html).
 
 1. Map *Price* to the output column, and [add the node](#add-a-node-to-a-column) **If/then/else**.
 2. Click **Add source** beside the **Source field**, and choose **Source field**. In its settings, choose *Sale price*. Add *On sale* in the same way.
-3. Select the **If/then/else** node. In its condition, choose *"On sale" (Source field)* and turn on **Value**.
+3. Select the **If/then/else** node. In its condition, choose *"On sale" (Source field)* and turn on **Value**, so that it matches the products that are on sale.
 4. Under **Then output**, keep **Input value**, and choose *"Sale price" (Source field)* as the **Input**.
 5. Under **Otherwise output**, choose **Input value**, and *"Price" (Source field)* as the **Input**.
 6. Close the pipeline and save the channel.
 
-**A product that is on sale but has no sale price gets an empty column.** To write its price instead, click **Add condition** in the node and add *"Sale price" (Source field)* **Greater than** `0`. Both conditions then have to match:
+**A product that is on sale but has no sale price gets no value in that column.** To write its price instead, click **Add condition** in the node and add *"Sale price" (Source field)* **Greater than** `0`. Both conditions then have to match:
 
 | *Price* | *Sale price* | *On sale* | The column gets |
 | --- | --- | --- | --- |
-| 50 | 39.90 | Yes | 39.9 |
-| 50 | 39.90 | No, or no value | 50 |
+| 50 | 39.95 | Yes | 39.95 |
+| 50 | 39.95 | No, or no value | 50 |
 | 50 | None | Yes | 50 |

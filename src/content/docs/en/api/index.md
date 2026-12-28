@@ -155,8 +155,8 @@ says how a program stays signed in for longer than an hour.
 
 ## Save a channel's feeds
 
-**Send `optionsInThisFeed` and `countriesInThisFeed` each time you send a feed of products or custom entity records.** They
-set how the feed writes [Option lists and Country lists](/en/channels/setup-custom-product-feed.html#option-lists-and-country-lists-in-a-feed).
+**Send `optionsInThisFeed` and `countriesInThisFeed` each time you send a feed of products or custom entity records.** This applies
+to every call of the [API reference](https://api.heavendata.app/) that creates or changes a channel. The two fields set how the feed writes [Option lists and Country lists](/en/channels/setup-custom-product-feed.html#option-lists-and-country-lists-in-a-feed).
 A field you leave out goes back to **Each attribute's own setting**, even if someone chose another one in the app.
 
 ## Limits and further reading

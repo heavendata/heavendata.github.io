@@ -66,7 +66,7 @@ A custom entity record has no published version. Its **Last updated** moves when
 
 **A product that is deleted or unpublished is missing from the feed, and nothing in the feed says so.** Check that the receiving system keeps products that a file doesn't contain. To have it remove products you no longer publish, also give it a feed of all products, for example once a day, and have it remove the products missing from that feed only.
 
-**If the two feeds are in one channel, give the second one its own file name,** such as `changed-products.csv`, or both share one URL: see [Feeds](/en/channels/setup-custom-product-feed.html#feeds). If they need different schedules, put them in separate channels.
+**If the two feeds are in one channel, give the second one its own file name,** such as `changed-products.csv`: see [Feeds](/en/channels/setup-custom-product-feed.html#feeds). If they need different schedules, put them in separate channels.
 
 ### Choose the period
 
@@ -109,12 +109,6 @@ If you delete the asset attribute, its condition is ignored. A feed with no othe
 
 If the images of one product variant changed, the condition keeps every row of that product. The other conditions of your filter can still leave rows out.
 
-### Send all images again
-
-1. Remove the **Last updated** condition from the feed's filter, save the channel and choose **Run now**.
-2. Let the receiving system import the feed once.
-3. Add the condition back, save the channel and choose **Run now** again. Until a run, the file at the feed's URL still lists all images.
-
 ### Set up two feeds
 
 Use one feed for the product data of all products, and one for the changed images:
@@ -138,3 +132,11 @@ To move a receiving system over from one feed with everything, keep that feed as
 2. Create the changed-images feed, run the channel, and have the receiving system import the feed on a schedule.
 3. Let the receiving system import the all-products feed, still with all images, once more. An import from before November 18, 2026, isn't enough: heavendata records image changes only since November 17, 2026.
 4. Remove the image column from the all-products feed. If **Add attributes the mapping doesn't use** is on under **Edit file settings**, turn it off and map the attributes you need, or the feed still contains the images.
+
+### Send all images again
+
+To have the receiving system import the images of every product once more, take the condition off the changed-images feed for one import:
+
+1. Remove the **Last updated** condition from the feed's filter, save the channel and choose **Run now**.
+2. Let the receiving system import the feed once.
+3. Add the condition back, save the channel and choose **Run now** again. Until that run, the last file still lists all images.
