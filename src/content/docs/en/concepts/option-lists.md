@@ -155,20 +155,14 @@ An Option list offers several fields under **Fields to import into**. For the at
 
 | Field | What a cell holds | Column mapped automatically |
 | --- | --- | --- |
-| **Color** | Codes, separated by `\|` | `color` |
+| **Color** | Codes, separated by `\|` | `color`, if it holds codes |
 | **Color (label, en-US)**, one per language | Labels in that language, separated by `\|` | `color._label.en-US` |
 | **Color (label)**, if the attribute isn't translatable | Labels, separated by `\|` | `color._label` |
 | **Color (option red)**, one per option | Yes adds the option to the product, no removes it. The product's other options stay. An empty cell changes nothing. | `color.red` |
 
 Letter case makes no difference: `RED` finds the option `red`.
 
-**A column named like the attribute can hold labels instead of codes.** In an import you start yourself, the **Map columns** step compares the column's values in about the first 200 rows with the list's codes and labels. If the labels of a language match more of the values than the codes do, the step suggests the field for these labels: a column *Color* with the values *Rot* and *Dunkelblau* is suggested for **Color (label, de-DE)**. If they match equally many, it suggests the codes field.
-
-Choose the labels field yourself in these cases:
-
-- **The suggestion is tagged Earlier import.** It repeats the field that the column had in your last import, even if this file holds labels where the last one held codes.
-- **The file separates values by another character than `|`.** The step makes its suggestions before you can set the **Value separator** under **Data format**. Instead of choosing the field yourself, you can also set the separator, then select **Clear all mappings** and **Auto map**. This suggests every column again.
-- **You map a [data source](/en/import/data-sources.html).** Its mapping goes by the column's name only.
+**A column named like the attribute can also hold labels.** If the labels of a language match more of the column's values than the codes do, the **Map columns** step of an import suggests the field for these labels: a column *Color* with the values *Rot* and *Dunkelblau* is suggested for **Color (label, de-DE)**. In [some cases](/en/import/import-products.html#columns-that-hold-codes-labels-or-names), you have to choose the field yourself.
 
 ### When a file has several of these columns
 

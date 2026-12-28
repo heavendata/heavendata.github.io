@@ -130,17 +130,13 @@ A Country list offers several fields under **Fields to import into**. For the at
 
 | Field | What a cell holds | Column mapped automatically |
 | --- | --- | --- |
-| **Markets** | Codes, separated by `\|` | `markets` |
+| **Markets** | Codes, separated by `\|` | `markets`, if it holds codes |
 | **Markets (name, de-DE)**, one per language | Names in that language, separated by `\|` | `markets._name.de-DE` |
 | **Markets (country DE)**, one per country to choose from | `no`, `n`, `0`, `false` or `-` removes the country from the product. Other words add it, **even `nein`**. The product's other countries stay. An empty cell changes nothing. | `markets.DE` |
 
 If the file separates countries by another character than `|`, set it as the **Value separator** under **Data format** in the import's [Map columns step](/en/import/import-products.html#2--map-columns). Letter case makes no difference: `de` is stored as `DE`, and `deutschland` finds Germany.
 
-**A file with country names needs the field of their language.** A column that holds *Deutschland* belongs on **Markets (name, de-DE)**, not on **Markets**, which takes only codes. In an import you start yourself, the **Map columns** step suggests the field for names if the names of a language match more of the column's values than the codes do. It checks about the first 200 rows. Choose the field yourself in these cases:
-
-- **The suggestion is tagged Earlier import.** It repeats the field that the column had in your last import.
-- **You changed the Value separator.** The step made its suggestions before that. You can also select **Clear all mappings** and then **Auto map**, which suggests every column again.
-- **You map a [data source](/en/import/data-sources.html).** Its mapping goes by the column's name only.
+**A file with country names needs the field of their language.** A column that holds *Deutschland* belongs on **Markets (name, de-DE)**, not on **Markets**, which takes only codes. If the names of a language match more of the column's values than the codes do, the **Map columns** step of an import suggests the field for these names. In [some cases](/en/import/import-products.html#columns-that-hold-codes-labels-or-names), you have to choose the field yourself.
 
 A name copied from the app can differ from the one an import knows, because the app uses your browser's spelling. If an import doesn't find a name, use the country's code, or the name an export writes.
 
