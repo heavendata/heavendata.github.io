@@ -161,7 +161,7 @@ If a feed's run can't write the text, the record [has no value for the field](#w
 
 #### A cell with several URLs
 
-**In an import, a cell with several URLs is a list for these three nodes**, split at the **Value separator** of the import's **Data format**, if the field it is mapped to holds a list. For **Pick item from list** and **Join lists**, it is a list only if the field is an **Assets** attribute. For all other nodes, the cell is one text. An import downloads only the URLs that the last node gives on: see [Import only some of a column's files](/en/import/import-products.html#import-only-some-of-a-columns-files).
+**In an import, a cell with several URLs is a list for Keep first items, Sort assets and Filter assets by file type**, split at the **Value separator** of the import's **Data format**, if the field it is mapped to holds a list. For **Pick item from list** and **Join lists**, it is a list only if the field is an **Assets** attribute. For all other nodes, the cell is one text. An import downloads only the URLs that the last node gives on: see [Import only some of a column's files](/en/import/import-products.html#import-only-some-of-a-columns-files).
 
 **The [Preview](#test-a-node-in-the-preview) doesn't split a text.** To test one of these nodes with several files, choose **List of texts** and enter one file name or URL per line.
 
@@ -185,7 +185,7 @@ Upper and lower case count as the same, and numbers count as numbers: in ascendi
 
 **An asset whose type isn't known** is left out with **Only the file types chosen**, and kept with **All except the file types chosen**.
 
-**If no asset is left**, the node gives an empty list. If no other node follows, or only **Keep first items**, **Sort assets** or another **Filter assets by file type**, this happens to the field:
+**If no asset is left**, the node gives an empty list. If no other node follows, or only **Keep first items**, **Sort assets**, another **Filter assets by file type** or an **If/then/else** that gives the list on unchanged, the field ends up as follows:
 
 | Where | The field |
 | --- | --- |
@@ -194,7 +194,7 @@ Upper and lower case count as the same, and numbers count as numbers: in ascendi
 | [Copy values between attributes](/en/products/copy-values-between-attributes.html#change-values-on-the-way) | Keeps its value |
 | A [bulk edit](/en/products/bulk-edit.html#when-an-assets-attribute-is-cleared) | Is cleared if it is an **Assets** attribute, and otherwise keeps its value |
 
-For example, a bulk edit that keeps only **PNG** clears the attribute of a product whose only image is a JPEG. To prevent that, select **Keep all assets if none would be left**: the node then passes on its list unchanged.
+To prevent that, select **Keep all assets if none would be left**: the node then passes on its list unchanged.
 
 ### Value sources
 
