@@ -83,7 +83,6 @@ Create,** and the original doesn't change. You need the
 | **Password** or **Access key** under **Publishing** | Empty. Enter it before you enable the copy. Only an **HTTP pull** copy that signs in with a username and password can't be enabled without it. With an access key, **File transfer** or **FTP server**, the copy can be enabled, and nothing warns you that the key or password is missing. |
 | **Username** of a channel that publishes by **FTP server** | Empty. The copy can't be created without one, and it can't be a username that is already in use. |
 | **Feed URL** of a channel that publishes by **HTTP pull** | New. Systems that fetch the original's feed keep fetching the original. |
-| **If/then/else** nodes in a feed's pipelines | Their conditions and chosen inputs are lost: [set them up again](#set-up-ifthenelse-nodes-again) |
 | Everything else, such as feeds, filters, templates, the schedule and recipients | The same as the original's |
 
 **A copy that publishes by File transfer or Email delivers to the same place as the original,** under the
@@ -95,16 +94,6 @@ same file names. If it should deliver somewhere else, change the **Host name**, 
    differ.
 3. Choose **Create**. You return to the **Channels** list, with the copy in it.
 4. To run the copy on its schedule, turn on **Enabled** in its row.
-
-### Set up If/then/else nodes again
-
-**Create is refused until every [If/then/else](/en/reference/pipeline-nodes.html#ifthenelse) node in the copy is complete.** The copy doesn't show the
-lost conditions, so open the original in a second browser tab to look them up.
-
-1. In the copy, choose **Create**. The editor opens a feed with an incomplete node and marks the field.
-2. Choose **Edit pipeline** on that field, and select the **If/then/else** node.
-3. Enter its conditions again. Where an output is set to **Input value**, choose the input again. Then close the window: it keeps your changes.
-4. Choose **Create** again.
 
 ## Deleting and restoring a channel
 
