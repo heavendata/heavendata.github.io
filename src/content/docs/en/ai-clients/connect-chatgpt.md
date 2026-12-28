@@ -83,9 +83,9 @@ ChatGPT can do only what your own permissions allow in the account.
 
 ChatGPT can't set up product types or channels, and it can't add files to the cloud drive, move them or
 delete them. A change to a product, by hand or by import, doesn't reach your published products
-unless you ask ChatGPT to publish it. Changes to custom entity records, files, folders and image
-variants are live as soon as they are made. To check a change first, ask ChatGPT to show it without
-saving it.
+unless you ask ChatGPT to publish it. A change to a custom entity record is live as soon as
+it is made. Changes to files, folders and image variants need no publishing either. To check a
+change first, ask ChatGPT to show it without saving it.
 
 Each person can make 600 calls a minute in an account.
 
@@ -116,8 +116,11 @@ Anyone who has a link to a file can open it without signing in, even if the file
 
 ### Give a file
 
-To import a file or to replace one in the cloud drive, attach the new file to the chat. You can also
-give an `https` link that opens the file itself without signing in.
+To import a file, or to replace one in the cloud drive, attach the new file to the chat. If ChatGPT
+can't pass the attached file on, give it a link to the file instead.
+
+The link must start with `https` and open the file itself, without a sign-in and without redirecting to
+another address. Short links and many share links redirect, so they don't work.
 
 ### Replace a file
 

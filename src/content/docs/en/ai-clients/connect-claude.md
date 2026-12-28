@@ -96,7 +96,7 @@ Claude can do only what your own permissions allow in the account.
 | Count products | In total, per product type, per category or per tag |
 | Look up how the account is set up | Attributes, categories, product types, price lists, tags, product views, languages, and custom entities with their records |
 | Find files and folders in the cloud drive | By name, folder, file type or date, with a link to each file and to its [image variants](/en/assets/asset-variants.html). The files of products and custom entity records aren't in the cloud drive |
-| Show files from the cloud drive | Up to 10 at a time, with a preview and download links. See [Files in the chat](#files-in-the-chat) |
+| Show files from the cloud drive | Up to 10 at a time, with download links. See [Files in the chat](#files-in-the-chat) |
 | List the image variants | With their keys, sizes and file formats |
 | Export products | As an Excel, CSV or JSON file, with a link to download it. The file is kept for 1 day |
 | Change attribute values and prices, and create or change custom entity records | Needs **Allow it to change data** |
@@ -107,9 +107,9 @@ Claude can do only what your own permissions allow in the account.
 
 Claude can't set up product types or channels, and it can't add files to the cloud drive, move them or
 delete them. A change to a product, by hand or by import, doesn't reach your published products
-unless you ask Claude to publish it. Changes to custom entity records, files, folders and image
-variants are live as soon as they are made. To check a change first, ask Claude to show it without
-saving it.
+unless you ask Claude to publish it. A change to a custom entity record is live as soon as
+it is made. Changes to files, folders and image variants need no publishing either. To check a
+change first, ask Claude to show it without saving it.
 
 Each person can make 600 calls a minute in an account.
 
@@ -129,21 +129,20 @@ When you ask Claude to show files from the cloud drive, one file appears as a ca
 two to ten files as a row of tiles. Select a tile to open its card. An AI client that can't show
 cards, such as one in a terminal, can give you the links instead.
 
-The card shows a preview of the file, its name, its file name and when it was last updated. An
+The card shows the name of the file, its file name and when it was last updated. An
 internal file, which the brand portal doesn't show, is marked **Internal**. Under **Download** are
 links to the **Original** and to each image variant of the file. They save the file instead of
 opening it in the browser.
-
-The card of a file without a preview says **No preview available**. heavendata makes previews of
-PDFs, Illustrator files and JPEG, PNG, GIF, TIFF, WebP, AVIF, JPEG XL, SVG and PSD images.
 
 Anyone who has a link to a file can open it without signing in, even if the file is internal.
 
 ### Give a file
 
-To import a file or to replace one in the cloud drive, give Claude an `https` link that opens the new
-file itself without signing in. Claude doesn't pass on a file you attach to the chat. Another AI client
-may do so.
+To import a file, or to replace one in the cloud drive, give Claude a link to the new file. Claude
+doesn't pass on a file you attach to the chat. Another AI client may do so.
+
+The link must start with `https` and open the file itself, without a sign-in and without redirecting to
+another address. Short links and many share links redirect, so they don't work.
 
 ### Replace a file
 
