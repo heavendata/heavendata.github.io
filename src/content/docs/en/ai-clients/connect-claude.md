@@ -106,7 +106,7 @@ Claude can do only what your own permissions allow in the account.
 | Create, change and delete image variants | Needs **Allow it to change data**. If you change the key of an image variant or delete it, the links that use the key soon stop working |
 
 Claude can't set up product types or channels, and it can't add files to the cloud drive, move them or
-delete them.
+delete them. It can tell you [where in the app to do such a task](#tasks-you-do-in-the-app).
 
 A change to a product, made directly or by import, doesn't reach your published products unless you ask
 Claude to publish it. Changes to custom entity records, files, folders and image variants have no
@@ -127,6 +127,7 @@ For example:
 - "Find the PDFs in the folder Catalogs and give me their links."
 - "Show me our logo."
 - "Create an image variant of 1000 × 1000 pixels as a JPEG."
+- "Where do I set up a channel?"
 
 ### Files in the chat
 
@@ -154,6 +155,26 @@ The new file can be of another file type. The file name, which new links to the 
 new ending: `logo.jpg` replaced by a PNG becomes `logo.png`. If the new file
 type has no image variants, such as SVG, the links to the file's image variants stop working. See
 [When a file is replaced](/en/assets/asset-variants.html#when-a-file-is-replaced).
+
+### Tasks you do in the app
+
+For many tasks that Claude can't do, or can do only in part, it can look up where in heavendata you do
+them. It can tell you:
+
+- **The page**, such as **Integrations** > **Channels**, with a link if you're allowed to open it. The task can
+  need a further permission: the **View channels** permission lets you open this page, and setting up a channel
+  needs **Edit channels**.
+- **Who can open the page**, if you aren't allowed to. If Claude names a permission, ask an administrator of the
+  organization the account belongs to for that permission and any other the task needs, or have someone who has them
+  do the task. If only an administrator can open the page, ask an administrator to do the task.
+- **The documentation page** about the task, if there is one.
+
+For a page in **Organization settings**, such as **Team** > **Users**, Claude can name the page, but it has no
+link to it and can't check whether you're allowed to open it. To get there,
+[open Organization settings](/en/organization-settings.html#open-organization-settings) from the user menu, for the
+organization the account belongs to.
+
+Looking up the page changes nothing in heavendata.
 
 ## What is sent where
 
