@@ -190,21 +190,18 @@ it earlier:
 
 - **In Claude**, open [your connectors](https://claude.ai/customize/connectors), select
   heavendata and choose **Disconnect**, or **Remove** to take it out altogether.
-- **In Claude Code**, sign out, then, if you also want to remove the server, remove it:
+- **In Claude Code**, run `claude mcp logout heavendata`. To remove the server as well, then run
+  `claude mcp remove heavendata`.
 
-  ```sh
-  claude mcp logout heavendata
-  claude mcp remove heavendata
-  ```
-
-- **In heavendata**, in the browser where you allowed Claude, select **Sign out** in the user
-  menu. Claude is signed out within the hour.
+- **In the browser where you allowed Claude**, select **Sign out** in heavendata's user menu.
 - **From another browser or device**, open your **Security** page at
   `https://www.heavendata.app/security`. Under **Signed-in browsers**, select **Sign out** next
-  to the browser where you allowed Claude. Claude is signed out within the hour.
+  to the browser where you allowed Claude.
+
+When you sign out in heavendata, either way, Claude is signed out within the hour.
 
 Signing out in one browser doesn't sign out an AI client you allowed in another. If you don't
-know which browser you used, it isn't listed, or Claude is still signed in after an hour,
+know which browser you used, that browser isn't listed, or Claude is still signed in after an hour,
 [sign out of all other browsers](/en/organization-settings/sign-in-security.html#sign-out-of-all-other-browsers)
 on the Security page. This signs out every AI client you allowed in another browser. To sign
 out those you allowed in the browser you're using, sign out there too.

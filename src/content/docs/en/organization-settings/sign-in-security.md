@@ -273,10 +273,9 @@ current sign-in stays as it is.
 Select **Sign out** beside the browser. There's no confirmation. The next heavendata page
 opened there asks for a sign-in. Pages still open there are signed out within the hour, and so
 are AI clients you allowed there, such as Claude or ChatGPT. **This browser** has no **Sign
-out** button here: sign out of it from the user menu in the app.
-
-Signing out in the browser itself does the same: AI clients you allowed there are signed out
-within the hour. AI clients you allowed in another browser stay signed in.
+out** button here: sign out of it from the user menu in the app, which also signs out the AI
+clients you allowed there within the hour. AI clients you allowed in another browser stay signed
+in.
 
 If you ticked **Trust this browser for 30 days** there, signing in again within those 30 days
 still skips the two-factor code. To end that too,
@@ -290,7 +289,8 @@ Do this when you've lost a laptop or phone, or see a browser you don't recognize
    another browser is listed: if there's none, sign in to heavendata in a second browser first.
 2. On the next page, select **Sign out of ‹number› other browsers**.
 
-This browser stays signed in. Everywhere else you're signed out within the hour. If you
+This browser stays signed in, and so do AI clients you allowed in it. Everywhere else you're
+signed out within the hour, and so are AI clients you allowed there. If you
 have two-factor authentication on, your next sign-in with your password, Google or Microsoft
 asks for a code in every browser, this one too, even where you ticked **Trust this browser for
 30 days**. Another browser where you ticked it less than 30 minutes ago can still skip the code

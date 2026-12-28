@@ -156,14 +156,15 @@ ChatGPT stays signed in for up to 30 days, then asks you to sign in again. To en
 it earlier:
 
 - **In ChatGPT**, open **Settings** > **Plugins**, select heavendata and disconnect it.
-- **In heavendata**, in the browser where you allowed ChatGPT, select **Sign out** in the user
-  menu. ChatGPT is signed out within the hour.
+- **In the browser where you allowed ChatGPT**, select **Sign out** in heavendata's user menu.
 - **From another browser or device**, open your **Security** page at
   `https://www.heavendata.app/security`. Under **Signed-in browsers**, select **Sign out** next
-  to the browser where you allowed ChatGPT. ChatGPT is signed out within the hour.
+  to the browser where you allowed ChatGPT.
+
+When you sign out in heavendata, either way, ChatGPT is signed out within the hour.
 
 Signing out in one browser doesn't sign out an AI client you allowed in another. If you don't
-know which browser you used, it isn't listed, or ChatGPT is still signed in after an hour,
+know which browser you used, that browser isn't listed, or ChatGPT is still signed in after an hour,
 [sign out of all other browsers](/en/organization-settings/sign-in-security.html#sign-out-of-all-other-browsers)
 on the Security page. This signs out every AI client you allowed in another browser. To sign
 out those you allowed in the browser you're using, sign out there too.
