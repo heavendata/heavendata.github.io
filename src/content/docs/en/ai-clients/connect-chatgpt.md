@@ -167,8 +167,8 @@ Signing out in one browser doesn't sign out an AI client you allowed in another.
 know which browser you used, that browser isn't listed, or ChatGPT is still signed in
 after an hour,
 [sign out of all other browsers](/en/organization-settings/sign-in-security.html#sign-out-of-all-other-browsers)
-on the Security page. This signs out every AI client you allowed in another browser. To sign
-out those you allowed in the browser you're using, sign out there too.
+on the Security page. This signs out every AI client except those you allowed in the browser
+you're using since you last signed in there. To sign those out, sign out there too.
 
 ChatGPT also loses an account when you lose access to it. For more about your browsers and
 sign-ins, see
