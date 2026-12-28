@@ -259,7 +259,9 @@ Which columns the file must have, and which rows are refused for a missing value
 
 A row that updates an existing record keeps the record's name when the file has no column for the label attribute.
 
-The **Map columns** step of the import warns while a column the file needs is not mapped. If no row could be imported — the identifier attribute is not mapped, or the label attribute is not mapped and the custom entity has no identifier attribute — **Next** stays on **Map columns** and says which attribute to map a column to. The import starts only from the **Review** step that follows, which says what the import will do; its button is named after the custom entity, for example **Import Manufacturers**. Each row that is refused for a missing value is listed in the import log with the attribute and what to add.
+If a row or the whole file can't be read, the **Upload** step of the import shows **Errors** instead of the preview, and **Next** stays disabled — see [what to do about it](/en/import/import-products.html#1--upload).
+
+The **Map columns** step warns while a column the file needs is not mapped. If no row could be imported — the identifier attribute is not mapped, or the label attribute is not mapped and the custom entity has no identifier attribute — **Next** stays on **Map columns** and says which attribute to map a column to. The import starts only from the **Review** step that follows, which says what the import will do; its button is named after the custom entity, for example **Import Manufacturers**. Each row that is refused for a missing value is listed in the import log with the attribute and what to add.
 
 #### Translatable columns in an import file
 
