@@ -135,8 +135,8 @@ signed in, it takes you to the **Sign in** page.
 for your password, or on the button for Google, Microsoft or a passkey. If you don't remember
 which you chose, use the marked one. The mark stays after you sign out.
 
-If you have two-factor authentication on, didn't use a passkey and don't
-[trust this browser](/en/organization-settings/sign-in-security.html#trust-a-browser-or-stay-signed-in),
+If you have two-factor authentication on, didn't use a passkey and haven't
+[trusted this browser](/en/organization-settings/sign-in-security.html#trust-a-browser-or-stay-signed-in),
 heavendata then asks for the code from your authenticator app, or a recovery code — see
 [Two-factor authentication](/en/organization-settings/sign-in-security.html#two-factor-authentication).
 
