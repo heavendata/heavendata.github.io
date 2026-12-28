@@ -119,6 +119,6 @@ Name and Description are translatable, and only the SKU is required.
 
 ## Next steps
 
-1. Create the product types: from the [ready-made list](./first-steps.html#create-a-product-type-from-the-ready-made-list), or [from a blank one](/en/concepts/product-types.html#create-a-product-type-from-a-blank-one). If you create the SKU, article number, name and image attributes by hand, give them their [required roles](/en/concepts/attribute-roles.html#required-roles) before you import. Without them, an import can't tell which SKUs belong to one product.
+1. Create the product types: from the [ready-made list](./first-steps.html#create-a-product-type-from-the-ready-made-list), or [from a blank one](/en/concepts/product-types.html#create-a-product-type-from-a-blank-one). If you create the SKU, article number, name and image attributes by hand, give them their [required roles](/en/concepts/attribute-roles.html#required-roles) before you import. You can't import products without the role `system.identifier`, and without `system.basecode` on the article number, an import makes each new SKU a product of its own.
 2. [Add one product by hand](./first-steps.html#add-your-first-product) and check that every value has its place.
 3. [Import your products](/en/import/import-products.html).
