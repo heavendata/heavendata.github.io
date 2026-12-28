@@ -121,7 +121,7 @@ If a run failed, the step that failed is the one to read first: its message name
 
 ### Reading a log file
 
-A step lists its own log files under **Log files** inside the step. **Log files** below the steps lists every log file of the run — the steps' files included — and is the only place an export's log files are listed. Select a file, or its **View**, and it opens in a window titled *Log file "‹name›"*, one entry per row:
+A step that has log files of its own lists them under **Log files** inside the step. **Log files** below the steps lists every log file of the run, the steps' files included. An export's log files are listed only there, except that a **File transfer** step that couldn't connect to the server lists its own too. Select a file, or its **View**, and it opens in a window titled *Log file "‹name›"*, one entry per row:
 
 | Column | What it shows |
 | --- | --- |
@@ -157,7 +157,7 @@ What an import's entries mean for your data:
 
 Both apply while **Strict input data checks** is on for the CSV file, as it is by default. With it off, a row with too many or too few columns is imported, its values matched to the columns in order, and a stray quotation mark does not stop the dataset.
 
-**Which file is which.** An import's step has one log file per dataset, named after the dataset's file with `.log.json` added — `products.csv.log.json`. The import's own steps, which belong to no dataset, share `run.log.json`. An export has one per feed, named after the file that feed writes, also ending in `.log.json`. A delivery by **File transfer** writes `ftp-publisher.log.json`, listed with the run's own files.
+**Which file is which.** An import's step has one log file per dataset, named after the dataset's file with `.log.json` added — `products.csv.log.json`. The import's own steps, which belong to no dataset, share `run.log.json`. An export has one per feed, named after the file that feed writes, also ending in `.log.json`. A delivery by **File transfer** writes `ftp-publisher.log.json`.
 
 **A file ending in `.log` instead is plain text.** It opens as its lines, with no columns; the severity filters and **Search** still work on it, and **Download** saves it as it is.
 
@@ -172,7 +172,8 @@ A data source that fetches its files from a server, and a channel that delivers 
 | **The sign-in was refused** | The server answered and turned down the username and password, or the token | **The settings** first. If the credentials there are right, the account on the server may have changed or been locked — ask whoever runs the server |
 | **The file isn't there** — imports only | The connection and sign-in worked, but there is no file at the path the dataset names | **The dataset** — its file name, and the source's base path or base URL. Or the file has not been delivered yet |
 | **The settings are incomplete** — no host, for example | The settings leave out something the connection needs, so there is nothing to connect to | **The settings.** Add what the message names |
-| **An unexpected error**, a **download that failed**, or the server **reported an error** | Something other than the cases above went wrong on the way | **The step's log file.** Its error entry quotes what the connection or the server reported, which the step's message leaves out |
+| **An unexpected error** stopped the connection | Something other than the cases above went wrong while connecting | **For an import,** run the data source again. If it fails again, contact support, and quote the **Reference** the step gives. **For a delivery by File transfer,** read the step's log file: its error entry quotes what the connection or the server reported, which the step's message leaves out. Then run the channel again |
+| **The download failed**, or the data source **reported an error** — imports only | The server was reached, but it did not hand over the file | **The step's log file.** Its error entry quotes what the connection or the server reported, which the step's message leaves out |
 | **An error on our side** | The fault is ours, not the server's or the settings' | **Contact support**, and quote the [ID the step gives](#an-error-on-our-side) |
 
 A data source's messages call its settings its *connection settings*: they are under **Connection and format** in the data source's editor. A channel's are in its **Publishing** step. What each import message says, and what to change, is in [when a file could not be fetched](/en/import/data-sources.html#when-a-file-could-not-be-fetched).
