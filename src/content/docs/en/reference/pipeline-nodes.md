@@ -11,7 +11,7 @@ A **field processing pipeline** builds one field's value, node by node, before i
 
 A pipeline starts with a **source**: a **Source field**, which reads a field of the record, or a **Static value**. Each node after it takes the values connected into it and gives one value on. The value of the last node is what is written. When a node has nothing to give, it gives **No output**, and the field is left as it is — see [No output and Empty value](#no-output-and-empty-value).
 
-**A value can also be a list**, such as the items that [**Split text into list**](#split-text-into-list) makes from one text. A node after **Split text into list** that changes a text or a number changes each item on its own: **Change text case**, for example, changes the case of each. Two nodes take the list as a whole: a [**JavaScript**](/en/reference/javascript-node.html#what-convert-receives) node gets it as an array, and **Calculate** adds, subtracts, multiplies or divides its items to one result. A formula in **Calculate** [can't use a list with several items](#missing-numbers-in-calculate).
+**A value can also be a list**, such as the items that [**Split text into list**](#split-text-into-list) makes from one text. A node after **Split text into list** that changes a text or a number changes each item on its own: **Change text case**, for example, changes the case of each. Some nodes take the list as a whole: a [**JavaScript**](/en/reference/javascript-node.html#what-convert-receives) node gets it as an array, **Text template** gets it as a list in `sources[0]`, **Join texts** joins its items to one text, and **Calculate** adds, subtracts, multiplies or divides them to one result. A formula in **Calculate** [can't use a list with several items](#missing-numbers-in-calculate), and **Text to measurements** can't read a list: take one item with **Pick item from list** first.
 
 **To open a field's pipeline**, use the arrow button beside the field. Pointing at it shows **Edit pipeline**; the number on it counts the field's nodes. The button is in four places:
 
@@ -324,6 +324,8 @@ To keep the HTML and only tidy it, use **Clean up HTML** instead.
 1. Connect the URL to **Join texts** as its first input.
 2. Connect the SKU to **Encode text for URL**, and that node to **Join texts** as its second input.
 3. In **Join texts**, set the **Pattern** to `{0}?sku={1}`, or to `{0}&sku={1}` if the URLs already have parameters.
+
+**If a record can be without a URL**, add [**If/then/else**](#ifthenelse) after **Join texts**, because the pattern gives `?sku=` and the SKU even then. Connect the URL to it too, and set the condition that the URL **Is empty**, **Then output** to **No output**, and **Otherwise output** to the input **Join texts**.
 
 ### Option list to text
 
