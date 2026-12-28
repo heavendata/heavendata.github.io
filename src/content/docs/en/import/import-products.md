@@ -269,6 +269,8 @@ How much of the product the row can change depends on **Create new products**. O
 | Off | The values the product variants share, such as the name | Nothing. If no product has the article number, the row is skipped. |
 | On | Also the values of one color, or of one product variant, if the row names it | The product variant it names, if the product doesn't have it. If no product has the article number, a new product, as under [Import options](#3--import-options). |
 
+On a data source with actions for **Products not in the file** or **Products not in any file**, the row also decides which product variants those actions leave alone: see [which product variants a row without a SKU keeps](/en/import/data-sources.html#which-product-variants-a-row-without-a-sku-keeps).
+
 A row names a product variant by its values for the attributes that split the product, such as its color and its size. If the color is a text attribute, a misspelled color together with a size creates a product variant, so check these values before you turn the option on. For a color that is an Option list, see [Products split by an Option list](#products-split-by-an-option-list).
 
 If the product has no product variants, the row changes all its values, whichever way the option is set. **If several products without product variants have the same article number, the row changes only one of them**, and the log has no warning. If they have SKUs, put the SKU in each row; if not, [add the SKUs](#adding-the-skus-later) first.
@@ -299,8 +301,6 @@ With **Create new products** off, every row changes only the name. With it on, e
 The `red`, `M` row holds the season because **an empty cell clears the value** wherever the row reaches: without `Summer` there, it would clear the season of red. To leave an attribute alone, don't map its column.
 
 Importing the same file again creates nothing a second time: the row for blue in L then finds the product variant it created.
-
-On a data source that deletes, unpublishes or updates the products not in its files, a row without a SKU also decides which product variants are kept: see [product variants a row without a SKU keeps](/en/import/data-sources.html#product-variants-a-row-without-a-sku-keeps).
 
 ### Values the import leaves out
 

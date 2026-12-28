@@ -481,7 +481,7 @@ Two settings of a data source can delete products, and the second can unpublish 
 | Setting | What happens |
 | --- | --- |
 | A dataset's **Default operation**, set to **Delete products in the file** | Deletes the products and product variants whose identifiers the file lists |
-| The actions for **Products not in the file** or **Products not in any file** | Deletes or unpublishes the published product variants that no row matches — for a row without a SKU, see [which product variants it keeps](#product-variants-a-row-without-a-sku-keeps). A product variant that isn't published is left alone |
+| The actions for **Products not in the file** or **Products not in any file** | Deletes or unpublishes the published product variants that no row matches. A row without a SKU [can keep several](#which-product-variants-a-row-without-a-sku-keeps). A product variant that isn't published is left alone |
 
 The two are separate settings. A dataset that has both deletes the products its file lists and also
 runs its actions on the products the file doesn't list.
@@ -517,26 +517,29 @@ out an [unchanged file](#unchanged-files).
 For the records of a custom entity, see
 [records a data source deletes](/en/concepts/custom-entities.html#records-a-data-source-deletes).
 
-### Product variants a row without a SKU keeps
+### Which product variants a row without a SKU keeps
 
-The actions for **Products not in the file** and **Products not in any file** apply to one product
-variant at a time. A row with a SKU keeps the product variant that has the SKU. A
+A row keeps a product variant when the actions for **Products not in the file** and **Products not in
+any file** leave it alone, whether they delete, unpublish or update. A row with a SKU keeps the
+product variant that has the SKU. A
 [row without a SKU](/en/import/import-products.html#rows-without-a-sku) finds its product by the
-article number and can keep several. Which ones depends on the dataset's **Default operation**:
+article number and can keep several. Which ones depends on the dataset's **Default operation**. For a
+product split by color, then size:
 
 | **Default operation** | What the row names | What it keeps |
 | --- | --- | --- |
-| **Update existing products only** | Anything | The whole product: all its product variants |
-| **Create new products and update existing ones** | Only the product, or a color the product doesn't have | The whole product |
+| **Update existing products only** | The product, with or without a color or a size | The whole product: all its product variants |
+| **Create new products and update existing ones** | Only the product, only a size, or only a color the product doesn't have | The whole product |
 | **Create new products and update existing ones** | One of the product's colors | That color in all its sizes |
-| **Create new products and update existing ones** | A color and a size | That one product variant, which the row creates if the product doesn't have it |
+| **Create new products and update existing ones** | A color and a size | That one product variant |
 
-**A more specific row for the same product takes precedence.** A row keeps the whole product only
-while no other row reaches one of its colors or product variants. Once one does, the actions apply to
-every product variant that the more specific rows leave out. In the same way, a row for one size
-of red ends what a row for red keeps.
+**A more specific row for the same product narrows what is kept.** If one row stands for the whole
+product and others for some of its colors or product variants, only what those others keep is kept.
+Likewise, a row for red in M narrows a row for red to red in M. With **Update existing products
+only**, a color or a size doesn't make a row more specific; only a SKU does.
 
-For example, the shirt `LINEN` is published in red in M and L, and in blue in M:
+For example, a shirt with the article number `LINEN` is published in red in M and L, and in blue in M.
+Only the rows that say so have a SKU:
 
 | Rows for the shirt in the file | **Create new products and update existing ones** keeps | **Update existing products only** keeps |
 | --- | --- | --- |
@@ -545,14 +548,12 @@ For example, the shirt `LINEN` is published in red in M and L, and in blue in M:
 | `LINEN`, and a row with the SKU of red M | Red M | Red M |
 | `LINEN` with the color red, and a row with the SKU of blue M | Red M, red L, blue M | **Blue M only** |
 
-In the last row, a dataset that only updates products doesn't look at the color, so its row stands for the
-whole product, and the row with the SKU takes precedence over it.
-
-**To be safe, list a product in one way:** one row with only its article number to keep all of it, or a
-row with the SKU of every product variant to keep.
+**Don't mix the two kinds of row for one product.** To keep all of it, use one row with only its
+article number. To keep only some of its product variants, use one row with the SKU of each.
 
 For **Products not in any file**, the rows of all the files that create or update products count
-together: a row with a SKU in one file also limits what a row without a SKU in another file keeps.
+together, each by its own dataset's **Default operation**. A row with a SKU in one file also narrows
+what a row without a SKU in another file keeps.
 
 ### Archived products
 
