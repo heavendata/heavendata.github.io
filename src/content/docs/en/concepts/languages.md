@@ -117,6 +117,8 @@ The field you map the column to, and **Language code**, decide the language of a
 | **Name** | Yes | The language the row's code stands for |
 | **Name** | No | The default language, or your account's only language |
 
+If a column is mapped to **Language code** but the file has no such column, or an XML or JSON record leaves the field out, the last row of the table applies: the value goes into the default language, or your account's only language.
+
 A mapping can't hold both **Name** and **Name (en-US)**.
 
 This applies to products and custom entity records, in a file you import yourself and in a [data source](/en/import/data-sources.html). A custom entity import has no **Language code** field, so a column mapped to **Name** always follows the last row of the table. A translatable **Option list** holds the same options in every language, so a column of codes needs no language, and a column of labels is mapped per language, such as **Color (label, en-US)**.
@@ -126,18 +128,19 @@ This applies to products and custom entity records, in a file you import yoursel
 The import can't store the value in these cases:
 
 - A column is mapped to **Language code**, but the row's cell in that column is empty or holds a code that none of your languages accepts. The default language isn't used then.
-- No column is mapped to **Language code**, and your account has no languages, or has several and none is the default.
+- The row has no **Language code** at all, and your account has no languages, or has several and none is the default.
 
 | The import is for | What happens to the row |
 | --- | --- |
 | Products | It is imported without the value. What the product had stays as it is. |
 | A custom entity | It isn't imported. A row whose cell for the attribute is empty is imported, and clears nothing. |
 
-The import's log names the row and the attribute, and says: *This field is translatable, so its value needs a language.* What to do depends on the mapping:
+The import's log names the row and the attribute, and says: *This field is translatable, so its value needs a language.* What to do depends on the mapping and on your account's languages:
 
-- If a column is mapped to **Language code**, correct the code in the file.
-- If none is, turn on **Default language** for one of your languages.
-- In both cases, you can instead map the column to the field of one language, such as **Name (de-DE)**, if all its values are in that language.
+- If your account has no languages, add one under **Settings → Languages** first.
+- If a column is mapped to **Language code**, correct the code in the file or fill the empty cell. If your files always use that code, add it to the language's **Custom language codes** instead.
+- If none is, and your account has several languages, turn on **Default language** for one of them.
+- With or without a **Language code** column, you can instead map the column to the field of one language, such as **Name (de-DE)**, if all its values are in that language.
 
 Then import the file again.
 
