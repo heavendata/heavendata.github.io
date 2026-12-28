@@ -83,6 +83,8 @@ Each row of this step is one column of your file, under **Columns of the file**.
 
 The icon at the start of each tag shows how sure the suggestion is — a green check for **high**, a yellow exclamation mark for **medium**, a red triangle for **low** — as a line above the rows repeats. **Check the low rows first.** A row you mapped or changed yourself has no tag.
 
+**An empty column gets no suggestion**, even if its name matches a field or you mapped it in an earlier import. The step reads about the first 200 rows of the file for this. If a column has values only further down, map it yourself. Its empty cells can then clear values your products already have.
+
 If the values of a column do not fit the field it is suggested for, the row says so:
 
 > The import misreads or rejects the value in 3 of the 10 rows checked for this field. Select Edit pipeline to change the conversion, or map the column to another field.
@@ -408,11 +410,11 @@ In a CSV file, put a cell with several keys in quotation marks, for the same rea
 
 **The keys in a cell replace the categories the product has, and an empty cell takes the product out of all its categories.** The categories are set on the product, not on its product variants, so give all rows of one product the same keys.
 
-**Clear the mapping to Categories if the column is empty.** Such a column is still suggested by its name, and no warning shows, because empty cells aren't checked. The import would then take every product in the file out of its categories. A file exported from the product list before the end of December 2026 can hold such a column.
+**Leave an empty column unmapped.** **Map columns** [suggests no field for it](#2--map-columns). If you map it to **Categories** yourself, the import takes every product in the file out of all its categories, and the step shows no warning. A file exported from the product list before the end of December 2026 can hold such a column.
 
 **A row with a key that none of your categories has is not imported**, and the import's log names the key. The import doesn't create the category.
 
-This works the same in an import from a [data source](/en/import/data-sources.html).
+This works the same in an import from a [data source](/en/import/data-sources.html). There, **Auto map** goes by the column's name and maps an empty column too, so clear that mapping.
 
 On **Map columns**, a column named *Categories* is suggested by its name. For a column with another name, such as *Product group*, the language model can suggest **Categories** if every value checked is the key of one of your categories. If it leaves the column open, map it yourself.
 
@@ -436,13 +438,13 @@ If your file has more than one name in a cell, [split the cell](#several-tags-in
 
 **A cell replaces the tags the product has, and an empty cell removes them all.** That includes tags added by hand. To leave the tags alone, don't map a column to **Tags**. Tags belong to the whole product: if a product has several rows in the file, the last row decides, even with an empty cell.
 
-**Clear the mapping to Tags if the column is empty.** Such a column is still suggested by its name, and no warning shows, because empty cells aren't checked. A file exported from the product list with **Visible product attributes** can [hold such a column](/en/products/product-list.html#exporting-products).
+**Leave an empty column unmapped.** **Map columns** [suggests no field for it](#2--map-columns). If you map it to **Tags** yourself, the import removes all tags of every product in the file, and the step shows no warning. A file exported from the product list with **Visible product attributes** can [hold such a column](/en/products/product-list.html#exporting-products).
 
 **The import doesn't create tags.** A row with a name that none of your tags has is not imported, and the import's log says so: *The tag "Sumer campaign" doesn't exist.* Create the tag under **Settings → Tags**, or correct the file, and import again. If the mapping to **Tags** was suggested, **Map columns** already warns you when it finds such names in the rows it checks. A mapping you made or changed yourself gets no warning.
 
 The tags change at once, on a published product too, whichever publish option you choose.
 
-This works the same in an import from a [data source](/en/import/data-sources.html): each run replaces the tags of the products in its file. A run on a schedule leaves out a [file that hasn't changed](/en/import/data-sources.html#unchanged-files), so tags changed by hand stay until the file is imported again.
+This works the same in an import from a [data source](/en/import/data-sources.html): each run replaces the tags of the products in its file. A run on a schedule leaves out a [file that hasn't changed](/en/import/data-sources.html#unchanged-files), so tags changed by hand stay until the file is imported again. In the mapping of a data source, **Auto map** goes by the column's name and maps an empty column too, so clear that mapping.
 
 ### Several tags in one cell
 
