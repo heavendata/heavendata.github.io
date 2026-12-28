@@ -166,10 +166,11 @@ Letter case makes no difference: `RED` finds the option `red`.
 
 ### When a file has several of these columns
 
+You can map all of them in one mapping, in an import you start yourself and in a [data source](/en/import/data-sources.html):
+
 - **If the codes are mapped, they decide.** The label columns are then ignored. In a file with codes and labels, change the codes, or leave the codes column unmapped to import the labels.
 - **Without codes, all label columns have to name the same options.** A cell that is empty in one language and filled in another counts as a difference.
 - **Yes and no are applied last,** to the options the codes or labels set, or to those the product already has. Only `no`, `n`, `0`, `false` and `-` count as no. Every other text adds the option, even `nein`.
-- **When you map columns yourself, map either the codes, or the labels and yes/no columns.** The mapping refuses a label or yes/no column while the codes are mapped, and the other way round, also in a [data source](/en/import/data-sources.html). Only the mapping that an import you start yourself suggests can hold them together.
 
 An empty codes cell removes all options from the product. So do label cells that are all empty.
 
