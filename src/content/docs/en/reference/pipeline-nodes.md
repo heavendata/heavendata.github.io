@@ -37,7 +37,7 @@ These are two different results, and in an import they do opposite things:
 | **No output** | The field's stored value is **left unchanged** | The record has no value for the field |
 | **Empty value** | The field's stored value is **cleared** | The column is empty; a JSON feed writes `null` |
 
-Three nodes let you choose what they give when they have nothing to give: **Pick item from list**, under **Output if no item at this index**, **Replace text**, under **Output if no match**, and [**Calculate**](#missing-numbers-in-calculate), under **Output if the values can't be calculated**. All three show the hint *In an import, No output leaves the field's stored value unchanged, and Empty value clears it.* [**If/then/else**](#ifthenelse) can give either one as its output. A **Source field** gives **No output** for a field the record doesn't have, unless **Return empty value if field is missing** is ticked.
+Some nodes let you choose what they give when they have nothing to give: **Pick item from list**, under **Output if no item at this index**, **Replace text** and **Extract with regular expression**, under **Output if no match**, and [**Calculate**](#missing-numbers-in-calculate), under **Output if the values can't be calculated**. They all show the hint *In an import, No output leaves the field's stored value unchanged, and Empty value clears it.* [**If/then/else**](#ifthenelse) can give either one as its output. A **Source field** gives **No output** for a field the record doesn't have, unless **Return empty value if field is missing** is ticked.
 
 To see which of the two a node gives, before you import anything, [test it in the Preview](#test-a-node-in-the-preview).
 
@@ -99,11 +99,16 @@ These inputs count as missing:
 - **No output**, **Empty value**, empty text and an empty list
 - A text that can't be read as a number, such as `n/a`
 - With Add, Subtract, Multiply or Divide, a list with an item that isn't a number
+- A measurement set, and the output of [**Text to measurements**](/en/reference/measurement-nodes.html#text-to-measurements). For a set, choose one of its measurements in the **Source field** instead
 - In a feed, or in [Copy values between attributes](/en/products/copy-values-between-attributes.html), a translatable attribute with all its languages
 
 The number 0 is not missing, and a number with a unit, such as `12 kg`, is read as 12. To calculate with a translatable attribute, choose the field of one language in the **Source field**, such as *Description (en-US)*.
 
 **Two settings change the default.** **Use 0 for inputs that are missing, empty, or not a number** calculates with 0 instead. **Output if the values can't be calculated** gives **Empty value** or a number of your own instead of **No output**.
+
+**In a bulk edit, neither setting fills an empty attribute.** If all attributes that the nodes read are empty, the product [keeps its value](/en/products/bulk-edit.html#when-a-product-keeps-its-value), and the nodes don't run.
+
+**A formula needs one number for each input.** It can't use a list with several values, even with **Use 0 for inputs that are missing, empty, or not a number** selected. Take one value from the list first, with **Pick item from list**.
 
 **Calculate** writes no log entry for a missing number, in an import or a feed. For a bulk edit, see [When a product keeps its value](/en/products/bulk-edit.html#when-a-product-keeps-its-value).
 
@@ -325,7 +330,7 @@ Changing the node's settings keeps your test inputs, so you can switch **Output 
 A node that can't build a value leaves **that field** out of the record. The rest of the record is written, and the run goes on. In an import the value stored before stays; in a feed the record has no value for the field. That happens when:
 
 - a [JavaScript node's script fails](/en/reference/javascript-node.html#when-a-script-fails) — wherever it is in the pipeline, the nodes after it don't run. A script whose result can't be used is the exception: the node after it gets that error as its input, as below;
-- **Calculate** divides by 0, or its result is too large, with its default settings. A [missing number](#missing-numbers-in-calculate) isn't counted here;
+- **Calculate** divides by 0, its result is too large, or a formula can't be calculated or gets a list with several values, and **Output if the values can't be calculated** is **No output**, the default. A [missing number](#missing-numbers-in-calculate) isn't counted here;
 - a node gets another node's error as its input, and can't do anything with it;
 - a node gets a value of a type it can't take. A feed's log entry begins *Couldn't use a value because a node can't take it. Check the source data and the node's settings.*; an import's says *This value couldn't be converted for this field. Check the value in the file and the field's mapping, and import again.*
 
