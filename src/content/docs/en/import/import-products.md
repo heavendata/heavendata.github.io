@@ -201,7 +201,7 @@ Under **Existing products**, choose what channels get when a row updates a produ
 | **Publish modified products** | Each product variant the import finds by a row's identifier attribute value is published with all its changes, including one never published before. |
 | **Save changes without publishing** | Published products change, but channels see the new values only once you publish the changes. Selected by default. |
 
-For a row without a SKU, the publish options for new and for existing products work differently: see [What a row without a SKU publishes](#what-a-row-without-a-sku-publishes).
+If a row has no SKU, the publish options work differently from what these two tables say: see [What a row without a SKU publishes](#what-a-row-without-a-sku-publishes).
 
 So to import existing products without publishing anything, keep the default, **Save changes without publishing**; the changed products show their unpublished changes until someone publishes them.
 
