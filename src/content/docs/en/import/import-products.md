@@ -85,7 +85,7 @@ The icon at the start of each tag shows how sure the suggestion is — a green c
 
 **An empty column gets no suggestion**, even if its name matches a field or you mapped it in an earlier import. The step looks at about the first 200 rows of the file. If a column has values only further down, map it yourself; the empty cells above them can then clear values your products already have.
 
-An empty column can still be mapped in these cases. Clear the mapping if the values it fills should stay:
+An empty column can still be mapped in these cases. Clear the mapping to keep the values your products already have:
 
 - **An earlier mapping reads several columns**, and at least one of them holds a value.
 - **The step couldn't get suggestions.** It then maps by the column's name only, and the rows it mapped have no tag.
