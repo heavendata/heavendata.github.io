@@ -39,7 +39,7 @@ Start from a list of what you sell, such as your product groups or your shop's c
 
 - **When in doubt, choose fewer.** With every product type you add, there is one more that an import has to name correctly.
 - **Stop merging when most attributes would apply to only some of the products.** A missing value and a value that doesn't apply then look the same, and you can no longer see what is missing.
-- **Use the ready-made product types as a guide.** Kinds of product that [one ready-made product type](./ready-made-product-types.html) covers can share it. Creating one also saves you from setting up its attributes by hand.
+- **Use the ready-made product types as a guide.** Kinds of product that [one ready-made product type](./ready-made-product-types.html) covers can share it. Creating one also saves you from setting up its attributes by hand, but check [their types](#which-type) before you choose **Create**.
 - **Categories, brands, suppliers and seasons are not product types.** They say where a product is filed, who makes it or when it is sold. Keep them as [categories](/en/concepts/categories.html), attributes or [custom entities](/en/concepts/custom-entities.html).
 
 ## Decide what is a product variant
@@ -53,7 +53,7 @@ Start from a list of what you sell, such as your product groups or your shop's c
 | The versions differ by | Usually |
 | --- | --- |
 | Size | Product variants of one product |
-| Color, and are otherwise the same | Product variants of one product. If they also come in sizes, split by color first, then by size. |
+| Color, and are otherwise the same | Product variants of one product. If they also come in sizes, split by color first, then by size, unless your shop needs another order. |
 | Material, such as a cotton and a linen shirt | Separate products |
 
 A product type's [variant configuration](/en/concepts/product-variants.html#set-up-a-variant-configuration) says how its products split, level by level. Put each attribute on the level where its value changes:
@@ -72,11 +72,11 @@ An [attribute](/en/concepts/attributes.html) holds one fact about a product. Giv
 
 | The value is | Attribute type |
 | --- | --- |
-| One of a fixed set, such as a material, a fit or a target gender | [**Option list**](/en/concepts/option-lists.html), limited to one option where only one can be right |
+| One of a fixed set, such as a material, a fit or a target gender | [**Option list**](/en/concepts/option-lists.html), with **Maximum count** set to 1 where only one can be right |
 | Text that differs from product to product, such as a name | **Text** |
 | A description with formatting | **HTML formatted text** |
 | A yes-or-no fact | **Yes/no** |
-| A count, such as stock | **Integer number** |
+| A count, such as stock | **Integer number**: choose **Number with decimals** when you create the attribute, then change **Type** on its **Settings** tab |
 | One measurement, such as a weight | **Number with decimals** or **Integer number**, with a [unit](/en/concepts/measurements.html) |
 | Dimensions, such as length × width × height | [**Measurement set**](/en/concepts/measurements.html) |
 | An amount of money, such as an MSRP | [**Money**](/en/concepts/money-attributes.html). For several prices per product variant, see [Money attributes and prices](/en/concepts/money-attributes.html#money-attributes-and-prices). |
@@ -86,6 +86,8 @@ An [attribute](/en/concepts/attributes.html) holds one fact about a product. Giv
 | A record with facts of its own, such as a manufacturer | **Object reference** to a [custom entity](/en/concepts/custom-entities.html) |
 
 **Look twice before you choose Text.** People type *navy*, *Navy* and *dark blue* for one color, so a filter shows three values for it, and each has to be translated on its own. An Option list defines each value once, with its translations.
+
+**A ready-made product type creates such attributes, *Color* and *Fabric* among them, as Text** with values to pick from, which also accepts any other value. If you want an Option list instead, [delete the attribute from the page](/en/concepts/product-types.html#choose-its-attributes) before you choose **Create** and add your own with **New attribute**. For an attribute that a variant configuration splits by, change the variant configuration first.
 
 If products will split by the attribute, choose one of the types [that can split a product](/en/concepts/product-variants.html#which-attributes-can-split-a-product): an Option list, or a Text or number attribute that isn't translatable.
 
