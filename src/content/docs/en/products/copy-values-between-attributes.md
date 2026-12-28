@@ -13,6 +13,8 @@ You can copy between attributes only, not from or into categories, tags or [pric
 
 To enter one new value for many products, to clear a value, or to change a value within its own attribute, use [Bulk edit](/en/products/bulk-edit.html) instead.
 
+The records of a custom entity have the same action: see [Copy values on custom entity records](#copy-values-on-custom-entity-records).
+
 ## Copy values on many products
 
 **The copy replaces the values in the attributes you copy into, and it can't be undone.** If you may need the old values back, [export the products](/en/products/product-list.html#exporting-products) with **All product attributes** and **Latest saved data** first. If you also [change published products](#change-published-products-too), export them a second time with **Published data**.
@@ -84,7 +86,7 @@ A mapping can run each value through nodes before it is saved, for example to re
 
 A node that gives no value, or an empty one, leaves the field you copy into as it is. The log file doesn't mention it, for example when **Text to number** finds no number in a text. If a node fails, such as a script with an error, the field keeps its value too, and the log file names the node.
 
-In a **JavaScript** or **Text template** node, `record` holds all attributes of the product variant, unlike in a bulk edit.
+In a **JavaScript** or **Text template** node, `record` holds all attributes of the product variant or custom entity record, unlike in a bulk edit.
 
 **In a Text template node, turn off Per language unless you copy into a whole translatable attribute.** With it off, copy from one language, not from a whole translatable attribute: the text would otherwise hold the values of all languages in technical form. **Per language** is on by default, and the node then gives a value for every language:
 
@@ -155,3 +157,14 @@ The changes made until then are kept. What to do depends on your mappings:
 
 - **No mapping copies from a field that the run also copies into, and none has a JavaScript or Text template node:** run the same copy again. It finishes the rest.
 - **Any other run,** for example one that swaps two attributes or changes an attribute's values in place: don't copy the same products again, because their values would change a second time. If the run's message refers you to the log file, the file lists the products that were changed: leave them out. If the message tells you to find them yourself, compare the products' values first.
+
+## Copy values on custom entity records
+
+To copy values between attributes of many records of a [custom entity](/en/concepts/custom-entities.html), open its list, [tick the records](/en/concepts/custom-entities.html#change-many-records-at-once) and click **Copy values between attributes** above the list. You map fields as for products, and [what is copied](#what-is-copied), [translatable attributes](#translatable-attributes) and [nodes](#change-values-on-the-way) work the same. These things differ:
+
+- **Only the ticked records are changed.** The button shows only while records are ticked, so there is no copy over everything the list shows.
+- **Channels get the changes at once.** Records have no draft and no published version, and no product variants, so there is no **Copy options** step, and the permission **Edit products** is enough. The copy can't be undone: [export the records first](/en/concepts/custom-entities.html#change-many-records-at-once) if you may need the old values back.
+- **A required attribute can't be emptied.** The copy never clears an attribute: if the field you copy from is empty in a record, the field you copy into keeps its value there.
+- **A record that already lacks a required value stays as it is,** with all its values, unless the same copy gives it every required value it lacks. Add the missing values on the record's page, then copy again with only this record ticked.
+
+The [result](#check-the-result) counts records, and the log file is `custom-entity-copy-values-log.txt`. It names each record in which a value couldn't be copied and says why.

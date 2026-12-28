@@ -155,20 +155,21 @@ Tick records in the list, and buttons for them appear above it, beside the numbe
 | Button | What it does | Permission |
 | --- | --- | --- |
 | **Bulk edit** | Sets, clears or transforms attribute values on all the ticked records | **Edit products** |
+| **Copy values between attributes** | [Copies the values of one attribute into another](/en/products/copy-values-between-attributes.html#copy-values-on-custom-entity-records) in each ticked record, for example into a new translatable attribute | **Edit products** |
 | **Delete** | [Deletes the ticked records](#delete-the-records-you-tick) | **Delete products** |
 
 - **To tick every record,** select the checkbox in the list's header row. It ticks all the records the filter matches, also those further down that the list hasn't loaded yet. You can then clear the ones to leave out.
 - **Changing the filter clears all ticks,** so set the filter first.
 
-**Records have no draft, so channels get the changes at once.** Neither a bulk edit nor a delete can be undone.
+**Records have no draft, so channels get the changes at once.** None of the three can be undone.
 
-**Before a bulk edit,** [export the ticked records](#export-records) if you may need the old values back. If the custom entity has an [identifier attribute](#general), importing that file with **Import** on the list puts the old values back. It also overwrites other changes made to the records since the export. Three kinds of attributes need care:
+**Before you change records,** [export the ticked records](#export-records) if you may need the old values back. If the custom entity has an [identifier attribute](#general), importing that file with **Import** on the list puts the old values back. It also overwrites other changes made to the records since the export. Three kinds of attributes need care:
 
 - **Translatable attributes:** export to **Excel**. A CSV file [fills a missing language with its fallback language's value](#what-the-file-contains), and importing it would save that value.
-- **Option lists and Country lists:** choose **Code** in the [export window](#what-the-file-contains). With yes/no columns, an import can't empty an attribute that held nothing before the bulk edit.
+- **Option lists and Country lists:** choose **Code** in the [export window](#what-the-file-contains). With yes/no columns, an import can't empty an attribute that held nothing before the change.
 - **Object reference (products):** clear the mapping of this column in the import, which suggests it. A row with a product in it isn't imported, so the import can't put these references back.
 
-To change values on the ticked records:
+To set, clear or transform values on the ticked records:
 
 1. Click **Bulk edit**. The window says how many records it applies to.
 2. Click **Add attribute**, choose the attribute, then [what happens to its value](/en/products/bulk-edit.html#choose-what-happens-to-the-value), for example **Set value** to give all the records the same country.
