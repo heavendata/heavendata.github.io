@@ -46,7 +46,7 @@ The file's format is detected for you. While it is read, the step says *Reading 
 
 If the step can't read one of these rows, or the whole file, it shows **Errors** instead of the preview, and **Next** stays disabled.
 
-**If the preview is empty although your file has rows,** the file format settings don't fit the file. The step shows no **Errors** then, and you can still select **Next**, so correct the settings first. This is the usual case for an XML file in a format of its own: the names of its elements aren't detected. Under **File format**, choose the kind of XML file you have. For **Generic XML file (beta)**, also enter the **Record element name** and the **Field configurations**. Then select **Apply**.
+**If the preview is empty although your file has rows,** the file format settings usually don't fit the file. The step shows no **Errors** then, and you can still select **Next**, so correct the settings first. For an Excel file, check **Start position**. For an XML file in a format of its own this is the usual case, because the names of its elements aren't detected: under **File format**, choose the kind of XML file you have, and for **Generic XML file (beta)** enter the **Record element name** and the **Field configurations**. Each path starts at the record element: for records in `<product>` elements, `sku;/product/sku` reads the element `<sku>` into the column *sku*. Then select **Apply**.
 
 **If a row can't be read,** **Errors** names it and shows its **Row** and **Line** numbers, the **Columns found** and **Columns expected**, and the **Row as read**. If the message gives no number of columns, only that the row couldn't be parsed, look for a stray quotation mark in the row. Reading stops at the first such row: fix it and upload the file again to see whether there are others. This step doesn't check the rows after the first 200 or so.
 
@@ -54,7 +54,7 @@ If the step can't read one of these rows, or the whole file, it shows **Errors**
 
 > Couldn't read the file. It may be damaged, or not saved in the format it's read as. Check that the file opens, and that it's saved in that format.
 
-You see it, for example, if you change **File format** to **Excel file** for a CSV file. Choose the format the file is saved in and select **Apply**. If the format is right, check its settings, such as **Work sheet** and **Start position** for an Excel file. If they are right too, the file may be damaged: save it again from the program it comes from, and upload the new file.
+You see it, for example, if you change **File format** to **Excel file** for a CSV file. Choose the format the file is saved in and select **Apply**. If the format is right, check its settings, such as **Work sheet** for an Excel file. If they are right too, the file may be damaged: save it again from the program it comes from, and upload the new file.
 
 **If the message is above the file instead,** without the heading **Errors**, the format could not be detected or the request failed, for example because an Excel file is damaged or the connection is lost. The message starts with *Couldn't read the file* and says what to do next. If you had applied file format settings, they are kept for the next try, and **Next** stays disabled here too.
 
