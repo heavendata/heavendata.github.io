@@ -146,13 +146,14 @@ the channel:
 | The channel uses | In an account that doesn't have it | What to do |
 |---|---|---|
 | An attribute in **Mapping** | The column is empty. | Create the attribute with the same code, or map another one. |
+| One language of a translatable attribute in **Mapping**, such as *Description (de-DE)* | The column is empty if the account doesn't have that language. | Add the [language](/en/concepts/languages.html) with the same code, or map the attribute in another language. |
 | An attribute in a filter | The condition is ignored, so a feed with no other condition contains every product. | Create the attribute with the same code, or change the filter. |
 | A category, product type or tag in a filter | The condition finds no products, even if the other account has a category, product type or tag with the same name. A condition that excludes a product type or tag, such as **Includes none of**, excludes nothing. | Choose the value again in the filter. |
 | A custom entity as a feed | The file has no records. | Create the custom entity with the same key. |
 | An image variant in **Mapping** | The column holds image URLs that answer `404 Not Found`. | Create the [image variant](/en/assets/asset-variants.html) with the same key, or choose another one. |
 
-An **If/then/else** node that uses an attribute the other account doesn't have can make the whole import
-fail: see [If an import fails](#if-an-import-fails).
+A channel with an **If/then/else** node that uses an attribute the other account doesn't have, or has with
+another type, may not be imported at all: see [If an import fails](#if-an-import-fails).
 
 ### Import a channel that publishes by FTP server
 
@@ -177,7 +178,7 @@ could be imported are created, and choosing **Import** again sends only the ones
 | Message | What to do |
 |---|---|
 | *Its username for the heavendata FTP server is already in use. …* | See [Import a channel that publishes by FTP server](#import-a-channel-that-publishes-by-ftp-server). |
-| *A condition in "If/then/else" has no operator that can compare text. Choose an operator.* | The condition uses a comparison that doesn't work on text, such as *greater than*, on an attribute this account doesn't have. Create the attribute with the same code and type, then import the file again. |
+| *A condition in "If/then/else" has no operator that can compare text. Choose an operator.* | The condition uses a comparison that doesn't work on text, such as *greater than*, on an attribute this account doesn't have, or has with a type that is compared as text. The import needs an attribute with the same code and type: once the account has it, import the file again. |
 | *Couldn't import the file. It has no channels. Choose another file.* | Choose a file that was saved with **Download** in a channel's menu. |
 | *Couldn't import the file. It can't be read as JSON. Choose another file.* | The file is damaged or isn't a `.json` file. Download the channel again. |
 
