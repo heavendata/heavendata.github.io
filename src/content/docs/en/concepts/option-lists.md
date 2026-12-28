@@ -167,6 +167,7 @@ Letter case makes no difference: `RED` finds the option `red`.
 Choose the labels field yourself in these cases:
 
 - **The suggestion is tagged Earlier import.** It repeats the field that the column had in your last import, even if this file holds labels where the last one held codes.
+- **The file separates values by another character than `|`.** The step makes its suggestions before you can set the **Value separator** under **Data format**. Instead of choosing the field yourself, you can also set the separator, then select **Clear all mappings** and **Auto map**. This suggests every column again.
 - **You map a [data source](/en/import/data-sources.html).** Its mapping goes by the column's name only.
 
 ### When a file has several of these columns
