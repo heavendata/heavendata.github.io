@@ -247,7 +247,7 @@ A **Pattern** has placeholders, and the node fills them with its input values, n
 
 **Split text into list** splits a text at each **Value separator** that you set in the node. It removes the spaces around each item and leaves out empty items: with `;` as the separator, `red; blue;;green` becomes a list of `red`, `blue` and `green`. A text without the separator becomes a list with one item, and an empty text an empty list. Enter the separator without the spaces around it: with `; `, a semicolon and a space, the example isn't split at `;;`.
 
-To get one item of the list, such as the first, add **Pick item from list**. A field that holds one value and isn't a text, such as a number, needs this node.
+To get one item of the list, such as the first, add **Pick item from list**. A field that holds one value and isn't a text, such as a number, needs this node: without it, an import writes the number of items into a number attribute.
 
 What is written if the list is the pipeline's result:
 
@@ -325,7 +325,13 @@ To keep the HTML and only tidy it, use **Clean up HTML** instead.
 2. Connect the SKU to **Encode text for URL**, and that node to **Join texts** as its second input.
 3. In **Join texts**, set the **Pattern** to `{0}?sku={1}`, or to `{0}&sku={1}` if the URLs already have parameters.
 
-**If a record can be without a URL**, add [**If/then/else**](#ifthenelse) after **Join texts**, because the pattern gives `?sku=` and the SKU even then. Connect the URL to it too, and set the condition that the URL **Is empty**, **Then output** to **No output**, and **Otherwise output** to the input **Join texts**.
+**If a record can be without a URL**, the pattern gives `?sku=` and the SKU even then. To leave the field empty instead:
+
+1. Add [**If/then/else**](#ifthenelse) after **Join texts**.
+2. Select **Add source** beside **Join texts**, and choose the URL's field in the new **Source field**.
+3. In **If/then/else**, set the condition that the URL's field **Is empty**.
+4. Set **Then output** to **No output**.
+5. Set **Otherwise output** to **Input value**, and choose the input that ends in *(Join texts)*.
 
 ### Option list to text
 
