@@ -132,7 +132,7 @@ A Country list offers several fields under **Fields to import into**. For the at
 | --- | --- | --- |
 | **Markets** | Codes, separated by `\|` | `markets`, unless an import suggests a name field for it |
 | **Markets (name, de-DE)**, one per language | Names in that language, separated by `\|` | `markets._name.de-DE` |
-| **Markets (country DE)**, one per country to choose from | `no`, `n`, `0`, `false` or `-` removes the country from the product. Other words add it, **even `nein`**. The product's other countries stay. An empty cell changes nothing. | `markets.DE` |
+| **Markets (country DE)**, one per country to choose from | `no`, `n`, `0`, `false`, `null` or `-` removes the country from the product. Other words add it, **even `nein`**. The product's other countries stay. An empty cell changes nothing. In a CSV file, `NULL` in capitals is read as an empty cell, unless **Read 'NULL' as empty** is off under **File format**. | `markets.DE` |
 
 If the file separates countries by another character than `|`, set it as the **Value separator** under **Data format** in the import's [Map columns step](/en/import/import-products.html#2--map-columns). Letter case makes no difference: `de` is stored as `DE`, and `deutschland` finds Germany.
 
@@ -142,10 +142,11 @@ A name copied from the app can differ from the one an import knows, because the 
 
 ### When a file has several of these columns
 
+You can map all of them in one mapping, in an import you start yourself and in a [data source](/en/import/data-sources.html):
+
 - **If the codes are mapped, they decide.** The name columns are then ignored.
 - **Without codes, all name columns have to name the same countries.** A cell that is empty in one language and filled in another counts as a difference.
 - **Yes and no are applied last,** to the countries the codes or names set, or to those the product already has.
-- **When you map columns yourself, map either the codes, or the names and yes/no columns.** The mapping refuses a name or yes/no column while the codes are mapped, and the other way round, also in a [data source](/en/import/data-sources.html). Only the mapping that an import you start yourself suggests can hold them together.
 
 An empty codes cell removes all countries from the product. So do name cells that are all empty.
 
