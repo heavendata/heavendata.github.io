@@ -278,14 +278,14 @@ In the product list, **Last updated** is the date of the latest saved data. For 
 | An import changed the product | Yes |
 | An import read a row for the product, and its values stayed the same | No if a [publish setting](/en/import/data-sources.html#publish-settings) was on for the import. Yes if none was |
 | The file of an asset the product uses was replaced, or the asset's name or file name was changed | Yes |
-| A custom entity record the product links to was deleted | Yes |
+| A custom entity record the product links to was deleted, or another product that it links to was unpublished or deleted | Yes |
 | A custom entity record or another product that the product links to got a new name or identifier | Yes |
 | An attribute the product had a value for was deleted | Yes |
 | The product, or some of its product variants, was archived or unarchived | Yes |
 | A tag was added to the product or removed from it, also by merging or deleting the tag | Yes |
 | A category or a tag was renamed | No |
 
-After a linked record or product got a new name, the next publish or import of the product moves the date once more, even if nothing else changed.
+After a linked record or product got a new name or identifier, the next publish or import of the product moves the date once more, even if nothing else changed.
 
 ## Product views
 
