@@ -68,6 +68,8 @@ On a loaded record:
 | `cert._meta.identifier` | Identifier of the record |
 | `cert._id.entityid` | ID of the record |
 
+An attribute without a value is **absent** from the record, as on a product: one that was never filled in, a number that was deleted, or an asset attribute whose files were all removed. `{{ if cert.my_attribute_code }}` skips it, and a loop over it writes nothing. A text that was deleted is different: it can stay on the record as an empty text, which counts as true in an `if`, so test a text for both, as the examples below do.
+
 `_meta.name` and `_meta.identifier` always match the reference's own `target_name` and `target_identifier`, so a loop over `export.load_custom_entities` does not need to carry the reference alongside it.
 
 Every key a custom entity record carries, and why a template writes `_meta.` where the Mapping step shows `meta.`, is listed in [record keys](/en/reference/record-keys.html).
@@ -95,7 +97,7 @@ For a product linked to *Do not wring*, *Do not bleach* and *Machine wash, 30 °
 <care>Machine wash cold, permanent press. No bleach. Do not wring</care>
 ```
 
-- **`array.sort`** orders the records by their number in `care_label_position`. Without it, they come in the order they were linked. Give every record of your own a position: one without it comes first at best, and can stop the run, for example when its position was deleted or its cell was empty in an import file.
+- **`array.sort`** orders the records by their number in `care_label_position`. Without it, they come in the order they were linked. Give every record of your own a position: a record without one comes first.
 - **The loop** collects one attribute's text from each record. Its `if` leaves out the records that have no text there: the first check covers a text that was never filled in, the second one that was deleted. For another market, replace each `us_text` with its attribute, such as `australia_text`. Most of the texts in `japan_text` end with a full stop of their own, so join them with another separator, such as `' / '`.
 - **The last `if`** writes no `<care>` element for a product without care instructions, or whose care instructions have no text for that market.
 
@@ -104,7 +106,7 @@ To write the care symbols you uploaded, loop over the same sorted records. A sym
 ```plaintext frame="none"
 {{ care = export.load_custom_entities(record, 'product_care') | array.sort 'care_label_position' }}
 {{ for c in care }}
-  {{ if c.us_symbol && c.us_symbol != '' }}
+  {{ if c.us_symbol }}
     <symbol>{{ c.us_symbol[0] | asset.url 'original' | export.xmlize }}</symbol>
   {{ end }}
 {{ end }}
@@ -120,17 +122,13 @@ A product's reference attribute `product_collections` links to records of the re
 {{ for c in export.load_custom_entities(record, 'product_collections') }}
   <collection>
     <name>{{ c._meta.name | export.xmlize }}</name>
-    {{ if c.description && c.description != '' }}
-      {{ text = c.description | i18n.t 'en-US' }}
-      {{ if text != '' }}<text>{{ text | export.xmlize }}</text>{{ end }}
-    {{ end }}
-    {{ if c.main_image && c.main_image != '' }}
+    {{ text = c.description | i18n.t 'en-US' }}
+    {{ if text != '' }}<text>{{ text | export.xmlize }}</text>{{ end }}
+    {{ if c.main_image }}
       <image>{{ c.main_image[0] | asset.url 'original' | export.xmlize }}</image>
     {{ end }}
-    {{ if c.lookbook && c.lookbook != '' }}
-      {{ for look in c.lookbook }}
-        <look>{{ look | asset.url 'original' | export.xmlize }}</look>
-      {{ end }}
+    {{ for look in c.lookbook }}
+      <look>{{ look | asset.url 'original' | export.xmlize }}</look>
     {{ end }}
   </collection>
 {{ end }}
@@ -151,7 +149,7 @@ For a product in the collection *Riviera*, which has two lookbook images, it wri
 - **A product in several collections** gets one `<collection>` element for each, in the order they were linked. A product in none gets no element.
 - **`i18n.t`** reads the description in one language, because the attribute is translatable. Replace `en-US` with a language of your channel: a code that [finds nothing](/en/channels/templates/translations.html#which-code-finds-what) writes no `<text>`, and no error.
 - **`c.main_image[0]`** is the only file of **Main image**. **Lookbook** holds any number of files, so the template loops over it.
-- **Keep both checks in each outer `if`.** The first covers a value that was never filled in, the second one that was removed later. Without them, such a collection can stop the run or write an empty element.
+- **Keep the `if` around the main image.** Without it, a collection that has no main image stops the run. The loop over **Lookbook** needs none: without images, it writes nothing.
 
 ## Reading one linked record you already have a reference for
 
