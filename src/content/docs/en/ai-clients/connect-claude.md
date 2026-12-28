@@ -84,7 +84,7 @@ Select **Allow**. To change these choices later, disconnect heavendata in Claude
 it again and sign in. In Claude Code, run `claude mcp logout heavendata`, then
 `claude mcp login heavendata`.
 
-In a chat, select **+**, then **Connectors**, and check that heavendata is turned on.
+In a chat in Claude, select **+**, then **Connectors**, and check that heavendata is turned on.
 
 ## What Claude can do
 
@@ -103,13 +103,18 @@ Claude can do only what your own permissions allow in the account.
 | Import products or custom entity records from a CSV or Excel file | Needs **Allow it to change data**. Give [a link to the file](#give-a-file) |
 | Rename files and folders in the cloud drive | Needs **Allow it to change data**. Links to a renamed file keep working |
 | Replace a file in the cloud drive with a new one, up to 100 MB | Needs **Allow it to change data**. Give [a link to the file](#give-a-file). See [Replace a file](#replace-a-file) |
-| Create, change and delete image variants | Needs **Allow it to change data**. If you change the key of an image variant or delete it, the links that use the key stop working |
+| Create, change and delete image variants | Needs **Allow it to change data**. If you change the key of an image variant or delete it, the links that use the key soon stop working |
 
 Claude can't set up product types or channels, and it can't add files to the cloud drive, move them or
-delete them. A change to a product, by hand or by import, doesn't reach your published products
-unless you ask Claude to publish it. A change to a custom entity record is live as soon as
-it is made. Changes to files, folders and image variants need no publishing either. To check a
-change first, ask Claude to show it without saving it.
+delete them.
+
+A change to a product, made directly or by import, doesn't reach your published products unless you ask
+Claude to publish it. Changes to custom entity records, files, folders and image variants have no
+such step: they apply without publishing. Before any of these changes, you can ask Claude to check
+it first and show you the result without saving it.
+
+Anyone who has a link to a file can open it without signing in, even if the file is internal, which
+means that the brand portal doesn't show it.
 
 Each person can make 600 calls a minute in an account.
 
@@ -129,35 +134,31 @@ When you ask Claude to show files from the cloud drive, one file appears as a ca
 two to ten files as a row of tiles. Select a tile to open its card. An AI client that can't show
 cards, such as one in a terminal, can give you the links instead.
 
-The card shows the name of the file, its file name and when it was last updated. An
-internal file, which the brand portal doesn't show, is marked **Internal**. Under **Download** are
-links to the **Original** and to each image variant of the file. They save the file instead of
-opening it in the browser.
-
-Anyone who has a link to a file can open it without signing in, even if the file is internal.
+Under **Download**, the card has links to the **Original** and to each image variant of the file. They
+save the file instead of opening it in the browser. An internal file is marked **Internal**.
 
 ### Give a file
 
-To import a file, or to replace one in the cloud drive, give Claude a link to the new file. Claude
-doesn't pass on a file you attach to the chat. Another AI client may do so.
+To import a file, or to replace one in the cloud drive, give Claude a link to the file it should use.
+Claude doesn't pass on a file you attach to the chat. Another AI client may do so.
 
 The link must start with `https` and open the file itself, without a sign-in and without redirecting to
 another address. Short links and many share links redirect, so they don't work.
 
 ### Replace a file
 
-The new file takes the place of the old one, which isn't kept. The file keeps its name in the cloud
-drive, and links to it keep working and open the new file.
+The new file takes the place of the old one, which isn't kept. Links to the file keep working and open
+the new file. The name you see in the cloud drive stays the same.
 
-The new file can be of another file type. The ending of the file name then changes with it:
-`logo.jpg` replaced by a PNG becomes `logo.png`. If no image variants are made of the new file type,
-such as SVG, the links to the file's image variants stop working. See
+The new file can be of another file type. The file name, which a download is saved under, then gets the
+new ending: `logo.jpg` replaced by a PNG becomes `logo.png`. If no image variants are made of the new
+file type, such as SVG, the links to the file's image variants stop working. See
 [Image variants](/en/assets/asset-variants.html) for the file types they are made of.
 
 ## What is sent where
 
-- Claude asks heavendata for data as you. heavendata's answers, including previews of
-  files, go to Anthropic, the company that runs Claude, under your own agreement with
+- Claude asks heavendata for data as you. heavendata's answers, including small
+  previews of the files it shows, go to Anthropic, the company that runs Claude, under your own agreement with
   Anthropic. With another AI client, they go to that client's vendor.
 - heavendata runs no AI model of its own for this.
 

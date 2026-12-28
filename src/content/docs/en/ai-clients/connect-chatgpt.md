@@ -72,20 +72,25 @@ ChatGPT can do only what your own permissions allow in the account.
 | Count products | In total, per product type, per category or per tag |
 | Look up how the account is set up | Attributes, categories, product types, price lists, tags, product views, languages, and custom entities with their records |
 | Find files and folders in the cloud drive | By name, folder, file type or date, with a link to each file and to its [image variants](/en/assets/asset-variants.html). The files of products and custom entity records aren't in the cloud drive |
-| Show files from the cloud drive | Up to 10 at a time, with a preview and download links. See [Files in the chat](#files-in-the-chat) |
+| Show files from the cloud drive | Up to 10 at a time, with download links. See [Files in the chat](#files-in-the-chat) |
 | List the image variants | With their keys, sizes and file formats |
 | Export products | As an Excel, CSV or JSON file, with a link to download it. The file is kept for 1 day |
 | Change attribute values and prices, and create or change custom entity records | Needs **Allow it to change data** |
 | Import products or custom entity records from a CSV or Excel file | Needs **Allow it to change data**. [Attach the file or give a link to it](#give-a-file) |
 | Rename files and folders in the cloud drive | Needs **Allow it to change data**. Links to a renamed file keep working |
-| Replace a file in the cloud drive with a new one, up to 100 MB | Needs **Allow it to change data**. [Attach the file or give a link to it](#give-a-file). See [Replace a file](#replace-a-file) |
-| Create, change and delete image variants | Needs **Allow it to change data**. If you change the key of an image variant or delete it, the links that use the key stop working |
+| Replace a file in the cloud drive with a new one, up to 100 MB | Needs **Allow it to change data**. Give [a link to the new file](#give-a-file). See [Replace a file](#replace-a-file) |
+| Create, change and delete image variants | Needs **Allow it to change data**. If you change the key of an image variant or delete it, the links that use the key soon stop working |
 
 ChatGPT can't set up product types or channels, and it can't add files to the cloud drive, move them or
-delete them. A change to a product, by hand or by import, doesn't reach your published products
-unless you ask ChatGPT to publish it. A change to a custom entity record is live as soon as
-it is made. Changes to files, folders and image variants need no publishing either. To check a
-change first, ask ChatGPT to show it without saving it.
+delete them.
+
+A change to a product, made directly or by import, doesn't reach your published products unless you ask
+ChatGPT to publish it. Changes to custom entity records, files, folders and image variants have no
+such step: they apply without publishing. Before any of these changes, you can ask ChatGPT to check
+it first and show you the result without saving it.
+
+Anyone who has a link to a file can open it without signing in, even if the file is internal, which
+means that the brand portal doesn't show it.
 
 Each person can make 600 calls a minute in an account.
 
@@ -104,38 +109,31 @@ For example:
 When you ask ChatGPT to show files from the cloud drive, one file appears as a card in the chat, and
 two to ten files as a row of tiles. Select a tile to open its card.
 
-The card shows a preview of the file, its name, its file name and when it was last updated. An
-internal file, which the brand portal doesn't show, is marked **Internal**. Under **Download** are
-links to the **Original** and to each image variant of the file. They save the file instead of
-opening it in the browser.
-
-The card of a file without a preview says **No preview available**. heavendata makes previews of
-PDFs, Illustrator files and JPEG, PNG, GIF, TIFF, WebP, AVIF, JPEG XL, SVG and PSD images.
-
-Anyone who has a link to a file can open it without signing in, even if the file is internal.
+Under **Download**, the card has links to the **Original** and to each image variant of the file. They
+save the file instead of opening it in the browser. An internal file is marked **Internal**.
 
 ### Give a file
 
-To import a file, or to replace one in the cloud drive, attach the new file to the chat. If ChatGPT
-can't pass the attached file on, give it a link to the file instead.
+To import a file, attach it to the chat. If ChatGPT can't pass the attached file on, give it a link to
+the file instead. To replace a file in the cloud drive, give ChatGPT a link to the new file.
 
 The link must start with `https` and open the file itself, without a sign-in and without redirecting to
 another address. Short links and many share links redirect, so they don't work.
 
 ### Replace a file
 
-The new file takes the place of the old one, which isn't kept. The file keeps its name in the cloud
-drive, and links to it keep working and open the new file.
+The new file takes the place of the old one, which isn't kept. Links to the file keep working and open
+the new file. The name you see in the cloud drive stays the same.
 
-The new file can be of another file type. The ending of the file name then changes with it:
-`logo.jpg` replaced by a PNG becomes `logo.png`. If no image variants are made of the new file type,
-such as SVG, the links to the file's image variants stop working. See
+The new file can be of another file type. The file name, which a download is saved under, then gets the
+new ending: `logo.jpg` replaced by a PNG becomes `logo.png`. If no image variants are made of the new
+file type, such as SVG, the links to the file's image variants stop working. See
 [Image variants](/en/assets/asset-variants.html) for the file types they are made of.
 
 ## What is sent where
 
-- ChatGPT asks heavendata for data as you. heavendata's answers, including previews of
-  files, go to OpenAI, the company that runs ChatGPT, under your own agreement with OpenAI.
+- ChatGPT asks heavendata for data as you. heavendata's answers, including small
+  previews of the files it shows, go to OpenAI, the company that runs ChatGPT, under your own agreement with OpenAI.
 - heavendata runs no AI model of its own for this.
 
 ## Sign ChatGPT out
