@@ -236,8 +236,8 @@ For **published products and records**, read what changed:
    it from your copy only if the answer is `404`. An item that changed in the last 90 seconds, or while you read the
    list, can be missing from the list although it still exists.
 
-Step 3 also picks up changes that leave a published product's `updatedAt` as it was, such as a change of its tags. The
-API reference names them on the entry of `GET /catalog/v1/published-products`.
+A change of a published product's tags changes its `updatedAt`, so step 2 lists the product. Renaming a tag doesn't: to
+pick up a new name, list the tags with `GET /catalog/v1/tags` now and then.
 
 **If your copy holds only the items that match a filter**, a range with that filter never lists an item that stopped
 matching it, such as a product that left the category. In step 3, read the list with the same filter. If you still get a

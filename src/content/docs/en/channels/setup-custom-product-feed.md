@@ -98,7 +98,7 @@ A filter is built the same way as the product list's: conditions on fields, comb
 
 **To export exactly the products your team has tagged,** add a condition on the field **Tags**. The [conditions](/en/products/product-list.html#filter-by-tags) are those of the product list: **Includes any of**, **Includes all of**, **Includes none of** and **Is empty**.
 
-A tag you add to a published product, or remove from it, counts from the channel's next run. You don't have to publish the product again. If the filter also has a **Within the last** condition, that condition still applies: tagging a product [doesn't move its Last updated](#what-moves-a-products-last-updated).
+A tag you add to a published product, or remove from it, counts from the channel's next run. You don't have to publish the product again. The change also [moves the product's Last updated](#what-moves-a-products-last-updated), so a condition **Last updated**, **Within the last** keeps the product too.
 
 **Before you delete a tag, check the filters that use it:** the feed can end up with no products, or with all of them. See [Delete a tag](/en/concepts/tags.html#delete-a-tag).
 
@@ -141,20 +141,23 @@ To export only the products whose images changed, use the asset attribute's own 
 
 #### What moves a product's Last updated
 
-A product feed contains published products, so the date is the published product's. A custom entity record has no published version: its **Last updated** moves each time the record is saved, and also when the file of an asset in it is replaced, the asset's name or file name is changed, or a record it links to is deleted.
+A product feed contains published products, so the date is the published product's. A custom entity record has no published version: its **Last updated** moves when a save or an import changes the record, and also when the file of an asset in it is replaced, the asset's name or file name is changed, or a record or product it links to is deleted or gets a new name or identifier.
 
 | What happened | Does it count? |
 | --- | --- |
-| The product, or one of its product variants, was published | Yes, even if nothing changed. |
+| The product, or one of its product variants, was published | Yes, unless there was nothing new to publish. |
 | One of its product variants was unpublished | Yes. |
 | The product was edited, and the change isn't published yet | No, not until it is published. |
-| An import with any of the [publish settings](/en/import/data-sources.html#publish-settings) on read a row for the product | Yes, even if its values stayed the same. |
+| An import with any of the [publish settings](/en/import/data-sources.html#publish-settings) on read a row for the product | Only if the import changed the published product. |
 | The file of an image was replaced, or its name or file name was changed | Yes, at once, without publishing the product again. |
 | A custom entity record the product links to was deleted | Yes, at once, without publishing the product again. |
-| A tag was added to the product or taken off it | No, although the published product has the change at once. If your filter also has a condition on **Tags**, tagging a product doesn't put it in the feed when its last change is older than the period. |
-| A linked record, category, price list or tag was renamed | No. |
+| A custom entity record the product links to got a new name or identifier | Yes, at once, without publishing the product again. The next publish or import of the product counts once more, even if nothing else changed. |
+| Another product that the product links to got a new name or identifier | The same, from the moment that other product is published. |
+| An attribute the product had a value for was deleted | Yes, without publishing the product again. |
+| A tag was added to the product or taken off it, also by merging or deleting the tag | Yes, at once, without publishing the product again. |
+| A category, price list or tag was renamed | No. |
 
-**An import of your whole catalog puts every published product it contains into the feed.** If you import all products every night with a publish setting on, the feed lists them all after each import. Import only the changed products to keep it small.
+**An import of your whole catalog puts only the products it changes into the feed.** You can import all products every night with a publish setting on, and the feed stays small.
 
 #### Use the feed for updates
 

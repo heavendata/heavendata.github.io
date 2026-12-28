@@ -10,7 +10,7 @@ A **tag** is a named mark your team puts on products to find, group and filter t
 **Tags aren't product data.** Adding or removing one takes effect at once, on a published product too:
 
 - You don't save or publish anything, and the product doesn't show as modified.
-- The product's **Last updated** date doesn't move.
+- The product's **Last updated** date moves, so you can see that something changed. It also moves when you [merge](#merge-tags) or [delete](#delete-a-tag) a tag the product has, but not when you rename one.
 
 The brand portal never shows tags, and a channel sends them only if you set it up to, for example in a [template](/en/channels/templates/data.html#tags).
 
