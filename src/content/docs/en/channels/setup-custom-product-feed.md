@@ -4,10 +4,10 @@ reviewed: false
 sidebar:
   order: 1
 ---
-A product feed is a file that contains your published products, or those of them that a filter selects. Typically we'll provide a URL where other systems can find and read
-this feed and import your products from. This article describes how to create your own custom feeds. To duplicate a channel, copy it to another account, delete it or go back to an earlier version, see [Manage channels](/en/channels/manage-channels.html).
+A product feed is a file that contains your published products, or those of them that a filter selects. A channel
+writes the file and delivers it to other systems. To duplicate, copy, delete or restore a channel, see [Manage channels](/en/channels/manage-channels.html).
 
-## Create a new feed
+## Create a channel
 
 * Click "Channels" in the sidebar
 * Click "New channel" on the right
@@ -77,6 +77,8 @@ channel starts failing and when it is disabled.
 ## Feeds
 
 Under **Feeds**, choose **New feed**, then **Product data**. For a feed of your attributes, categories, price lists or other settings, with the steps to deliver it to an FTP server, see [Export settings and prices](/en/channels/settings-and-prices.html).
+
+**Give a second product feed in the same channel its own file name.** Two product feeds in one channel with the format CSV are both called `products.csv` at first, and so share one URL. Open the new feed, choose **Edit file settings**, and enter a **File name** such as `changed-products.csv`.
 
 ## Filter
 
@@ -164,13 +166,13 @@ Besides **Attributes**, the source list offers these fields for a product feed.
 | Prices and availability | Prices | `prices` |
 | Prices and availability | Delivery windows | `deliverywindows` |
 
-What each key holds is in [record keys](/en/reference/record-keys.html#product-keys). Which of the fields an import can fill is in [Fields an import can set](/en/import/import-fields.html).
+What each key holds is in [record keys](/en/reference/record-keys.html#product-keys).
 
 A custom entity feed offers **Record ID**, **Custom entity key**, **Created** and **Last updated** besides its attributes. What each key holds, including the keys a record carries that the source list does not offer, is in [record keys](/en/reference/record-keys.html).
 
 **A product feed doesn't offer the product's categories or tags as a source**; a template reads them as `_categories` and `_tags` — see [categories](/en/channels/templates/data.html#categories) and [tags](/en/channels/templates/data.html#tags) in a template. To send your category trees themselves, add a [**Categories** feed](/en/channels/settings-and-prices.html#categories).
 
-**Variant configuration** and **Language code** are not offered as sources. No exported record contains them, so a column mapped from either was always empty. A feed that still maps one keeps the column, and its mapping row shows *This field is no longer available, so this column stays empty. Remove the row or map another field.*
+**Variant configuration** and **Language code** are not offered as sources. A feed that still maps one keeps the column, and its mapping row shows *This field is no longer available, so this column stays empty. Remove the row or map another field.*
 
 ### Option lists and Country lists in a feed
 
@@ -213,8 +215,6 @@ To write only one column of an attribute, whatever the setting says, pick the co
 | All Option lists or all Country lists in one feed | **Options in this feed** or **Countries in this feed**, under **Edit file settings** |
 | One column of codes, or of labels or names in one language | That column in the mapping, such as **Color (code)** or **Color (label, en-US)** |
 | One column with code and label together, or with a separator of its own | The node **Option list to text** |
-
-Neither the feed's nor the attribute's setting changes a column that the node writes.
 
 To add the node:
 
@@ -286,17 +286,17 @@ These values keep a separator of their own:
 Choose Excel if people work with the file by hand, for example when the channel sends it to another department by **Email**.
 
 #### JSON
-This will create a JSON array with one JSON object for each product variant, and one for a product that has no product variants. An attribute that holds several items, such as **Assets**, has no value once all of them are removed. A column mapped straight from it is then `null`, not an empty list.
+A JSON array with one JSON object for each product variant, and one for a product that has no product variants. An attribute that holds several items, such as **Assets**, has no value once all of them are removed. A column mapped straight from it is then `null`, not an empty list.
 
 ## Publishing methods
 A channel's publishing method, chosen in its **Publishing** step, sets how its feeds reach the other system.
 
 | Publishing method | Description
 | --- | ---
-| HTTP pull | We will provide a URL. The other system simply reads this URL and imports the products.
-| FTP server | We store the generated feed on the heavendata FTP server. Other systems can sign in to this server using the username and password you provide to read the products. The username is required, and some are refused — see [choosing a username](/en/import/ftp-pull.html#choosing-a-username).
-| File transfer | We save the generated file on external file servers. If a delivery can't reach the server, the run's step says why, and what to do next — see [when a run can't reach a server](/en/troubleshooting/background-jobs.html#when-a-run-cant-reach-a-server).
-| Email | We send the generated file by email
+| HTTP pull | heavendata provides a URL. The other system reads this URL and imports the products.
+| FTP server | heavendata stores the generated feed on the heavendata FTP server. Other systems can sign in to this server using the username and password you provide to read the products. The username is required, and some are refused — see [choosing a username](/en/import/ftp-pull.html#choosing-a-username).
+| File transfer | heavendata saves the generated file on external file servers. If a delivery can't reach the server, the run's step says why, and what to do next — see [when a run can't reach a server](/en/troubleshooting/background-jobs.html#when-a-run-cant-reach-a-server).
+| Email | heavendata sends the generated file by email
 
 ### Changing the host name or password of a file transfer
 

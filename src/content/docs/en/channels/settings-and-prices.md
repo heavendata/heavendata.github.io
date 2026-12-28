@@ -63,7 +63,7 @@ These steps are for the six exports under **Settings**. Product variant prices a
 4. Choose **Excel** or **CSV** under **Format**, and select **Export**.
 5. When the export is complete, select **Download ‹file name›**.
 
-The file has every field, whichever columns the list shows.
+The file also has the columns that are hidden in the list.
 
 ## How values are written
 

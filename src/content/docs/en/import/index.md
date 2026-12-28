@@ -17,6 +17,7 @@ arrive again and again — from a supplier, or every night — set up a **data s
 | **What it does** | Creates or updates products, or deletes the products a file lists | Imports files through the mapping each dataset keeps. It can also [delete or unpublish products](/en/import/data-sources.html#deleting-and-unpublishing-products) |
 | **How it runs** | Once, when you finish the steps | On a schedule, or when its files arrive (**FTP push**); you can also start it yourself |
 | **Where the file comes from** | You upload it | Fetched from a server, or uploaded to the heavendata FTP server |
+| **Fields it can fill** | [Fields an import can set](/en/import/import-fields.html) | The same |
 | **Read** | [Import or delete products from a file](/en/import/import-products.html) | [Data sources](/en/import/data-sources.html) |
 
 ## How a data source gets its files

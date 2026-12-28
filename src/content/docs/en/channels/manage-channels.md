@@ -150,6 +150,9 @@ You need the **Edit channels** permission.
 2. Choose **Restore** in the channel's row.
 3. If the channel runs on a schedule, turn on **Enabled** to start the schedule again.
 
+Disabling the channel this way keeps no [version](#versions), so on the **Versions** page the change shows
+among the changes of the last save.
+
 **A restore is refused if the channel's FTP username has been taken** since you deleted it.
 The message above the list says *Its username for the heavendata FTP server is already in
 use.* If one of your own channels or data sources uses that username, give that one another
@@ -199,9 +202,6 @@ with the keys the channel keeps rather than the editor's labels. A removed line 
 To see what restoring a version would replace, select its row and choose **Current version**
 under **Compare with**; **Previous version** goes back to what the save changed. The first
 row has no **Compare with**, because it is the current version.
-
-Restoring a [deleted channel](#restore-a-deleted-channel) that was enabled disables it without
-keeping a version, so that change shows among the changes of the last save.
 
 Instead of a comparison, the page says:
 

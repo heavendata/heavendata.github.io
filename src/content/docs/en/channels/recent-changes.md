@@ -32,8 +32,6 @@ The condition is offered in the filter of every product feed and custom entity f
 
 **The condition works only in AND groups.** If its group, or any group around it, is set to OR, the row says so. Until you fix it, **Done** doesn't close the filter of a feed, and a template channel can't be saved. A group you add with **Add group** starts as OR.
 
-To export only the products whose images changed, use the asset attribute's own **Last updated** instead: see [Only the images that changed](#only-the-images-that-changed).
-
 ### What moves a product's Last updated
 
 A product feed contains published products, so the date is the published product's.
@@ -47,7 +45,7 @@ A product feed contains published products, so the date is the published product
 | The file of an image was replaced, or its name or file name was changed | Yes, at once, without publishing the product again. |
 | A custom entity record the product links to was deleted | Yes, at once, without publishing the product again. |
 | A custom entity record the product links to got a new name or identifier | Yes, at once, without publishing the product again. The next publish of the product, by you or by an import, counts once more, even if nothing else changed. |
-| Another product that the product links to got a new name or identifier | The same, from the moment that other product is published again. If it wasn't published before, the new name counts only from the next publish of the product itself, by you or by an import. |
+| Another product that the product links to got a new name or identifier | Yes, from the moment that other product is published again, without publishing this product. The next publish of this product counts once more, even if nothing else changed. If it wasn't published before, the new name counts only from the next publish of the product itself, by you or by an import. |
 | Another product that the product links to was unpublished | Yes, at once, without publishing the product again. |
 | An attribute the product had a value for was deleted | Yes, without publishing the product again. |
 | A tag was added to the product or removed from it, also by merging or deleting the tag | Yes, at once, without publishing the product again. |
@@ -68,7 +66,7 @@ A custom entity record has no published version. Its **Last updated** moves when
 
 **A product that is deleted or unpublished is missing from the feed, and nothing in the feed says so.** Check that the receiving system keeps products that a file doesn't contain. To have it remove products you no longer publish, also give it a feed of all products, for example once a day, and have it remove the products missing from that feed only.
 
-**Give a second product feed in the same channel its own file name.** Two product feeds in one channel with the format CSV are both called `products.csv` at first, and so share one URL. To add a feed, choose **New feed** under **Feeds**, then **Product data**. Open the new feed, choose **Edit file settings**, and enter a **File name** such as `changed-products.csv`. If the two feeds need different schedules, put them in separate channels.
+**If the two feeds are in one channel, give the second one its own file name,** such as `changed-products.csv`, or both share one URL: see [Feeds](/en/channels/setup-custom-product-feed.html#feeds). If they need different schedules, put them in separate channels.
 
 ### Choose the period
 
@@ -102,7 +100,7 @@ If you delete the asset attribute, its condition is ignored. A feed with no othe
 | What happened | Does it count? |
 | --- | --- |
 | An image was added to the product, taken off it or moved to another position | Yes, from the moment the product is published. How old the image file is makes no difference. |
-| An image was deleted from the account | In the cloud drive, you can't delete an image that a product uses. Taking it off the product and publishing the product counts. If an inbox with **Delete files** on deletes it during a sync, that counts at once on a published product, without publishing it again. |
+| An image was deleted from the account | Yes. If an inbox with **Delete files** on deletes it during a sync, that counts at once on a published product, without publishing it again. In the cloud drive, you can't delete an image that a product uses: take it off the product and publish the product. |
 | A product was published for the first time | Yes, for every asset attribute that holds images. |
 | The file of an image was replaced | Yes, at once on a published product, without publishing it again. |
 | The name or file name of an image was changed | Yes, at once on a published product, without publishing it again. |
@@ -126,7 +124,7 @@ Use one feed for the product data of all products, and one for the changed image
 
 **If your images are in more than one asset attribute, create a changed-images feed for each.** Two **Last updated** conditions in one feed keep only the products whose images changed in both attributes, because the condition doesn't work in an OR group.
 
-**Give each changed-images feed its own file name,** such as `changed-images.csv`: see [Use the feed for updates](#use-the-feed-for-updates).
+**Give each changed-images feed its own file name,** such as `changed-images.csv`: see [Feeds](/en/channels/setup-custom-product-feed.html#feeds).
 
 To move a receiving system over from one feed with everything, keep that feed as the all-products feed:
 
