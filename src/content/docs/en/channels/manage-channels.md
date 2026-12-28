@@ -156,8 +156,8 @@ among the changes of the last save.
 **A restore is refused if the channel's FTP username has been taken** since you deleted it.
 The message above the list says *Its username for the heavendata FTP server is already in
 use.* If one of your own channels or data sources uses that username, give that one another
-username and restore the channel again. A data source gives its old
-username up only when it is [saved enabled](/en/import/data-sources.html#setting-up-an-ftp-push-source). If none of yours uses it, contact support: usernames are
+username and restore the channel again. After you change a data source's
+username, the old one is free once the source is [saved enabled](/en/import/data-sources.html#setting-up-an-ftp-push-source). If none of yours uses it, contact support: usernames are
 unique across all heavendata accounts.
 
 ## Versions

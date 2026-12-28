@@ -113,7 +113,7 @@ If the images of one product variant changed, the condition keeps every row of t
 
 1. Remove the **Last updated** condition from the feed's filter, save the channel and choose **Run now**.
 2. Let the receiving system import the feed once.
-3. Add the condition back, and save the channel.
+3. Add the condition back, save the channel and choose **Run now** again. Until a run, the file at the feed's URL still lists all images.
 
 ### Set up two feeds
 

@@ -237,7 +237,7 @@ These values keep a separator of their own:
 | **RFC 1123 date and time** | `Mon, 14 Dec 2026 13:45:00 GMT` |
 | **Custom format**, with the **Pattern** `dd.MM.yyyy` | `14.12.2026` |
 
-The letters of a pattern are listed below the **Pattern** field. To write only one column's dates in another format, see [Write one date its own way](/en/channels/change-a-column.html#write-one-date-its-own-way).
+The most common letters of a pattern are listed below the **Pattern** field. To write only one column's dates in another format, see [Write one date its own way](/en/channels/change-a-column.html#write-one-date-its-own-way).
 
 #### Excel
 Choose Excel if people work with the file by hand, for example when the channel sends it to another department by **Email**.
