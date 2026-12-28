@@ -248,7 +248,7 @@ Exporting needs the same permission as exporting products. If you don't see **Ex
 
 ### Import records
 
-If the **Upload** step of the import can't read the file, or one of its first 200 or so rows, it says so instead of showing the preview, and **Next** stays disabled — see [what to do about it](/en/import/import-products.html#1--upload).
+If the **Upload** step of the import can't read the file, or a row among about the first 200, it says so instead of showing the preview, and **Next** stays disabled — see [what to do about it](/en/import/import-products.html#1--upload).
 
 #### Columns an import file needs
 
