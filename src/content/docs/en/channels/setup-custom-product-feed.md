@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 Product feeds are text files that contain all or a filtered set of your products. Typically we'll provide a URL where other systems can find and read
-this feed and import your products from. This article describes how to create your own custom feeds or adjust feeds you've created from templates.
+this feed and import your products from. This article describes how to create your own custom feeds and how to change them later.
 
 ## Preconditions
 
@@ -26,7 +26,7 @@ The **General** step names the channel, turns it on, and sets when it runs on it
 | Field | What it sets |
 | --- | --- |
 | **Name** | The channel's name in the channels list and in its run history. |
-| **Enabled** | Whether the channel runs on its schedule. You can still run a disabled channel by hand, once its [**Publishing** step is complete](/en/channels.html#saving-a-channel-before-publishing-is-complete). heavendata disables a channel whose [runs have failed for 7 days](#when-its-runs-keep-failing). |
+| **Enabled** | Whether the channel runs on its schedule. You can still run a disabled channel by hand, once its [**Publishing** step is complete](/en/channels.html#saving-a-channel-before-publishing-is-complete). heavendata turns it off [when its runs keep failing](#when-its-runs-keep-failing). |
 | **Frequency** | How often the channel runs: **Never (manual only)**, **Daily** or **Hourly**. |
 | **Days** | The days it runs on, one checkbox for each day from **Mon** to **Sun**. |
 | **Run at a set time** | Whether you choose the time yourself. |
@@ -440,7 +440,7 @@ These values keep a separator of their own:
 - A number inside the text of a [**Text template**](/en/reference/pipeline-nodes.html) or [**JavaScript**](/en/reference/javascript-node.html) node is written with a decimal point, unless your template or script writes it another way.
 
 #### Excel
-Used if this channel is intended for manual processing. E.g. combine it with the **Email** transfer to send updates to other departments.
+Used if this channel is intended for manual processing. E.g. combine it with the **Email** publishing method to send updates to other departments.
 
 #### JSON
 This will create a JSON array with one JSON object for each product variant, and one for a product that has no product variants. An attribute that holds several items, such as **Assets**, has no value once all of them are removed. A column mapped straight from it is then `null`, not an empty list.
@@ -448,10 +448,10 @@ This will create a JSON array with one JSON object for each product variant, and
 #### Custom template
 A format of your own, such as XML or HTML, is not chosen here. Create a [template channel](/en/channels/templates.html) from the **Template product feed** card instead. Its own templates write the output.
 
-### File transfer
-Defines how other systems can access this feed.
+### Publishing methods
+A channel's publishing method, chosen in its **Publishing** step, sets how its feeds reach the other system.
 
-| Transfer | Description
+| Publishing method | Description
 | --- | ---
 | HTTP pull | We will provide a URL. The other system simply reads this URL and imports the products. This is the most common option. 
 | FTP server | We store the generated feed on the heavendata FTP server. Other systems can sign in to this server using the username and password you provide to read the products. The username is required, and some are refused — see [choosing a username](/en/import/ftp-pull.html#choosing-a-username).

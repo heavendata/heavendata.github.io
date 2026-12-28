@@ -26,7 +26,7 @@ A download always has every field. In a feed you choose the fields.
 
 ## Create a feed
 
-This example sends all your attributes to your own FTP or SFTP server every day. The steps are the same for the other exports, and for the other [ways to publish a feed](/en/channels/setup-custom-product-feed.html#file-transfer).
+This example sends all your attributes to your own FTP or SFTP server every day. The steps are the same for the other exports, and for the other [publishing methods](/en/channels/setup-custom-product-feed.html#publishing-methods).
 
 1. Open **Channels**, choose **New channel**, then the **Feed** card, and select **Create**.
 2. Under **General**, enter a **Name** and set **Frequency** to **Daily**.

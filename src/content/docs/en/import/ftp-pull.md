@@ -99,7 +99,7 @@ blocks that. Use WinSCP or curl.
 
 This is the export direction: a channel whose publishing method is **FTP server** puts its files
 on the server, and another system downloads them. Set the channel's FTP credentials in
-its **Publishing** step — see [File transfer](/en/channels/setup-custom-product-feed.html#file-transfer).
+its **Publishing** step — see [Publishing methods](/en/channels/setup-custom-product-feed.html#publishing-methods).
 
 After you connect you see one folder, named after the channel's id:
 

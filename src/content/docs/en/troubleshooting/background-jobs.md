@@ -46,7 +46,7 @@ A replaced run ends **Skipped**.
 | **Running** | In progress now |
 | **Completed** | Ended without an error |
 | **Failed** | Stopped because of an error. The details will say what went wrong |
-| **Skipped** | The run did nothing. A newer run of the same thing replaced it, every file it would import was [unchanged](/en/import/data-sources.html#unchanged-files), its channel was [deleted](/en/channels.html#deleting-and-restoring-a-channel), or an import had no file for any dataset. The run's steps say which. A replaced import or asset sync has no step that says so |
+| **Skipped** | The run did nothing. A newer run of the same thing replaced it, every file it would import was [unchanged](/en/import/data-sources.html#unchanged-files), its channel was [deleted](/en/channels/manage-channels.html#deleting-and-restoring-a-channel), or an import had no file for any dataset. The run's steps say which. A replaced import or asset sync has no step that says so |
 
 **Completed does not mean every record was updated.** A run can complete having skipped records it could not match, having left out an [unchanged file](/en/import/data-sources.html#unchanged-files), or having written warnings. To see what actually happened, open the run and read its steps.
 
@@ -66,7 +66,7 @@ The run then ends in one of these ways:
 | --- | --- | --- |
 | **Completed** | The export started again and finished | Nothing |
 | **Skipped** | The channel's schedule had started this export, and a newer run of the channel, scheduled or started by hand, started while it waited. An export that you start yourself is never replaced. The step says *Nothing was exported because a newer run of the channel replaced this run.* | Nothing. Look at the newer run for the result |
-| **Skipped** | The channel was [deleted](/en/channels.html#deleting-and-restoring-a-channel) while the export waited. The step says so | Nothing, unless you still need the export: then restore the channel and run it again |
+| **Skipped** | The channel was [deleted](/en/channels/manage-channels.html#deleting-and-restoring-a-channel) while the export waited. The step says so | Nothing, unless you still need the export: then restore the channel and run it again |
 | **Failed** | The export still couldn't finish after several hours, or something else stopped it | Read the step that failed: it says why. For the messages listed [in the next section](#a-run-that-failed-without-getting-started-or-without-finishing), follow the table there |
 
 ### An import that an outage on our side delayed

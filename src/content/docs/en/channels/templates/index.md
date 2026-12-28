@@ -7,7 +7,7 @@ sidebar:
 
 A **template channel** renders its output with a template you write, instead of a fixed table format. Use one when the receiving system specifies an exact document shape — an XML file to a schema, a JSON structure, or a text layout that has to match character for character.
 
-Saving a template change keeps the version it replaces, so a change you regret can be undone by restoring an earlier version of the channel — see [Versions](/en/channels.html#versions).
+Saving a template change keeps the version it replaces, so a change you regret can be undone by restoring an earlier version of the channel — see [Versions](/en/channels/manage-channels.html#versions).
 
 ## Create it as a template channel
 
@@ -71,7 +71,7 @@ An older channel can be on Liquid without anyone having chosen it:
 
 | Channel | What **Options → Template language** shows | What to do |
 | --- | --- | --- |
-| Created before the setting existed | **Liquid** | Switching means rewriting its templates — [**Duplicate** the channel](/en/channels.html#duplicate-a-channel) from the channels list and convert the copy, while the original keeps running |
+| Created before the setting existed | **Liquid** | Switching means rewriting its templates — [**Duplicate** the channel](/en/channels/manage-channels.html#duplicate-a-channel) from the channels list and convert the copy, while the original keeps running |
 | Created from a **Template "‹entity›" feed** card before 4 September 2026 | **Liquid** | If its templates are still empty, set **Scriban (recommended)** and save before you write anything; otherwise convert a copy, as above |
 
 :::caution
