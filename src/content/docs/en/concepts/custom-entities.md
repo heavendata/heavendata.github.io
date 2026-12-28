@@ -183,17 +183,17 @@ It works like the bulk edit of products. [Bulk edit custom entity records](/en/p
 
 ### Add files to a record
 
-To add files to a record, drop them onto the field of an **Assets** attribute on the record's page. The custom entity needs such an [attribute](#attributes), for example one named **Logo** on Manufacturers. A file uploads as soon as you drop it, but adding, reordering and removing files take effect only when you choose **Save**, or **Create** on a new record. The files are kept with the record and aren't listed in the cloud drive.
+To add files to a record, drop them onto the field of an **Assets** attribute on the record's page, or pick them with the field's **Upload files** button. The custom entity needs such an [attribute](#attributes), for example one named **Logo** on Manufacturers. A file uploads as soon as you add it, but adding, reordering and removing files take effect only when you choose **Save**, or **Create** on a new record. The files are kept with the record and aren't listed in the cloud drive.
 
 | To | Do this |
 | --- | --- |
-| Add files | Drop one or more files onto the field. They are added after the files already there. |
+| Add files | Drop one or more files onto the field. Or choose **Upload files**, the first icon at the top right of the field, and pick one or more files. They are added after the files already there. |
 | Change their order | Drag a file to its new place. |
 | Remove one file | Choose ⋯ on the file, then **Remove**. |
 | Remove several files | Tick them, open **Actions**, the last icon at the top right of the field, and choose **Remove selected (‹n›)**. |
 
 - **You can save while a file is still uploading.** The page waits for the upload, then saves the record. If the upload fails, the record is saved without that file, or not saved if the field then holds too few files.
-- **A file that couldn't be uploaded disappears from the field.** **Show uploads**, the cloud icon in the header, then shows an error mark. Select the icon to [see what to do](/en/assets.html#check-your-uploads), and drop the file again.
+- **A file that couldn't be uploaded disappears from the field.** **Show uploads**, the cloud icon in the header, then shows an error mark. Select the icon to [see what to do](/en/assets.html#check-your-uploads), and add the file again.
 - **If the attribute is Translatable, each language has its own files.** The field shows those of your [working language](/en/concepts/languages.html#working-language). A file in any one language is enough for **Required**. If the record isn't saved because of too few or too many files and no line shows under the field, check the other languages.
 - **To discard your changes,** choose **Cancel**, then **Discard and leave**. On a new record, choose **Discard record** instead, and no record is created.
 
