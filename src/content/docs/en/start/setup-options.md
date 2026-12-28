@@ -13,7 +13,7 @@ After sign-up, heavendata asks how to set up your account and offers three optio
 | **Standard setup** | Creates the product type *General products* with 14 attributes, then opens **New product type** so you can add ready-made product types for the kinds of product you sell. | You want to add or import products right away and grow the structure as you go, with product names and descriptions [in one language](#standard-setup). |
 | **Managed setup** | Opens a contact page. You send us an email and our team sets the account up for you. | You want us to do the setup. |
 
-With **Empty setup** or **Standard setup**, [plan your catalog structure](./plan-catalog-structure.html) before you import many products.
+If your product texts will be in more than one language, [decide on your languages](./plan-catalog-structure.html#decide-the-languages-first) before you choose. With **Empty setup** or **Standard setup**, [plan your catalog structure](./plan-catalog-structure.html) before the first import.
 
 ## Empty setup
 

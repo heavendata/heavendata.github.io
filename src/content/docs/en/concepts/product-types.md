@@ -46,6 +46,17 @@ The page that opens is the page every product type has ([Change a product type](
 
 Reuse works by the attribute's [role](./attribute-roles.html#a-ready-made-product-type-assigns-the-required-roles), not its name: an attribute an earlier ready-made product type created is reused even after you renamed it, while an attribute you built by hand is reused only if it holds the role. One that has the same name but not the role is not recognized, and the ready-made product type creates its own beside it.
 
+#### Use an attribute type of your own
+
+A ready-made product type creates most of its attributes as **Text**, many with values to pick from. An attribute's type can't be changed once it is created, so to have an [Option list](./option-lists.html), or an **HTML formatted text** for the description, swap the attribute on the page before you choose **Create**:
+
+1. If a variant configuration splits by the attribute, as *Color, then size* does by *Color*, delete every variant configuration that does.
+2. Delete the attribute marked **New** with the trash icon on its row. If the attribute isn't marked **New**, it is already in your account, and deleting it would delete its values on every product: [replace it](./attributes.html#change-attribute-type-or-translatable-settings-later) instead.
+3. Add your own with **New attribute**. Give a description the [role](./attribute-roles.html#other-roles) `product.description`: later ready-made product types then reuse it.
+4. If you deleted a variant configuration, [set up a new one](./product-variants.html#set-up-a-variant-configuration) that splits by your attribute. It starts with every other attribute under **Whole product**, so drag the SKU and any other attribute that differs to its level.
+
+**An Option list you create for a *Color* or a *Fabric* is not reused by later ready-made product types.** Each brings its own again, marked **New**. Repeat the steps there, but in step 3 choose a [requirement level](#requirement-levels) on the attribute you already have.
+
 <!-- Screenshot: the page of Wine, not yet created, in an account that already has General products: the Food & beverages section and its attributes marked New, the lines above the sections, and Bottle size with its line. -->
 
 ### Create it
