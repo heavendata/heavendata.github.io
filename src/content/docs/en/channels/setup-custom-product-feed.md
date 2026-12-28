@@ -396,10 +396,12 @@ A text file. Its first row holds the column names, followed by one line for each
 | `.` | `12.5` |
 | `,` | `12,5` |
 
-Two values keep a separator of their own:
+These values keep a separator of their own:
 
 - A [measurement set](/en/concepts/measurements.html#import-and-export) is written with a decimal point.
+- A number in the [**Variant path**](/en/reference/record-keys.html#product-keys) is written with a decimal point.
 - A number written by a [**Number to text**](/en/reference/pipeline-nodes.html) or [**Measurements to text**](/en/reference/measurement-nodes.html) node has the separator set in the node.
+- A number inside the text of a [**Text template**](/en/reference/pipeline-nodes.html) or [**JavaScript**](/en/reference/javascript-node.html) node is written with a decimal point, unless your template or script writes it another way.
 
 #### Excel
 Used if this channel is intended for manual processing. E.g. combine it with the **Email** transfer to send updates to other departments.
