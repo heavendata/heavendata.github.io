@@ -149,10 +149,10 @@ With the **Operation** **Use formula**, **Calculate** works out what you write i
 **How to write a formula:**
 
 - Write the inputs' letters in lowercase, and the functions exactly as in the [list below](#functions-in-a-formula): `Round` works, `round` and `ROUND` don't.
-- Write decimals with a point, and separate the values of a function with commas: `Round(a * 1.19, 2)`. With a decimal comma, `4,95` is two values, and `ifs` and `in` can then give a wrong number.
+- Write decimals with a point, and separate the values of a function with commas: `Round(a * 1.19, 2)`. With a decimal comma, `4,95` is two values, and the formula can give a wrong number.
 - Write a percentage as a decimal: `a * 0.19`, not `a * 19%`.
 - The result must be a number, not a text. A comparison alone, such as `a > 100`, gives no number: use it in `if`. To write a text such as `in stock`, use [**If/then/else**](#ifthenelse) instead of **Calculate**.
-- Write each comparison in full: `a > 10 and a < 20`, not `10 < a < 20`, and `a = 1 or a = 2`, not `a = 1 or 2`. The short forms are always true.
+- Write each comparison in full: `a > 10 and a < 20`, not `10 < a < 20`, and `a = 1 or a = 2`, not `a = 1 or 2`. These short forms are always true.
 
 | To | Write |
 | --- | --- |
@@ -163,7 +163,7 @@ With the **Operation** **Use formula**, **Calculate** works out what you write i
 
 To raise a number to a power, use `Pow`, not `^`: with `^`, the formula gives a wrong number or none.
 
-[**Test the formula in the Preview**](#test-a-node-in-the-preview) before you run an import or a feed: the app checks the letters, but not whether a function exists or has the right values. A formula with such a mistake [leaves the field out](#when-a-node-cant-build-a-value).
+[**Test the formula in the Preview**](#test-a-node-in-the-preview) before you run an import or a feed: the app checks the letters, but not whether a function exists or has the right values. A mistake that the node comes to while calculating [leaves the field out](#when-a-node-cant-build-a-value). One in a part of an `if` or `ifs` that isn't used goes unnoticed, so test with values that lead to each part.
 
 ### Functions in a formula
 
@@ -598,7 +598,8 @@ Changing the node's settings keeps your test inputs, so you can switch **Output 
 A node that can't build a value leaves **that field** out of the record. The rest of the record is written, and the run goes on. In an import the value stored before stays; in a feed the record has no value for the field. That happens when:
 
 - a [JavaScript node's script fails](/en/reference/javascript-node.html#when-a-script-fails) — wherever it is in the pipeline, the nodes after it don't run. A script whose result can't be used is the exception: the node after it gets that error as its input, as below;
-- **Calculate** has a mistake in its formula, or it [can't calculate a result](#missing-numbers-in-calculate), such as for a division by 0, and **Output if the values can't be calculated** is left at **No output**. A [missing number](#missing-numbers-in-calculate) is not one of these cases;
+- **Calculate** comes to a mistake in its formula, such as a function that doesn't exist, whatever you choose under **Output if the values can't be calculated**;
+- **Calculate** [can't calculate a result](#missing-numbers-in-calculate), such as for a division by 0, and **Output if the values can't be calculated** is left at **No output**. A [missing number](#missing-numbers-in-calculate) is not one of these cases;
 - a node gets another node's error as its input, and can't do anything with it;
 - a node gets a value of a type it can't take. A feed's log entry begins *Couldn't use a value because a node can't take it. Check the source data and the node's settings.*; an import's says *This value couldn't be converted for this field. Check the value in the file and the field's mapping, and import again.*
 
