@@ -275,9 +275,8 @@ opened there asks for a sign-in. Pages still open there are signed out within th
 are AI clients you allowed there, such as Claude or ChatGPT. **This browser** has no **Sign
 out** button here: sign out of it from the user menu in the app.
 
-An AI client stays signed in when you sign out in the browser itself instead, and signing in
-there again doesn't change that. To end its sign-in,
-[sign out of all other browsers](#sign-out-of-all-other-browsers).
+Signing out in the browser itself does the same: AI clients you allowed there are signed out
+within the hour. AI clients you allowed in another browser stay signed in.
 
 If you ticked **Trust this browser for 30 days** there, signing in again within those 30 days
 still skips the two-factor code. To end that too,
