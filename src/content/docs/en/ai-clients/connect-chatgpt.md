@@ -82,7 +82,7 @@ ChatGPT can do only what your own permissions allow in the account.
 | Create, change and delete image variants | Needs **Allow it to change data**. If you change the key of an image variant or delete it, the links that use the key soon stop working |
 
 ChatGPT can't set up product types or channels, and it can't add files to the cloud drive, move them or
-delete them.
+delete them. It can tell you [where in the app to do such a task](#tasks-you-do-in-the-app).
 
 A change to a product, made directly or by import, doesn't reach your published products unless you ask
 ChatGPT to publish it. Changes to custom entity records, files, folders and image variants have no
@@ -103,6 +103,23 @@ For example:
 - "Find the PDFs in the folder Catalogs and give me their links."
 - "Show me our logo."
 - "Create an image variant of 1000 × 1000 pixels as a JPEG."
+- "Where do I set up a channel?"
+
+### Tasks you do in the app
+
+For many tasks that ChatGPT can't do, or can do only in part, it can look up where in heavendata you do
+them. It can tell you:
+
+- **The page**, such as **Integrations** > **Channels**, with a link if you're allowed to open it.
+- **What you're missing**, if you aren't allowed to open the page: the permission it needs, or that only an
+  administrator of your organization can open it. Ask an administrator for the permission, or have someone who can open
+  the page do the task.
+- **The documentation page** about the task, if there is one.
+
+For a page in **Organization settings**, such as **Users**, ChatGPT can name the page, but it has no link to it and
+can't check whether you're allowed to open it. Open **Organization settings** from the user menu in the app.
+
+Looking up the page changes nothing in heavendata. You do the task yourself on the page.
 
 ### Files in the chat
 
