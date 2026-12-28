@@ -45,7 +45,7 @@ A product feed contains published products, so the date is the published product
 | The file of an image was replaced, or its name or file name was changed | Yes, at once, without publishing the product again. |
 | A custom entity record the product links to was deleted | Yes, at once, without publishing the product again. |
 | A custom entity record the product links to got a new name or identifier | Yes, at once, without publishing the product again. The next publish of the product, by you or by an import, counts once more, even if nothing else changed. |
-| Another product that the product links to got a new name or identifier | Yes, from the moment that other product is published again, without publishing this product. The next publish of this product counts once more, even if nothing else changed. If it wasn't published before, the new name counts only from the next publish of the product itself, by you or by an import. |
+| Another product that the product links to got a new name or identifier | Yes, from the moment that other product is published again, without publishing this product. The next publish of this product counts once more, even if nothing else changed. If the other product wasn't published before, its new name counts only from the next publish of this product, by you or by an import. |
 | Another product that the product links to was unpublished | Yes, at once, without publishing the product again. |
 | An attribute the product had a value for was deleted | Yes, without publishing the product again. |
 | A tag was added to the product or removed from it, also by merging or deleting the tag | Yes, at once, without publishing the product again. |
