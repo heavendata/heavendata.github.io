@@ -201,9 +201,11 @@ It's your only way to sign in. Set a password or add a passkey first.**
 
 ### What a new password needs
 
-**A new password needs at least 15 characters.** You can use any characters: it doesn't have
-to contain an uppercase letter, a number or a symbol. The rule is the same wherever you choose
-a password: when you sign up, accept an invitation, or set, change or reset your password.
+**A new password needs at least 15 characters.** It doesn't have to contain an uppercase
+letter, a number or a symbol, and it can contain spaces, but not only spaces. The rule is the
+same wherever you choose a password: when you sign up, accept an invitation, or set, change or
+reset your password. When you accept an invitation or reset your password, it can have at most
+100 characters.
 
 A password on a list of common passwords is refused, even when it's long enough. The message
 says that it's **too common, so it's easy to guess**. Choose another password.
