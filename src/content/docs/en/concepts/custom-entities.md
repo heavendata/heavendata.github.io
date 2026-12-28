@@ -341,6 +341,22 @@ A record that nothing uses in a required field is deleted after one confirmation
 
 With **Delete all records**, records of the custom entity that use each other don't count, because all of them are deleted. The second question comes only when everything that uses the record in a required field is a published product or another record. When something else uses it there, or the app cannot say what does, it asks nothing more: it says it couldn't delete the record and what to replace first, and nothing is deleted.
 
-**Cancel** at either question leaves everything as it was. After a confirmed delete that unpublished products, the message says how many, for example `"Acme" deleted and 2 products unpublished`. The unpublished products stay in the product list; publish them again once their required field has a value.
+**Cancel** at either question leaves everything as it was. After a confirmed delete of one record that unpublished products, the message says how many, for example `"Acme" deleted and 2 products unpublished`. The unpublished products stay in the product list; publish them again once their required field has a value.
 
-**Resetting the catalog keeps your records.** **Reset catalog**, on **Settings > Overview → Reset account**, deletes products, product types, sections and attributes, but not custom entities or their records. After you type your account key and select **Reset catalog permanently**, a record that uses products in a required field makes the app ask once more — `Reset the catalog?` — and **Reset catalog** resets it and empties that field on those records. Only an organization administrator can open **Reset account**.
+**Delete all records runs in the background.** Once you have confirmed, the window shows the job, and you can close it and keep working. If you leave it open, it shows the result at the end, for example `Deleted 1,240 records.` or `Deleted 1,240 records and unpublished 2 products.` If you closed the window, find the job under **Active jobs** in the header or, with the permission **View background jobs**, under **Settings → Background jobs**. It is named `Delete all records in ‹name›`.
+
+### Reset the catalog and keep your records
+
+**Reset catalog**, on **Settings > Overview → Reset account**, deletes your products and the structure they use, so you can start over. It can't be undone. Only an organization administrator can open **Reset account**.
+
+| Deleted | Kept |
+| --- | --- |
+| Every product with its product variants and prices, archived products included | Custom entities and their records |
+| Every product type | Categories and price lists |
+| Every section with its attributes | All assets, including those of the deleted products |
+| | Channels and data sources. Channels stop getting the deleted products |
+
+1. Select **Reset catalog**, type your account key and select **Reset catalog permanently**.
+2. If a record uses products in a required field, the app asks once more: `Reset the catalog?` **Reset catalog** resets it and empties that field on those records.
+
+The reset runs in the background. The page shows the job, and you can leave the page and keep working. If you left it, find the job, named `Reset catalog`, under **Active jobs** or **Settings → Background jobs**.
