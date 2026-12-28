@@ -68,14 +68,16 @@ When a script has nothing to give, return `undefined` to keep what is stored, an
 
 ### Assets
 
-**A script can't return assets**, not even the ones it received. The run then reports [*Couldn't use the script's result*](#messages-about-a-failed-script). To change the files of an **Assets** attribute, use these nodes instead:
+**A script can't return assets**, not even the ones it received. In a feed, the log file then says [*Couldn't use the script's result*](#messages-about-a-failed-script). A [bulk edit](/en/products/bulk-edit.html#when-a-product-keeps-its-value) or a [copy](/en/products/copy-values-between-attributes.html#change-values-on-the-way) keeps the attribute's value, and its log file lists the product with a message of its own.
+
+To change the files of an **Assets** attribute, use these nodes instead:
 
 | To | Use |
 | --- | --- |
 | Keep only the first files | **Keep first items** |
 | Put the files in order by name or file name | **Sort assets** |
 | Keep or leave out file types, such as PDF | **Filter assets by file type** |
-| Take one file | **Pick item from list** |
+| Take one file | **Pick item from list**. For a [translatable attribute](/en/reference/pipeline-nodes.html#lists-of-assets), **Keep first items** with `1` |
 
 Their settings are in the [table of nodes](/en/reference/pipeline-nodes.html#nodes).
 

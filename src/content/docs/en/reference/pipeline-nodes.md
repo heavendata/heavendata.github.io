@@ -156,7 +156,7 @@ If a feed's run can't write the text, the record [has no value for the field](#w
 **Keep first items**, **Sort assets** and **Filter assets by file type** shorten, sort and filter the files of an **Assets** attribute. **Keep first items** shortens any other list too. Each node gives a list on, so you can put one after another. The order of the nodes matters: to get the first two JPEGs, filter first, then keep the first 2 items.
 
 - The nodes delete no assets. Only the list changes.
-- In a translatable attribute, each language's list is handled on its own.
+- In a translatable attribute, each language's list is handled on its own. **Pick item from list** and **Join lists** do that only in a [bulk edit](/en/products/bulk-edit.html#transform-values). Elsewhere, when they read a whole translatable attribute, they take all its languages together as one item. To keep one file for each language there, use **Keep first items** with `1`.
 - **No output** stays **No output**, and an empty list stays an empty list.
 
 #### A cell with several URLs
