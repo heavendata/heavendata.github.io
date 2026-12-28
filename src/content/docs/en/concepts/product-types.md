@@ -84,7 +84,7 @@ Every other attribute a ready-made product type creates holds one value for all 
 
 **Set up your languages before you create your first ready-made product type,** because **Translatable** can't be changed once the attribute is created. Add them under **Settings → Languages**, and if there are several, turn on **Default language** for one. To decide it yourself, select Name or Description on the product type's page while it is still marked **New**, and turn **Translatable** on or off on the **General** tab.
 
-**A Name or Description your account already has is reused as it is.** One that a ready-made product type created before December 20, 2026 is not translatable, unless **Translatable** was turned on by hand. To have it translatable, [replace the attribute](./attributes.html#change-attribute-type-or-translatable-settings-later). In step 4 of the replacement, turn on **Translatable** and choose the [role](./attribute-roles.html) `product.name` for Name or `product.description` for Description, so that the next ready-made product type reuses it.
+**A Name or Description your account already has is reused as it is.** One that a ready-made product type created before December 20, 2026 is not translatable, unless **Translatable** was turned on by hand. To have it translatable, [replace the attribute](./attributes.html#change-attribute-type-or-translatable-settings-later). First make sure your account has a default language, or only one language: the import in step 6 stores the old values in it. In step 4, turn on **Translatable** and choose the [role](./attribute-roles.html) `product.name` for Name or `product.description` for Description, so that the next ready-made product type reuses it.
 
 ## Create a product type from a blank one
 

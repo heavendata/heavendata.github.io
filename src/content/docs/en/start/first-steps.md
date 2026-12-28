@@ -18,7 +18,7 @@ You can build a product type from a blank one under **Settings → Product types
 
 ## Create a product type from the ready-made list
 
-If you want product names and descriptions in more than one language, add your languages under **Settings → Languages** first, and turn on **Default language** for one of them. Only then are the attributes *Name* and *Description* [created translatable](/en/concepts/product-types.html#whether-name-and-description-are-translatable), and that can't be changed later.
+If you want product names and descriptions in more than one language, add your languages under **Settings → Languages** first, and turn on **Default language** for one of them. The attributes *Name* and *Description* are then [created translatable](/en/concepts/product-types.html#whether-name-and-description-are-translatable). You can't change that once they are created.
 
 1. In the sidebar, open **Settings → Product types** and choose **New product type**.
 2. The **New product type** page lists the ready-made product types as cards, in groups. Type what you sell into **Search product types**, for example `shoes`, or scroll to the group.
