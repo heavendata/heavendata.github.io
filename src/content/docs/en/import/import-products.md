@@ -50,7 +50,7 @@ If the file can't be read in the format shown under **File format**, the step sh
 
 You see it, for example, if you change **File format** to **Excel file** for a CSV file. Choose the format the file is saved in and select **Apply**. If the format is right, the file is damaged: save it again from the program it comes from, and upload the new file.
 
-If reading the file fails before that, for example because an Excel file is damaged or the connection is lost, the step says *Couldn't read the file* and why, and keeps your file format settings so you can change them and try again.
+If reading the file fails before that, for example because an Excel file is damaged or the connection is lost, the step says *Couldn't read the file* and why. File format settings you applied are kept, so you can change them and try again.
 
 To start over with another file, remove this one with the **×** beside its name.
 
