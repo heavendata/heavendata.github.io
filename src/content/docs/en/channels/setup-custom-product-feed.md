@@ -242,15 +242,23 @@ To move a receiving system over from one feed with everything, keep that feed as
 
 ## Mapping
 
-This tab defines what fields to include in a feed. On the left side, you see the source fields. That's the product data in your heavendata database. On the right side you see "output columns" that will be written to your feed.
+**A feed's mapping sets which columns the feed writes, and which field fills each one.** To open it, select **Edit** on the feed under **Feeds**. Each row is one column: **Fields to export** on the left shows the field that fills it, and **Output columns** on the right shows the column's name in the feed.
 
-Option A: Select fields first
-1. Note the "add targets" panel and click "select". In the popup, select all fields you want to include in your feed.
-2. Click on the output column name if you need to rename the column
+You can add columns in two ways, and use both in one feed.
 
-Option B: Define output columns first
-1. Type the fields / column names you need below "add targets". Separate multiple names by comma and press return. This will add the output columns.
-2. Click left beside each column to select which data to write to this column
+**To start from your fields:**
+
+1. Below the rows, select **Add fields**.
+2. In the list, select each field the feed should write. Each one adds a column that is already mapped, and the list stays open until you click outside it.
+3. The new column's name is the field's key, such as `data.color`. To change it, select the name, enter another one and choose **Rename**.
+
+**To start from the column names,** for example because the system that reads the feed expects certain names:
+
+1. Below the rows, type a name into the box beside **Add column**. Separate several names with a semicolon or a tab, such as `sku; name; color`.
+2. Select **Add column**, or press Enter. With several names, the button shows their number, such as **Add 3 columns**.
+3. While **Auto** is turned on above the rows, a column whose name matches a field's name or key is mapped to that field. Check these columns, and choose the field for every column that still shows **Select a field**: select it, then select the field in the list.
+
+To take a column out of the feed, select **Remove row** at the start of its row. Your changes apply once you save the channel.
 
 ### Which fields you can map
 
