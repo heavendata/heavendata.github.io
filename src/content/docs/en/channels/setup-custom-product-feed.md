@@ -152,7 +152,7 @@ A product feed contains published products, so the date is the published product
 | The file of an image was replaced, or its name or file name was changed | Yes, at once, without publishing the product again. |
 | A custom entity record the product links to was deleted | Yes, at once, without publishing the product again. |
 | A custom entity record the product links to got a new name or identifier | Yes, at once, without publishing the product again. The product's next publish, or its next import with a publish setting on, counts once more, even if nothing else changed. |
-| Another product that the product links to got a new name or identifier | The same, from the moment that other product is published. |
+| Another product that the product links to got a new name or identifier | The same, from the moment that other product is published again. If it had never been published, the new name counts only with the product's own next publish, or its next import with a publish setting on. |
 | Another product that the product links to was unpublished | Yes, at once, without publishing the product again. |
 | An attribute the product had a value for was deleted | Yes, without publishing the product again. |
 | A tag was added to the product or removed from it, also by merging or deleting the tag | Yes, at once, without publishing the product again. |
@@ -167,7 +167,7 @@ A custom entity record has no published version. Its **Last updated** moves when
 - a save or an import changes the record
 - the file of an asset in it is replaced, or the asset's name or file name is changed
 - a record it links to is deleted, or gets a new name or identifier
-- a product it links to is unpublished, or is published with a new name or identifier
+- a product it links to is unpublished, or is published again with a new name or identifier
 
 #### Use the feed for updates
 
