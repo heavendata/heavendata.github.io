@@ -81,8 +81,9 @@ With **Limited permissions**, **New user** and the user's page have these sectio
 
 A user has every permission given to them directly or through any of their user groups. A permission
 that comes from a user group is ticked, can't be cleared, and names the group below it, such as
-**Given through the user group "Editors".** To take it away, clear the group's checkbox under
-**User groups**, or [change what the group gives](#give-permissions-through-a-user-group).
+**Given through the user group "Editors".** To take it away, remove every group named there under
+**User groups**, or [change what the groups give](#give-permissions-through-a-user-group). If the
+line says **Given directly and through the user group**, the permission then stays ticked: clear it too.
 
 ### Change a user's permissions
 
