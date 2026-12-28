@@ -44,11 +44,11 @@ The file's format is detected for you. While it is read, the step says *Reading 
 
 **Check the preview before you go on.** Under **Preview**, the step shows about the first 200 rows of the file as they were read. If columns are shifted or a value runs across two columns, the file format settings are wrong — fix them here.
 
-If the step can't read one of these rows, or the whole file, it shows **Errors** instead of the preview, and **Next** stays disabled.
+If the step can't read the whole file, or one of these rows, it shows **Errors** instead of the preview, and **Next** stays disabled. Rows after the first 200 or so aren't checked here.
 
-**If the preview is empty although your file has rows,** the file format settings usually don't fit the file. The step shows no **Errors** then, and you can still select **Next**, so correct the settings first. For an Excel file, check **Work sheet** and **Start position**. For an XML file in a format of its own this is the usual case, because the names of its elements aren't detected: under **File format**, choose the kind of XML file you have, and for **Generic XML file (beta)** enter the **Record element name** and the **Field configurations**. Each path starts at the record element: for records in `<product>` elements, `sku;/product/sku` reads the element `<sku>` into the column *sku*. Then select **Apply**.
+**If the preview is empty although your file has rows,** the file format settings usually don't fit the file. The step shows no **Errors** then, and you can still select **Next**, so correct the settings and select **Apply** first. For an Excel file, check **Work sheet** and **Start position**. For an XML file, see [XML files in a format of their own](#xml-files-in-a-format-of-their-own).
 
-**If a row can't be read,** **Errors** names it and shows its **Row** and **Line** numbers, the **Columns found** and **Columns expected**, and the **Row as read**. If the message gives no number of columns, only that the row couldn't be parsed, look for a stray quotation mark in the row. Reading stops at the first such row: fix it and upload the file again to see whether there are others. This step doesn't check the rows after the first 200 or so.
+**If a row can't be read,** **Errors** names it and shows its **Row** and **Line** numbers, the **Columns found** and **Columns expected**, and the **Row as read**. If the message only says that the row couldn't be parsed, without column numbers, look for a stray quotation mark in the row. Reading stops at the first such row: fix it and upload the file again to see whether there are others.
 
 **If the file can't be read in the format shown under File format,** **Errors** shows only this:
 
@@ -56,9 +56,17 @@ If the step can't read one of these rows, or the whole file, it shows **Errors**
 
 You see it, for example, if you change **File format** to **Excel file** for a CSV file. Choose the format the file is saved in and select **Apply**. If the format is right, check its settings, such as **Work sheet** for an Excel file. If they are right too, the file may be damaged: save it again from the program it comes from, and upload the new file.
 
-**If the message is above the file instead,** without the heading **Errors**, the format could not be detected or the request failed, for example because an Excel file is damaged or the connection is lost. The message starts with *Couldn't read the file* and says what to do next. If you had applied file format settings, they are kept for the next try, and **Next** stays disabled here too.
+**If a message appears above the file,** without the heading **Errors**, the format could not be detected or the request failed, for example because an Excel file is damaged or the connection is lost. The message starts with *Couldn't read the file* and says what to do next. If you had applied file format settings, they are kept for the next try, and **Next** stays disabled here too.
 
 To start over with another file, remove this one with the **×** beside its name.
+
+#### XML files in a format of their own
+
+The names of the elements in such a file aren't detected, so the preview is usually empty at first.
+
+1. Under **File format**, choose the kind of XML file you have.
+2. For **Generic XML file (beta)**, enter the **Record element name** and the **Field configurations**. Each path starts at the record element: for records in `<product>` elements, `sku;/product/sku` reads the element `<sku>` into the column *sku*.
+3. Select **Apply**.
 
 ### 2 · Map columns
 
@@ -537,7 +545,7 @@ To try it before you import, open **⋯** on the **Remote servers** page, select
 Your file needs one column: the identifier of each product or product variant to delete. Any other columns are ignored.
 
 1. On the product list, select **Import** → **Products to delete**.
-2. **Upload** your file. Format detection, **File format**, the preview and **Errors** work as they do [for an import](#1--upload). While the file is read, the step says *Upload a file to continue.* — wait, you don't need to upload it again. Then check the preview before you go on.
+2. **Upload** your file. Format detection, **File format**, the preview and **Errors** work as they do [for an import](#1--upload). While the file is read, the step says *Upload a file to continue.* Don't upload it again: wait until the preview appears, and check it before you go on.
 3. On **Map columns**, map the column that holds the identifiers to the identifier attribute. If it isn't mapped already, select **Select a field** beside it. The only entry offered is the identifier attribute, shown with its key: `data.` followed by its code, for example `data.product_sku`. **Next** stays disabled until the column is mapped.
 4. On **Review**, read what will be deleted. The step names your file and the column it reads, and ends with a warning:
    > Deleted products and product variants are unpublished first, so channels stop getting them. This can't be undone.
