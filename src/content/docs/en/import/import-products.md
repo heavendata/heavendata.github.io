@@ -90,7 +90,13 @@ A column you do not map is not imported, so **leave a column unmapped to leave t
 
 **Country lists** can be filled from ISO codes such as `DE`, from names in each language, or from one yes/no column per country. Map a column of names, such as *Deutschland*, to the field for names in that language, **Markets (name, de-DE)**. A value that isn't a country, or a country the attribute doesn't offer, leaves the product's countries as they are. An empty codes cell removes them all. See [Import countries](/en/concepts/country-lists.html#import-countries).
 
-**Translations** have one target per language: a translatable attribute *Name* is offered as **Name** and as **Name (en-US)**, **Name (de-DE)** and so on, for each language of your account. If the file has one column of names and says nowhere which language they are in, map it to **Name**: the import stores the names in your account's default language, or in its only language. See [Values without a language in an import](/en/concepts/languages.html#values-without-a-language-in-an-import). If the file has a column for each language, map each one to its language, the default language too: **Name** can't be mapped together with **Name (en-US)**. A translatable Option list is offered as **Color** for the codes and **Color (label, en-US)** for the labels in a language instead.
+**Translations:** a translatable attribute *Name* is offered as **Name** and, for each language of your account, as **Name (en-US)**, **Name (de-DE)** and so on. A translatable Option list is offered as **Color** for the codes and **Color (label, en-US)** for the labels in a language instead. Which field to choose depends on the file:
+
+| The file has | Map |
+| --- | --- |
+| A column of names for each language | Each column to its language, the default language too. **Name** can't be mapped together with **Name (en-US)**. |
+| One column of names, and a column that says which language each row is in | The names to **Name**, and the other column to **Language code**. See [Language codes in an import](/en/concepts/languages.html#language-codes-in-an-import). |
+| One column of names, and nothing that says their language | The names to **Name**. The import stores them in your account's default language, or in its only language. See [Values without a language in an import](/en/concepts/languages.html#values-without-a-language-in-an-import). |
 
 **A file with several kinds of product**, such as shirts and shoes, can give each kind its own product type — see [Several product types in one file](#several-product-types-in-one-file).
 

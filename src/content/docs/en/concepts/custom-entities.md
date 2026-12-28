@@ -232,7 +232,7 @@ The **Map columns** step of the import warns while a column the file needs is no
 
 #### Translatable columns in an import file
 
-A **Translatable** attribute, other than an Option list, can be filled from one column per language, as an export writes them, or from a single column without a language, such as `description`. The import stores the single column's values in your account's default language, or in its only language. If your account has several languages and no default language, a row with such a value is **not imported**. See [Values without a language in an import](./languages.html#values-without-a-language-in-an-import).
+A **Translatable** attribute, other than an Option list, can be filled from one column per language, as an export writes them, or from a single column without a language, such as `description`. The values of a single column go into your account's default language, or its only one. If your account has several languages and no default language, a row with such a value is **not imported**. See [Values without a language in an import](./languages.html#values-without-a-language-in-an-import).
 
 #### Reference attribute columns in an import file
 

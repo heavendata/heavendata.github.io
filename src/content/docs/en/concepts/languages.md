@@ -95,7 +95,7 @@ Use **Required** only where a missing value breaks an integration or is hard to 
 
 ## Language codes in an import
 
-A product import puts a row's values into a language when the column mapped to **Language code** holds one of that language's accepted codes. Upper and lower case don't matter. The accepted codes come from the language itself — for English (United Kingdom) they are `eng`, `en`, `en-GB`, `en_GB`, `English (United Kingdom)`, `GB` and `English`. If your files use a code that isn't among them, add it to **Custom language codes**, one per line.
+A product import puts a row's values into a language, for the columns mapped to an attribute [without a language](#values-without-a-language-in-an-import), when the column mapped to **Language code** holds one of that language's accepted codes. Upper and lower case don't matter. The accepted codes come from the language itself — for English (United Kingdom) they are `eng`, `en`, `en-GB`, `en_GB`, `English (United Kingdom)`, `GB` and `English`. If your files use a code that isn't among them, add it to **Custom language codes**, one per line.
 
 ## Values without a language in an import
 
@@ -107,7 +107,7 @@ SHIRT-1;Leinenhemd
 SHIRT-2;Wollpullover
 ```
 
-With German (Germany) as the default language and `name` mapped to **Name**, both names are stored in German. Names the products have in other languages stay as they are.
+With German (Germany) as the default language and `name` mapped to **Name**, both names are stored in German. An empty cell would clear the German name. Names the products have in other languages stay as they are.
 
 The field you map the column to, and **Language code**, decide the language of a value:
 
@@ -117,25 +117,29 @@ The field you map the column to, and **Language code**, decide the language of a
 | **Name** | Yes | The language the row's code stands for |
 | **Name** | No | The default language, or your account's only language |
 
-If the file has a column for each language, map each one to its language, the default language too: a mapping can't hold both **Name** and **Name (en-US)**.
+A mapping can't hold both **Name** and **Name (en-US)**.
 
-This applies to products and custom entity records, in a file you import yourself and in a [data source](/en/import/data-sources.html). A custom entity import has no **Language code** field, so a column mapped to **Name** always follows the last row of the table. A translatable **Option list** holds the same options in every language, so its codes need no language, and each of its label columns names one.
-
-**An empty cell clears the value in that one language** and leaves the other languages as they are.
+This applies to products and custom entity records, in a file you import yourself and in a [data source](/en/import/data-sources.html). A custom entity import has no **Language code** field, so a column mapped to **Name** always follows the last row of the table. A translatable **Option list** holds the same options in every language, so a column of codes needs no language, and a column of labels is mapped per language, such as **Color (label, en-US)**.
 
 ### When the import finds no language
 
 The import can't store the value in these cases:
 
 - A column is mapped to **Language code**, but the row's cell in that column is empty or holds a code that none of your languages accepts. The default language isn't used then.
-- No column is mapped to **Language code**, and your account has several languages but no default language, or no languages at all.
+- No column is mapped to **Language code**, and your account has no languages, or has several and none is the default.
 
 | The import is for | What happens to the row |
 | --- | --- |
 | Products | It is imported without the value. What the product had stays as it is. |
-| A custom entity | It isn't imported. Only if the attribute's own cell is empty too, the row is imported, and the record keeps the values it had. |
+| A custom entity | It isn't imported. A row whose cell for the attribute is empty is imported, and clears nothing. |
 
-The import's log names the row and the attribute, and says: *This field is translatable, so its value needs a language.* Correct the code in the file, turn on **Default language** for one of your languages, or map the column to the field of one language, such as **Name (de-DE)**. Then import the file again.
+The import's log names the row and the attribute, and says: *This field is translatable, so its value needs a language.* What to do depends on the mapping:
+
+- If a column is mapped to **Language code**, correct the code in the file.
+- If none is, turn on **Default language** for one of your languages.
+- In both cases, you can instead map the column to the field of one language, such as **Name (de-DE)**, if all its values are in that language.
+
+Then import the file again.
 
 ## Working language
 
