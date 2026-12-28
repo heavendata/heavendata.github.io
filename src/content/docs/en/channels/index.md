@@ -90,7 +90,7 @@ before you leave.
 |---|---|
 | **Name** | The original's name followed by *copy*, for example *Winter catalog copy* |
 | **Enabled** | Off |
-| **Password** or **Access key** under **Publishing** | Empty. Enter it before you enable the copy: with **HTTP pull**, a copy that needs a username and password can't be enabled without the password. With **File transfer** or **FTP server** it can, and nothing warns you that the password is missing. |
+| **Password** or **Access key** under **Publishing** | Empty. Enter it before you enable the copy: with **HTTP pull**, a copy that needs a username and password can't be enabled without the password. With an access key, or with **File transfer** or **FTP server**, it can, and nothing warns you that the key or password is missing. |
 | **Username** of a channel that publishes by **FTP server** | Empty. The copy can't be created without one, and it can't be a username that is already in use. |
 | Everything else, such as feeds, filters, templates, the schedule and recipients | The same as the original's |
 
