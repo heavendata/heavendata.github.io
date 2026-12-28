@@ -361,8 +361,12 @@ of the first. With **Aggregate by field** set to the SKU, the two rows are merge
 record before the import, and `LAMP-1` gets both images.
 
 **Rows are merged only when they have the same value in the field**, with the same
-capitalization: `LAMP-1` and `lamp-1` stay two records. A row with no value in the field is not
-merged with any other row. It is imported as a record of its own.
+capitalization: `LAMP-1` and `lamp-1` stay two records.
+
+**A row with no value in the field is never merged with another row.** It is treated like a row in
+a dataset that doesn't merge rows. If you merge by the identifier attribute, that row has no
+identifier, so it is refused unless it is a product row that names its product by the
+[article number](/en/import/import-products.html#rows-without-a-sku).
 
 ### What to map in a dataset that merges rows
 
@@ -371,9 +375,13 @@ you merge by and attributes that can hold several values:
 
 | Attribute type | What the merged record writes |
 | --- | --- |
-| **Assets** | The files of all its rows, in the order of the file. If one of the rows has an empty cell, the attribute is left as it was |
+| **Assets** | The files of all its rows, in the order of the file |
 | **Option list**, **Country list** | The options or countries of all its rows |
 | **Object reference** | The references of all its rows |
+
+If the cells of all its rows are empty, the attribute is emptied. If only some are empty, the values
+of the other rows are written, except for **Assets**: there, one empty cell among the merged rows
+leaves the attribute as it was. Leave rows without a file URL out of the file.
 
 Import every other attribute with a dataset that doesn't merge rows. In one that does, a text is
 stored in square brackets, such as `[Desk lamp]`, and a number, a **Yes/no** value or an amount of
@@ -403,11 +411,13 @@ second adds the images to them.
 
 To stop merging rows, empty **Aggregate by field** and save.
 
-**A field that no mapping fills is refused**, because no row would have a value in it. The line
-under the field says:
+**A field that no mapping fills is refused**, because no row would have a value in it. In a
+product dataset, the line under the field says:
 
 > No mapping fills this field, so no rows would be merged: choose a field a mapping fills, or map
 > a column to this one under Mapping.
+
+In a custom entity dataset, it asks you to enter the key of a field a mapping fills.
 
 You can't save the data source until the field is filled by a mapping or empty. The heavendata API
 refuses such a dataset too, and names the field `aggregateByField`.
