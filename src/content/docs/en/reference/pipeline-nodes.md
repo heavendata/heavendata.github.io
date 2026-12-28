@@ -194,7 +194,7 @@ Upper and lower case count as the same, and numbers count as numbers: in ascendi
 | [Copy values between attributes](/en/products/copy-values-between-attributes.html#change-values-on-the-way) | Keeps its value |
 | A [bulk edit](/en/products/bulk-edit.html#when-an-assets-attribute-is-cleared) | Is cleared if it is an **Assets** attribute, and otherwise keeps its value |
 
-To prevent that, select **Keep all assets if none would be left**: the node then passes on its list unchanged.
+To keep the field from being cleared or left empty, select **Keep all assets if none would be left**: the node then passes on its list unchanged.
 
 ### Value sources
 

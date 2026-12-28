@@ -110,7 +110,7 @@ The order of the nodes matters: with **Keep first items** at the top, a JPEG in 
 
 To prevent this, select **Keep all assets if none would be left** in every **Filter assets by file type** of the row. The filter then passes on all its assets, and the nodes after it can still remove some.
 
-A product whose attribute was cleared counts as changed in the result, and the log file doesn't say that it was cleared. To find such products afterwards, open **Filter** on the product list, choose the attribute, then **Count** under **Property**, and **Equals** `0`; see [What a condition matches](/en/products/product-list.html#what-a-condition-matches). This also finds the products that had no assets before. For a translatable attribute, it checks only your [working language](/en/concepts/languages.html#working-language).
+A product whose attribute was cleared counts as changed in the result, and the log file doesn't say that it was cleared. To find such products afterwards, open **Filter** on the product list, add a condition, choose the attribute, then **Count** under **Property**, and **Equals** `0`; see [What a condition matches](/en/products/product-list.html#what-a-condition-matches). This also finds the products that had no assets before. For a translatable attribute, it checks only your [working language](/en/concepts/languages.html#working-language).
 
 ### When a product keeps its value
 
