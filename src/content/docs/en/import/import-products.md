@@ -443,9 +443,11 @@ SHIRT-2;"https://img.example.com/polo-front.jpg|https://img.example.com/polo-bac
 
 In a CSV file, put a cell with several URLs in quotation marks, as here. Without them, the import may take `|` for the **Field separator** when the file has many URLs, and the preview on the **Upload** step shows the URLs spread over several columns. Then add the quotation marks and upload the file under another name: a file of the same name is read with the same file format settings again.
 
-The files the cell lists replace the files the attribute held, and an empty cell removes them all. If your file has one row per image instead, a data source can [merge the rows](/en/import/data-sources.html#merging-rows-into-one-record) before the import.
+The files the cell lists replace the files the attribute held, and an empty cell removes them all.
 
 This works the same in an import from a [data source](/en/import/data-sources.html) and in an import of [custom entity records](/en/concepts/custom-entities.html#import-records).
+
+If your file has one row per image, a data source can [merge the rows into one record](/en/import/data-sources.html#merging-rows-into-one-record), so that the attribute gets the files of all of them.
 
 | The cell holds | What the import does |
 | --- | --- |

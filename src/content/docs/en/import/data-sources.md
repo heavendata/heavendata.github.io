@@ -347,7 +347,8 @@ list of columns the file offers, not what you have mapped them to.
 
 ## Merging rows into one record
 
-Some files spread one product over several rows, for example one row per image:
+**Aggregate by field** merges the rows of a file that belong to one record, such as a file with
+one row per image:
 
 ```csv
 sku;name;image
@@ -356,54 +357,68 @@ LAMP-1;Desk lamp;https://img.example.com/lamp-1-side.jpg
 LAMP-2;Floor lamp;https://img.example.com/lamp-2.jpg
 ```
 
-Without merging, each row is imported on its own, and the last `LAMP-1` row replaces the image
-of the first. With **Aggregate by field** set to the SKU, the two rows are merged into one
-record before the import, and `LAMP-1` gets both images.
+Without merging, each row is imported on its own, and the image of the last `LAMP-1` row replaces
+the image of the first. With **Aggregate by field** set to the SKU, the two rows are merged into
+one record before the import, and `LAMP-1` gets both images. The name needs
+[a dataset of its own](#two-datasets-for-one-file).
 
 **Rows are merged only when they have the same value in the field**, with the same
 capitalization: `LAMP-1` and `lamp-1` stay two records.
 
 **A row with no value in the field is never merged with another row.** It is treated like a row in
-a dataset that doesn't merge rows. If you merge by the identifier attribute, that row has no
-identifier, so it is refused unless it is a product row that names its product by the
-[article number](/en/import/import-products.html#rows-without-a-sku).
+a dataset that doesn't merge rows. If you merge by the
+[identifier attribute](/en/import/import-products.html#before-you-start-the-identifier-attribute),
+such a row has no identifier. In a product dataset, it can still name its product by the
+[article number](/en/import/import-products.html#rows-without-a-sku); otherwise it isn't imported.
 
 ### What to map in a dataset that merges rows
 
-A merged record holds the values of all its rows, each different value once. Map only the field
-you merge by and attributes that can hold several values:
+Map only the field you merge by and attributes that can hold several values. Import every other
+attribute with a dataset that doesn't merge rows. A merged record holds the values of all its
+rows, each different value once:
 
-| Attribute type | What the merged record writes |
-| --- | --- |
-| **Assets** | The files of all its rows, in the order of the file |
-| **Option list**, **Country list** | The options or countries of all its rows |
-| **Object reference** | The references of all its rows |
+| Attribute type | What the merged record writes | When some of its rows have an empty cell |
+| --- | --- | --- |
+| **Assets** | The files of all its rows, in the order of the file | The attribute stays as it was |
+| **Option list**, **Country list** | The options or countries of all its rows | The values of the other rows are written |
+| **Object reference** | The references of all its rows | The values of the other rows are written |
 
-If the cells of all its rows are empty, the attribute is emptied. If only some are empty, the values
-of the other rows are written, except for **Assets**: there, one empty cell among the merged rows
-leaves the attribute as it was. Leave rows without a file URL out of the file.
+When the cells of all its rows are empty, the attribute is emptied.
 
-Import every other attribute with a dataset that doesn't merge rows. In one that does, a text is
-stored in square brackets, such as `[Desk lamp]`, and a number, a **Yes/no** value or an amount of
-money is not imported. This also applies to a value that only one row has. Merged rows don't
-create products from the dataset's **Default product type** either, so create the products with
-the other dataset.
+For **Assets**, one URL that can't be downloaded also leaves the whole attribute as it was, with
+the files of the other rows left out — see
+[When a file can't be downloaded](/en/import/import-products.html#when-a-file-cant-be-downloaded).
 
-Two datasets can read the same file. For the file above:
+In a dataset that merges rows, other attributes go wrong, even when only one row has the value:
+
+- A text is stored in square brackets, such as `[Desk lamp]`.
+- A number, a **Yes/no** value or an amount of money isn't imported.
+- The **Default product type** isn't used, so a merged record that matches no product doesn't
+  create one.
+
+### Two datasets for one file
+
+Two datasets can read the same file. For the file above, create two product datasets, both with
+the file name `lamps.csv`:
 
 | Dataset | Aggregate by field | Mapping |
 | --- | --- | --- |
-| First: `lamps.csv` | Empty | `sku` to the SKU, `name` to the name |
-| Second: `lamps.csv` | The SKU | `sku` to the SKU, `image` to the images |
+| First | Empty | `sku` to the SKU, `name` to the name |
+| Second | The SKU | `sku` to the SKU, `image` to your **Assets** attribute |
 
-A run imports the datasets in their order: the first creates and updates the products, the
-second adds the images to them.
+A run imports the datasets in the order the data source lists them: the first creates and updates
+the products, the second adds the images to them.
+
+**Check the publish settings of the second dataset.** The products exist by the time it runs, so
+**Publish new products** doesn't publish the images. Turn on **Apply changes to published
+products** to add them to products that are already published — see
+[Giving a dataset its own settings](#giving-a-dataset-its-own-settings).
 
 ### Setting the field
 
 1. In the data source's **Datasets**, edit the dataset with the pencil button.
-2. On the **Mapping** tab, map a column to the field you want to merge by, usually the
-   [identifier attribute](/en/import/import-products.html#before-you-start-the-identifier-attribute).
+2. On the **Mapping** tab, map a column to the field you want to merge by, usually the identifier
+   attribute.
 3. On the **General** tab, under **Aggregation**, choose that field in **Aggregate by field**. In a
    custom entity dataset, enter its key instead, such as `data.code`.
 4. Close the window with the ✕ at its top right, and choose **Save**, or **Create** for a new data
@@ -411,16 +426,14 @@ second adds the images to them.
 
 To stop merging rows, empty **Aggregate by field** and save.
 
-**A field that no mapping fills is refused**, because no row would have a value in it. In a
-product dataset, the line under the field says:
+**A field that no mapping fills is refused.** In a product dataset, the line under the field says:
 
 > No mapping fills this field, so no rows would be merged: choose a field a mapping fills, or map
 > a column to this one under Mapping.
 
-In a custom entity dataset, it asks you to enter the key of a field a mapping fills.
-
-You can't save the data source until the field is filled by a mapping or empty. The heavendata API
-refuses such a dataset too, and names the field `aggregateByField`.
+In a custom entity dataset, it asks you to enter the key of a field a mapping fills. You can't
+save the data source until you do, or until you empty the field. The heavendata API refuses such a
+dataset too, and names the field `aggregateByField`.
 
 ## Running a data source
 
