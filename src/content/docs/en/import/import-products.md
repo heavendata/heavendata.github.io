@@ -94,7 +94,7 @@ A column you do not map is not imported, so **leave a column unmapped to leave t
 
 | The file has | Map |
 | --- | --- |
-| A column of names for each language | Each column to its language, the default language too. **Name** can't be mapped together with **Name (en-US)**. |
+| A column of names for each language | Each column to its language, the default language too. If the suggested mapping has a column on **Name** beside one on **Name (en-US)**, change it: the import [leaves out the values for **Name**](/en/concepts/languages.html#values-without-a-language-in-an-import). |
 | One column of names, and a column that says which language each row is in | The names to **Name**, and the other column to **Language code**. See [Language codes in an import](/en/concepts/languages.html#language-codes-in-an-import). |
 | One column of names, and nothing that says their language | The names to **Name**. The import stores them in your account's default language, or in its only language. See [Values without a language in an import](/en/concepts/languages.html#values-without-a-language-in-an-import). |
 

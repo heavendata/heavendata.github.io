@@ -119,7 +119,7 @@ The field you map the column to, and **Language code**, decide the language of a
 
 If a column is mapped to **Language code** but the file has no such column, or a record of an XML file leaves the element out, the last row of the table applies: the value goes into the default language, or your account's only language.
 
-A mapping can't hold both **Name** and **Name (en-US)**.
+**Don't map one column to Name and another to Name (en-US).** The import then takes only the columns with a language and leaves out the values for **Name**, without a line in the log. You can't choose both yourself, but the mapping suggested for a file you import yourself can hold both, so check it.
 
 This applies to products and custom entity records, in a file you import yourself and in a [data source](/en/import/data-sources.html). A custom entity import has no **Language code** field, so a column mapped to **Name** always follows the last row of the table. A translatable **Option list** holds the same options in every language, so a column of codes needs no language, and a column of labels is mapped per language, such as **Color (label, en-US)**.
 
