@@ -328,6 +328,20 @@ To add the node:
 4. Select the node, and set its **Format**, **Language** and **Value separator**.
 5. Close the pipeline and save the channel.
 
+### Write one date its own way
+
+**To write one date column in a format of its own, use the node [Date to text](/en/reference/pipeline-nodes.html#date-to-text).** The **Date format** on a CSV channel's **Format** step applies to all dates of the file, and an Excel or JSON feed has no such setting. In this example, a *Release date* of December 14, 2026 is written as `14.12.2026`, and the other dates stay as they are:
+
+1. In the feed's mapping, map *Release date* to the output column.
+2. Click the arrow between the source and the output column (**Edit pipeline**).
+3. Point at the **Source field**, click the **+** after it, and choose **Date to text**.
+4. Select the node, choose **Custom pattern** as its **Date format**, and enter `dd.MM.yyyy` as the **Pattern**.
+5. Close the pipeline and save the channel.
+
+**To move the date as well,** add the node [**Shift date**](/en/reference/pipeline-nodes.html#shift-date) between the **Source field** and **Date to text**. With `3` under **Days**, the column gets `17.12.2026`.
+
+**In an Excel feed, the column then holds text cells, not date cells.** If the date comes from a text attribute, see [What Date to text and Shift date read](/en/reference/pipeline-nodes.html#what-date-to-text-and-shift-date-read).
+
 ### Write the sale price while a product is on sale
 
 **To write one field or another, depending on a condition, use the node [If/then/else](/en/reference/pipeline-nodes.html#ifthenelse).** In this example, one output column gets the sale price while a product is on sale, and otherwise the price. The products have three attributes: *Price*, *Sale price*, and *On sale*, a yes/no attribute.

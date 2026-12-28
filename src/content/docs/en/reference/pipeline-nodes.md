@@ -71,6 +71,7 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | **Clean up HTML** | Text | Tidies HTML markup | **Remove element attributes, such as class or style** (off). It keeps `src` and `alt`, so an image still shows. |
 | **Combine yes/no values** | Yes/no values | Gives one yes/no value from several | **Operation**: All inputs must be true · One or more inputs must be true · Exactly one input must be true (All inputs must be true). **Negate** (off) |
 | **Convert unit** | Numbers | Converts a number from one unit to another, such as cm to mm | See [Measurement nodes](/en/reference/measurement-nodes.html#convert-unit) |
+| **Date to text** | Text, Date & time | Writes a date as text, in the format you choose | **Date format**: ISO date · ISO date and time · ISO date with offset · ISO date and time with offset · RFC 1123 date and time · Custom pattern (ISO date). **Pattern** (empty), for Custom pattern. See [Date to text](#date-to-text) |
 | **Extract part of text** | Text | Takes part of the text by position and length | **First character** (1) · **Length** (1). Characters count from 1; a negative **First character** counts from the end, so -1 is the last character. A **Length** of 0 takes the rest of the text, and a negative one takes the characters before **First character**. |
 | **Filter assets by file type** | Lists, Assets | Keeps only the assets of the file types you choose, or all the others | **Assets to keep**: Only the file types chosen · All except the file types chosen (Only the file types chosen) · **File types** (none; at least one is required). Under **Options**: **Keep all assets if none would be left** (off). See [Filter assets by file type](#filter-assets-by-file-type) |
 | **If/then/else** | Text, Numbers, Yes/no values | Gives one output when its conditions match, and another when they don't | Conditions on the node's inputs · **Then output**: Input value · No output · Empty value · Specific value (Input value, the first input) · **Otherwise output**: the same choices (No output). See [If/then/else](#ifthenelse) |
@@ -86,6 +87,7 @@ In alphabetical order, as **Add node** sorts them. A setting in **bold** is the 
 | **Pick item from list** | Lists | Joins all inputs into one list and takes one item, such as the first image | **Index** (0): the first item is 0 · **Output if no item at this index**: No output · Empty value · Specific value (No output); **Output value** for Specific value. It skips inputs that give **No output** or **Empty value**, so they take no position; empty text is an item. |
 | **Regular expression** | Text, Code | Matches the text with a regular expression and replaces the match | **Pattern** (required), without the enclosing slashes, such as `[0-9a-z]` or `\s` · **Replacement** (empty), where `$1`, `$2` and so on insert the match's groups, counted from 1 · **Case-insensitive matching** (off) · **Return an empty value if the pattern doesn't match** (off) |
 | **Replace text** | Text | Replaces one or more texts | One row per replacement: **Search**, **Case sensitive**, **Match word**, **Pattern is regular expression**, **Replacement**; **Add replacement** adds a row, and the replacements can be pasted from and copied to the clipboard. **Output if no match**: Unchanged input value · No output · Empty value · Specific value (Unchanged input value); **Output value** for Specific value. Here Empty value gives empty text, which an import also stores as cleared. |
+| **Shift date** | Date & time | Moves a date later or earlier | **Months** · **Weeks** · **Days** · **Hours** (0 each): whole numbers, negative to move the date earlier. See [Shift date](#shift-date) |
 | **Sort assets** | Lists, Assets | Joins all inputs into one list and puts its assets in order | **Sort by**: File name · Name (File name) · **Direction**: Ascending · Descending (Ascending). See [Sort assets](#sort-assets) |
 | **Text template** | Text, Code | Builds text from a template | **Template**: `sources[0]`, `sources[1]` and so on are the inputs, and `record.` followed by an attribute code reads any field · **Per language** (on): applies the template for each language. The template language is [Scriban](/en/channels/templates/language.html); inside the node most `export.*` functions return nothing, and `record._categories` isn't available. |
 | **Text to date** | Text, Date & time | Reads a date, or a date and time, from text | The format the text is in: **ISO standard** (the default), such as `2021-10-24` or `2021-10-24T15:30` · **RFC standard**, such as `Sun, 21 Oct 2018 12:16:24 GMT` · **Language-specific**, with **Language** · **Custom pattern**, with **Pattern**. Under **Output conversions**, **Output time zone**. Under **Empty value handling**, **Treat as empty before**: a date before it gives an empty value. Both are [value sources](#value-sources). |
@@ -248,6 +250,71 @@ If a feed's run can't write the text, the record [has no value for the field](#w
 | *"Option list to text" has no language to write the labels in.* For a Country list: *to write the names in.* | Choose a **Language** in the node. |
 | *"Option list to text" is set to the language ‹language›, which isn't one of the account's languages.* | Choose another **Language** in the node. A channel with such a node can still be saved. |
 
+### Date to text
+
+**Date to text** writes a date as text in its own format. Use it to write one column of a feed differently from the feed's other dates: see [Write one date its own way](/en/channels/setup-custom-product-feed.html#write-one-date-its-own-way).
+
+For December 14, 2026, 13:45, it writes:
+
+| **Date format** | The text |
+| --- | --- |
+| **ISO date** (the default) | `2026-12-14` |
+| **ISO date and time** | `2026-12-14T13:45:00` |
+| **ISO date with offset** | `2026-12-14+00:00` |
+| **ISO date and time with offset** | `2026-12-14T13:45:00+00:00` |
+| **RFC 1123 date and time** | `Mon, 14 Dec 2026 13:45:00 GMT` |
+| **Custom pattern**, with the **Pattern** `dd.MM.yyyy` | `14.12.2026` |
+| **Custom pattern**, with the **Pattern** `dddd, d MMMM yyyy` | `Monday, 14 December 2026` |
+
+- **Upper and lower case matter in a pattern:** `MM` is the month, `mm` the minutes. The letters are the same as in an import's [Date format](/en/import/import-products.html#date-format).
+- **The names of months and weekdays are in English,** whatever your account's languages are.
+- **The offset is always `+00:00`.** The node has no time zone setting, and writes the date and time of a **Date** attribute as they are stored.
+- **The result is text:** a CSV channel's **Date format** doesn't change it, and an Excel feed gets a text cell, not a date cell.
+
+If the node can't use a pattern, such as `'today'`, which contains no part of a date, its settings say so under **Pattern**. You can't save a channel or data source until you correct it.
+
+### Shift date
+
+**Shift date** adds months, weeks, days and hours to a date. A negative number moves the date earlier. The node adds the months first, then the weeks, the days and the hours:
+
+| Date | Settings | Result |
+| --- | --- | --- |
+| December 14, 2026 | **Days** `3` | December 17, 2026 |
+| December 14, 2026 | **Weeks** `-2` | November 30, 2026 |
+| January 31, 2027 | **Months** `1` | February 28, 2027 |
+| January 31, 2028 | **Months** `1` | February 29, 2028 |
+| January 31, 2027 | **Months** `1`, **Days** `1` | March 1, 2027 |
+
+**A month is a calendar month.** If the new month is too short to have the day, the result is its last day. To move a date by a year, enter 12 months.
+
+**The result is a date:**
+
+| Where | What is written |
+| --- | --- |
+| An import into a **Date** attribute | The date |
+| A CSV feed | The date in the channel's **Date format** |
+| An Excel feed | A date cell |
+| A JSON feed | `{"_type":"localdatetime","value":"2026-12-17T00:00:00.000"}`, without the offset that a **Date** attribute has there |
+
+To write the date in another format, add **Date to text** after the node. For the steps in a feed, see [Write one date its own way](/en/channels/setup-custom-product-feed.html#write-one-date-its-own-way).
+
+### What Date to text and Shift date read
+
+**Date to text** and **Shift date** read their input like this:
+
+| The input | How it is read |
+| --- | --- |
+| A **Date** attribute, a date from another node, or an Excel cell formatted as a date | As it is |
+| Text in an import's file | With the import's [Date format](/en/import/import-products.html#date-format) |
+| A text attribute, in a feed, in [Copy values between attributes](/en/products/copy-values-between-attributes.html) or in a bulk edit | As an ISO date, such as `2026-12-14`. For any other format, add **Text to date** first: without it, `03.04.2026` is read as March 4 |
+| Text with an offset, such as `2026-12-14T00:30:00+01:00` | Converted to UTC, which can change the day: here to December 13, 23:30 |
+| A number | As seconds since January 1, 1970. So an Excel date in a cell formatted as a number becomes a date in 1970: format the cell as a date |
+| A list, or a translatable attribute | Each item, or each language, on its own. An item that isn't a date is left out. In a bulk edit, the attribute then [keeps its whole list](/en/products/bulk-edit.html#when-a-product-keeps-its-value) |
+
+**If the input can't be read as a date, the nodes give [No output](#no-output-and-empty-value)**, and so does **Shift date** if the result is outside the years 1 to 9999. In a feed the field is then empty, and an import or a copy leaves the stored value unchanged. The log file has no entry for it. A [bulk edit](/en/products/bulk-edit.html#when-a-product-keeps-its-value) also keeps the value, but its log file has an entry.
+
+**In an import, an empty cell of a CSV file doesn't clear the stored value** if one of these nodes reads it: the node gives **No output**. An empty cell of an Excel file does clear it.
+
 ### Lists of assets
 
 **Keep first items**, **Sort assets** and **Filter assets by file type** shorten, sort and filter the files of an **Assets** attribute. **Keep first items** shortens any other list too. Each node gives a list on, so you can put one after another. The order of the nodes matters: to get the first two JPEGs, filter first, then keep the first 2 items.
@@ -343,6 +410,8 @@ A node that can't build a value leaves **that field** out of the record. The res
 - a node gets another node's error as its input, and can't do anything with it;
 - a node gets a value of a type it can't take. A feed's log entry begins *Couldn't use a value because a node can't take it. Check the source data and the node's settings.*; an import's says *This value couldn't be converted for this field. Check the value in the file and the field's mapping, and import again.*
 
+A value that **Date to text** or **Shift date** can't read as a date is not one of these cases: see [What Date to text and Shift date read](#what-date-to-text-and-shift-date-read).
+
 The run's step counts them. An import's step ends, for example, *products.csv: imported — 4,812 records created; 12 values that the field processing pipeline couldn't build — see the log file*. A feed's step reads *Created feed "‹feed›" with warnings. 1,200 records written, 12 values that the field processing pipeline couldn't build — see the log file for details*.
 
 The step's log file has an entry per value, naming the field, and the record: by its row in an import, by its identifier in a feed. Its message says why — see [reading a log file](/en/troubleshooting/background-jobs.html#reading-a-log-file). The measurement nodes' own messages are listed on [Measurement nodes](/en/reference/measurement-nodes.html#when-a-value-is-refused).
@@ -356,4 +425,4 @@ The step's log file has an entry per value, naming the field, and the record: by
 - [Price lists](/en/concepts/price-lists.html) — how **Build price** finds or creates a price list
 - [Import or delete products from a file](/en/import/import-products.html) — the import's **Map columns** step
 - [Data sources](/en/import/data-sources.html) — a dataset's **Mapping** tab
-- [Custom product feeds](/en/channels/setup-custom-product-feed.html) — a feed's fields, and an example with **If/then/else** step by step
+- [Custom product feeds](/en/channels/setup-custom-product-feed.html) — a feed's fields, and examples with **If/then/else** and **Date to text** step by step
