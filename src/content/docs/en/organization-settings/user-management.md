@@ -123,7 +123,7 @@ without **Manage category settings**.
 | Permission | Pages under Settings |
 | --- | --- |
 | **Manage attribute settings** | **Attributes & sections** and the **Attributes list**. It also lets the user [assign attribute roles](/en/concepts/attribute-roles.html#assign-a-role-the-app-asks-for). |
-| **Manage product types** | **Product types**, **Common attributes** and **Custom entities**. On **Custom entities**, the user can also [delete all records of a custom entity](/en/concepts/custom-entities.html#delete-records), even without **Delete products**. |
+| **Manage product types** | **Product types**, **Common attributes** and **Custom entities**. On **Custom entities**, the user can also [delete all records of a custom entity](/en/concepts/custom-entities.html#delete-one-record-or-every-record), even without **Delete products**. |
 | **Manage category settings** | **Categories** |
 | **Manage language settings** | **Languages** |
 | **Manage price lists** | **Price lists**. Without it, a user with **Edit products** can still [create a price list while entering a price](/en/products/product-variant-prices.html). |
