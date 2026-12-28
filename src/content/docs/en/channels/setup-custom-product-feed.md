@@ -259,7 +259,7 @@ You can add rows in two ways, and use both in one feed. Leave **Auto** above the
 2. Select **Add column**, or press Enter. For several names, the button reads, for example, **Add 3 columns**.
 3. Check the field that **Auto** filled in for each column. A row without a match shows **Select a field**: select it, then select the field in the source list.
 
-To remove a row and everything it writes from the feed, select the trash icon (**Remove row**) at its start. Your changes apply once you save the channel.
+To remove a row and everything it writes from the feed, select the trash icon (**Remove row**) at its start. If **Add attributes the mapping doesn't use** is on under **Edit file settings**, the feed still contains a removed attribute: turn the setting off and map the attributes you need. Your changes apply once you save the channel.
 
 ### Which fields you can map
 
