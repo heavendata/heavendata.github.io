@@ -495,8 +495,8 @@ With **Match by** set to an attribute other than the identifier attribute:
 | The row's value for the attribute | What happens |
 | --- | --- |
 | Is the value of an existing record | The row updates that record. The file needs no column for the identifier attribute, but if you map one, its cell can't be empty. |
-| Isn't the value of any record | With **Create new records and update existing ones**, the row creates a record, even if another record already has the row's identifier. It then needs [the values every new record needs](/en/concepts/custom-entities.html#columns-an-import-file-needs), such as the identifier. With **Update existing records only**, the row changes nothing: the log file lists it as skipped, or as an error if it lacks one of those values. |
-| Is the same as in an earlier row | If the two rows are close together in the file, the later one is skipped. If they are far apart, it updates the same record again. Keep one row for each record. |
+| Isn't the value of any record | With **Create new records and update existing ones**, the row creates a record, even if another record already has the row's identifier. It then needs a value for the label attribute, for the identifier attribute if there is one, and for every other **Required** attribute. With **Update existing records only**, the row changes nothing. It counts as skipped, or as an error if it lacks one of those values. |
+| Is the same as in an earlier row | The later row is usually skipped. In a file with many rows, it can update the same record again. Keep one row for each record. |
 | Is empty, or missing in the chosen language | The row isn't imported. |
 
 For a row without a value, the log file names the attribute by its key:
